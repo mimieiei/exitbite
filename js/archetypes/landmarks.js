@@ -8,8 +8,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.11-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.11-1';
+} from '../core/toon.js?v=2026.12.13-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.13-1';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -44,6 +44,7 @@ function tagLandmarkMeshes(group, zone) {
 function buildMrtStation(zone, variant) {
   const g = new THREE.Group();
   const W = 10.6;
+  const lineColor = zone?.lineColor || zone?.accentColor || MRT_GREEN;
   const winMats = [];
   const signMats = [];
   const lampMats = [];
@@ -102,8 +103,8 @@ function buildMrtStation(zone, variant) {
   addInkEdges(sideWin, 25, INK_LINE_MAT);
   g.add(sideWin);
 
-  // Taipei MRT Green Line (#008659) signature horizontal fascia band!
-  const greenBand = createInkBox(W - 0.8, 0.24, 3.7, MRT_GREEN, { edges: true, threshold: 30 });
+  // Taipei MRT line-colored signature horizontal fascia band!
+  const greenBand = createInkBox(W - 0.8, 0.24, 3.7, lineColor, { edges: true, threshold: 30 });
   greenBand.position.set(0, 2.93 + hallH - 0.26, -4.65);
   g.add(greenBand);
 
@@ -190,7 +191,7 @@ function buildMrtStation(zone, variant) {
     }
   } else if (variant === 'gongguan') {
     // 公館站 (G07): welcoming vaulted green entrance arch trim on plaza level!
-    const archBar = createInkBox(3.4, 0.22, 0.32, MRT_GREEN);
+    const archBar = createInkBox(3.4, 0.22, 0.32, lineColor);
     archBar.position.set(0.6, 2.28, -2.55);
     g.add(archBar);
     for (const ax of [-1.0, 2.2]) {
@@ -380,7 +381,7 @@ function buildMrtStation(zone, variant) {
     rightSlope.rotation.x = 0.14;
     roofGroup.add(rightSlope);
 
-    const ridgeCap = createInkBox(roofW + 0.08, 0.14, 0.28, MRT_GREEN);
+    const ridgeCap = createInkBox(roofW + 0.08, 0.14, 0.28, lineColor);
     ridgeCap.position.set(0, 0.34, 0);
     roofGroup.add(ridgeCap);
   } else {
@@ -444,14 +445,14 @@ function buildMrtStation(zone, variant) {
   const mrtTexH = 192;
   const signTex = createSignTexture({
     text: zone.name || '捷運站',
-    subtext: `${(zone.enName || 'MRT STATION').toUpperCase()} · ${stationCode}`,
+    subtext: `${(zone.shortEnName || zone.enName || 'MRT STATION').toUpperCase()} · ${stationCode}`,
     badgeText: '捷運',
-    badgeBg: MRT_GREEN,
+    badgeBg: lineColor,
     badgeColor: '#ffffff',
     bgColor: '#fbf8f1',
     textColor: '#1a1a1a',
     borderColor: '#1a1a1a',
-    accentColor: MRT_GREEN,
+    accentColor: lineColor,
     width: Math.round(mrtTexH * (mrtSignW / mrtSignH)),
     height: mrtTexH,
     align: 'left',
@@ -559,18 +560,6 @@ function buildMrtStation(zone, variant) {
   tree.position.set(variant === 'jingmei' ? -4.55 : 4.55, 0.14, variant === 'jingmei' ? -0.95 : -1.1);
   g.add(tree);
 
-  // Subtle selection highlight pad
-  const selMat = new THREE.MeshBasicMaterial({
-    color: 0x008659,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-  });
-  const selPad = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.08, 7.8), selMat);
-  selPad.position.set(0, 0.05, -3.5);
-  selPad.raycast = () => {};
-  g.add(selPad);
-
   tagLandmarkMeshes(g, zone);
 
   function setNight(factor) {
@@ -591,10 +580,6 @@ function buildMrtStation(zone, variant) {
     }
   }
 
-  function setSelected(active) {
-    selMat.opacity = active ? 0.45 : 0;
-  }
-
   function setYouBikeCount(available) {
     bikes.userData?.setBikeCount?.(available);
   }
@@ -604,7 +589,6 @@ function buildMrtStation(zone, variant) {
     width: W,
     anchorLocal: new THREE.Vector3(-0.6, 4.15, -3.1),
     setNight,
-    setSelected,
     setYouBikeCount,
   };
 }
@@ -776,20 +760,27 @@ function buildNtnuCampus(zone) {
     }
   }
 
-  // High-DPI 1:1 aspect NTNU Campus Plaque on right brick wall / gate!
+  // High-DPI 1:1 aspect Campus Plaque on right brick wall / gate!
+  const campusAccent = zone?.lineColor || zone?.accentColor || '#a83232';
+  const campusTitle = zone?.id === 'ntnu' ? '國立臺灣師範大學' : (zone?.name || '大學校區');
+  const campusSub =
+    zone?.id === 'ntnu'
+      ? 'NTNU · 師大校本部'
+      : `${(zone?.shortEnName || zone?.enName || 'CAMPUS').toUpperCase()}`;
+  const campusBadge = zone?.code || zone?.badge || '校園';
   const ntnuSignW = 3.2;
   const ntnuSignH = 0.86;
   const ntnuTexH = 192;
   const plaqueTex = createSignTexture({
-    text: '國立臺灣師範大學',
-    subtext: 'NTNU · 師大校本部',
-    badgeText: '師大',
-    badgeBg: '#a83232',
+    text: campusTitle,
+    subtext: campusSub,
+    badgeText: campusBadge,
+    badgeBg: campusAccent,
     badgeColor: '#ffffff',
     bgColor: '#faf5e8',
     textColor: '#1a1a1a',
     borderColor: '#1a1a1a',
-    accentColor: '#a83232',
+    accentColor: campusAccent,
     width: Math.round(ntnuTexH * (ntnuSignW / ntnuSignH)),
     height: ntnuTexH,
     align: 'left',
@@ -829,18 +820,7 @@ function buildNtnuCampus(zone) {
     g.add(t);
   }
 
-  const selMat = new THREE.MeshBasicMaterial({
-    color: 0xa83232,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-  });
-  const selPad = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.08, 8.4), selMat);
-  selPad.position.set(0, 0.05, -3.8);
-  selPad.raycast = () => {};
-  g.add(selPad);
-
-  // Campus YouBike 2.0 rack outside NTNU plaza
+  // Campus YouBike 2.0 rack outside campus plaza
   const bikes = createYouBikeRack(5);
   bikes.position.set(-3.4, 0.14, -0.85);
   g.add(bikes);
@@ -861,10 +841,6 @@ function buildNtnuCampus(zone) {
     }
   }
 
-  function setSelected(active) {
-    selMat.opacity = active ? 0.45 : 0;
-  }
-
   function setYouBikeCount(available) {
     bikes.userData?.setBikeCount?.(available);
   }
@@ -874,7 +850,6 @@ function buildNtnuCampus(zone) {
     width: W,
     anchorLocal: new THREE.Vector3(0, 3.85, -3.8),
     setNight,
-    setSelected,
     setYouBikeCount,
   };
 }
@@ -889,7 +864,6 @@ function buildNtuCampus(zone) {
   const winMats = [];
   const signMats = [];
   const lampMats = [];
-  const lanternMats = [];
 
   const OCHRE_BRICK = '#c89f6d';
   const OCHRE_DARK = '#b08655';
@@ -989,20 +963,27 @@ function buildNtuCampus(zone) {
   archSoffit.position.set(0, 0.14 + 2.26, gateZ);
   g.add(archSoffit);
 
-  // High-DPI 1:1 aspect "國立臺灣大學" iconic gate plaque!
+  // High-DPI 1:1 aspect iconic campus gate plaque!
+  const gateAccent = zone?.lineColor || zone?.accentColor || NTU_BLUE;
+  const gateTitle = zone?.id === 'ntu' ? '國立臺灣大學' : (zone?.name || '大學校區');
+  const gateSub =
+    zone?.id === 'ntu'
+      ? 'NATIONAL TAIWAN UNIVERSITY'
+      : `${(zone?.shortEnName || zone?.enName || 'UNIVERSITY').toUpperCase()}`;
+  const gateBadge = zone?.code || zone?.badge || '大學';
   const ntuSignW = 2.75;
   const ntuSignH = 0.72;
   const ntuTexH = 192;
   const gateTex = createSignTexture({
-    text: '國立臺灣大學',
-    subtext: 'NATIONAL TAIWAN UNIVERSITY',
-    badgeText: '台大',
-    badgeBg: NTU_BLUE,
+    text: gateTitle,
+    subtext: gateSub,
+    badgeText: gateBadge,
+    badgeBg: gateAccent,
     badgeColor: '#ffffff',
     bgColor: '#fbf7ed',
     textColor: '#1a1a1a',
     borderColor: '#1a1a1a',
-    accentColor: NTU_BLUE,
+    accentColor: gateAccent,
     width: Math.round(ntuTexH * (ntuSignW / ntuSignH)),
     height: ntuTexH,
     align: 'left',
@@ -1119,17 +1100,6 @@ function buildNtuCampus(zone) {
   bikes.position.set(-4.6, 0.14, -0.75);
   g.add(bikes);
 
-  const selMat = new THREE.MeshBasicMaterial({
-    color: 0x2b5b84,
-    transparent: true,
-    opacity: 0,
-    depthWrite: false,
-  });
-  const selPad = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.08, 8.8), selMat);
-  selPad.position.set(0, 0.05, -4.0);
-  selPad.raycast = () => {};
-  g.add(selPad);
-
   tagLandmarkMeshes(g, zone);
 
   function setNight(factor) {
@@ -1146,10 +1116,6 @@ function buildNtuCampus(zone) {
     }
   }
 
-  function setSelected(active) {
-    selMat.opacity = active ? 0.45 : 0;
-  }
-
   function setYouBikeCount(available) {
     bikes.userData?.setBikeCount?.(available);
   }
@@ -1159,7 +1125,6 @@ function buildNtuCampus(zone) {
     width: W,
     anchorLocal: new THREE.Vector3(0, 3.65, gateZ - 0.1),
     setNight,
-    setSelected,
     setYouBikeCount,
   };
 }

@@ -2,16 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js';
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.11-1';
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.13-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.13-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -58,18 +50,16 @@ function getWeatherSvg(condition) {
 }
 
 function getZonePillBadge(zone) {
-  if (zone.kind === 'mrt') {
-    return {
-      text: 'G',
-      bg: zone.accentColor || '#008659',
-      label: `${zone.code ? `${zone.code} ` : ''}${zone.name}`,
-    };
-  }
-  const badgeChar = zone.id === 'ntnu' ? '師' : zone.id === 'ntu' ? '台' : (zone.code || '校').slice(0, 1);
+  const isMrt = zone.kind === 'mrt';
+  const bg = sanitizeHexColor(
+    zone.lineColor || zone.accentColor,
+    isMrt ? '#008659' : '#2b5b84'
+  );
+  const text = String(zone.badge || (isMrt ? 'G' : (zone.code || zone.name || '校').slice(0, 1)));
   return {
-    text: badgeChar,
-    bg: zone.accentColor || (zone.id === 'ntnu' ? '#a83232' : '#2b5b84'),
-    label: zone.name,
+    text,
+    bg,
+    label: isMrt ? `${zone.code ? `${zone.code} ` : ''}${zone.name}` : zone.name,
   };
 }
 
@@ -108,6 +98,7 @@ export function createHudController({
 
   let currentMeta = null;
   let currentActiveZoneId = null;
+  let currentZonesById = new Map();
 
   // Populate weekday selector (Mon..Sun for Taiwan familiarity, value = 0..6 matching DAYS)
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
@@ -201,6 +192,7 @@ export function createHudController({
     }
 
     // Rebuild zone quick-jump pills
+    currentZonesById = new Map(zones.filter((z) => z?.id).map((z) => [z.id, z]));
     zonePillsEl.innerHTML = '';
 
     for (const zone of zones) {
@@ -376,22 +368,27 @@ export function createHudController({
   function openCctvModal(zoneId) {
     if (!cctvModal) return;
 
-    const meta = ZONE_CCTV_META[zoneId] || ZONE_CCTV_META.guting;
+    const zone =
+      currentZonesById.get(zoneId) ||
+      Array.from(currentZonesById.values()).find((z) => z?.cctv?.streamUrl);
+    const cctv = zone?.cctv;
+    if (!cctv?.streamUrl) return;
+    const zoneName = zone.name || zone.id;
 
     cctvModal.innerHTML = `
       <div class="modal-card cctv-card">
         <div class="modal-head">
-          <h2 id="cctv-modal-title" class="modal-title">📹 ${escapeHtml(meta.name)}・即時路口影像</h2>
+          <h2 id="cctv-modal-title" class="modal-title">📹 ${escapeHtml(zoneName)}・即時路口影像</h2>
           <button type="button" class="icon-btn" data-cctv-close aria-label="關閉即時影像視窗">✕</button>
         </div>
         <div class="cctv-meta-bar">
-          <span>📍 ${escapeHtml(meta.intersection)}</span>
-          <span class="mono"><span class="weather-live-tag">LIVE</span> 臺北市交工處 · ${escapeHtml(meta.cameraId)}</span>
+          <span>📍 ${escapeHtml(cctv.intersection)}</span>
+          <span class="mono"><span class="weather-live-tag">LIVE</span> 臺北市交工處 · ${escapeHtml(cctv.cameraId)}</span>
         </div>
         <div class="cctv-viewport" data-cctv-viewport>
           <iframe
-            src="${escapeHtml(meta.streamUrl)}"
-            title="${escapeHtml(meta.name)} ${escapeHtml(meta.intersection)} 即時影像"
+            src="${escapeHtml(cctv.streamUrl)}"
+            title="${escapeHtml(zoneName)} ${escapeHtml(cctv.intersection)} 即時影像"
             allow="autoplay; fullscreen"
             scrolling="no"
             referrerpolicy="no-referrer"
@@ -399,8 +396,8 @@ export function createHudController({
         </div>
         <div class="cctv-actions">
           <button type="button" class="pill-btn pill-btn-sm" data-cctv-refresh>🔄 重新連線</button>
-          <a class="pill-btn pill-btn-sm" href="${escapeHtml(meta.streamUrl)}" target="_blank" rel="noopener noreferrer">↗ 新分頁開啟</a>
-          <a class="pill-btn pill-btn-sm" href="${escapeHtml(meta.fallbackUrl)}" target="_blank" rel="noopener noreferrer">🗺 周邊監視器</a>
+          <a class="pill-btn pill-btn-sm" href="${escapeHtml(cctv.streamUrl)}" target="_blank" rel="noopener noreferrer">↗ 新分頁開啟</a>
+          <a class="pill-btn pill-btn-sm" href="${escapeHtml(cctv.fallbackUrl)}" target="_blank" rel="noopener noreferrer">🗺 周邊監視器</a>
         </div>
         <div class="modal-foot-note" style="margin-top:10px">
           影像來源：臺北市政府交通管制工程處公開即時影像（點位由交通部 TDX 開放資料核對；關閉視窗即自動停止串流）。
@@ -414,7 +411,7 @@ export function createHudController({
     refreshBtn?.addEventListener('click', () => {
       const iframe = cctvModal.querySelector('iframe');
       if (iframe) {
-        iframe.src = meta.streamUrl;
+        iframe.src = cctv.streamUrl;
       }
     });
   }

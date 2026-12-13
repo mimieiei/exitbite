@@ -50,20 +50,19 @@ export function createWeatherFX() {
   rainLines.raycast = () => {};
   group.add(rainLines);
 
-  // === 2. SOFT EDITORIAL CLOUDS ===
+  // === 2. SOFT EDITORIAL CLOUDS (shared geometry + material across all 18 puffs) ===
   const cloudGroup = new THREE.Group();
-  const cloudMats = [];
+  const cloudGeo = new THREE.SphereGeometry(1, 10, 8);
+  const cloudMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+  });
   const clouds = [];
 
   for (let c = 0; c < 6; c++) {
     const cg = new THREE.Group();
-    const mat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0,
-      depthWrite: false,
-    });
-    cloudMats.push(mat);
 
     const puffs = [
       [0, 0, 0, 1.35, 0.58, 0.9],
@@ -71,7 +70,7 @@ export function createWeatherFX() {
       [0.98, -0.06, -0.08, 0.95, 0.46, 0.75],
     ];
     for (const [px, py, pz, sx, sy, sz] of puffs) {
-      const m = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 8), mat);
+      const m = new THREE.Mesh(cloudGeo, cloudMat);
       m.scale.set(sx, sy, sz);
       m.position.set(px, py, pz);
       m.raycast = () => {};
@@ -138,10 +137,8 @@ export function createWeatherFX() {
       : 0;
     cloudGroup.visible = targetCloudOpacity > 0.01;
     const cloudTint = currentNightFactor > 0.5 ? 0x3b4d6e : isDrizzle ? 0xcad2d9 : 0xfbf8f0;
-    for (const m of cloudMats) {
-      m.opacity = targetCloudOpacity;
-      m.color.setHex(cloudTint);
-    }
+    cloudMat.opacity = targetCloudOpacity;
+    cloudMat.color.setHex(cloudTint);
 
     const starOpacity = currentCondition === 'clear-night' ? Math.max(0, (currentNightFactor - 0.5) * 1.4) : 0;
     stars.visible = starOpacity > 0.02;
@@ -191,10 +188,8 @@ export function createWeatherFX() {
     rainMat.dispose();
     starGeo.dispose();
     starMat.dispose();
-    cloudGroup.traverse((o) => {
-      if (o.geometry) o.geometry.dispose();
-    });
-    for (const m of cloudMats) m.dispose();
+    cloudGeo.dispose();
+    cloudMat.dispose();
   }
 
   return { group, setWeather, update, dispose };

@@ -5,7 +5,13 @@
  * - LocalStorage bookmarks & personal tasting memo
  */
 
-import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js';
+import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.13-1';
+import {
+  escapeHtml,
+  sanitizeHexColor,
+  getStatusDisplay,
+  attachMobileSwipeToClose,
+} from './shared.js?v=2026.12.13-1';
 
 // 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
 const REPORT_FORM_URL = 'https://github.com/mimieiei/roosevelt-food-street/issues/new';
@@ -30,14 +36,6 @@ function buildReportStoreUrl(store, zoneName) {
   ].join('\n');
   const params = new URLSearchParams({ title, body });
   return `${REPORT_FORM_URL}?${params.toString()}`;
-}
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
 }
 
 function getDishIllustrationSvg(category, index, accentColor) {
@@ -143,8 +141,14 @@ export function createPanelController({
     currentZone = zone || null;
     isOpen = true;
 
-    const accent = store.accentColor || zone?.accentColor || '#c9a227';
-    const zoneColor = zone?.accentColor || (store.phase === 1 ? '#008659' : '#2b5b84');
+    const accent = sanitizeHexColor(
+      store.accentColor || zone?.lineColor || zone?.accentColor,
+      '#c9a227'
+    );
+    const zoneColor = sanitizeHexColor(
+      zone?.lineColor || zone?.accentColor,
+      store.phase === 1 ? '#008659' : '#2b5b84'
+    );
     const zoneName = zone?.name || store.zoneId || '羅斯福路';
     const ratingStr = Number.isFinite(Number(store.rating)) ? Number(store.rating).toFixed(1) : '4.4';
     const reviewStr = store.reviewCount ? `(${store.reviewCount})` : '';
@@ -161,9 +165,10 @@ export function createPanelController({
     const cleanPhone = String(store.phone || '').trim();
     const telHref = cleanPhone ? `tel:${cleanPhone.replace(/[^+\d]/g, '')}` : '';
 
-    const statusKind = status?.isOpen ? (status.closesSoon ? 'soon' : 'open') : 'closed';
-    const statusLabel = status?.isOpen ? (status.closesSoon ? '即將打烊' : '營業中') : '休息中';
-    const nextText = status?.nextText || (status?.isOpen ? '營業中' : '今日公休');
+    const disp = getStatusDisplay(status);
+    const statusKind = disp.kind;
+    const statusLabel = disp.label;
+    const nextText = disp.nextText;
     const simClockText = `${DAY_LABELS[dayIndex] || '週一'} ${formatTime(minutes)}`;
 
     el.innerHTML = `
@@ -539,25 +544,10 @@ export function createPanelController({
     }
 
     // Mobile swipe-down-to-close on header/handle
-    const headerEl = el.querySelector('.drawer-header');
-    const handleEl = el.querySelector('.drawer-handle');
-    let touchStartY = null;
-    const onTouchStart = (e) => {
-      if (window.innerWidth > 768) return;
-      touchStartY = e.touches?.[0]?.clientY ?? null;
-    };
-    const onTouchEnd = (e) => {
-      if (touchStartY === null || window.innerWidth > 768) return;
-      const endY = e.changedTouches?.[0]?.clientY ?? touchStartY;
-      if (endY - touchStartY > 56) {
-        onClose?.();
-      }
-      touchStartY = null;
-    };
-    headerEl?.addEventListener('touchstart', onTouchStart, { passive: true });
-    headerEl?.addEventListener('touchend', onTouchEnd, { passive: true });
-    handleEl?.addEventListener('touchstart', onTouchStart, { passive: true });
-    handleEl?.addEventListener('touchend', onTouchEnd, { passive: true });
+    attachMobileSwipeToClose(
+      [el.querySelector('.drawer-header'), el.querySelector('.drawer-handle')],
+      onClose
+    );
 
     for (const tagBtn of el.querySelectorAll('[data-panel-tag]')) {
       tagBtn.addEventListener('click', () => {
@@ -617,9 +607,10 @@ export function createPanelController({
 
   function refreshTime({ dayIndex, minutes, status }) {
     if (!isOpen || !currentStore) return;
-    const statusKind = status?.isOpen ? (status.closesSoon ? 'soon' : 'open') : 'closed';
-    const statusLabel = status?.isOpen ? (status.closesSoon ? '即將打烊' : '營業中') : '休息中';
-    const nextText = status?.nextText || (status?.isOpen ? '營業中' : '今日公休');
+    const disp = getStatusDisplay(status);
+    const statusKind = disp.kind;
+    const statusLabel = disp.label;
+    const nextText = disp.nextText;
 
     const banner = el.querySelector('[data-panel-status-banner]');
     const dot = el.querySelector('[data-panel-status-dot]');

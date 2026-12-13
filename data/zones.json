@@ -4,89 +4,153 @@
       "id": "cksm",
       "name": "中正紀念堂站",
       "enName": "CKS MEMORIAL",
+      "shortEnName": "CKS MEMORIAL",
       "code": "G10",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "南門市場・南昌路・羅斯福路一段老字號魯肉飯、江浙點心與宵夜",
-      "landmarkType": "mrt-cksm"
+      "landmarkType": "mrt-cksm",
+      "busStopLabel": "捷運中正紀念堂站",
+      "youbikeStationNo": "500106118"
     },
     {
       "id": "guting",
       "name": "古亭站",
       "enName": "GUTING",
+      "shortEnName": "GUTING",
       "code": "G09",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "中正・大安交界老字號、日式老宅客家菜與江浙點心",
-      "landmarkType": "mrt-guting"
+      "landmarkType": "mrt-guting",
+      "busStopLabel": "捷運古亭站",
+      "youbikeStationNo": "500101110",
+      "cctv": {
+        "cameraId": "T000290",
+        "intersection": "羅斯福路二段 × 和平東路一段（古亭路口）",
+        "streamUrl": "https://hls.bote.gov.taipei/live/index.html?id=290",
+        "fallbackUrl": "https://twipcam.com/?lat=25.0268&lng=121.5229&zoom=17"
+      }
     },
     {
       "id": "ntnu",
       "name": "師範大學",
       "enName": "NTNU",
+      "shortEnName": "NTNU",
       "code": "師大",
+      "badge": "師",
       "kind": "campus",
       "phase": 2,
       "accentColor": "#a83232",
+      "lineColor": "#a83232",
       "subtitle": "師大商圈・龍泉街・泰順街・雲和街的日夜學區味覺",
-      "landmarkType": "campus-ntnu"
+      "landmarkType": "campus-ntnu",
+      "busStopLabel": "師大綜合大樓",
+      "youbikeStationNo": "500101109",
+      "cctv": {
+        "cameraId": "T000417",
+        "intersection": "師大路 × 和平東路一段（師大路口）",
+        "streamUrl": "https://hls.bote.gov.taipei/live/index.html?id=417",
+        "fallbackUrl": "https://twipcam.com/?lat=25.0261&lng=121.5276&zoom=17"
+      }
     },
     {
       "id": "taipower",
       "name": "台電大樓站",
       "enName": "TAIPOWER",
+      "shortEnName": "TAIPOWER",
       "code": "G08",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "浦城街・辛亥路職人拉麵、手作甜點與歐陸餐酒館",
-      "landmarkType": "mrt-taipower"
+      "landmarkType": "mrt-taipower",
+      "busStopLabel": "台電大樓",
+      "youbikeStationNo": "500101207"
     },
     {
       "id": "ntu",
       "name": "台灣大學",
       "enName": "NTU",
+      "shortEnName": "NTU",
       "code": "台大",
+      "badge": "台",
       "kind": "campus",
       "phase": 2,
       "accentColor": "#2b5b84",
+      "lineColor": "#2b5b84",
       "subtitle": "溫州街・新生南路三段・118巷與校內外經典名店",
-      "landmarkType": "campus-ntu"
+      "landmarkType": "campus-ntu",
+      "busStopLabel": "臺灣大學",
+      "youbikeStationNo": "500101010",
+      "cctv": {
+        "cameraId": "T000171",
+        "intersection": "羅斯福路三段 × 新生南路三段（台大正門）",
+        "streamUrl": "https://hls.bote.gov.taipei/live/index.html?id=171",
+        "fallbackUrl": "https://twipcam.com/?lat=25.0173&lng=121.5338&zoom=17"
+      }
     },
     {
       "id": "gongguan",
       "name": "公館站",
       "enName": "GONGGUAN",
+      "shortEnName": "GONGGUAN",
       "code": "G07",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "水源市場・汀州路米其林必比登與高人氣排隊小吃",
-      "landmarkType": "mrt-gongguan"
+      "landmarkType": "mrt-gongguan",
+      "busStopLabel": "捷運公館站",
+      "youbikeStationNo": "500101022"
     },
     {
       "id": "wanlong",
       "name": "萬隆站",
       "enName": "WANLONG",
+      "shortEnName": "WANLONG",
       "code": "G06",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "羅斯福路五段・興隆路在地職人麵食、台式熱炒與深夜食堂",
-      "landmarkType": "mrt-wanlong"
+      "landmarkType": "mrt-wanlong",
+      "busStopLabel": "捷運萬隆站",
+      "youbikeStationNo": "500105003",
+      "cctv": {
+        "cameraId": "T000361",
+        "intersection": "羅斯福路五段 × 211巷口（萬隆站旁）",
+        "streamUrl": "https://hls.bote.gov.taipei/live/index.html?id=361",
+        "fallbackUrl": "https://twipcam.com/?lat=25.0019&lng=121.5391&zoom=17"
+      }
     },
     {
       "id": "jingmei",
       "name": "景美站",
       "enName": "JINGMEI",
+      "shortEnName": "JINGMEI",
       "code": "G05",
+      "badge": "G",
       "kind": "mrt",
       "phase": 1,
       "accentColor": "#008659",
+      "lineColor": "#008659",
       "subtitle": "景美夜市・景文街高人氣排隊名店、鵝肉熱炒與深夜宵夜",
-      "landmarkType": "mrt-jingmei"
+      "landmarkType": "mrt-jingmei",
+      "busStopLabel": "捷運景美站",
+      "youbikeStationNo": "500105007"
     }
   ]
 }

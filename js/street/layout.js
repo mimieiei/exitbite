@@ -5,58 +5,51 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.11-1';
+} from '../core/toon.js?v=2026.12.13-1';
 import {
   createStreetTree,
   createBusShelter,
   createStreetLamp,
   createBench,
   createPedestrian,
+  createSidewalkPet,
+  createCyclist,
   createVehicle,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.11-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.11-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.11-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.11-1';
-
-const BUS_STOP_LABELS = {
-  cksm: '捷運中正紀念堂站',
-  guting: '捷運古亭站',
-  taipower: '台電大樓',
-  gongguan: '捷運公館站',
-  wanlong: '捷運萬隆站',
-  jingmei: '捷運景美站',
-  ntnu: '師大綜合大樓',
-  ntu: '臺灣大學',
-};
+} from '../archetypes/parts.js?v=2026.12.13-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.13-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.13-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.13-1';
 
 /**
- * Build the elevated Taipei MRT Green Line viaduct behind Phase 1 MRT zones.
+ * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
  */
-function buildElevatedViaduct(startX, endX, mrtZones) {
+function buildElevatedViaduct(startX, endX, mrtZones, lineColor = '#008659') {
   const g = new THREE.Group();
   const len = Math.max(4, endX - startX);
   const centerX = (startX + endX) / 2;
   const trackZ = -6.2;
   const deckY = 2.75;
 
-  // Main concrete box-girder viaduct beam
-  const girder = createInkBox(len, 0.42, 2.25, '#ded7c9');
+  // Main concrete box-girder viaduct beam (widened cleanly for dual non-clipping tracks)
+  const girder = createInkBox(len, 0.42, 2.55, '#ded7c9');
   girder.position.set(centerX, deckY, trackZ);
   g.add(girder);
 
   // Twin side safety parapets along viaduct
-  for (const dz of [-1.06, 1.06]) {
+  for (const dz of [-1.2, 1.2]) {
     const parapet = createInkBox(len, 0.32, 0.14, '#e9e3d5');
     parapet.position.set(centerX, deckY + 0.34, trackZ + dz);
     g.add(parapet);
   }
 
-  // Subtle metallic running rail strips on top of deck
-  for (const dz of [-0.36, 0.36]) {
-    const rail = createInkBox(len - 0.4, 0.05, 0.08, '#73797f', { edges: false, castShadow: false });
-    rail.position.set(centerX, deckY + 0.23, trackZ + dz);
-    g.add(rail);
+  // Dual-track metallic running rail strips (eastbound z=-5.9, westbound z=-6.5)
+  for (const railCenterZ of [-5.9, -6.5]) {
+    for (const dz of [-0.15, 0.15]) {
+      const rail = createInkBox(len - 0.4, 0.05, 0.06, '#73797f', { edges: false, castShadow: false });
+      rail.position.set(centerX, deckY + 0.23, railCenterZ + dz);
+      g.add(rail);
+    }
   }
 
   // Concrete support piers every ~7.5 units (skipping right inside station pier zones)
@@ -68,14 +61,14 @@ function buildElevatedViaduct(startX, endX, mrtZones) {
     pier.position.set(px, (deckY - 0.15) / 2, trackZ);
     g.add(pier);
 
-    const pierCap = createInkBox(0.92, 0.22, 1.8, '#d8d0c1');
+    const pierCap = createInkBox(0.92, 0.22, 2.0, '#d8d0c1');
     pierCap.position.set(px, deckY - 0.26, trackZ);
     g.add(pierCap);
   }
 
-  // Neat green-striped terminal bumper at viaduct ends
+  // Neat line-colored terminal bumper at viaduct ends
   for (const ex of [startX + 0.12, endX - 0.12]) {
-    const cap = createInkBox(0.24, 0.56, 2.34, '#008659');
+    const cap = createInkBox(0.24, 0.56, 2.64, lineColor || '#008659');
     cap.position.set(ex, deckY + 0.08, trackZ);
     g.add(cap);
   }
@@ -159,9 +152,11 @@ function buildRoadAndDioramaBase(startX, endX) {
  * Lay out the entire Roosevelt & Campus Food Street 3D scene for the requested phaseFilter.
  * phaseFilter: 1 = Phase 1 (MRT Green Line 3 stations), 2 = All Phase 1 + Phase 2 (incl. NTNU & NTU).
  */
-export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } = {}) {
+export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null } = {}) {
   const root = new THREE.Group();
-  const maxPhase = Number(phaseFilter) === 1 ? 1 : 2;
+  const maxZonePhase = zones.reduce((acc, z) => Math.max(acc, Number(z?.phase ?? 1) || 1), 1);
+  const parsedPhase = Number(phaseFilter);
+  const maxPhase = Number.isFinite(parsedPhase) && parsedPhase > 0 ? parsedPhase : maxZonePhase;
 
   const activeZones = zones.filter((z) => Number(z?.phase ?? 1) <= maxPhase);
   const activeZoneIds = new Set(activeZones.map((z) => z.id));
@@ -182,6 +177,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
   const pickables = [];
   const lamps = [];
   const pedestrians = [];
+  const pets = [];
+  const cyclists = [];
   const vehicles = [];
   const trains = [];
 
@@ -286,24 +283,29 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
   let viaductMaxX = lastMrtEndX !== null ? Math.min(endX - 0.6, lastMrtEndX) : endX - 0.6;
   const viaductLen = viaductMaxX - viaductMinX;
 
-  if (mrtZoneEntries.length > 0 && viaductLen > 10) {
-    root.add(buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries));
+  const mrtLineColor =
+    mrtZoneEntries[0]?.zone?.lineColor || mrtZoneEntries[0]?.zone?.accentColor || '#008659';
 
-    // Spawn 1–4 animated Taipei MRT Green Line trains scaled to viaduct length!
+  if (mrtZoneEntries.length > 0 && viaductLen > 10) {
+    root.add(buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries, mrtLineColor));
+
+    // Spawn 1–4 animated Taipei MRT trains on dual opposing tracks (z=-5.9 for +1, z=-6.5 for -1)
     const trainCount = viaductLen > 320 ? 4 : viaductLen > 150 ? 3 : viaductLen > 70 ? 2 : 1;
     const patrolMinX = viaductMinX + 5.8;
     const patrolMaxX = viaductMaxX - 5.8;
     const patrolSpan = Math.max(2, patrolMaxX - patrolMinX);
     for (let t = 0; t < trainCount; t++) {
-      const mrt = createMrtTrain();
+      const mrt = createMrtTrain(mrtLineColor);
       const startPos = patrolMinX + ((t + 0.5) / trainCount) * patrolSpan;
-      mrt.group.position.set(startPos, 2.98, -6.2);
+      const dir = t % 2 === 0 ? 1 : -1;
+      const trackZ = dir > 0 ? -5.9 : -6.5;
+      mrt.group.position.set(startPos, 2.98, trackZ);
       root.add(mrt.group);
       const cruiseSpeed = 4.8 + (t % 2) * 0.65;
       trains.push({
         obj: mrt,
         x: startPos,
-        dir: t % 2 === 0 ? 1 : -1,
+        dir,
         speed: cruiseSpeed,
         currentSpeed: cruiseSpeed,
         minX: patrolMinX,
@@ -320,7 +322,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
   for (const zEntry of zoneEntries) {
     const bx = Math.min(endX - 3.5, zEntry.centerX + 5.2);
     busXs.push(bx);
-    const shelter = createBusShelter(BUS_STOP_LABELS[zEntry.id] || zEntry.zone.name || '公車站');
+    const shelter = createBusShelter(zEntry.zone.busStopLabel || zEntry.zone.name || '公車站');
     shelter.position.set(bx, 0, 4.95);
     root.add(shelter);
   }
@@ -385,6 +387,56 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
     });
   }
 
+  // === 4B. SPARSE SIDEWALK PETS (SHIBA/CORGI & NEIGHBORHOOD CATS) ===
+  const petCount = Math.max(3, Math.min(8, activeZones.length));
+  for (let p = 0; p < petCount; p++) {
+    const pet = createSidewalkPet(p);
+    const zZone = activeZones[p % activeZones.length];
+    const zEntry = zoneEntries.find((z) => z.id === zZone.id);
+    const baseX = zEntry
+      ? zEntry.spanStart + (zEntry.spanEnd - zEntry.spanStart) * (0.28 + (p % 3) * 0.22)
+      : startX + 6 + ((p + 0.5) / petCount) * (endX - startX - 12);
+    const z = pet.isLounging ? -0.92 : p % 2 === 0 ? -0.58 : 5.65;
+    const dir = p % 2 === 0 ? 1 : -1;
+    pet.group.position.set(baseX, 0, z);
+    pet.group.rotation.y = dir > 0 ? 0 : Math.PI;
+    root.add(pet.group);
+
+    pets.push({
+      obj: pet,
+      x: baseX,
+      z,
+      dir,
+      speed: pet.isLounging ? 0 : 0.48 + (p % 3) * 0.1,
+      phase: p * 1.9,
+      minX: Math.max(startX + 2.0, baseX - 9),
+      maxX: Math.min(endX - 2.0, baseX + 9),
+    });
+  }
+
+  // === 4C. SPARSE TAIPEI CYCLISTS (YOUBIKE & COMMUTER BIKES ON OUTER ROAD EDGE) ===
+  const cyclistCount = Math.max(3, Math.min(8, Math.round(streetSpan / 92)));
+  for (let c = 0; c < cyclistCount; c++) {
+    const cyc = createCyclist(c);
+    const dir = c % 2 === 0 ? 1 : -1;
+    const z = dir > 0 ? 4.02 : 0.98;
+    const x = startX + 6 + ((c + 0.4) / cyclistCount) * (endX - startX - 12);
+    cyc.group.position.set(x, -0.05, z);
+    cyc.group.rotation.y = dir > 0 ? 0 : Math.PI;
+    root.add(cyc.group);
+
+    cyclists.push({
+      obj: cyc,
+      x,
+      z,
+      dir,
+      speed: 2.15 + (c % 3) * 0.28,
+      phase: c * 1.5,
+      minX: startX + 1.5,
+      maxX: endX - 1.5,
+    });
+  }
+
   // === 5. ANIMATED TAIPEI VEHICLES (TAXIS, CARS, SCOOTERS) ===
   const vehicleSpecs = [
     { kind: 'taxi', color: '#f2be22', lane: 1 },
@@ -428,6 +480,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = 2 } =
     pickables,
     lamps,
     pedestrians,
+    pets,
+    cyclists,
     vehicles,
     trains,
     mrtStopXs,

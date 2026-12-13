@@ -10,7 +10,17 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.11-1';
+} from '../core/toon.js?v=2026.12.13-1';
+
+export function hashString(str) {
+  let h = 2166136261;
+  const s = String(str || 'store');
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
 
 let sharedGlowPoolTex = null;
 function getGlowPoolTex() {
@@ -183,7 +193,7 @@ export function createYouBikeRack(count = 6) {
     slot.position.set(x, 0, 0);
 
     // Dock pillar (always visible — shows as an empty dock when no bike is parked)
-    const pillar = createInkBox(0.08, 0.36, 0.08, '#f0f0ec');
+    const pillar = createInkBox(0.08, 0.36, 0.08, '#f0f0ec', { castShadow: false });
     pillar.position.set(0, 0.18, -0.26);
     slot.add(pillar);
 
@@ -207,19 +217,19 @@ export function createYouBikeRack(count = 6) {
 
     // Iconic YouBike 2.0 warm yellow-orange body frame & basket
     const frameColor = i % 2 === 0 ? '#f2a81d' : '#ea8c1e';
-    const frame = createInkBox(0.08, 0.16, 0.34, frameColor);
+    const frame = createInkBox(0.08, 0.16, 0.34, frameColor, { castShadow: false });
     frame.position.set(0, 0.28, 0.03);
     bikeBody.add(frame);
 
-    const seat = createInkBox(0.12, 0.06, 0.14, '#2f3033');
+    const seat = createInkBox(0.12, 0.06, 0.14, '#2f3033', { castShadow: false });
     seat.position.set(0, 0.4, 0.16);
     bikeBody.add(seat);
 
-    const handle = createInkBox(0.22, 0.05, 0.06, '#33363a');
+    const handle = createInkBox(0.22, 0.05, 0.06, '#33363a', { castShadow: false });
     handle.position.set(0, 0.42, -0.14);
     bikeBody.add(handle);
 
-    const basket = createInkBox(0.16, 0.12, 0.14, '#f5d24c');
+    const basket = createInkBox(0.16, 0.12, 0.14, '#f5d24c', { castShadow: false });
     basket.position.set(0, 0.36, -0.2);
     bikeBody.add(basket);
 
@@ -273,7 +283,7 @@ export function createBusShelter(label = '公車站') {
   }
 
   // Yellow Taipei bus stop totem sign
-  const signPost = createInkBox(0.28, 0.76, 0.09, '#d8a62a');
+  const signPost = createInkBox(0.28, 0.76, 0.09, '#d8a62a', { castShadow: false });
   signPost.position.set(1.16, 0.38, 0.04);
   g.add(signPost);
 
@@ -302,17 +312,17 @@ export function createBusShelter(label = '公車站') {
  */
 export function createBench() {
   const g = new THREE.Group();
-  const seat = createInkBox(1.15, 0.07, 0.38, '#b57b4a');
+  const seat = createInkBox(1.15, 0.07, 0.38, '#b57b4a', { castShadow: false });
   seat.position.y = 0.3;
   g.add(seat);
 
-  const back = createInkBox(1.15, 0.28, 0.06, '#a86e3e');
+  const back = createInkBox(1.15, 0.28, 0.06, '#a86e3e', { castShadow: false });
   back.position.set(0, 0.48, 0.16);
   back.rotation.x = -0.15;
   g.add(back);
 
   for (const sx of [-0.46, 0.46]) {
-    const leg = createInkBox(0.08, 0.3, 0.34, '#36383b');
+    const leg = createInkBox(0.08, 0.3, 0.34, '#36383b', { castShadow: false });
     leg.position.set(sx, 0.15, 0);
     g.add(leg);
   }
@@ -326,23 +336,23 @@ export function createStreetLamp(facingSign = 1) {
   const g = new THREE.Group();
 
   // Base plinth
-  const plinth = createInkCylinder(0.09, 0.12, 0.18, 8, '#3f4348');
+  const plinth = createInkCylinder(0.09, 0.12, 0.18, 8, '#3f4348', { castShadow: false });
   plinth.position.y = 0.09;
   g.add(plinth);
 
   // Pole
-  const pole = createInkCylinder(0.045, 0.055, 1.95, 8, '#44484d');
+  const pole = createInkCylinder(0.045, 0.055, 1.95, 8, '#44484d', { castShadow: false });
   pole.position.y = 1.06;
   g.add(pole);
 
   // Horizontal arm extending toward road
   const armDir = facingSign >= 0 ? 1 : -1;
-  const arm = createInkBox(0.08, 0.07, 0.62, '#44484d');
+  const arm = createInkBox(0.08, 0.07, 0.62, '#44484d', { castShadow: false });
   arm.position.set(0, 2.0, armDir * 0.28);
   g.add(arm);
 
   // Lamp housing
-  const head = createInkBox(0.18, 0.07, 0.26, '#34383d');
+  const head = createInkBox(0.18, 0.07, 0.26, '#34383d', { castShadow: false });
   head.position.set(0, 1.98, armDir * 0.56);
   g.add(head);
 
@@ -426,12 +436,12 @@ export function createPedestrian(seed = 0) {
   const pantColor = seed % 2 === 0 ? '#3b4252' : '#4a4640';
 
   // Legs container for gentle walking bob
-  const leftLeg = createInkBox(0.08, 0.22, 0.08, pantColor, { edges: false });
+  const leftLeg = createInkBox(0.08, 0.22, 0.08, pantColor, { edges: false, castShadow: false });
   leftLeg.position.set(-0.06, 0.11, 0);
   addSilhouetteHull(leftLeg, 1.2);
   g.add(leftLeg);
 
-  const rightLeg = createInkBox(0.08, 0.22, 0.08, pantColor, { edges: false });
+  const rightLeg = createInkBox(0.08, 0.22, 0.08, pantColor, { edges: false, castShadow: false });
   rightLeg.position.set(0.06, 0.11, 0);
   addSilhouetteHull(rightLeg, 1.2);
   g.add(rightLeg);
@@ -440,6 +450,7 @@ export function createPedestrian(seed = 0) {
   const torso = createInkCylinder(0.11, 0.15, 0.38, 10, coatColor, {
     silhouette: true,
     silhouetteScale: 1.14,
+    castShadow: false,
   });
   torso.position.y = 0.39;
   g.add(torso);
@@ -448,6 +459,7 @@ export function createPedestrian(seed = 0) {
   const head = createInkSphere(0.115, 10, 8, '#f5dec2', {
     silhouette: true,
     silhouetteScale: 1.16,
+    castShadow: false,
   });
   head.position.y = 0.67;
   g.add(head);
@@ -456,6 +468,7 @@ export function createPedestrian(seed = 0) {
   const hairColors = ['#242220', '#3d2e24', '#1d1d22'];
   const hair = createInkSphere(0.12, 10, 6, hairColors[Math.abs(seed) % hairColors.length], {
     silhouette: false,
+    castShadow: false,
   });
   hair.scale.set(1.02, 0.72, 1.02);
   hair.position.set(0, 0.72, -0.01);
@@ -467,7 +480,7 @@ export function createPedestrian(seed = 0) {
   umbrella.rotation.x = 0.12;
   umbrella.visible = false;
 
-  const handle = createInkCylinder(0.014, 0.014, 0.44, 6, '#2b2d30', { edges: false });
+  const handle = createInkCylinder(0.014, 0.014, 0.44, 6, '#2b2d30', { edges: false, castShadow: false });
   handle.position.y = 0.22;
   umbrella.add(handle);
 
@@ -476,18 +489,191 @@ export function createPedestrian(seed = 0) {
   const canopyMat = createToonMaterial(umbrellaColor, { side: THREE.DoubleSide });
   const canopy = new THREE.Mesh(canopyGeo, canopyMat);
   canopy.position.y = 0.28;
-  canopy.castShadow = true;
+  canopy.castShadow = false;
   canopy.receiveShadow = true;
   addInkEdges(canopy, 22, INK_LINE_MAT);
   umbrella.add(canopy);
 
-  const finial = createInkCylinder(0.011, 0.018, 0.06, 6, '#2b2d30', { edges: false });
+  const finial = createInkCylinder(0.011, 0.018, 0.06, 6, '#2b2d30', { edges: false, castShadow: false });
   finial.position.y = 0.61;
   umbrella.add(finial);
 
   g.add(umbrella);
 
   return { group: g, leftLeg, rightLeg, umbrella };
+}
+
+/**
+ * Sparse editorial sidewalk pet (Shiba/corgi dog or lounging/strolling neighborhood cat).
+ */
+const PET_COATS = [
+  { body: '#d8a35c', belly: '#f2e8d4', kind: 'dog' }, // Shiba warm tan
+  { body: '#d2844c', belly: '#f4e9d6', kind: 'cat' }, // Ginger tabby
+  { body: '#c98b4e', belly: '#f5efe2', kind: 'dog' }, // Corgi tan/cream
+  { body: '#36383d', belly: '#f2efe8', kind: 'cat' }, // Tuxedo cat
+  { body: '#e6d6b8', belly: '#f7f2e8', kind: 'dog' }, // Cream Shiba
+  { body: '#b89f82', belly: '#efe7d6', kind: 'cat' }, // Warm beige cat
+];
+
+export function createSidewalkPet(seed = 0) {
+  const g = new THREE.Group();
+  const spec = PET_COATS[Math.abs(seed) % PET_COATS.length];
+  const isDog = spec.kind === 'dog';
+  const isLounging = !isDog && seed % 3 === 1;
+  const legs = [];
+
+  if (isLounging) {
+    // Cozy curled/lounging shop-edge cat
+    const body = createInkBox(0.32, 0.14, 0.2, spec.body, { castShadow: false });
+    body.position.set(0, 0.08, 0);
+    g.add(body);
+
+    const head = createInkSphere(0.095, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
+    head.position.set(0.15, 0.14, 0);
+    g.add(head);
+
+    for (const ez of [-0.055, 0.055]) {
+      const ear = createInkBox(0.04, 0.065, 0.035, spec.body, { edges: false, castShadow: false });
+      ear.position.set(0.16, 0.23, ez);
+      g.add(ear);
+    }
+
+    const tail = createInkCylinder(0.02, 0.025, 0.24, 6, spec.body, { edges: false, castShadow: false });
+    tail.rotation.z = Math.PI / 2;
+    tail.position.set(-0.2, 0.08, 0.06);
+    g.add(tail);
+
+    return { group: g, kind: spec.kind, isLounging: true, tail, legs };
+  }
+
+  // Strolling dog (Shiba/corgi) or neighborhood cat (+X forward)
+  const bodyLen = isDog ? 0.36 : 0.3;
+  const bodyH = isDog ? 0.17 : 0.13;
+  const bodyW = isDog ? 0.16 : 0.13;
+  const legH = isDog ? 0.12 : 0.11;
+
+  const body = createInkBox(bodyLen, bodyH, bodyW, spec.body, { castShadow: false });
+  body.position.set(0, legH + bodyH / 2, 0);
+  g.add(body);
+
+  // Subtle cream chest/belly accent
+  const chest = createInkBox(bodyLen * 0.42, bodyH * 0.65, bodyW + 0.01, spec.belly, { edges: false, castShadow: false });
+  chest.position.set(bodyLen * 0.24, legH + bodyH * 0.36, 0);
+  g.add(chest);
+
+  // Four tiny legs
+  const legCoords = [
+    [bodyLen * 0.32, -bodyW * 0.32],
+    [bodyLen * 0.32, bodyW * 0.32],
+    [-bodyLen * 0.32, -bodyW * 0.32],
+    [-bodyLen * 0.32, bodyW * 0.32],
+  ];
+  for (const [lx, lz] of legCoords) {
+    const leg = createInkBox(0.05, legH, 0.05, spec.belly, { edges: false, castShadow: false });
+    leg.position.set(lx, legH / 2, lz);
+    g.add(leg);
+    legs.push(leg);
+  }
+
+  // Head + pointy ears + snout
+  const headR = isDog ? 0.11 : 0.092;
+  const head = createInkSphere(headR, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
+  head.position.set(bodyLen * 0.52, legH + bodyH + 0.03, 0);
+  g.add(head);
+
+  if (isDog) {
+    const snout = createInkBox(0.09, 0.065, 0.08, spec.belly, { edges: false, castShadow: false });
+    snout.position.set(bodyLen * 0.52 + 0.09, legH + bodyH + 0.01, 0);
+    g.add(snout);
+  }
+
+  for (const ez of [-0.055, 0.055]) {
+    const ear = createInkBox(0.042, 0.075, 0.036, spec.body, { edges: false, castShadow: false });
+    ear.position.set(bodyLen * 0.5, legH + bodyH + headR + 0.03, ez);
+    g.add(ear);
+  }
+
+  // Wagging curled/upright tail
+  const tail = createInkCylinder(0.02, 0.028, isDog ? 0.16 : 0.24, 6, spec.body, { edges: false, castShadow: false });
+  tail.position.set(-bodyLen * 0.52, legH + bodyH + 0.06, 0);
+  tail.rotation.z = isDog ? 0.55 : 0.25;
+  g.add(tail);
+
+  return { group: g, kind: spec.kind, isLounging: false, tail, legs };
+}
+
+/**
+ * Sparse Taipei cyclist (YouBike yellow or muted commuter bicycle) cruising the outer road edge.
+ */
+const CYCLIST_FRAMES = ['#e5b93a', '#ea9a2c', '#527a82', '#5e7a5e', '#e5b93a', '#b85648'];
+
+export function createCyclist(seed = 0) {
+  const g = new THREE.Group();
+  const frameColor = CYCLIST_FRAMES[Math.abs(seed) % CYCLIST_FRAMES.length];
+  const coatColor = COAT_PALETTE[Math.abs(seed * 2 + 3) % COAT_PALETTE.length];
+
+  // Thin bicycle wheels (+X forward)
+  const wheelGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.045, 12);
+  wheelGeo.rotateX(Math.PI / 2);
+  const wheelMat = createToonMaterial('#2b2d30');
+
+  const rearWheel = new THREE.Mesh(wheelGeo, wheelMat);
+  rearWheel.position.set(-0.34, 0.18, 0);
+  addSilhouetteHull(rearWheel, 1.12);
+  g.add(rearWheel);
+
+  const frontWheel = new THREE.Mesh(wheelGeo, wheelMat);
+  frontWheel.position.set(0.34, 0.18, 0);
+  addSilhouetteHull(frontWheel, 1.12);
+  g.add(frontWheel);
+
+  // Frame, handlebar, front YouBike basket
+  const frame = createInkBox(0.62, 0.08, 0.06, frameColor, { castShadow: false });
+  frame.position.set(0, 0.34, 0);
+  g.add(frame);
+
+  const fork = createInkBox(0.06, 0.34, 0.06, frameColor, { castShadow: false });
+  fork.position.set(0.28, 0.44, 0);
+  fork.rotation.z = 0.22;
+  g.add(fork);
+
+  const handlebar = createInkBox(0.05, 0.05, 0.28, '#33363a', { castShadow: false });
+  handlebar.position.set(0.24, 0.6, 0);
+  g.add(handlebar);
+
+  if (frameColor === '#e5b93a' || frameColor === '#ea9a2c') {
+    const basket = createInkBox(0.16, 0.13, 0.18, '#f5d24c', { castShadow: false });
+    basket.position.set(0.36, 0.52, 0);
+    g.add(basket);
+  }
+
+  // Pedaling rider group
+  const riderGroup = new THREE.Group();
+  const torso = createInkCylinder(0.095, 0.13, 0.34, 8, coatColor, {
+    silhouette: true,
+    silhouetteScale: 1.14,
+    castShadow: false,
+  });
+  torso.position.set(-0.04, 0.64, 0);
+  torso.rotation.z = -0.18;
+  riderGroup.add(torso);
+
+  const head = createInkSphere(0.105, 8, 6, '#f5dec2', {
+    silhouette: true,
+    silhouetteScale: 1.15,
+    castShadow: false,
+  });
+  head.position.set(0.02, 0.89, 0);
+  riderGroup.add(head);
+
+  const helmet = createInkSphere(0.112, 8, 6, '#f2ede0', { silhouette: false, castShadow: false });
+  helmet.scale.set(1.04, 0.68, 1.04);
+  helmet.position.set(0.02, 0.94, 0);
+  riderGroup.add(helmet);
+
+  g.add(riderGroup);
+
+  return { group: g, frontWheel, rearWheel, riderGroup };
 }
 
 /**
@@ -543,7 +729,7 @@ export function createVehicle(kind = 'car', color = '#f2be22') {
 
     // Taxi roof lamp if yellow taxi
     if (kind === 'taxi') {
-      const sign = createInkBox(0.24, 0.12, 0.34, '#fff8de');
+      const sign = createInkBox(0.24, 0.12, 0.34, '#fff8de', { castShadow: false });
       sign.position.set(-0.04, 0.88, 0);
       g.add(sign);
     }
@@ -594,7 +780,7 @@ export function createVehicle(kind = 'car', color = '#f2be22') {
 /**
  * Stylized 3-car Taipei MRT Green Line (松山新店線 #008659) train running on elevated viaduct!
  */
-export function createMrtTrain() {
+export function createMrtTrain(lineColor = '#008659') {
   const g = new THREE.Group();
   const winMats = [];
   const headMats = [];
@@ -613,8 +799,8 @@ export function createMrtTrain() {
     body.position.y = 0.56;
     car.add(body);
 
-    // Iconic Taipei MRT Green Line (#008659) side & lower stripe
-    const greenStripe = createInkBox(carLen + 0.02, 0.2, 0.99, '#008659', { edges: false });
+    // Iconic Taipei MRT line-colored side & lower stripe
+    const greenStripe = createInkBox(carLen + 0.02, 0.2, 0.99, lineColor || '#008659', { edges: false, castShadow: false });
     greenStripe.position.y = 0.36;
     car.add(greenStripe);
 

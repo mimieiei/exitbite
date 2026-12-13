@@ -140,10 +140,6 @@ textarea,
   outline: none;
 }
 
-#street-canvas.is-dragging {
-  cursor: grabbing;
-}
-
 /* === Layer 2: SVG Leader Lines & Floating Labels === */
 .leaders {
   position: fixed;
@@ -204,10 +200,7 @@ textarea,
   border-radius: 7px;
   border: 1.5px solid transparent;
   background: var(--label-halo);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
   white-space: nowrap;
-  will-change: transform, opacity;
   transition:
     opacity 0.18s ease,
     background-color 0.16s ease,
@@ -215,6 +208,12 @@ textarea,
     box-shadow 0.16s ease;
   text-align: left;
   line-height: 1.25;
+}
+
+.store-label.is-visible {
+  will-change: transform, opacity;
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
 }
 
 .store-label:hover,
@@ -684,17 +683,6 @@ body.drawer-open .hud-top-right {
   color: #ffffff;
   border: 1.5px solid var(--border-ink);
   line-height: 1;
-}
-
-.zone-pill-code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  opacity: 0.78;
-}
-
-.zone-pill.active .zone-pill-code {
-  opacity: 0.92;
 }
 
 /* Lower Control Dock (Thick Bordered Pill Container) */
@@ -2347,24 +2335,6 @@ body.drawer-open .hud-top-right {
   color: var(--ink-muted);
 }
 
-.modal-attribution {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px dotted var(--ink-muted);
-  font-size: 11px;
-  color: var(--ink-muted);
-}
-
-.modal-attribution a {
-  color: var(--ink-secondary);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-
-.modal-attribution a:hover {
-  color: var(--ink-primary);
-}
-
 /* === Loading Overlay & Toast === */
 .loading-overlay {
   position: fixed;
@@ -2545,15 +2515,6 @@ body.drawer-open .hud-top-right {
     display: none;
   }
 
-  .dock-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
-  .dock-actions .dock-btn {
-    flex: 1 1 0;
-  }
-
   .phase-btn {
     font-size: 11px;
     padding: 4px 9px;
@@ -2620,7 +2581,13 @@ body.drawer-open .hud-top-right {
 
   .dock-actions {
     order: 3;
+    width: 100%;
+    justify-content: space-between;
     gap: 6px;
+  }
+
+  .dock-actions .dock-btn {
+    flex: 1 1 0;
   }
 
   .dock-btn {

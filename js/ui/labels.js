@@ -5,17 +5,9 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
-import { ZONE_CCTV_META } from '../core/cctv.js?v=2026.12.11-1';
+import { escapeHtml, sanitizeHexColor, getStatusDisplay } from './shared.js?v=2026.12.13-1';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
@@ -32,35 +24,16 @@ function rectsOverlap(a, b, pad = 6) {
 
 function getLandmarkVisuals(zone) {
   const isMrt = zone.kind === 'mrt';
-  const color = zone.accentColor || (isMrt ? '#008659' : zone.id === 'ntnu' ? '#a83232' : '#2b5b84');
-  let badge = 'G';
-  if (!isMrt) {
-    if (zone.id === 'ntnu' || (zone.code && zone.code.includes('師'))) badge = '師';
-    else if (zone.id === 'ntu' || (zone.code && zone.code.includes('台'))) badge = '台';
-    else badge = (zone.code || zone.name || '校').slice(0, 1);
-  }
+  const color = sanitizeHexColor(
+    zone.lineColor || zone.accentColor,
+    isMrt ? '#008659' : '#2b5b84'
+  );
+  const badge = String(zone.badge || (isMrt ? 'G' : (zone.code || zone.name || '校').slice(0, 1)));
   const enShort = (zone.enName || zone.id || '')
     .replace(/\b(station|mrt|national|taiwan|normal|university)\b/gi, '')
     .trim()
     .toUpperCase();
-  const enLabel =
-    zone.id === 'cksm'
-      ? 'CKS MEMORIAL'
-      : zone.id === 'guting'
-        ? 'GUTING'
-        : zone.id === 'taipower'
-          ? 'TAIPOWER'
-          : zone.id === 'gongguan'
-            ? 'GONGGUAN'
-            : zone.id === 'wanlong'
-              ? 'WANLONG'
-              : zone.id === 'jingmei'
-                ? 'JINGMEI'
-                : zone.id === 'ntnu'
-                  ? 'NTNU'
-                  : zone.id === 'ntu'
-                    ? 'NTU'
-                    : enShort || (zone.code || '').toUpperCase();
+  const enLabel = String(zone.shortEnName || enShort || (zone.code || '').toUpperCase());
 
   return {
     color,
@@ -111,7 +84,7 @@ export function createLabelsController({
       pill.setAttribute('aria-label', `${zone.name || zone.id} ${vis.actionText}`);
       pill.style.opacity = '0';
       pill.style.pointerEvents = 'none';
-      const hasCctv = Boolean(ZONE_CCTV_META[zone.id]);
+      const hasCctv = Boolean(zone.cctv?.streamUrl);
       pill.innerHTML = `
         <span class="landmark-badge" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.badge)}</span>
         <span class="landmark-name">${escapeHtml(zone.name || zone.id)}</span>
@@ -266,18 +239,14 @@ export function createLabelsController({
 
   function updateStatuses(statusByStoreId, bookmarks = new Set(), visited = new Set()) {
     for (const [id, node] of storeNodes.entries()) {
-      const st = statusByStoreId.get(id) || {
-        isOpen: false,
-        label: '休息中',
-        nextText: '',
-        closesSoon: false,
-      };
+      const st = statusByStoreId.get(id);
+      const disp = getStatusDisplay(st);
       const isFav = bookmarks.has(id);
       const isVisited = visited.has(id);
-      const statusText = st.isOpen ? (st.closesSoon ? '即將打烊' : '營業中') : '休息中';
-      const statusClass = st.isOpen ? (st.closesSoon ? 'soon' : 'open') : 'closed';
+      const statusText = disp.label;
+      const statusClass = disp.kind;
 
-      node.isOpen = Boolean(st.isOpen);
+      node.isOpen = disp.isOpen;
 
       if (node.statusEl.textContent !== statusText) {
         node.statusEl.textContent = statusText;
@@ -285,7 +254,7 @@ export function createLabelsController({
       }
       node.statusEl.className = `store-label-status ${statusClass}`;
 
-      const nextText = st.nextText || (st.isOpen ? '營業中' : '今日公休');
+      const nextText = disp.nextText;
       if (node.row2El.textContent !== nextText) {
         node.row2El.textContent = nextText;
         node.w = 0;
@@ -303,8 +272,8 @@ export function createLabelsController({
         node.w = 0;
       }
 
-      node.el.classList.toggle('is-closed', !st.isOpen);
-      node.lineEl.classList.toggle('is-closed', !st.isOpen);
+      node.el.classList.toggle('is-closed', !disp.isOpen);
+      node.lineEl.classList.toggle('is-closed', !disp.isOpen);
     }
   }
 
@@ -324,6 +293,7 @@ export function createLabelsController({
 
   function hideStoreNode(node) {
     if (node.visible) {
+      node.el.classList.remove('is-visible');
       node.el.style.opacity = '0';
       node.el.style.pointerEvents = 'none';
       node.lineEl.style.opacity = '0';
@@ -366,6 +336,16 @@ export function createLabelsController({
     const placedRects = [];
     let closestZoneId = null;
     let closestZoneDist = Infinity;
+
+    // 0. Batch ALL layout reads (offsetWidth/offsetHeight) BEFORE any DOM writes to avoid layout thrashing
+    for (const item of anchors.zones || []) {
+      const node = zoneNodes.get(item.id);
+      if (node && item.visible) measureNode(node);
+    }
+    for (const item of anchors.stores || []) {
+      const node = storeNodes.get(item.id);
+      if (node && item.visible) measureNode(node);
+    }
 
     // 1. Place Landmark Pills first (highest visual hierarchy)
     const seenZones = new Set();
@@ -427,6 +407,7 @@ export function createLabelsController({
         continue;
       }
 
+      node.el.classList.add('is-visible');
       node.el.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
       node.el.style.opacity = alpha.toFixed(3);
       node.el.style.pointerEvents = alpha > 0.35 ? 'auto' : 'none';
@@ -576,6 +557,7 @@ export function createLabelsController({
       const finalAlpha = isSelected ? 1 : edgeAlpha;
       const { lx, ly, side } = chosen;
 
+      node.el.classList.add('is-visible');
       node.el.style.transform = `translate3d(${lx.toFixed(1)}px, ${ly.toFixed(1)}px, 0)`;
       node.el.style.opacity = finalAlpha.toFixed(3);
       node.el.style.pointerEvents = finalAlpha > 0.25 ? 'auto' : 'none';

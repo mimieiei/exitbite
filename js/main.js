@@ -8,52 +8,66 @@ import {
   getStoreStatus,
   getDayPeriod,
   formatTime,
-} from './core/clock.js';
+  getTaipeiNow,
+} from './core/clock.js?v=2026.12.13-1';
 import {
   loadUserState,
   saveUserState,
+  getActiveIds,
+  getActiveNotesMap,
   exportBackupCode,
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.11-1';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.11-1';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.11-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.11-1';
-import { createHudController } from './ui/hud.js?v=2026.12.11-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.11-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.11-1';
-import { createListController } from './ui/list.js?v=2026.12.11-1';
+} from './core/storage.js?v=2026.12.13-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.13-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.13-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.13-1';
+import { createHudController } from './ui/hud.js?v=2026.12.13-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.13-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.13-1';
+import { createListController } from './ui/list.js?v=2026.12.13-1';
 
 let userState = loadUserState();
 
-function persistLastZone(zoneId) {
-  if (!zoneId) return;
-  userState = saveUserState({ ...userState, lastZone: String(zoneId) });
+const LAST_ZONE_DEBOUNCE_MS = 500;
+let persistLastZoneTimer = null;
+let pendingLastZone = null;
+
+function flushPersistLastZone() {
+  if (persistLastZoneTimer) {
+    clearTimeout(persistLastZoneTimer);
+    persistLastZoneTimer = null;
+  }
+  if (pendingLastZone && pendingLastZone !== userState.lastZone) {
+    const zoneId = pendingLastZone;
+    pendingLastZone = null;
+    userState = saveUserState({ ...userState, lastZone: zoneId });
+  } else {
+    pendingLastZone = null;
+  }
 }
 
-function getNotesTextMap(notesObj) {
-  const out = {};
-  for (const [id, rec] of Object.entries(notesObj || {})) {
-    if (rec && typeof rec.text === 'string' && rec.text) {
-      out[id] = rec.text;
-    }
-  }
-  return out;
+function persistLastZone(zoneId) {
+  if (!zoneId) return;
+  const nextZone = String(zoneId);
+  if (nextZone === userState.lastZone && !pendingLastZone) return;
+  pendingLastZone = nextZone;
+  if (persistLastZoneTimer) clearTimeout(persistLastZoneTimer);
+  persistLastZoneTimer = setTimeout(flushPersistLastZone, LAST_ZONE_DEBOUNCE_MS);
 }
 
 function getCurrentClock() {
-  const now = new Date();
-  const dayIndex = now.getDay();
-  const rawMinutes = now.getHours() * 60 + now.getMinutes();
+  const { day, minutes: rawMinutes } = getTaipeiNow();
   const minutes = Math.min(1435, Math.floor(rawMinutes / 5) * 5);
-  return { dayIndex, minutes };
+  return { dayIndex: day, minutes };
 }
 
 function normalizeZone(z, idx) {
-  const phase = Number(z?.phase) === 2 ? 2 : 1;
+  const rawPhase = Number(z?.phase);
+  const phase = Number.isFinite(rawPhase) && rawPhase >= 1 ? Math.floor(rawPhase) : 1;
   const kind = z?.kind === 'campus' ? 'campus' : 'mrt';
-  return {
+  const normalized = {
     id: String(z?.id || `zone-${idx}`),
     name: String(z?.name || z?.id || '未命名區域'),
     enName: String(z?.enName || ''),
@@ -64,6 +78,13 @@ function normalizeZone(z, idx) {
     subtitle: String(z?.subtitle || ''),
     landmarkType: String(z?.landmarkType || ''),
   };
+  if (z?.badge != null) normalized.badge = z.badge;
+  if (z?.lineColor != null) normalized.lineColor = z.lineColor;
+  if (z?.shortEnName != null) normalized.shortEnName = z.shortEnName;
+  if (z?.busStopLabel != null) normalized.busStopLabel = z.busStopLabel;
+  if (z?.youbikeStationNo != null) normalized.youbikeStationNo = z.youbikeStationNo;
+  if (z?.cctv && typeof z.cctv === 'object') normalized.cctv = z.cctv;
+  return normalized;
 }
 
 function normalizeStore(s, idx, zoneMap) {
@@ -165,8 +186,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.09-5'),
-      fetch('./data/stores.json?v=2026.12.09-3'),
+      fetch('./data/zones.json?v=2026.12.13-1'),
+      fetch('./data/stores.json?v=2026.12.13-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -204,17 +225,17 @@ async function init() {
     openOnly: false,
     selectedStoreId: null,
     activeZoneId: initialZoneId,
-    bookmarks: new Set(Object.keys(userState.bookmarks || {})),
-    visited: new Set(Object.keys(userState.visited || {})),
-    notes: getNotesTextMap(userState.notes),
+    bookmarks: new Set(getActiveIds(userState.bookmarks)),
+    visited: new Set(getActiveIds(userState.visited)),
+    notes: getActiveNotesMap(userState.notes),
     statusByStoreId: new Map(),
   };
 
   function syncUiFromUserState(nextUserState) {
     userState = nextUserState;
-    state.bookmarks = new Set(Object.keys(userState.bookmarks || {}));
-    state.visited = new Set(Object.keys(userState.visited || {}));
-    state.notes = getNotesTextMap(userState.notes);
+    state.bookmarks = new Set(getActiveIds(userState.bookmarks));
+    state.visited = new Set(getActiveIds(userState.visited));
+    state.notes = getActiveNotesMap(userState.notes);
 
     const activeStores = getActiveStores();
     const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
@@ -391,7 +412,7 @@ async function init() {
         showToast('已加入我的收藏 ♥');
       } else {
         state.bookmarks.delete(storeId);
-        delete nextBookmarks[storeId];
+        nextBookmarks[storeId] = { ts: Date.now(), deleted: true };
         showToast('已從收藏名單移除');
       }
       userState = saveUserState({ ...userState, bookmarks: nextBookmarks });
@@ -410,7 +431,7 @@ async function init() {
       const nextVisitedMap = { ...(userState.visited || {}) };
       if (state.visited.has(storeId)) {
         state.visited.delete(storeId);
-        delete nextVisitedMap[storeId];
+        nextVisitedMap[storeId] = { ts: Date.now(), deleted: true };
         showToast('已取消吃過打卡');
       } else {
         state.visited.add(storeId);
@@ -442,7 +463,7 @@ async function init() {
         nextNotes[storeId] = { text: trimmed, ts: Date.now() };
       } else {
         delete state.notes[storeId];
-        delete nextNotes[storeId];
+        nextNotes[storeId] = { ts: Date.now(), deleted: true };
       }
       userState = saveUserState({ ...userState, notes: nextNotes });
     },
@@ -922,7 +943,7 @@ async function init() {
   const refreshLiveYouBike = ({ force = false } = {}) => {
     if (!force && document.hidden) return;
     lastYouBikeFetchAt = Date.now();
-    fetchLiveYouBike().then((ybMap) => {
+    fetchLiveYouBike(allZones).then((ybMap) => {
       if (ybMap) {
         labels.updateYouBike(ybMap);
         world.setYouBikeData(ybMap);
@@ -992,6 +1013,7 @@ async function init() {
 
   // Cleanup on unload
   window.addEventListener('beforeunload', () => {
+    flushPersistLastZone();
     clearInterval(weatherTimer);
     clearInterval(youbikeTimer);
     document.removeEventListener('visibilitychange', onVisibilityChange);

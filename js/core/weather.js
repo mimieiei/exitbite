@@ -1,4 +1,4 @@
-import { getDayPeriod } from './clock.js';
+import { getDayPeriod, getTaipeiNow } from './clock.js?v=2026.12.13-1';
 
 // Subtle Taipei weekday climate variations (sun=0 .. sat=6) — used as offline/other-day fallback
 const DAY_PROFILES = [
@@ -52,9 +52,7 @@ export async function fetchLiveTaipeiWeather() {
     const json = await res.json();
     if (!json?.current || !json?.hourly?.time) return false;
 
-    const now = new Date();
-    const todayDayIndex = now.getDay();
-    const fetchedMinutes = now.getHours() * 60 + now.getMinutes();
+    const { day: todayDayIndex, minutes: fetchedMinutes } = getTaipeiNow();
 
     // Parse first 24 hours (today 00:00..23:00 in Asia/Taipei)
     const hourlyByHour = new Map();
@@ -101,8 +99,7 @@ export function getWeatherForTime(dayIndex, minutes) {
 
   // Use real Open-Meteo Taipei weather whenever viewing today
   if (liveWeatherCache && day === liveWeatherCache.todayDayIndex) {
-    const now = new Date();
-    const realNowMins = now.getHours() * 60 + now.getMinutes();
+    const { minutes: realNowMins } = getTaipeiNow();
     const isNearRealNow = Math.abs(mins - realNowMins) <= 35;
     const hIdx = Math.min(23, Math.max(0, Math.floor(hour)));
     const hData = liveWeatherCache.hourlyByHour.get(hIdx);

@@ -1,6 +1,60 @@
 export const DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
 export const DAY_LABELS = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
 
+const TAIPEI_WEEKDAY_MAP = {
+  Sun: 0,
+  Mon: 1,
+  Tue: 2,
+  Wed: 3,
+  Thu: 4,
+  Fri: 5,
+  Sat: 6,
+};
+
+let taipeiFormatter = null;
+
+function getTaipeiFormatter() {
+  if (!taipeiFormatter) {
+    taipeiFormatter = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Taipei',
+      weekday: 'short',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hourCycle: 'h23',
+    });
+  }
+  return taipeiFormatter;
+}
+
+export function getTaipeiNow(date = new Date()) {
+  const d = date instanceof Date && Number.isFinite(date.getTime()) ? date : new Date();
+  const parts = getTaipeiFormatter().formatToParts(d);
+  let weekday = 'Sun';
+  let year = '1970';
+  let month = '01';
+  let dayNum = '01';
+  let hour = 0;
+  let minute = 0;
+
+  for (const part of parts) {
+    if (part.type === 'weekday') weekday = part.value;
+    else if (part.type === 'year') year = part.value;
+    else if (part.type === 'month') month = part.value;
+    else if (part.type === 'day') dayNum = part.value;
+    else if (part.type === 'hour') hour = Number(part.value) % 24;
+    else if (part.type === 'minute') minute = Number(part.value);
+  }
+
+  return {
+    day: TAIPEI_WEEKDAY_MAP[weekday] ?? 0,
+    minutes: hour * 60 + minute,
+    dateStr: `${year}-${month}-${dayNum}`,
+  };
+}
+
 function normalizeDay(dayIndex) {
   const n = Number.isFinite(dayIndex) ? Math.floor(dayIndex) : 0;
   return ((n % 7) + 7) % 7;
@@ -109,17 +163,7 @@ export function getStoreStatus(store, dayIndex, minutes) {
     }
   }
 
-  // 4. Closed for the day (or closed all day)
-  if (todayIntervals.length === 0) {
-    return {
-      isOpen: false,
-      label: '休息中',
-      nextText: '今日公休',
-      closesSoon: false,
-    };
-  }
-
-  // Already passed last closing time today: check upcoming days
+  // 4. Closed for the day (or closed all day): look ahead to upcoming days
   for (let offset = 1; offset <= 7; offset++) {
     const nextDay = (day + offset) % 7;
     const nextIntervals = cleanIntervals(store.hours[DAYS[nextDay]]);

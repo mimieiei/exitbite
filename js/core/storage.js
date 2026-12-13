@@ -31,6 +31,11 @@ function normalizeRecordMap(raw, { withText = false, fallbackTs = Date.now() } =
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
   for (const [id, val] of Object.entries(raw)) {
     if (!id || typeof id !== 'string') continue;
+    if (val && typeof val === 'object' && val.deleted === true) {
+      const ts = Number.isFinite(Number(val.ts)) ? Number(val.ts) : fallbackTs;
+      out[id] = { ts, deleted: true };
+      continue;
+    }
     if (withText) {
       if (typeof val === 'string') {
         const trimmed = val.trim();
@@ -45,6 +50,34 @@ function normalizeRecordMap(raw, { withText = false, fallbackTs = Date.now() } =
       out[id] = { ts };
     } else if (val) {
       out[id] = { ts: fallbackTs };
+    }
+  }
+  return out;
+}
+
+export function isActiveRecord(rec, { withText = false } = {}) {
+  if (!rec || typeof rec !== 'object' || rec.deleted === true) return false;
+  if (withText) {
+    return typeof rec.text === 'string' && rec.text.trim().length > 0;
+  }
+  return true;
+}
+
+export function getActiveIds(recordMap) {
+  const ids = [];
+  if (!recordMap || typeof recordMap !== 'object') return ids;
+  for (const [id, rec] of Object.entries(recordMap)) {
+    if (isActiveRecord(rec)) ids.push(id);
+  }
+  return ids;
+}
+
+export function getActiveNotesMap(notesMap) {
+  const out = {};
+  if (!notesMap || typeof notesMap !== 'object') return out;
+  for (const [id, rec] of Object.entries(notesMap)) {
+    if (isActiveRecord(rec, { withText: true })) {
+      out[id] = rec.text;
     }
   }
   return out;
@@ -161,8 +194,12 @@ export function mergeUserStates(localRaw, incomingRaw) {
   const mergeFlags = (a, b) => {
     const out = { ...a };
     for (const [id, rec] of Object.entries(b)) {
-      if (!out[id] || (rec.ts ?? 0) >= (out[id].ts ?? 0)) {
-        out[id] = { ts: rec.ts ?? Date.now() };
+      const incomingTs = rec.ts ?? 0;
+      const existingTs = out[id]?.ts ?? -1;
+      if (!out[id] || incomingTs > existingTs || (incomingTs === existingTs && rec.deleted)) {
+        out[id] = rec.deleted
+          ? { ts: rec.ts ?? Date.now(), deleted: true }
+          : { ts: rec.ts ?? Date.now() };
       }
     }
     return out;
@@ -171,8 +208,12 @@ export function mergeUserStates(localRaw, incomingRaw) {
   const mergeNotes = (a, b) => {
     const out = { ...a };
     for (const [id, rec] of Object.entries(b)) {
-      if (!out[id] || (rec.ts ?? 0) >= (out[id].ts ?? 0)) {
-        out[id] = { text: rec.text, ts: rec.ts ?? Date.now() };
+      const incomingTs = rec.ts ?? 0;
+      const existingTs = out[id]?.ts ?? -1;
+      if (!out[id] || incomingTs > existingTs || (incomingTs === existingTs && rec.deleted)) {
+        out[id] = rec.deleted
+          ? { ts: rec.ts ?? Date.now(), deleted: true }
+          : { text: rec.text, ts: rec.ts ?? Date.now() };
       }
     }
     return out;
@@ -217,9 +258,9 @@ function base64UrlToUtf8(b64url) {
 export function getStateStats(state) {
   const norm = normalizeUserState(state);
   return {
-    visitedCount: Object.keys(norm.visited).length,
-    bookmarkCount: Object.keys(norm.bookmarks).length,
-    noteCount: Object.keys(norm.notes).length,
+    visitedCount: getActiveIds(norm.visited).length,
+    bookmarkCount: getActiveIds(norm.bookmarks).length,
+    noteCount: Object.keys(getActiveNotesMap(norm.notes)).length,
   };
 }
 

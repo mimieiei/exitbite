@@ -5,6 +5,13 @@
  * - Defensive rendering: zero blank rows or missing accent colors
  */
 
+import {
+  escapeHtml,
+  sanitizeHexColor,
+  getStatusDisplay,
+  attachMobileSwipeToClose,
+} from './shared.js?v=2026.12.13-1';
+
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
   '小吃',
@@ -13,14 +20,6 @@ const PREFERRED_CATEGORY_ORDER = [
   '宵夜滷味',
   '甜品點心',
 ];
-
-function escapeHtml(str) {
-  return String(str ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 function parseWalkMinutes(store) {
   const m = String(store?.nearestExit || '').match(/(\d+)\s*分/);
@@ -209,25 +208,10 @@ export function createListController({
     });
 
     // Mobile swipe-down-to-close on header/handle
-    const headerEl = el.querySelector('.drawer-header');
-    const handleEl = el.querySelector('.drawer-handle');
-    let touchStartY = null;
-    const onTouchStart = (e) => {
-      if (window.innerWidth > 768) return;
-      touchStartY = e.touches?.[0]?.clientY ?? null;
-    };
-    const onTouchEnd = (e) => {
-      if (touchStartY === null || window.innerWidth > 768) return;
-      const endY = e.changedTouches?.[0]?.clientY ?? touchStartY;
-      if (endY - touchStartY > 56) {
-        onClose?.();
-      }
-      touchStartY = null;
-    };
-    headerEl?.addEventListener('touchstart', onTouchStart, { passive: true });
-    headerEl?.addEventListener('touchend', onTouchEnd, { passive: true });
-    handleEl?.addEventListener('touchstart', onTouchStart, { passive: true });
-    handleEl?.addEventListener('touchend', onTouchEnd, { passive: true });
+    attachMobileSwipeToClose(
+      [el.querySelector('.drawer-header'), el.querySelector('.drawer-handle')],
+      onClose
+    );
   }
 
   function resetFilters() {
@@ -482,16 +466,15 @@ export function createListController({
     itemsHostEl.innerHTML = sorted
       .map((store) => {
         const zone = zoneMap.get(store.zoneId);
-        const accent = store.accentColor || zone?.accentColor || '#c9a227';
+        const accent = sanitizeHexColor(
+          store.accentColor || zone?.lineColor || zone?.accentColor,
+          '#c9a227'
+        );
         const name = store.name || '未命名店家';
-        const st = statusByStoreId.get(store.id) || {
-          isOpen: false,
-          label: '休息中',
-          nextText: '今日公休',
-          closesSoon: false,
-        };
-        const stKind = st.isOpen ? (st.closesSoon ? 'soon' : 'open') : 'closed';
-        const stLabel = st.isOpen ? (st.closesSoon ? '即將打烊' : '營業中') : '休息中';
+        const disp = getStatusDisplay(statusByStoreId.get(store.id));
+        const stKind = disp.kind;
+        const stLabel = disp.label;
+        const stNextText = disp.nextText;
         const isFav = bookmarks.has(store.id);
         const isVisited = visited.has(store.id);
         const isSel = store.id === selectedStoreId;
@@ -520,7 +503,7 @@ export function createListController({
                   <span class="status-dot ${stKind}"></span>
                   <span>${escapeHtml(stLabel)}</span>
                 </span>
-                ${st.nextText ? `<span class="mono">· ${escapeHtml(st.nextText)}</span>` : ''}
+                ${stNextText ? `<span class="mono">· ${escapeHtml(stNextText)}</span>` : ''}
                 <span>· ${escapeHtml(zone?.name || store.zoneId || '羅斯福路')}</span>
                 <span>· ${escapeHtml(store.category || '美食')}</span>
                 <span class="mono">· ${escapeHtml(store.priceTier || '$')}</span>

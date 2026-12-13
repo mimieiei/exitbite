@@ -8,23 +8,20 @@ const YOUBIKE_CACHE_KEY = 'exitbite_youbike_cache_v1';
 const YOUBIKE_CACHE_TTL_MS = 2 * 60 * 1000;
 const YOUBIKE_TIMEOUT_MS = 10_000;
 
-// Iconic YouBike 2.0 station mapped to each of our 8 Roosevelt Road & Campus zones
-export const ZONE_YOUBIKE_STATIONS = {
-  cksm: { stationNo: '500106118', shortName: '中正紀念堂站 2 號出口' },
-  guting: { stationNo: '500101110', shortName: '古亭站 6 號出口' },
-  taipower: { stationNo: '500101207', shortName: '台電大樓站 2 號出口' },
-  gongguan: { stationNo: '500101022', shortName: '公館站 2 號出口' },
-  wanlong: { stationNo: '500105003', shortName: '萬隆站 1 號出口' },
-  jingmei: { stationNo: '500105007', shortName: '景美站 2 號出口' },
-  ntnu: { stationNo: '500101109', shortName: '師範大學圖書館' },
-  ntu: { stationNo: '500101010', shortName: '台大正門・新生南路' },
-};
+function buildStationLookup(zones) {
+  const map = new Map();
+  if (!Array.isArray(zones)) return map;
+  for (const zone of zones) {
+    const zoneId = String(zone?.id || '').trim();
+    const stationNo = String(zone?.youbikeStationNo || '').trim();
+    if (!zoneId || !stationNo) continue;
+    const shortName = String(zone?.busStopLabel || zone?.name || zoneId).trim();
+    map.set(stationNo, { zoneId, stationNo, shortName });
+  }
+  return map;
+}
 
-const STATION_NO_TO_ZONE = new Map(
-  Object.entries(ZONE_YOUBIKE_STATIONS).map(([zoneId, cfg]) => [cfg.stationNo, { zoneId, ...cfg }])
-);
-
-function readFreshYouBikeCache() {
+function readFreshYouBikeCache(expectedZoneIds) {
   try {
     const raw = localStorage.getItem(YOUBIKE_CACHE_KEY);
     if (!raw) return null;
@@ -39,8 +36,14 @@ function readFreshYouBikeCache() {
     ) {
       return null;
     }
-    const entries = Object.entries(parsed.data);
-    return entries.length > 0 ? new Map(entries) : null;
+    const map = new Map(Object.entries(parsed.data));
+    if (map.size === 0) return null;
+    if (expectedZoneIds && expectedZoneIds.size > 0) {
+      for (const zoneId of expectedZoneIds) {
+        if (!map.has(zoneId)) return null;
+      }
+    }
+    return map;
   } catch {
     return null;
   }
@@ -61,13 +64,17 @@ function writeYouBikeCache(resultMap) {
 }
 
 /**
- * Fetch live YouBike 2.0 availability for our 8 zones.
- * Uses a 2-minute localStorage cache (8 extracted stations only) and 10s AbortController timeout.
+ * Fetch live YouBike 2.0 availability for the given zones (reading each zone's `youbikeStationNo`).
+ * Uses a 2-minute localStorage cache (extracted stations only) and 10s AbortController timeout.
  * Returns Map<zoneId, { stationNo, stationName, shortName, bikes, docks, eyb, updatedAt }> or null on failure.
  */
-export async function fetchLiveYouBike({ bypassCache = false } = {}) {
+export async function fetchLiveYouBike(zones = [], { bypassCache = false } = {}) {
+  const stationNoToZone = buildStationLookup(zones);
+  if (stationNoToZone.size === 0) return null;
+
+  const expectedZoneIds = new Set([...stationNoToZone.values()].map((cfg) => cfg.zoneId));
   if (!bypassCache) {
-    const cached = readFreshYouBikeCache();
+    const cached = readFreshYouBikeCache(expectedZoneIds);
     if (cached) return cached;
   }
 
@@ -82,7 +89,7 @@ export async function fetchLiveYouBike({ bypassCache = false } = {}) {
     const result = new Map();
     for (const st of list) {
       const no = String(st?.station_no || '');
-      const match = STATION_NO_TO_ZONE.get(no);
+      const match = stationNoToZone.get(no);
       if (!match) continue;
 
       const bikes = Number(st.available_spaces ?? 0);
@@ -101,7 +108,7 @@ export async function fetchLiveYouBike({ bypassCache = false } = {}) {
         updatedAt: hhmm,
       });
 
-      if (result.size === STATION_NO_TO_ZONE.size) break;
+      if (result.size === stationNoToZone.size) break;
     }
 
     if (result.size > 0) {

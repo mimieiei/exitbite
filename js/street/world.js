@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.11-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.11-1';
-import { createWeatherFX } from './weatherfx.js';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.13-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.13-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.13-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.13-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -287,7 +287,6 @@ export function createStreetWorld(canvas, options = {}) {
     for (const lamp of layout.lamps) lamp.setNight(nf);
     for (const zEntry of layout.zoneEntries) {
       zEntry.landmarkObj.setNight(nf);
-      zEntry.landmarkObj.setSelected(false);
     }
     currentTrafficProfile = getTrafficActivityProfile(currentMinutes);
     const { pedRatio, vehRatio } = currentTrafficProfile;
@@ -298,6 +297,15 @@ export function createStreetWorld(canvas, options = {}) {
       if (p.obj.umbrella) {
         p.obj.umbrella.visible = currentIsRaining;
       }
+    }
+    // Sidewalk pets & cyclists: sparse daytime/evening life (shelter indoors during rain or deep night)
+    const petRatio = currentIsRaining ? 0 : pedRatio < 0.25 ? 0 : Math.min(1, pedRatio * 1.15);
+    const cyclistRatio = currentIsRaining ? 0 : vehRatio < 0.25 ? 0 : vehRatio;
+    for (let i = 0; i < (layout.pets || []).length; i++) {
+      layout.pets[i].obj.group.visible = petRatio >= 0.999 || actorSpreadRank(i) < petRatio;
+    }
+    for (let i = 0; i < (layout.cyclists || []).length; i++) {
+      layout.cyclists[i].obj.group.visible = cyclistRatio >= 0.999 || actorSpreadRank(i) < cyclistRatio;
     }
     for (let i = 0; i < layout.vehicles.length; i++) {
       const v = layout.vehicles[i];
@@ -554,6 +562,45 @@ export function createStreetWorld(canvas, options = {}) {
         }
       }
 
+      // Sidewalk pets gently strolling or lounging with tail wag
+      for (const pet of layout.pets || []) {
+        if (!pet.obj.group.visible) continue;
+        if (pet.obj.isLounging) {
+          pet.obj.tail.rotation.y = Math.sin(tSec * 2.4 + pet.phase) * 0.25;
+        } else {
+          pet.x += pet.dir * pet.speed * dt;
+          if (pet.x > pet.maxX) {
+            pet.x = pet.maxX;
+            pet.dir = -1;
+            pet.obj.group.rotation.y = Math.PI;
+          } else if (pet.x < pet.minX) {
+            pet.x = pet.minX;
+            pet.dir = 1;
+            pet.obj.group.rotation.y = 0;
+          }
+          const trot = tSec * 9.5 + pet.phase;
+          pet.obj.group.position.set(pet.x, Math.abs(Math.sin(trot)) * 0.025, pet.z);
+          pet.obj.tail.rotation.x = Math.sin(tSec * 8 + pet.phase) * 0.28;
+          for (let li = 0; li < pet.obj.legs.length; li++) {
+            pet.obj.legs[li].rotation.z = Math.sin(trot + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
+          }
+        }
+      }
+
+      // Sparse cyclists cruising along outer road edge
+      for (const cyc of layout.cyclists || []) {
+        if (!cyc.obj.group.visible) continue;
+        const cStep = cyc.speed * dt;
+        cyc.x += cyc.dir * cStep;
+        if (cyc.dir > 0 && cyc.x > cyc.maxX) cyc.x = cyc.minX;
+        if (cyc.dir < 0 && cyc.x < cyc.minX) cyc.x = cyc.maxX;
+        cyc.obj.group.position.x = cyc.x;
+        const spin = cStep / 0.18;
+        cyc.obj.frontWheel.rotation.z -= spin;
+        cyc.obj.rearWheel.rotation.z -= spin;
+        cyc.obj.riderGroup.position.y = Math.sin(tSec * 7.5 + cyc.phase) * 0.02;
+      }
+
       // Vehicles cruising along both lanes of Roosevelt Road (speed subtly modulated by time-of-day traffic)
       const vehSpeedMult = currentTrafficProfile.vehSpeedMult;
       for (const v of layout.vehicles) {
@@ -616,10 +663,12 @@ export function createStreetWorld(canvas, options = {}) {
             tr.x = tr.maxX;
             tr.dir = -1;
             tr.lastStopX = null;
+            tr.obj.group.position.z = -6.5;
           } else if (tr.x <= tr.minX) {
             tr.x = tr.minX;
             tr.dir = 1;
             tr.lastStopX = null;
+            tr.obj.group.position.z = -5.9;
           }
         }
 
@@ -876,12 +925,26 @@ export function createStreetWorld(canvas, options = {}) {
         if (tr.dwellTimer > 0) dwellingTrains++;
       }
     }
+    let visiblePets = 0;
+    let visibleCyclists = 0;
+    if (layout) {
+      for (const pet of layout.pets || []) {
+        if (pet.obj.group.visible) visiblePets++;
+      }
+      for (const cyc of layout.cyclists || []) {
+        if (cyc.obj.group.visible) visibleCyclists++;
+      }
+    }
     return {
       isRaining: currentIsRaining,
       umbrellaVisibleCount,
       totalPeds,
       mrtStopCount,
       dwellingTrains,
+      visiblePets,
+      totalPets: (layout?.pets || []).length,
+      visibleCyclists,
+      totalCyclists: (layout?.cyclists || []).length,
     };
   }
 
