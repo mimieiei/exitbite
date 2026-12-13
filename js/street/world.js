@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.13-1';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.13-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.13-1';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.13-1';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.13-2';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.13-2';
+import { buildStreetLayout } from './layout.js?v=2026.12.13-2';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.13-2';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -312,6 +312,12 @@ export function createStreetWorld(canvas, options = {}) {
       v.obj.setNight(nf);
       v.obj.group.visible = vehRatio >= 0.999 || actorSpreadRank(i) < vehRatio;
     }
+    const busRatio = Math.max(0.35, vehRatio);
+    for (let i = 0; i < (layout.buses || []).length; i++) {
+      const b = layout.buses[i];
+      b.obj.setNight(nf);
+      b.obj.group.visible = busRatio >= 0.999 || actorSpreadRank(i) < busRatio;
+    }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
     // 5. Store open/closed & selection states
@@ -609,6 +615,66 @@ export function createStreetWorld(canvas, options = {}) {
         if (v.dir > 0 && v.x > v.maxX) v.x = v.minX;
         if (v.dir < 0 && v.x < v.minX) v.x = v.maxX;
         v.obj.group.position.x = v.x;
+      }
+
+      // Taipei City Buses cruising Roosevelt Road (front-curb +1 buses smoothly dwell ~1.5s at bus shelters)
+      const busStopXs = layout.busStopXs || [];
+      const BUS_BRAKE_DIST = 3.6;
+      const BUS_STOP_TOL = 0.18;
+      const BUS_DWELL = 1.5;
+      const BUS_CLEAR_DIST = 2.4;
+
+      for (const b of layout.buses || []) {
+        if (!b.obj.group.visible) continue;
+        if (b.dwellTimer > 0) {
+          b.dwellTimer = Math.max(0, b.dwellTimer - dt);
+          b.currentSpeed = 0;
+          continue;
+        }
+        if (b.lastStopX !== null && Math.abs(b.x - b.lastStopX) > BUS_CLEAR_DIST) {
+          b.lastStopX = null;
+        }
+
+        let nextStop = null;
+        let nextDist = Infinity;
+        if (b.dir > 0 && busStopXs.length > 0) {
+          for (let s = 0; s < busStopXs.length; s++) {
+            const sx = busStopXs[s];
+            if (b.lastStopX !== null && Math.abs(sx - b.lastStopX) < 0.5) continue;
+            const dist = sx - b.x;
+            if (dist >= -0.05 && dist < nextDist) {
+              nextDist = Math.max(0, dist);
+              nextStop = sx;
+            }
+          }
+        }
+
+        let targetSpeed = b.speed * vehSpeedMult;
+        if (nextStop !== null && nextDist <= BUS_BRAKE_DIST) {
+          const frac = Math.max(0, Math.min(1, nextDist / BUS_BRAKE_DIST));
+          targetSpeed = Math.max(0.4, targetSpeed * Math.sqrt(frac));
+        }
+
+        const accelRate = targetSpeed < b.currentSpeed ? 5.0 : 3.0;
+        b.currentSpeed += (targetSpeed - b.currentSpeed) * (1 - Math.exp(-accelRate * dt));
+
+        const step = b.currentSpeed * dt;
+        if (nextStop !== null && nextDist <= Math.max(BUS_STOP_TOL, step)) {
+          b.x = nextStop;
+          b.dwellTimer = BUS_DWELL;
+          b.lastStopX = nextStop;
+          b.currentSpeed = 0;
+        } else {
+          b.x += b.dir * step;
+          if (b.dir > 0 && b.x > b.maxX) {
+            b.x = b.minX;
+            b.lastStopX = null;
+          } else if (b.dir < 0 && b.x < b.minX) {
+            b.x = b.maxX;
+            b.lastStopX = null;
+          }
+        }
+        b.obj.group.position.x = b.x;
       }
 
       // Taipei MRT Green Line trains gliding along elevated viaduct with smooth station deceleration & 2s dwell
@@ -927,12 +993,16 @@ export function createStreetWorld(canvas, options = {}) {
     }
     let visiblePets = 0;
     let visibleCyclists = 0;
+    let visibleBuses = 0;
     if (layout) {
       for (const pet of layout.pets || []) {
         if (pet.obj.group.visible) visiblePets++;
       }
       for (const cyc of layout.cyclists || []) {
         if (cyc.obj.group.visible) visibleCyclists++;
+      }
+      for (const b of layout.buses || []) {
+        if (b.obj.group.visible) visibleBuses++;
       }
     }
     return {
@@ -945,6 +1015,8 @@ export function createStreetWorld(canvas, options = {}) {
       totalPets: (layout?.pets || []).length,
       visibleCyclists,
       totalCyclists: (layout?.cyclists || []).length,
+      visibleBuses,
+      totalBuses: (layout?.buses || []).length,
     };
   }
 

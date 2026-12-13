@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.13-1';
+} from '../core/toon.js?v=2026.12.13-2';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -252,57 +252,121 @@ export function createYouBikeRack(count = 6) {
 }
 
 /**
- * Editorial Taipei bus shelter matching the front-curb shelter in final_step_21.png.
+ * Editorial Taipei sidewalk bus shelter with route map poster, glowing LED arrival strip,
+ * compact bench, and classic white-green Taipei bus stop totem pole.
  */
 export function createBusShelter(label = '公車站') {
   const g = new THREE.Group();
+  const ledMats = [];
 
-  // Back frosted glass panel + dark frame
-  const frame = createInkBox(1.8, 1.08, 0.08, '#465058');
-  frame.position.set(0, 0.56, 0.25);
-  g.add(frame);
-
-  const glass = createInkBox(1.62, 0.84, 0.1, '#c8d6dc', {
-    edges: false,
-    matOpts: { transparent: true, opacity: 0.72 },
-  });
-  glass.position.set(0, 0.58, 0.25);
-  g.add(glass);
-
-  // Angled slate canopy roof
-  const roof = createInkBox(2.05, 0.09, 0.92, '#5a6872');
-  roof.position.set(0, 1.16, 0.0);
-  roof.rotation.x = 0.14;
+  // Dark-slate cantilevered canopy roof + subtle fascia trim
+  const roof = createInkBox(2.35, 0.1, 0.96, '#38414a');
+  roof.position.set(0, 1.24, 0.02);
+  roof.rotation.x = 0.1;
   g.add(roof);
 
-  // Side support posts
-  for (const sx of [-0.86, 0.86]) {
-    const post = createInkBox(0.07, 1.12, 0.07, '#343a40');
-    post.position.set(sx, 0.56, 0.24);
+  const roofTrim = createInkBox(2.38, 0.04, 0.08, '#008659', { edges: false, castShadow: false });
+  roofTrim.position.set(0, 1.18, -0.44);
+  g.add(roofTrim);
+
+  // Back frame + frosted translucent glass panel
+  const frame = createInkBox(1.96, 1.12, 0.08, '#38414a', { castShadow: false });
+  frame.position.set(-0.08, 0.58, 0.28);
+  g.add(frame);
+
+  const glass = createInkBox(1.82, 0.92, 0.1, '#c8d6dc', {
+    edges: false,
+    castShadow: false,
+    matOpts: { transparent: true, opacity: 0.62 },
+  });
+  glass.position.set(-0.08, 0.6, 0.28);
+  g.add(glass);
+
+  // Route map poster mounted on left half of back glass
+  const posterBg = createInkBox(0.56, 0.64, 0.03, '#f7f2e5', { castShadow: false });
+  posterBg.position.set(-0.62, 0.66, 0.22);
+  g.add(posterBg);
+
+  const routeColors = ['#008659', '#d8603a', '#3b6ea5'];
+  for (let r = 0; r < routeColors.length; r++) {
+    const line = createInkBox(0.42, 0.04, 0.02, routeColors[r], { edges: false, castShadow: false });
+    line.position.set(-0.62, 0.82 - r * 0.14, 0.2);
+    g.add(line);
+  }
+
+  // Glowing warm-amber LED bus-arrival display under canopy fascia
+  const ledBox = createInkBox(1.02, 0.16, 0.08, '#1e2226', { castShadow: false });
+  ledBox.position.set(0.18, 1.08, -0.34);
+  g.add(ledBox);
+
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0xe6a23c });
+  ledMats.push(ledMat);
+  const ledStrip = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.075, 0.09), ledMat);
+  ledStrip.position.set(0.18, 1.08, -0.34);
+  g.add(ledStrip);
+
+  // Slim dark-steel support posts
+  for (const sx of [-0.98, 0.82]) {
+    const post = createInkBox(0.07, 1.18, 0.07, '#2d3338', { castShadow: false });
+    post.position.set(sx, 0.59, 0.26);
     g.add(post);
   }
 
-  // Yellow Taipei bus stop totem sign
-  const signPost = createInkBox(0.28, 0.76, 0.09, '#d8a62a', { castShadow: false });
-  signPost.position.set(1.16, 0.38, 0.04);
-  g.add(signPost);
+  // Compact wooden waiting bench inside shelter
+  const seat = createInkBox(1.18, 0.06, 0.28, '#b57b4a', { castShadow: false });
+  seat.position.set(0.06, 0.3, 0.02);
+  g.add(seat);
+
+  for (const bx of [-0.42, 0.54]) {
+    const bLeg = createInkBox(0.06, 0.28, 0.24, '#2d3338', { castShadow: false });
+    bLeg.position.set(bx, 0.14, 0.02);
+    g.add(bLeg);
+  }
+
+  // Crisp white-green Taipei bus stop totem pole on right end
+  const poleBase = createInkCylinder(0.1, 0.12, 0.08, 8, '#38414a', { castShadow: false });
+  poleBase.position.set(1.32, 0.04, 0.02);
+  g.add(poleBase);
+
+  const pole = createInkCylinder(0.032, 0.036, 1.32, 8, '#f3f0e6', { castShadow: false });
+  pole.position.set(1.32, 0.72, 0.02);
+  g.add(pole);
+
+  const poleCap = createInkBox(0.32, 0.08, 0.1, '#008659', { castShadow: false });
+  poleCap.position.set(1.32, 1.4, 0.02);
+  g.add(poleCap);
 
   const signTex = createSignTexture({
     text: label,
-    bgColor: '#f2c138',
+    badgeText: '公車',
+    badgeBg: '#008659',
+    badgeColor: '#ffffff',
+    bgColor: '#fbf8f1',
     textColor: '#1a1a1a',
     borderColor: '#1a1a1a',
-    width: 192,
-    height: 96,
+    accentColor: '#008659',
+    width: 256,
+    height: 112,
+    align: 'left',
   });
-  if (signTex) {
-    const signCap = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.32, 0.16),
-      new THREE.MeshBasicMaterial({ map: signTex })
-    );
-    signCap.position.set(1.16, 0.84, 0.1);
-    g.add(signCap);
-  }
+  const signFrameMat = createToonMaterial('#fbf8f1');
+  const signFaceMat = signTex
+    ? new THREE.MeshBasicMaterial({ map: signTex })
+    : signFrameMat;
+  const signPlaque = new THREE.Mesh(
+    new THREE.BoxGeometry(0.46, 0.22, 0.06),
+    [signFrameMat, signFrameMat, signFrameMat, signFrameMat, signFaceMat, signFaceMat]
+  );
+  signPlaque.position.set(1.32, 1.24, 0.02);
+  addInkEdges(signPlaque, 22, INK_LINE_MAT);
+  g.add(signPlaque);
+
+  g.userData.setNight = (factor) => {
+    const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+    for (const m of ledMats) {
+      m.color.setHex(f > 0.25 ? 0xffcc66 : 0xd69638);
+    }
+  };
 
   return g;
 }
@@ -775,6 +839,152 @@ export function createVehicle(kind = 'car', color = '#f2be22') {
   }
 
   return { group: g, setNight };
+}
+
+/**
+ * Iconic Taipei low-floor city bus (236 / 251 / 606 / 0南 / 644) cruising Roosevelt Road.
+ */
+const TAIPEI_BUS_SPECS = [
+  { route: '236', stripe: '#008659' },
+  { route: '251', stripe: '#c9543e' },
+  { route: '606', stripe: '#008659' },
+  { route: '0南', stripe: '#c9543e' },
+  { route: '644', stripe: '#008659' },
+];
+
+export function createTaipeiBus(seed = 0) {
+  const g = new THREE.Group();
+  const spec = TAIPEI_BUS_SPECS[Math.abs(seed) % TAIPEI_BUS_SPECS.length];
+  const winMats = [];
+  const headMats = [];
+  const tailMats = [];
+  const ledMats = [];
+
+  const L = 3.35;
+  const H = 1.24;
+  const W = 0.98;
+
+  // Main warm-cream low-floor bus body (+X front)
+  const body = createInkBox(L, H, W, '#f5f1e6');
+  body.position.set(0, 0.22 + H / 2, 0);
+  g.add(body);
+
+  // Signature Taipei green or classic red-orange lower livery stripe & thin roof trim
+  const lowerStripe = createInkBox(L + 0.02, 0.34, W + 0.02, spec.stripe, {
+    edges: false,
+    castShadow: false,
+  });
+  lowerStripe.position.set(0, 0.42, 0);
+  g.add(lowerStripe);
+
+  const roofBand = createInkBox(L + 0.02, 0.08, W + 0.02, spec.stripe, {
+    edges: false,
+    castShadow: false,
+  });
+  roofBand.position.set(0, 0.22 + H - 0.07, 0);
+  g.add(roofBand);
+
+  // Roof AC pod
+  const acPod = createInkBox(1.48, 0.16, 0.68, '#dcd7ca', { castShadow: false });
+  acPod.position.set(-0.08, 0.22 + H + 0.08, 0);
+  g.add(acPod);
+
+  // Wrap-around tinted windows (glow warmly at night!)
+  const winMat = createToonMaterial('#516475', {
+    emissive: new THREE.Color('#ffda8f'),
+    emissiveIntensity: 0.05,
+  });
+  winMats.push(winMat);
+
+  // Side windows (4 bays along both sides)
+  for (let i = 0; i < 4; i++) {
+    const wx = -1.08 + i * 0.72;
+    const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.44, W + 0.03), winMat);
+    sideWin.position.set(wx, 0.96, 0);
+    addInkEdges(sideWin, 25, SOFT_INK_LINE_MAT);
+    g.add(sideWin);
+  }
+
+  // Wide front panoramic windshield
+  const windshield = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.56, W - 0.14), winMat);
+  windshield.position.set(L / 2 + 0.01, 0.9, 0);
+  addInkEdges(windshield, 25, SOFT_INK_LINE_MAT);
+  g.add(windshield);
+
+  // Glowing amber front LED destination sign (236 / 251 / 606 / 0南 / 644)
+  const routeTex = createSignTexture({
+    text: spec.route,
+    bgColor: '#181b1e',
+    textColor: '#ffbe4d',
+    borderColor: '#2d3238',
+    width: 160,
+    height: 72,
+  });
+  const routeLedMat = new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    map: routeTex || null,
+  });
+  ledMats.push(routeLedMat);
+
+  const frontLed = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.22), routeLedMat);
+  frontLed.rotation.y = Math.PI / 2;
+  frontLed.position.set(L / 2 + 0.04, 1.28, 0);
+  g.add(frontLed);
+
+  // Side amber route badge near front door so route number is legible from isometric view
+  const sideLed = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.17), routeLedMat);
+  sideLed.position.set(0.98, 1.27, W / 2 + 0.03);
+  g.add(sideLed);
+
+  const sideLedBack = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.17), routeLedMat);
+  sideLedBack.rotation.y = Math.PI;
+  sideLedBack.position.set(0.98, 1.27, -W / 2 - 0.03);
+  g.add(sideLedBack);
+
+  // 4 Wheels (castShadow = false on tiny wheels)
+  const wheelGeo = new THREE.CylinderGeometry(0.18, 0.18, 0.12, 12);
+  wheelGeo.rotateX(Math.PI / 2);
+  const wheelMat = createToonMaterial('#2b2d30');
+  for (const wx of [-1.02, 1.05]) {
+    for (const wz of [-0.46, 0.46]) {
+      const w = new THREE.Mesh(wheelGeo, wheelMat);
+      w.position.set(wx, 0.18, wz);
+      addSilhouetteHull(w, 1.12);
+      g.add(w);
+    }
+  }
+
+  // Headlights (+X front) & Taillights (-X back)
+  const hMat = new THREE.MeshBasicMaterial({ color: 0xfff0b8 });
+  const tMat = new THREE.MeshBasicMaterial({ color: 0xd9453a });
+  headMats.push(hMat);
+  tailMats.push(tMat);
+
+  for (const lz of [-0.34, 0.34]) {
+    const hl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.11, 0.16), hMat);
+    hl.position.set(L / 2 + 0.02, 0.36, lz);
+    g.add(hl);
+
+    const tl = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.11, 0.16), tMat);
+    tl.position.set(-L / 2 - 0.02, 0.38, lz);
+    g.add(tl);
+  }
+
+  function setNight(factor) {
+    const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+    for (const m of winMats) {
+      m.emissiveIntensity = 0.05 + f * 0.92;
+      m.color.setHex(f > 0.4 ? 0xf2d79c : 0x516475);
+    }
+    for (const m of headMats) {
+      m.color.setHex(f > 0.25 ? 0xfff7c7 : 0xe9e4d5);
+    }
+    for (const m of tailMats) {
+      m.color.setHex(f > 0.25 ? 0xff4c3d : 0xb3473e);
+    }
+  }
+
+  return { group: g, setNight, route: spec.route };
 }
 
 /**

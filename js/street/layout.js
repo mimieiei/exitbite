@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.13-1';
+} from '../core/toon.js?v=2026.12.13-2';
 import {
   createStreetTree,
   createBusShelter,
@@ -15,11 +15,12 @@ import {
   createSidewalkPet,
   createCyclist,
   createVehicle,
+  createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.13-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.13-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.13-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.13-1';
+} from '../archetypes/parts.js?v=2026.12.13-2';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.13-2';
+import { createStall } from '../archetypes/stall.js?v=2026.12.13-2';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.13-2';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -180,6 +181,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const pets = [];
   const cyclists = [];
   const vehicles = [];
+  const buses = [];
   const trains = [];
 
   let cursorX = 3.2;
@@ -325,7 +327,11 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const shelter = createBusShelter(zEntry.zone.busStopLabel || zEntry.zone.name || '公車站');
     shelter.position.set(bx, 0, 4.95);
     root.add(shelter);
+    if (typeof shelter.userData?.setNight === 'function') {
+      lamps.push({ setNight: shelter.userData.setNight });
+    }
   }
+  const busStopXs = [...busXs].sort((a, b) => a - b);
 
   // Front sidewalk street trees (skipping bus shelter footprints)
   let treeIdx = 0;
@@ -467,6 +473,31 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
+  // === 5B. ANIMATED TAIPEI CITY BUSES (236 / 251 / 606 / 0南 / 644) ===
+  const busCount = Math.max(2, Math.min(5, Math.round(streetSpan / 135)));
+  for (let b = 0; b < busCount; b++) {
+    const bus = createTaipeiBus(b);
+    const dir = b % 2 === 0 ? 1 : -1;
+    const z = dir > 0 ? 3.45 : 1.55;
+    const x = startX + 12 + ((b + 0.5) / busCount) * (endX - startX - 24);
+    bus.group.position.set(x, -0.05, z);
+    bus.group.rotation.y = dir > 0 ? 0 : Math.PI;
+    root.add(bus.group);
+
+    const cruiseSpeed = 2.55 + (b % 2) * 0.25;
+    buses.push({
+      obj: bus,
+      x,
+      dir,
+      speed: cruiseSpeed,
+      currentSpeed: cruiseSpeed,
+      minX: startX + 2.0,
+      maxX: endX - 2.0,
+      dwellTimer: 0,
+      lastStopX: null,
+    });
+  }
+
   return {
     root,
     bounds: {
@@ -483,6 +514,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     pets,
     cyclists,
     vehicles,
+    buses,
+    busStopXs,
     trains,
     mrtStopXs,
   };

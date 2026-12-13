@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.13-1';
+} from './shared.js?v=2026.12.13-2';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -21,9 +21,32 @@ const PREFERRED_CATEGORY_ORDER = [
   '甜品點心',
 ];
 
+const SITUATION_CHIPS = [
+  { id: 'lateNight', icon: '🌙', label: '宵夜場' },
+  { id: 'fastQueue', icon: '⚡', label: '不太排隊' },
+  { id: 'walk3', icon: '☔', label: '出站 3 分內' },
+];
+
 function parseWalkMinutes(store) {
   const m = String(store?.nearestExit || '').match(/(\d+)\s*分/);
   return m ? Number(m[1]) : 99;
+}
+
+function isLateNightStore(store) {
+  const hours = store?.hours;
+  if (!hours || typeof hours !== 'object') return false;
+  for (const intervals of Object.values(hours)) {
+    if (!Array.isArray(intervals)) continue;
+    for (const rng of intervals) {
+      if (!Array.isArray(rng) || rng.length < 2) continue;
+      const open = Number(rng[0]);
+      const close = Number(rng[1]);
+      if (Number.isFinite(open) && Number.isFinite(close) && (close > 1380 || close <= open)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export function createListController({
@@ -48,6 +71,7 @@ export function createListController({
   const filters = {
     query: '',
     status: 'all', // 'all' | 'open' | 'fav' | 'visited'
+    situations: new Set(), // 'lateNight' | 'fastQueue' | 'walk3'
     zoneId: 'all',
     category: 'all',
     priceTier: 'all',
@@ -177,6 +201,20 @@ export function createListController({
         resetFilters();
         return;
       }
+      const sitBtn = e.target.closest('[data-filter-situation]');
+      if (sitBtn) {
+        const sitId = sitBtn.dataset.filterSituation;
+        if (sitId) {
+          if (filters.situations.has(sitId)) {
+            filters.situations.delete(sitId);
+          } else {
+            filters.situations.add(sitId);
+          }
+          renderFilters();
+          renderItems();
+        }
+        return;
+      }
       const sortBtn = e.target.closest('[data-filter-sort="walk"]');
       if (sortBtn) {
         filters.sortByWalk = !filters.sortByWalk;
@@ -217,6 +255,7 @@ export function createListController({
   function resetFilters() {
     filters.query = '';
     filters.status = 'all';
+    filters.situations.clear();
     filters.zoneId = 'all';
     filters.category = 'all';
     filters.priceTier = 'all';
@@ -231,11 +270,29 @@ export function createListController({
     return (
       filters.query !== '' ||
       filters.status !== 'all' ||
+      filters.situations.size > 0 ||
       filters.zoneId !== 'all' ||
       filters.category !== 'all' ||
       filters.priceTier !== 'all' ||
       filters.sortByWalk
     );
+  }
+
+  function getActiveFilterLabels() {
+    const labels = [];
+    if (filters.status === 'open') labels.push('營業中');
+    else if (filters.status === 'fav') labels.push('我的收藏');
+    else if (filters.status === 'visited') labels.push('已吃過');
+    for (const c of SITUATION_CHIPS) {
+      if (filters.situations.has(c.id)) labels.push(c.label);
+    }
+    if (filters.zoneId !== 'all') {
+      labels.push(zoneMap.get(filters.zoneId)?.name || filters.zoneId);
+    }
+    if (filters.category !== 'all') labels.push(filters.category);
+    if (filters.priceTier !== 'all') labels.push(filters.priceTier);
+    if (filters.query) labels.push(`「${filters.query}」`);
+    return labels;
   }
 
   function setData({ zones: nextZones = [], stores: nextStores = [] }) {
@@ -286,6 +343,16 @@ export function createListController({
         if (!bookmarks.has(store.id)) return false;
       } else if (filters.status === 'visited') {
         if (!visited.has(store.id)) return false;
+      }
+
+      if (filters.situations.has('lateNight') && !isLateNightStore(store)) {
+        return false;
+      }
+      if (filters.situations.has('fastQueue') && store.queueTip?.level !== 'fast') {
+        return false;
+      }
+      if (filters.situations.has('walk3') && parseWalkMinutes(store) > 3) {
+        return false;
       }
 
       if (filters.zoneId !== 'all' && store.zoneId !== filters.zoneId) {
@@ -352,6 +419,13 @@ export function createListController({
         ${chipHtml('status', 'fav', `我的收藏${favCount > 0 ? ` (${favCount})` : ''}`)}
         ${chipHtml('status', 'visited', `已吃過${visitedCount > 0 ? ` (${visitedCount})` : ''}`)}
         ${hasActiveFilter() ? `<button type="button" class="filter-reset-btn" data-filter-reset>重設</button>` : ''}
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">情境</span>
+        ${SITUATION_CHIPS.map((c) => {
+          const active = filters.situations.has(c.id);
+          return `<button type="button" class="filter-chip ${active ? 'active' : ''}" data-filter-situation="${c.id}" aria-pressed="${active ? 'true' : 'false'}">${c.icon} ${c.label}</button>`;
+        }).join('')}
       </div>
       <div class="filter-row">
         <span class="filter-label">區域</span>
@@ -453,11 +527,16 @@ export function createListController({
     countEl.textContent = `${sorted.length} / ${stores.length} 家`;
 
     if (sorted.length === 0) {
+      const activeLabels = getActiveFilterLabels();
+      const emptyMsg =
+        activeLabels.length > 0
+          ? `目前條件（${escapeHtml(activeLabels.join(' · '))}）無符合店家`
+          : '沒有符合目前篩選條件的店家';
       itemsHostEl.innerHTML = `
         <div class="empty-state">
           <div class="empty-state-emoji" aria-hidden="true">🍜</div>
-          <div>沒有符合目前篩選條件的店家</div>
-          <button type="button" class="pill-btn pill-btn-sm" data-empty-reset>清除全部篩選</button>
+          <div>${emptyMsg}</div>
+          <button type="button" class="pill-btn pill-btn-sm" data-empty-reset>重設所有篩選</button>
         </div>
       `;
       return;
