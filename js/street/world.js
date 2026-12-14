@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.13-2';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.13-2';
-import { buildStreetLayout } from './layout.js?v=2026.12.13-2';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.13-2';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.14-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.14-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.14-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.14-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -28,25 +28,25 @@ const tmpVec = new THREE.Vector3();
 
 // Smooth 24-hour ambient street activity knots: [minutes, pedRatio, vehRatio, vehSpeedMult]
 const TRAFFIC_KNOTS = [
-  [0, 0.35, 0.35, 1.05],    // 00:00 late-night
-  [45, 0.35, 0.35, 1.05],   // 00:45 late-night
-  [75, 0.15, 0.20, 1.10],   // 01:15 deep night
-  [315, 0.15, 0.20, 1.10],  // 05:15 deep night
-  [345, 0.40, 0.40, 1.04],  // 05:45 early morning
-  [450, 0.65, 0.65, 0.94],  // 07:30 morning ramp
-  [480, 1.00, 1.00, 0.78],  // 08:00 morning rush peak
-  [570, 1.00, 1.00, 0.78],  // 09:30 morning rush end
-  [600, 0.58, 0.60, 1.00],  // 10:00 off-peak daytime
-  [660, 0.58, 0.60, 1.00],  // 11:00 off-peak daytime
-  [690, 1.00, 1.00, 0.78],  // 11:30 lunch peak
-  [810, 1.00, 1.00, 0.78],  // 13:30 lunch peak end
-  [840, 0.58, 0.60, 1.00],  // 14:00 afternoon off-peak
-  [1020, 0.58, 0.60, 1.00], // 17:00 afternoon off-peak
-  [1050, 1.00, 1.00, 0.78], // 17:30 evening rush / dinner peak
-  [1230, 1.00, 1.00, 0.78], // 20:30 dinner peak end
-  [1260, 0.58, 0.60, 1.00], // 21:00 evening off-peak
-  [1320, 0.35, 0.35, 1.05], // 22:00 late-night
-  [1440, 0.35, 0.35, 1.05], // 24:00 wrap
+  [0, 0.25, 0.25, 1.05],    // 00:00 late-night
+  [45, 0.25, 0.25, 1.05],   // 00:45 late-night
+  [75, 0.12, 0.14, 1.10],   // 01:15 deep night
+  [315, 0.12, 0.14, 1.10],  // 05:15 deep night
+  [345, 0.35, 0.35, 1.04],  // 05:45 early morning
+  [450, 0.65, 0.65, 0.85],  // 07:30 morning ramp
+  [480, 1.00, 1.00, 0.58],  // 08:00 morning rush peak
+  [570, 1.00, 1.00, 0.58],  // 09:30 morning rush end
+  [600, 0.45, 0.45, 1.00],  // 10:00 off-peak daytime
+  [660, 0.45, 0.45, 1.00],  // 11:00 off-peak daytime
+  [690, 1.00, 1.00, 0.58],  // 11:30 lunch peak
+  [810, 1.00, 1.00, 0.58],  // 13:30 lunch peak end
+  [840, 0.45, 0.45, 1.00],  // 14:00 afternoon off-peak
+  [1020, 0.45, 0.45, 1.00], // 17:00 afternoon off-peak
+  [1050, 1.00, 1.00, 0.58], // 17:30 evening rush / dinner peak
+  [1230, 1.00, 1.00, 0.58], // 20:30 dinner peak end
+  [1260, 0.45, 0.45, 1.00], // 21:00 evening off-peak
+  [1320, 0.25, 0.25, 1.05], // 22:00 late-night
+  [1440, 0.25, 0.25, 1.05], // 24:00 wrap
 ];
 
 function getTrafficActivityProfile(minutes) {
@@ -75,6 +75,87 @@ function actorSpreadRank(index) {
 function isRainCondition(condition) {
   const c = String(condition || '').toLowerCase();
   return c === 'rain' || c === 'drizzle' || c === 'showers' || c === 'storm' || c.includes('rain');
+}
+
+/**
+ * Resolve any bumper-to-bumper overlaps in a single 1D circular lane (e.g., after time-slider visibility pop-in).
+ */
+function resolveLaneOverlaps(list, dir, minGap = 0.6) {
+  const vis = (list || []).filter((a) => a.obj.group.visible);
+  if (vis.length < 2) return;
+  const minX = vis[0].minX;
+  const maxX = vis[0].maxX;
+  const span = Math.max(1, maxX - minX);
+
+  vis.sort((a, b) => (a.x - b.x) * dir);
+
+  // Up to 2 passes: if any actor overlaps the one ahead, relocate it cleanly into the largest gap in the lane
+  for (let pass = 0; pass < 2; pass++) {
+    let anyFixed = false;
+    for (let i = 0; i < vis.length; i++) {
+      const a = vis[i];
+      const ahead = vis[(i + 1) % vis.length];
+      let dx = (ahead.x - a.x) * dir;
+      if (dx <= 0) dx += span;
+      const gap = dx - (a.len * 0.5 + ahead.len * 0.5);
+      if (gap < minGap) {
+        // Find the largest clear gap among all other pairs and place `a` at its midpoint
+        let bestGap = -Infinity;
+        let bestMidX = a.x;
+        for (let j = 0; j < vis.length; j++) {
+          if (j === i) continue;
+          const p1 = vis[j];
+          const p2 = vis[(j + 1) % vis.length] === a ? vis[(j + 2) % vis.length] : vis[(j + 1) % vis.length];
+          let d = (p2.x - p1.x) * dir;
+          if (d <= 0) d += span;
+          const g = d - (p1.len * 0.5 + p2.len * 0.5);
+          if (g > bestGap) {
+            bestGap = g;
+            let mid = p1.x + dir * (p1.len * 0.5 + g * 0.5);
+            if (mid > maxX) mid -= span;
+            if (mid < minX) mid += span;
+            bestMidX = mid;
+          }
+        }
+        a.x = bestMidX;
+        a.obj.group.position.x = a.x;
+        a.dwellTimer = 0;
+        a.lastStopX = null;
+        anyFixed = true;
+        vis.sort((u, v) => (u.x - v.x) * dir);
+      }
+    }
+    if (!anyFixed) break;
+  }
+}
+
+/**
+ * Count any bumper-to-bumper overlaps across all 4 road lanes (for live QA diagnostics).
+ */
+function countLaneOverlaps(lanes) {
+  if (!lanes) return 0;
+  let overlaps = 0;
+  const pairs = [
+    [lanes.innerPos, 1],
+    [lanes.innerNeg, -1],
+    [lanes.outerPos, 1],
+    [lanes.outerNeg, -1],
+  ];
+  for (const [list, dir] of pairs) {
+    const vis = (list || []).filter((a) => a.obj.group.visible);
+    if (vis.length < 2) continue;
+    vis.sort((a, b) => (a.x - b.x) * dir);
+    const span = Math.max(1, vis[0].maxX - vis[0].minX);
+    for (let i = 0; i < vis.length; i++) {
+      const a = vis[i];
+      const b = vis[(i + 1) % vis.length];
+      let dx = (b.x - a.x) * dir;
+      if (dx <= 0) dx += span;
+      const gap = dx - (a.len * 0.5 + b.len * 0.5);
+      if (gap < 0) overlaps++;
+    }
+  }
+  return overlaps;
 }
 
 /**
@@ -299,13 +380,18 @@ export function createStreetWorld(canvas, options = {}) {
       }
     }
     // Sidewalk pets & cyclists: sparse daytime/evening life (shelter indoors during rain or deep night)
-    const petRatio = currentIsRaining ? 0 : pedRatio < 0.25 ? 0 : Math.min(1, pedRatio * 1.15);
-    const cyclistRatio = currentIsRaining ? 0 : vehRatio < 0.25 ? 0 : vehRatio;
+    const petRatio = currentIsRaining ? 0 : pedRatio < 0.2 ? 0 : Math.min(1, pedRatio * 1.15);
+    const cyclistRatio = currentIsRaining ? 0 : vehRatio < 0.2 ? 0 : vehRatio;
     for (let i = 0; i < (layout.pets || []).length; i++) {
       layout.pets[i].obj.group.visible = petRatio >= 0.999 || actorSpreadRank(i) < petRatio;
     }
     for (let i = 0; i < (layout.cyclists || []).length; i++) {
       layout.cyclists[i].obj.group.visible = cyclistRatio >= 0.999 || actorSpreadRank(i) < cyclistRatio;
+    }
+    for (let i = 0; i < (layout.scooters || []).length; i++) {
+      const sc = layout.scooters[i];
+      sc.obj.setNight(nf);
+      sc.obj.group.visible = vehRatio >= 0.999 || actorSpreadRank(i) < vehRatio;
     }
     for (let i = 0; i < layout.vehicles.length; i++) {
       const v = layout.vehicles[i];
@@ -317,6 +403,12 @@ export function createStreetWorld(canvas, options = {}) {
       const b = layout.buses[i];
       b.obj.setNight(nf);
       b.obj.group.visible = busRatio >= 0.999 || actorSpreadRank(i) < busRatio;
+    }
+    if (layout.lanes) {
+      resolveLaneOverlaps(layout.lanes.innerPos, 1);
+      resolveLaneOverlaps(layout.lanes.innerNeg, -1);
+      resolveLaneOverlaps(layout.lanes.outerPos, 1);
+      resolveLaneOverlaps(layout.lanes.outerNeg, -1);
     }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
@@ -593,88 +685,135 @@ export function createStreetWorld(canvas, options = {}) {
         }
       }
 
-      // Sparse cyclists cruising along outer road edge
-      for (const cyc of layout.cyclists || []) {
-        if (!cyc.obj.group.visible) continue;
-        const cStep = cyc.speed * dt;
-        cyc.x += cyc.dir * cStep;
-        if (cyc.dir > 0 && cyc.x > cyc.maxX) cyc.x = cyc.minX;
-        if (cyc.dir < 0 && cyc.x < cyc.minX) cyc.x = cyc.maxX;
-        cyc.obj.group.position.x = cyc.x;
-        const spin = cStep / 0.18;
-        cyc.obj.frontWheel.rotation.z -= spin;
-        cyc.obj.rearWheel.rotation.z -= spin;
-        cyc.obj.riderGroup.position.y = Math.sin(tSec * 7.5 + cyc.phase) * 0.02;
-      }
-
-      // Vehicles cruising along both lanes of Roosevelt Road (speed subtly modulated by time-of-day traffic)
+      // 1D Car-Following across all 4 separated lanes (mathematical anti-clipping + bus shelter dwell)
       const vehSpeedMult = currentTrafficProfile.vehSpeedMult;
-      for (const v of layout.vehicles) {
-        if (!v.obj.group.visible) continue;
-        v.x += v.dir * v.speed * vehSpeedMult * dt;
-        if (v.dir > 0 && v.x > v.maxX) v.x = v.minX;
-        if (v.dir < 0 && v.x < v.minX) v.x = v.maxX;
-        v.obj.group.position.x = v.x;
-      }
-
-      // Taipei City Buses cruising Roosevelt Road (front-curb +1 buses smoothly dwell ~1.5s at bus shelters)
       const busStopXs = layout.busStopXs || [];
       const BUS_BRAKE_DIST = 3.6;
       const BUS_STOP_TOL = 0.18;
       const BUS_DWELL = 1.5;
       const BUS_CLEAR_DIST = 2.4;
 
-      for (const b of layout.buses || []) {
-        if (!b.obj.group.visible) continue;
-        if (b.dwellTimer > 0) {
-          b.dwellTimer = Math.max(0, b.dwellTimer - dt);
-          b.currentSpeed = 0;
-          continue;
-        }
-        if (b.lastStopX !== null && Math.abs(b.x - b.lastStopX) > BUS_CLEAR_DIST) {
-          b.lastStopX = null;
-        }
+      const stepLane = (laneList, dir, isInner) => {
+        const vis = (laneList || []).filter((a) => a.obj.group.visible);
+        if (vis.length === 0) return;
+        const minX = vis[0].minX;
+        const maxX = vis[0].maxX;
+        const span = Math.max(1, maxX - minX);
+        const brakeGap = isInner ? 2.6 : 1.8;
+        const safeGap = isInner ? 1.0 : 0.7;
+        const stopGap = 0.35;
+        const minHardGap = 0.25;
 
-        let nextStop = null;
-        let nextDist = Infinity;
-        if (b.dir > 0 && busStopXs.length > 0) {
-          for (let s = 0; s < busStopXs.length; s++) {
-            const sx = busStopXs[s];
-            if (b.lastStopX !== null && Math.abs(sx - b.lastStopX) < 0.5) continue;
-            const dist = sx - b.x;
-            if (dist >= -0.05 && dist < nextDist) {
-              nextDist = Math.max(0, dist);
-              nextStop = sx;
+        vis.sort((a, b) => (a.x - b.x) * dir);
+
+        for (let i = 0; i < vis.length; i++) {
+          const a = vis[i];
+          const ahead = vis.length > 1 ? vis[(i + 1) % vis.length] : null;
+          let gap = Infinity;
+          if (ahead) {
+            let dx = (ahead.x - a.x) * dir;
+            if (dx <= 0) dx += span;
+            gap = dx - (a.len * 0.5 + ahead.len * 0.5);
+          }
+
+          // Dwelling bus at front-curb shelter
+          if (a.isBus && a.dwellTimer > 0) {
+            a.dwellTimer = Math.max(0, a.dwellTimer - dt);
+            a.currentSpeed = 0;
+            continue;
+          }
+          if (a.isBus && a.lastStopX !== null && Math.abs(a.x - a.lastStopX) > BUS_CLEAR_DIST) {
+            a.lastStopX = null;
+          }
+
+          const baseSpeed = a.isCyclist
+            ? a.speed * (0.78 + 0.22 * vehSpeedMult)
+            : a.speed * vehSpeedMult;
+          let targetSpeed = baseSpeed;
+
+          // Bus approach braking for front-curb (+1) shelters
+          let nextStop = null;
+          let nextDist = Infinity;
+          if (a.isBus && dir > 0 && busStopXs.length > 0) {
+            for (let s = 0; s < busStopXs.length; s++) {
+              const sx = busStopXs[s];
+              if (a.lastStopX !== null && Math.abs(sx - a.lastStopX) < 0.5) continue;
+              const dist = sx - a.x;
+              if (dist >= -0.05 && dist < nextDist) {
+                nextDist = Math.max(0, dist);
+                nextStop = sx;
+              }
+            }
+            if (nextStop !== null && nextDist <= BUS_BRAKE_DIST) {
+              const frac = Math.max(0, Math.min(1, nextDist / BUS_BRAKE_DIST));
+              targetSpeed = Math.min(targetSpeed, Math.max(0.4, baseSpeed * Math.sqrt(frac)));
             }
           }
-        }
 
-        let targetSpeed = b.speed * vehSpeedMult;
-        if (nextStop !== null && nextDist <= BUS_BRAKE_DIST) {
-          const frac = Math.max(0, Math.min(1, nextDist / BUS_BRAKE_DIST));
-          targetSpeed = Math.max(0.4, targetSpeed * Math.sqrt(frac));
-        }
+          // 1D Car-Following braking / speed-matching behind `ahead`
+          if (ahead) {
+            if (gap <= stopGap) {
+              targetSpeed = 0;
+            } else if (gap < safeGap) {
+              const frac = (gap - stopGap) / (safeGap - stopGap);
+              targetSpeed = Math.min(targetSpeed, ahead.currentSpeed * frac);
+            } else if (gap < brakeGap) {
+              const frac = (gap - safeGap) / (brakeGap - safeGap);
+              const followSpeed = ahead.currentSpeed + (targetSpeed - ahead.currentSpeed) * frac;
+              targetSpeed = Math.min(targetSpeed, followSpeed);
+            }
+          }
 
-        const accelRate = targetSpeed < b.currentSpeed ? 5.0 : 3.0;
-        b.currentSpeed += (targetSpeed - b.currentSpeed) * (1 - Math.exp(-accelRate * dt));
+          const accelRate = targetSpeed < a.currentSpeed ? 6.5 : 3.0;
+          a.currentSpeed += (targetSpeed - a.currentSpeed) * (1 - Math.exp(-accelRate * dt));
+          if (ahead && gap <= stopGap) {
+            a.currentSpeed = 0;
+          }
 
-        const step = b.currentSpeed * dt;
-        if (nextStop !== null && nextDist <= Math.max(BUS_STOP_TOL, step)) {
-          b.x = nextStop;
-          b.dwellTimer = BUS_DWELL;
-          b.lastStopX = nextStop;
-          b.currentSpeed = 0;
-        } else {
-          b.x += b.dir * step;
-          if (b.dir > 0 && b.x > b.maxX) {
-            b.x = b.minX;
-            b.lastStopX = null;
-          } else if (b.dir < 0 && b.x < b.minX) {
-            b.x = b.maxX;
-            b.lastStopX = null;
+          let step = a.currentSpeed * dt;
+          if (ahead) {
+            const maxAllowedStep = Math.max(0, gap - minHardGap);
+            if (step > maxAllowedStep) {
+              step = maxAllowedStep;
+              a.currentSpeed = Math.min(a.currentSpeed, maxAllowedStep / Math.max(0.001, dt));
+            }
+          }
+
+          if (a.isBus && nextStop !== null && nextDist <= Math.max(BUS_STOP_TOL, step) && (!ahead || nextDist <= Math.max(0, gap - minHardGap))) {
+            a.x = nextStop;
+            a.dwellTimer = BUS_DWELL;
+            a.lastStopX = nextStop;
+            a.currentSpeed = 0;
+            step = 0;
+          } else {
+            let nextX = a.x + dir * step;
+            if (dir > 0 && nextX > maxX) {
+              nextX = minX + (nextX - maxX);
+              a.lastStopX = null;
+            } else if (dir < 0 && nextX < minX) {
+              nextX = maxX - (minX - nextX);
+              a.lastStopX = null;
+            }
+            a.x = nextX;
+          }
+
+          a.obj.group.position.x = a.x;
+
+          if (a.isCyclist) {
+            const spin = step / 0.18;
+            a.obj.frontWheel.rotation.z -= spin;
+            a.obj.rearWheel.rotation.z -= spin;
+            const speedFrac = Math.min(1, a.currentSpeed / Math.max(0.5, a.speed));
+            a.obj.riderGroup.position.y = Math.sin(tSec * 7.5 + a.phase) * 0.02 * speedFrac;
           }
         }
-        b.obj.group.position.x = b.x;
+      };
+
+      if (layout.lanes) {
+        stepLane(layout.lanes.innerPos, 1, true);
+        stepLane(layout.lanes.innerNeg, -1, true);
+        stepLane(layout.lanes.outerPos, 1, false);
+        stepLane(layout.lanes.outerNeg, -1, false);
       }
 
       // Taipei MRT Green Line trains gliding along elevated viaduct with smooth station deceleration & 2s dwell
@@ -976,11 +1115,13 @@ export function createStreetWorld(canvas, options = {}) {
 
   function getAmbianceStats() {
     const totalPeds = layout ? layout.pedestrians.length : 0;
+    let visiblePedestrians = 0;
     let umbrellaVisibleCount = 0;
     if (layout) {
       for (const p of layout.pedestrians) {
-        if (p.obj.group.visible && p.obj.umbrella?.visible) {
-          umbrellaVisibleCount++;
+        if (p.obj.group.visible) {
+          visiblePedestrians++;
+          if (p.obj.umbrella?.visible) umbrellaVisibleCount++;
         }
       }
     }
@@ -993,6 +1134,8 @@ export function createStreetWorld(canvas, options = {}) {
     }
     let visiblePets = 0;
     let visibleCyclists = 0;
+    let visibleScooters = 0;
+    let visibleVehicles = 0;
     let visibleBuses = 0;
     if (layout) {
       for (const pet of layout.pets || []) {
@@ -1000,6 +1143,12 @@ export function createStreetWorld(canvas, options = {}) {
       }
       for (const cyc of layout.cyclists || []) {
         if (cyc.obj.group.visible) visibleCyclists++;
+      }
+      for (const sc of layout.scooters || []) {
+        if (sc.obj.group.visible) visibleScooters++;
+      }
+      for (const v of layout.vehicles || []) {
+        if (v.obj.group.visible) visibleVehicles++;
       }
       for (const b of layout.buses || []) {
         if (b.obj.group.visible) visibleBuses++;
@@ -1009,14 +1158,21 @@ export function createStreetWorld(canvas, options = {}) {
       isRaining: currentIsRaining,
       umbrellaVisibleCount,
       totalPeds,
+      visiblePedestrians,
+      totalPedestrians: totalPeds,
       mrtStopCount,
       dwellingTrains,
       visiblePets,
       totalPets: (layout?.pets || []).length,
       visibleCyclists,
       totalCyclists: (layout?.cyclists || []).length,
+      visibleScooters,
+      totalScooters: (layout?.scooters || []).length,
+      visibleVehicles,
+      totalVehicles: (layout?.vehicles || []).length,
       visibleBuses,
       totalBuses: (layout?.buses || []).length,
+      laneOverlapCount: countLaneOverlaps(layout?.lanes),
     };
   }
 

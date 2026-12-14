@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.13-2';
+} from '../core/toon.js?v=2026.12.14-1';
 import {
   createStreetTree,
   createBusShelter,
@@ -17,10 +17,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.13-2';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.13-2';
-import { createStall } from '../archetypes/stall.js?v=2026.12.13-2';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.13-2';
+} from '../archetypes/parts.js?v=2026.12.14-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.14-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.14-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.14-1';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -87,8 +87,8 @@ function buildRoadAndDioramaBase(startX, endX) {
   const cx = (startX + endX) / 2;
 
   // 1. Cutaway earth/wood architectural diorama base slab (warm tan rim at bottom!)
-  const totalZ = 15.8; // z from -9.2 to +6.6
-  const baseZ = -1.3;
+  const totalZ = 17.2; // z from -9.2 to +8.0
+  const baseZ = -0.6;
   const baseSlab = createInkBox(len, 0.82, totalZ, '#c8a77e', { castShadow: false });
   baseSlab.position.set(cx, -0.46, baseZ);
   g.add(baseSlab);
@@ -98,18 +98,18 @@ function buildRoadAndDioramaBase(startX, endX) {
   backDeck.position.set(cx, -0.05, -4.3);
   g.add(backDeck);
 
-  // 3. Front sidewalk deck (z = +4.4 to +6.6, width 2.2)
+  // 3. Front sidewalk deck (z = +5.8 to +8.0, width 2.2)
   const frontDeck = createInkBox(len, 0.1, 2.2, '#ece4d4', { castShadow: false });
-  frontDeck.position.set(cx, -0.05, 5.5);
+  frontDeck.position.set(cx, -0.05, 6.9);
   g.add(frontDeck);
 
-  // 4. Roadway asphalt (z = +0.6 to +4.4, width 3.8, slightly recessed)
-  const road = createInkBox(len, 0.08, 3.8, '#9b958b', { castShadow: false });
-  road.position.set(cx, -0.1, 2.5);
+  // 4. Widened 4-lane roadway asphalt (z = +0.6 to +5.8, width 5.2, slightly recessed)
+  const road = createInkBox(len, 0.08, 5.2, '#9b958b', { castShadow: false });
+  road.position.set(cx, -0.1, 3.2);
   g.add(road);
 
-  // 5. Crisp solid curb edge lines along asphalt
-  for (const lz of [0.78, 4.22]) {
+  // 5. Crisp solid curb edge lines along asphalt (z = 0.78 and z = 5.62)
+  for (const lz of [0.78, 5.62]) {
     const edgeLine = createInkBox(len - 0.6, 0.015, 0.09, '#e9e2d4', {
       edges: false,
       castShadow: false,
@@ -118,7 +118,17 @@ function buildRoadAndDioramaBase(startX, endX) {
     g.add(edgeLine);
   }
 
-  // 6. Dashed white lane markings down center of Roosevelt Road (z = 2.5)
+  // 5B. Subtle fast/slow lane separator lines (z = 1.90 westbound, z = 4.50 eastbound)
+  for (const sz of [1.9, 4.5]) {
+    const sepLine = createInkBox(len - 0.6, 0.012, 0.06, '#d9d2c3', {
+      edges: false,
+      castShadow: false,
+    });
+    sepLine.position.set(cx, -0.053, sz);
+    g.add(sepLine);
+  }
+
+  // 6. Dashed white center lane markings down Roosevelt Road (z = 3.2)
   const dashLen = 1.65;
   const dashStep = 3.2;
   const dashGeo = new THREE.BoxGeometry(dashLen, 0.016, 0.11);
@@ -126,15 +136,15 @@ function buildRoadAndDioramaBase(startX, endX) {
   for (let dx = startX + 1.8; dx < endX - 1.8; dx += dashStep) {
     const dash = new THREE.Mesh(dashGeo, dashMat);
     dash.receiveShadow = true;
-    dash.position.set(dx, -0.05, 2.5);
+    dash.position.set(dx, -0.05, 3.2);
     g.add(dash);
   }
 
   // 7. Subtle sidewalk concrete expansion joint lines (matches architectural drawing look!)
   const jointVerts = [];
   for (let jx = startX + 2.0; jx < endX - 1.5; jx += 2.6) {
-    // Front sidewalk joints
-    jointVerts.push(jx, 0.006, 4.44, jx, 0.006, 6.56);
+    // Front sidewalk joints (shifted +1.4 to z = 5.84..7.96)
+    jointVerts.push(jx, 0.006, 5.84, jx, 0.006, 7.96);
     // Back promenade joints
     jointVerts.push(jx, 0.006, -1.2, jx, 0.006, 0.56);
   }
@@ -180,6 +190,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const pedestrians = [];
   const pets = [];
   const cyclists = [];
+  const scooters = [];
   const vehicles = [];
   const buses = [];
   const trains = [];
@@ -319,13 +330,13 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   }
 
   // === 3. STREET FURNITURE (TREES, BUS SHELTERS, BENCHES, STREETLAMPS) ===
-  // Bus shelters near each zone along front curb
+  // Bus shelters near each zone along front curb (shifted +1.4 to z = 6.35)
   const busXs = [];
   for (const zEntry of zoneEntries) {
     const bx = Math.min(endX - 3.5, zEntry.centerX + 5.2);
     busXs.push(bx);
     const shelter = createBusShelter(zEntry.zone.busStopLabel || zEntry.zone.name || '公車站');
-    shelter.position.set(bx, 0, 4.95);
+    shelter.position.set(bx, 0, 6.35);
     root.add(shelter);
     if (typeof shelter.userData?.setNight === 'function') {
       lamps.push({ setNight: shelter.userData.setNight });
@@ -333,22 +344,22 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   }
   const busStopXs = [...busXs].sort((a, b) => a - b);
 
-  // Front sidewalk street trees (skipping bus shelter footprints)
+  // Front sidewalk street trees (skipping bus shelter footprints, shifted +1.4 to z = 6.82)
   let treeIdx = 0;
   for (let tx = startX + 2.4; tx < endX - 2.0; tx += 6.2) {
     const nearShelter = busXs.some((bx) => Math.abs(tx - bx) < 2.4);
     if (nearShelter) continue;
     const tree = createStreetTree(treeIdx++);
-    tree.position.set(tx, 0, 5.42);
+    tree.position.set(tx, 0, 6.82);
     root.add(tree);
   }
 
-  // Wooden benches on front sidewalk
+  // Wooden benches on front sidewalk (shifted +1.4 to z = 7.28)
   for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
     const nearShelter = busXs.some((sx) => Math.abs(bx - sx) < 3.0);
     if (nearShelter) continue;
     const bench = createBench();
-    bench.position.set(bx, 0, 5.88);
+    bench.position.set(bx, 0, 7.28);
     root.add(bench);
   }
 
@@ -363,18 +374,18 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const nearShelter = busXs.some((sx) => Math.abs(lx - sx) < 2.2);
     if (nearShelter) continue;
     const frontLamp = createStreetLamp(-1);
-    frontLamp.group.position.set(lx, 0, 4.62);
+    frontLamp.group.position.set(lx, 0, 6.02);
     root.add(frontLamp.group);
     lamps.push(frontLamp);
   }
 
   // === 4. ANIMATED STROLLING PEDESTRIANS ===
   const streetSpan = Math.max(20, endX - startX - 4);
-  const pedCount = Math.max(10, Math.min(64, Math.round(streetSpan / 10.5)));
+  const pedCount = Math.max(24, Math.min(120, Math.round(streetSpan / 4.6)));
   for (let p = 0; p < pedCount; p++) {
     const ped = createPedestrian(p);
     const onFrontSidewalk = p % 3 === 0;
-    const z = onFrontSidewalk ? 5.92 + ((p % 2) * 0.22 - 0.11) : -0.35 + ((p % 3) * 0.25);
+    const z = onFrontSidewalk ? 7.32 + ((p % 2) * 0.22 - 0.11) : -0.35 + ((p % 3) * 0.25);
     const x = startX + 2.5 + ((p + 0.35) / pedCount) * (endX - startX - 5);
     const dir = p % 2 === 0 ? 1 : -1;
     ped.group.position.set(x, 0, z);
@@ -402,7 +413,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const baseX = zEntry
       ? zEntry.spanStart + (zEntry.spanEnd - zEntry.spanStart) * (0.28 + (p % 3) * 0.22)
       : startX + 6 + ((p + 0.5) / petCount) * (endX - startX - 12);
-    const z = pet.isLounging ? -0.92 : p % 2 === 0 ? -0.58 : 5.65;
+    const z = pet.isLounging ? -0.92 : p % 2 === 0 ? -0.58 : 7.05;
     const dir = p % 2 === 0 ? 1 : -1;
     pet.group.position.set(baseX, 0, z);
     pet.group.rotation.y = dir > 0 ? 0 : Math.PI;
@@ -420,83 +431,168 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 4C. SPARSE TAIPEI CYCLISTS (YOUBIKE & COMMUTER BIKES ON OUTER ROAD EDGE) ===
-  const cyclistCount = Math.max(3, Math.min(8, Math.round(streetSpan / 92)));
-  for (let c = 0; c < cyclistCount; c++) {
-    const cyc = createCyclist(c);
-    const dir = c % 2 === 0 ? 1 : -1;
-    const z = dir > 0 ? 4.02 : 0.98;
-    const x = startX + 6 + ((c + 0.4) / cyclistCount) * (endX - startX - 12);
-    cyc.group.position.set(x, -0.05, z);
-    cyc.group.rotation.y = dir > 0 ? 0 : Math.PI;
-    root.add(cyc.group);
+  // === 5. 4-LANE SEPARATED ROAD TRAFFIC (INNER FAST: BUSES + CARS/TAXIS; OUTER SLOW: SCOOTERS + CYCLISTS) ===
+  const roadMinX = startX + 1.8;
+  const roadMaxX = endX - 1.8;
+  const roadSpan = Math.max(12, roadMaxX - roadMinX);
 
-    cyclists.push({
-      obj: cyc,
-      x,
-      z,
-      dir,
-      speed: 2.15 + (c % 3) * 0.28,
-      phase: c * 1.5,
-      minX: startX + 1.5,
-      maxX: endX - 1.5,
-    });
-  }
+  const lanes = {
+    innerPos: [], // z = 3.85, dir = +1 (buses + cars/taxis)
+    innerNeg: [], // z = 2.55, dir = -1 (buses + cars/taxis)
+    outerPos: [], // z = 5.15, dir = +1 (scooters + cyclists)
+    outerNeg: [], // z = 1.25, dir = -1 (scooters + cyclists)
+  };
 
-  // === 5. ANIMATED TAIPEI VEHICLES (TAXIS, CARS, SCOOTERS) ===
-  const vehicleSpecs = [
-    { kind: 'taxi', color: '#f2be22', lane: 1 },
-    { kind: 'scooter', color: '#4f867d', lane: -1 },
-    { kind: 'car', color: '#d87c62', lane: 1 },
-    { kind: 'scooter', color: '#d99838', lane: 1 },
-    { kind: 'car', color: '#6b8ba4', lane: -1 },
-    { kind: 'taxi', color: '#f2be22', lane: -1 },
-    { kind: 'scooter', color: '#b5564d', lane: 1 },
+  // Helper to evenly distribute all actors in a lane so frame 0 has 0 bumper overlaps
+  const assignLanePositions = (list, z, dir) => {
+    const n = list.length;
+    if (n === 0) return;
+    const step = roadSpan / n;
+    for (let i = 0; i < n; i++) {
+      const a = list[i];
+      const x = roadMinX + (i + 0.5) * step;
+      a.x = x;
+      a.z = z;
+      a.dir = dir;
+      a.minX = roadMinX;
+      a.maxX = roadMaxX;
+      a.obj.group.position.set(x, -0.05, z);
+      a.obj.group.rotation.y = dir > 0 ? 0 : Math.PI;
+    }
+  };
+
+  // 5A. Inner Fast Lane — Cars & Taxis (z = 3.85 eastbound, z = 2.55 westbound)
+  const carSpecs = [
+    { kind: 'taxi', color: '#f2be22' },
+    { kind: 'car', color: '#d87c62' },
+    { kind: 'car', color: '#6b8ba4' },
+    { kind: 'taxi', color: '#f2be22' },
+    { kind: 'car', color: '#6f8f72' },
+    { kind: 'car', color: '#b8765c' },
   ];
-  const vehCount = Math.max(4, Math.min(18, Math.round(streetSpan / 38)));
-  for (let v = 0; v < vehCount; v++) {
-    const spec = vehicleSpecs[v % vehicleSpecs.length];
+  const carCount = Math.max(8, Math.min(28, Math.round(streetSpan / 20)));
+  for (let v = 0; v < carCount; v++) {
+    const spec = carSpecs[v % carSpecs.length];
+    const dir = v % 2 === 0 ? 1 : -1;
     const veh = createVehicle(spec.kind, spec.color);
-    const z = spec.lane > 0 ? 3.45 : 1.55;
-    const x = startX + 4 + (v / vehCount) * (endX - startX - 8);
-    veh.group.position.set(x, -0.05, z);
-    veh.group.rotation.y = spec.lane > 0 ? 0 : Math.PI;
     root.add(veh.group);
-
-    vehicles.push({
+    const cruiseSpeed = 3.1 + (v % 3) * 0.38;
+    const entry = {
       obj: veh,
-      x,
-      dir: spec.lane,
-      speed: (spec.kind === 'scooter' ? 3.8 : 3.0) + (v % 3) * 0.45,
-      minX: startX + 1.2,
-      maxX: endX - 1.2,
-    });
-  }
-
-  // === 5B. ANIMATED TAIPEI CITY BUSES (236 / 251 / 606 / 0南 / 644) ===
-  const busCount = Math.max(2, Math.min(5, Math.round(streetSpan / 135)));
-  for (let b = 0; b < busCount; b++) {
-    const bus = createTaipeiBus(b);
-    const dir = b % 2 === 0 ? 1 : -1;
-    const z = dir > 0 ? 3.45 : 1.55;
-    const x = startX + 12 + ((b + 0.5) / busCount) * (endX - startX - 24);
-    bus.group.position.set(x, -0.05, z);
-    bus.group.rotation.y = dir > 0 ? 0 : Math.PI;
-    root.add(bus.group);
-
-    const cruiseSpeed = 2.55 + (b % 2) * 0.25;
-    buses.push({
-      obj: bus,
-      x,
+      actorType: 'car',
+      lane: 'inner',
+      len: 2.15,
+      x: 0,
+      z: dir > 0 ? 3.85 : 2.55,
       dir,
       speed: cruiseSpeed,
       currentSpeed: cruiseSpeed,
-      minX: startX + 2.0,
-      maxX: endX - 2.0,
+      minX: roadMinX,
+      maxX: roadMaxX,
+    };
+    vehicles.push(entry);
+    (dir > 0 ? lanes.innerPos : lanes.innerNeg).push(entry);
+  }
+
+  // 5B. Inner Fast Lane — Taipei City Buses (236 / 251 / 606 / 0南 / 644) interleaved with cars
+  const busCount = Math.max(3, Math.min(8, Math.round(streetSpan / 75)));
+  const insertInterleaved = (laneList, items) => {
+    if (items.length === 0) return;
+    const stride = Math.max(1, Math.floor(laneList.length / items.length));
+    for (let k = items.length - 1; k >= 0; k--) {
+      const idx = Math.min(laneList.length, k * stride);
+      laneList.splice(idx, 0, items[k]);
+    }
+  };
+  const busesPos = [];
+  const busesNeg = [];
+  for (let b = 0; b < busCount; b++) {
+    const bus = createTaipeiBus(b);
+    const dir = b % 2 === 0 ? 1 : -1;
+    root.add(bus.group);
+    const cruiseSpeed = 2.6 + (b % 2) * 0.22;
+    const entry = {
+      obj: bus,
+      actorType: 'bus',
+      isBus: true,
+      lane: 'inner',
+      len: 3.85,
+      x: 0,
+      z: dir > 0 ? 3.85 : 2.55,
+      dir,
+      speed: cruiseSpeed,
+      currentSpeed: cruiseSpeed,
+      minX: roadMinX,
+      maxX: roadMaxX,
       dwellTimer: 0,
       lastStopX: null,
-    });
+    };
+    buses.push(entry);
+    (dir > 0 ? busesPos : busesNeg).push(entry);
   }
+  insertInterleaved(lanes.innerPos, busesPos);
+  insertInterleaved(lanes.innerNeg, busesNeg);
+
+  // 5C. Outer Slow Lane — Taipei Scooters (z = 5.15 eastbound, z = 1.25 westbound)
+  const scooterColors = ['#4f867d', '#d99838', '#b5564d', '#5c7a94', '#7a8f63'];
+  const scooterCount = Math.max(8, Math.min(26, Math.round(streetSpan / 21)));
+  for (let s = 0; s < scooterCount; s++) {
+    const dir = s % 2 === 0 ? 1 : -1;
+    const scooter = createVehicle('scooter', scooterColors[s % scooterColors.length]);
+    root.add(scooter.group);
+    const cruiseSpeed = 3.55 + (s % 3) * 0.35;
+    const entry = {
+      obj: scooter,
+      actorType: 'scooter',
+      lane: 'outer',
+      len: 1.05,
+      x: 0,
+      z: dir > 0 ? 5.15 : 1.25,
+      dir,
+      speed: cruiseSpeed,
+      currentSpeed: cruiseSpeed,
+      minX: roadMinX,
+      maxX: roadMaxX,
+    };
+    scooters.push(entry);
+    (dir > 0 ? lanes.outerPos : lanes.outerNeg).push(entry);
+  }
+
+  // 5D. Outer Slow Lane — Taipei Cyclists (YouBike & commuters) interleaved with scooters
+  const cyclistCount = Math.max(4, Math.min(12, Math.round(streetSpan / 50)));
+  const cycPos = [];
+  const cycNeg = [];
+  for (let c = 0; c < cyclistCount; c++) {
+    const cyc = createCyclist(c);
+    const dir = c % 2 === 0 ? 1 : -1;
+    root.add(cyc.group);
+    const cruiseSpeed = 2.15 + (c % 3) * 0.24;
+    const entry = {
+      obj: cyc,
+      actorType: 'cyclist',
+      isCyclist: true,
+      lane: 'outer',
+      len: 0.95,
+      x: 0,
+      z: dir > 0 ? 5.15 : 1.25,
+      dir,
+      speed: cruiseSpeed,
+      currentSpeed: cruiseSpeed,
+      phase: c * 1.5,
+      minX: roadMinX,
+      maxX: roadMaxX,
+    };
+    cyclists.push(entry);
+    (dir > 0 ? cycPos : cycNeg).push(entry);
+  }
+  insertInterleaved(lanes.outerPos, cycPos);
+  insertInterleaved(lanes.outerNeg, cycNeg);
+
+  // Place all 4 lanes evenly with guaranteed 0 overlaps at frame 0
+  assignLanePositions(lanes.innerPos, 3.85, 1);
+  assignLanePositions(lanes.innerNeg, 2.55, -1);
+  assignLanePositions(lanes.outerPos, 5.15, 1);
+  assignLanePositions(lanes.outerNeg, 1.25, -1);
 
   return {
     root,
@@ -513,8 +609,10 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     pedestrians,
     pets,
     cyclists,
+    scooters,
     vehicles,
     buses,
+    lanes,
     busStopXs,
     trains,
     mrtStopXs,
