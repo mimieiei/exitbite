@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.14-1';
+} from '../core/toon.js?v=2026.12.15-1';
 import {
   createStreetTree,
   createBusShelter,
@@ -17,10 +17,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.14-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.14-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.14-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.14-1';
+} from '../archetypes/parts.js?v=2026.12.15-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.15-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-1';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -404,16 +404,33 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 4B. SPARSE SIDEWALK PETS (SHIBA/CORGI & NEIGHBORHOOD CATS) ===
-  const petCount = Math.max(3, Math.min(8, activeZones.length));
+  // === 4B. SIDEWALK PETS (~28 across 8 zones: 6 breeds × strolling / sitting / lounging) ===
+  const petCount = Math.max(12, Math.min(28, Math.round(activeZones.length * 3.5)));
+  const benchXs = [];
+  for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
+    if (!busXs.some((sx) => Math.abs(bx - sx) < 3.0)) benchXs.push(bx);
+  }
   for (let p = 0; p < petCount; p++) {
     const pet = createSidewalkPet(p);
     const zZone = activeZones[p % activeZones.length];
     const zEntry = zoneEntries.find((z) => z.id === zZone.id);
-    const baseX = zEntry
-      ? zEntry.spanStart + (zEntry.spanEnd - zEntry.spanStart) * (0.28 + (p % 3) * 0.22)
+    const slotInZone = Math.floor(p / Math.max(1, activeZones.length));
+    let baseX = zEntry
+      ? zEntry.spanStart + (zEntry.spanEnd - zEntry.spanStart) * (0.16 + ((slotInZone * 0.23 + (p % 3) * 0.05) % 0.72))
       : startX + 6 + ((p + 0.5) / petCount) * (endX - startX - 12);
-    const z = pet.isLounging ? -0.92 : p % 2 === 0 ? -0.58 : 7.05;
+
+    const onFrontSidewalk = p % 3 === 1;
+    if (onFrontSidewalk && (pet.isLounging || pet.isSitting)) {
+      // Nudge slightly if sitting/lounging directly on top of a bench or bus shelter
+      const hitsFurniture =
+        busXs.some((sx) => Math.abs(baseX - sx) < 1.8) ||
+        benchXs.some((bx) => Math.abs(baseX - bx) < 1.0);
+      if (hitsFurniture) baseX += 2.2;
+    }
+
+    const z = onFrontSidewalk
+      ? (pet.isLounging || pet.isSitting ? 7.45 : 7.05)
+      : (pet.isLounging || pet.isSitting ? -0.92 : -0.58);
     const dir = p % 2 === 0 ? 1 : -1;
     pet.group.position.set(baseX, 0, z);
     pet.group.rotation.y = dir > 0 ? 0 : Math.PI;
@@ -424,7 +441,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       x: baseX,
       z,
       dir,
-      speed: pet.isLounging ? 0 : 0.48 + (p % 3) * 0.1,
+      speed: pet.isLounging || pet.isSitting ? 0 : 0.48 + (p % 3) * 0.1,
       phase: p * 1.9,
       minX: Math.max(startX + 2.0, baseX - 9),
       maxX: Math.min(endX - 2.0, baseX + 9),

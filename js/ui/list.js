@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.14-1';
+} from './shared.js?v=2026.12.15-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -634,6 +634,18 @@ export function createListController({
     el.setAttribute('aria-hidden', 'true');
   }
 
+  function setOpenOnly(flag) {
+    if (flag) {
+      filters.status = 'open';
+    } else if (filters.status === 'open') {
+      filters.status = 'all';
+    }
+    if (shellBuilt) {
+      renderFilters();
+      renderItems();
+    }
+  }
+
   function focusSearch() {
     if (searchInputEl) searchInputEl.focus();
   }
@@ -641,6 +653,7 @@ export function createListController({
   return {
     setData,
     updateContext,
+    setOpenOnly,
     open,
     close,
     focusSearch,

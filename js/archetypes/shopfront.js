@@ -9,13 +9,13 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.14-1';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.14-1';
+} from '../core/toon.js?v=2026.12.15-1';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.15-1';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
 /**
- * Classify a store into one of 4 storefront cuisine themes (+ neutral fallback)
+ * Classify a store into one of 5 storefront cuisine themes (+ neutral fallback)
  * from store.cuisine, store.category, store.name, and store.tags.
  */
 function detectCuisineTheme(store) {
@@ -30,10 +30,13 @@ function detectCuisineTheme(store) {
   if (/港式|燒臘|冰室|茶餐廳|菠蘿包|煲仔飯|燒鵝|叉燒|鴨莊/.test(text)) {
     return 'hk';
   }
+  if (/韓式|韓國|韓天閣|韓庭州|金家飯捲|飯館兒|豆腐鍋|石鍋拌飯|部隊鍋|銅盤烤肉|韓式炸雞/.test(text)) {
+    return 'korean';
+  }
   if (/拉麵|日式|居酒屋|豬排|丼飯|牛丼|壽司|烏龍麵|定食|和食|涮涮鍋|和牛|すき家|昭和|天婦羅|串燒|湯咖哩|黑咖哩|日式咖哩/.test(text)) {
     return 'japanese';
   }
-  if (/義式|義大利麵|義麵|披薩|牛排|餐酒館|漢堡|早午餐|歐陸|法式|美式|印度|泰式|泰國|越式|越南|韓式|韓國|南洋|墨式|墨西哥|中東|阿拉伯|咖啡|Cafe|Bistro|Burger|Bar|Burrito/i.test(text)) {
+  if (/義式|義大利麵|義麵|披薩|牛排|餐酒館|漢堡|早午餐|歐陸|法式|美式|印度|泰式|泰國|越式|越南|南洋|墨式|墨西哥|中東|阿拉伯|咖啡|Cafe|Bistro|Burger|Bar|Burrito/i.test(text)) {
     return 'western';
   }
   if (/麵飯|牛肉麵|魯肉飯|滷肉飯|水餃|煎餃|餃子|客家|江浙|熱炒|鵝肉|羊肉|小籠|湯包|麵店|乾麵|麵線|麵疙瘩|刀削麵|刀切麵|豆漿|燒餅|鍋貼|麻辣|酸菜白肉|火鍋|滷味|割包|魚丸|排骨|雞腿|雞湯|中式|台式|台菜|酒家菜|北方|福州|炒飯|抄手|拌麵|肉圓|米粉湯|黑白切|蚵仔煎|古早味/.test(text)) {
@@ -70,11 +73,12 @@ export function createShopfront(store, index = 0) {
   const accentHex = store?.accentColor || awningHex;
   const signLabel = store?.signShort || store?.name || '美食店';
 
-  // Tag group for raycasting
+  // Tag group for raycasting & QA inspection
   g.userData = {
     kind: 'store',
     storeId: store?.id || `store-${index}`,
     store,
+    cuisineTheme,
   };
 
   // === 1. INTERIOR FLOOR ===
@@ -476,13 +480,13 @@ export function createShopfront(store, index = 0) {
       g.add(botCap);
     }
 
-    // 2) Subtle wooden lattice trim framing the left glass pane
+    // 2) Dark redwood doorframe trim (#6b3228) & wooden lattice window
     const winW = Math.max(0.85, openingW - 0.95);
     const winCenterX = -openingW / 2 + winW / 2 + 0.06;
     const winZ = D / 2 - wallT / 2 + 0.036;
-    const trimColor = '#7a5438';
+    const redwood = '#6b3228';
     for (const fy of [0.58, 1.08]) {
-      const hBar = createInkBox(winW, 0.04, 0.03, trimColor, {
+      const hBar = createInkBox(winW, 0.04, 0.03, redwood, {
         edges: false,
         castShadow: false,
         receiveShadow: false,
@@ -491,7 +495,7 @@ export function createShopfront(store, index = 0) {
       g.add(hBar);
     }
     for (const fx of [-winW * 0.25, winW * 0.25]) {
-      const vBar = createInkBox(0.04, openingH - 0.14, 0.03, trimColor, {
+      const vBar = createInkBox(0.04, openingH - 0.14, 0.03, redwood, {
         edges: false,
         castShadow: false,
         receiveShadow: false,
@@ -499,58 +503,176 @@ export function createShopfront(store, index = 0) {
       vBar.position.set(winCenterX + fx, openingH / 2 + 0.06, winZ);
       g.add(vBar);
     }
+    // Redwood doorway jambs & lintel
+    const chDoorX = openingW / 2 - 0.44;
+    const chLintel = createInkBox(0.88, 0.07, 0.06, redwood, { castShadow: false, receiveShadow: false });
+    chLintel.position.set(chDoorX, openingH + 0.01, winZ);
+    g.add(chLintel);
+    for (const dx of [-0.41, 0.41]) {
+      const jamb = createInkBox(0.06, openingH, 0.06, redwood, { castShadow: false, receiveShadow: false });
+      jamb.position.set(chDoorX + dx, openingH / 2, winZ);
+      g.add(jamb);
+    }
+
+    // 3) Bamboo steamer stack (蒸籠) at entrance counter
+    const steamX = winCenterX + winW * 0.34;
+    const steamZ = D / 2 + 0.22;
+    for (let st = 0; st < 3; st++) {
+      const tier = createInkCylinder(0.13, 0.13, 0.09, 10, '#d6b376', { castShadow: false, receiveShadow: false });
+      tier.position.set(steamX, 0.56 + st * 0.095, steamZ);
+      g.add(tier);
+    }
+    const steamPedestal = createInkBox(0.32, 0.5, 0.28, '#966b46', { castShadow: false, receiveShadow: false });
+    steamPedestal.position.set(steamX, 0.25, steamZ);
+    g.add(steamPedestal);
+  } else if (cuisineTheme === 'korean') {
+    // 1) Overhead hanging silver BBQ exhaust hood/duct over round stainless table + silver stools
+    const bbqX = 0.28;
+    const bbqZ = 0.24;
+    const ductPipe = createInkCylinder(0.065, 0.065, 0.92, 8, '#c5ccd1', { castShadow: false, receiveShadow: false });
+    ductPipe.position.set(bbqX, 1.72, bbqZ);
+    g.add(ductPipe);
+    const ductHood = createInkCylinder(0.075, 0.2, 0.24, 10, '#aeb6bc', { castShadow: false, receiveShadow: false });
+    ductHood.position.set(bbqX, 1.18, bbqZ);
+    g.add(ductHood);
+    const bbqTable = createInkCylinder(0.36, 0.36, 0.05, 12, '#cfd6db', { castShadow: false, receiveShadow: false });
+    bbqTable.position.set(bbqX, 0.56, bbqZ);
+    g.add(bbqTable);
+    const bbqGrill = createInkCylinder(0.16, 0.16, 0.03, 10, '#2c2f33', { edges: false, castShadow: false, receiveShadow: false });
+    bbqGrill.position.set(bbqX, 0.59, bbqZ);
+    g.add(bbqGrill);
+    for (const [sx, sz] of [[-0.44, 0], [0.44, 0]]) {
+      const kStool = createInkCylinder(0.11, 0.12, 0.34, 8, '#b8c0c7', { castShadow: false, receiveShadow: false });
+      kStool.position.set(bbqX + sx, 0.28, bbqZ + sz);
+      g.add(kStool);
+    }
+
+    // 2) Korean burgundy / deep navy fascia accent + red-blue signet plaque on left pilaster
+    const kFasciaColor = seed % 2 === 0 ? '#8e333a' : '#2d425c';
+    const kFascia = createInkBox(W + 0.04, 0.12, 0.08, kFasciaColor, { castShadow: false, receiveShadow: false });
+    kFascia.position.set(0, H - 0.08, D / 2 + 0.04);
+    g.add(kFascia);
+
+    const plaqueX = -W / 2 + 0.15;
+    const plaqueY = 1.18;
+    const plaqueZ = D / 2 + 0.03;
+    const redHalf = createInkBox(0.18, 0.11, 0.04, '#b53838', { edges: false, castShadow: false, receiveShadow: false });
+    redHalf.position.set(plaqueX, plaqueY + 0.055, plaqueZ);
+    g.add(redHalf);
+    const blueHalf = createInkBox(0.18, 0.11, 0.04, '#2e5a88', { edges: false, castShadow: false, receiveShadow: false });
+    blueHalf.position.set(plaqueX, plaqueY - 0.055, plaqueZ);
+    g.add(blueHalf);
+
+    // 3) Sidewalk A-frame stand
+    const standX = W / 2 - 0.36;
+    const standZ = D / 2 + 0.44;
+    const standF = createInkBox(0.32, 0.48, 0.04, '#2d425c', { castShadow: false, receiveShadow: false });
+    standF.position.set(standX, 0.24, standZ + 0.06);
+    standF.rotation.x = -0.18;
+    g.add(standF);
+    const standB = createInkBox(0.32, 0.48, 0.04, '#8e333a', { castShadow: false, receiveShadow: false });
+    standB.position.set(standX, 0.24, standZ - 0.06);
+    standB.rotation.x = 0.18;
+    g.add(standB);
   } else if (cuisineTheme === 'hk') {
-    // Retro vertical dual-tone hanging mini-signboard on right front pilaster
-    const hkSignX = W / 2 + 0.15;
-    const hkSignY = H - 0.56;
-    const hkSignZ = D / 2 + 0.16;
+    // 1) Projecting perpendicular double-sided HK signboard jutting out from right pilaster
+    const hkSignX = W / 2 + 0.26;
+    const hkSignY = H - 0.52;
+    const hkSignZ = D / 2 + 0.28;
     const hkBorderHex = seed % 2 === 0 ? '#246b57' : '#a63632';
 
-    // Two slim dark iron mounting brackets
-    for (const by of [hkSignY + 0.24, hkSignY - 0.24]) {
-      const bracket = createInkBox(0.18, 0.035, 0.035, '#2f3237', {
+    for (const by of [hkSignY + 0.26, hkSignY - 0.26]) {
+      const bracket = createInkBox(0.28, 0.04, 0.04, '#2f3237', {
         edges: false,
         castShadow: false,
         receiveShadow: false,
       });
-      bracket.position.set(W / 2 + 0.06, by, hkSignZ);
+      bracket.position.set(W / 2 + 0.12, by, hkSignZ);
       g.add(bracket);
     }
 
-    // Outer retro colored bezel
-    const hkFrame = createInkBox(0.1, 0.72, 0.34, hkBorderHex, {
+    const hkFrame = createInkBox(0.12, 0.82, 0.48, hkBorderHex, {
       castShadow: false,
       receiveShadow: false,
     });
     hkFrame.position.set(hkSignX, hkSignY, hkSignZ);
     g.add(hkFrame);
 
-    // Dual-tone backlit cream inner face
     const hkFaceMat = createToonMaterial('#f7efe0', {
       emissive: new THREE.Color('#ffdfa0'),
-      emissiveIntensity: 0.08,
+      emissiveIntensity: 0.1,
     });
     warmGlowProps.push({
       mat: hkFaceMat,
       openHex: 0xf7efe0,
       closedHex: 0xb5afa3,
-      baseEmissive: 0.08,
-      nightEmissive: 0.88,
+      baseEmissive: 0.1,
+      nightEmissive: 0.95,
     });
-    const hkFace = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.58, 0.22), hkFaceMat);
+    const hkFace = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.66, 0.34), hkFaceMat);
     hkFace.position.set(hkSignX, hkSignY, hkSignZ);
     hkFace.castShadow = false;
     addInkEdges(hkFace, 25, INK_LINE_MAT);
     g.add(hkFace);
+
+    // 2) Hanging roast meats (燒臘) silhouette behind front glass display
+    const winW = Math.max(0.85, openingW - 0.95);
+    const winCenterX = -openingW / 2 + winW / 2 + 0.06;
+    const railZ = D / 2 - wallT - 0.16;
+    const meatRail = createInkCylinder(0.015, 0.015, winW * 0.72, 6, '#c2c7cc', { edges: false, castShadow: false });
+    meatRail.rotation.z = Math.PI / 2;
+    meatRail.position.set(winCenterX, 1.32, railZ);
+    g.add(meatRail);
+    for (let m = -1; m <= 1; m++) {
+      const roast = createInkCylinder(0.055, 0.075, 0.28, 7, m === 0 ? '#a84424' : '#b85a2e', {
+        edges: false,
+        castShadow: false,
+        receiveShadow: false,
+      });
+      roast.position.set(winCenterX + m * 0.22, 1.14, railZ);
+      g.add(roast);
+    }
+
+    // 3) Classic black-and-white checkered floor accent strip at entrance
+    const tileCount = 6;
+    const tileW = (W - 0.4) / tileCount;
+    for (let t = 0; t < tileCount; t++) {
+      const tile = createInkBox(tileW, 0.02, 0.24, t % 2 === 0 ? '#2b2d30' : '#f5f2ea', {
+        edges: false,
+        castShadow: false,
+        receiveShadow: false,
+      });
+      tile.position.set(-(W - 0.4) / 2 + (t + 0.5) * tileW, 0.15, D / 2 - 0.34);
+      g.add(tile);
+    }
   } else if (cuisineTheme === 'japanese') {
-    // 1) Split 3-panel doorway noren curtain
+    // 1) Dark slate machiya mini tiled eaves along front header
+    const eave = createInkBox(W + 0.1, 0.1, 0.44, '#3b424a', { castShadow: false, receiveShadow: false });
+    eave.position.set(0, H - 0.02, D / 2 + 0.16);
+    eave.rotation.x = 0.24;
+    g.add(eave);
+
+    // 2) Warm cedar timber-lattice doorframe
     const doorX = openingW / 2 - 0.44;
     const norenY = openingH - 0.12;
     const norenZ = D / 2 + 0.05;
-    const norenColors = ['#2e455c', '#8e3c2f', '#465c47'];
-    const norenColor = norenColors[seed % norenColors.length];
+    const cedar = '#9c6b43';
+    for (const dx of [-0.42, 0.42]) {
+      const post = createInkBox(0.06, openingH, 0.06, cedar, { castShadow: false, receiveShadow: false });
+      post.position.set(doorX + dx, openingH / 2, D / 2 - wallT / 2 + 0.03);
+      g.add(post);
+    }
+    const winW = Math.max(0.85, openingW - 0.95);
+    const winCenterX = -openingW / 2 + winW / 2 + 0.06;
+    for (let k = -2; k <= 2; k++) {
+      const slat = createInkBox(0.03, openingH - 0.16, 0.03, cedar, { edges: false, castShadow: false, receiveShadow: false });
+      slat.position.set(winCenterX + k * (winW * 0.18), openingH / 2 + 0.06, D / 2 - wallT / 2 + 0.036);
+      g.add(slat);
+    }
 
-    const rod = createInkCylinder(0.018, 0.018, 0.84, 6, '#9c7a4c', {
+    // 3) Split 3-panel doorway noren curtain (deep indigo or dark crimson)
+    const norenColor = seed % 2 === 0 ? '#2e4663' : '#8f342b';
+    const rod = createInkCylinder(0.018, 0.018, 0.88, 6, '#9c7a4c', {
       edges: false,
       castShadow: false,
       receiveShadow: false,
@@ -560,24 +682,23 @@ export function createShopfront(store, index = 0) {
     g.add(rod);
 
     for (let p = -1; p <= 1; p++) {
-      const panel = createInkBox(0.21, 0.3, 0.025, norenColor, {
+      const panel = createInkBox(0.22, 0.32, 0.026, norenColor, {
         castShadow: false,
         receiveShadow: false,
       });
-      panel.position.set(doorX + p * 0.245, norenY, norenZ);
+      panel.position.set(doorX + p * 0.25, norenY, norenZ);
       g.add(panel);
 
-      // Minimal cream mon/stripe accent
       const mon = createInkBox(0.08, 0.06, 0.032, '#f5eedc', {
         edges: false,
         castShadow: false,
         receiveShadow: false,
       });
-      mon.position.set(doorX + p * 0.245, norenY + 0.01, norenZ);
+      mon.position.set(doorX + p * 0.25, norenY + 0.01, norenZ);
       g.add(mon);
     }
 
-    // 2) Warm cream-and-vermilion chōchin paper lantern beside entrance
+    // 4) Warm red-white chōchin paper lantern beside entrance
     const chochinX = doorX - 0.52;
     const chochinY = H - 0.96;
     const chochinZ = D / 2 + 0.34;
@@ -594,13 +715,13 @@ export function createShopfront(store, index = 0) {
       nightEmissive: 1.15,
     });
     const chochinBody = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), chochinMat);
-    chochinBody.scale.set(0.86, 1.38, 0.86);
+    chochinBody.scale.set(0.86, 1.42, 0.86);
     chochinBody.position.set(chochinX, chochinY, chochinZ);
     chochinBody.castShadow = false;
     addInkEdges(chochinBody, 38, INK_LINE_MAT);
     g.add(chochinBody);
 
-    const band = createInkCylinder(0.098, 0.098, 0.055, 10, '#c44132', {
+    const band = createInkCylinder(0.098, 0.098, 0.06, 10, '#c44132', {
       edges: false,
       castShadow: false,
       receiveShadow: false,
@@ -608,7 +729,7 @@ export function createShopfront(store, index = 0) {
     band.position.set(chochinX, chochinY, chochinZ);
     g.add(band);
 
-    for (const cy of [chochinY + 0.16, chochinY - 0.16]) {
+    for (const cy of [chochinY + 0.165, chochinY - 0.165]) {
       const cap = createInkCylinder(0.05, 0.05, 0.035, 8, '#2b2926', {
         edges: false,
         castShadow: false,
@@ -618,7 +739,23 @@ export function createShopfront(store, index = 0) {
       g.add(cap);
     }
   } else if (cuisineTheme === 'western') {
-    // 1) Compact sidewalk bistro table + chair(s) on front-left sidewalk
+    // 0) Striped bistro awning overlay (muted red/cream or sage/cream stripes)
+    const stripeColor = seed % 2 === 0 ? '#b84b3e' : '#5f8266';
+    const stripeCount = 5;
+    const stripeStep = awningW / (stripeCount * 2);
+    for (let s = 0; s < stripeCount; s++) {
+      const sx = -awningW / 2 + (s * 2 + 0.5) * stripeStep;
+      const stripe = createInkBox(stripeStep * 0.92, 0.025, 0.86, s % 2 === 0 ? '#f5eedc' : stripeColor, {
+        edges: false,
+        castShadow: false,
+        receiveShadow: false,
+      });
+      stripe.position.set(sx, H - 0.72, D / 2 + 0.42);
+      stripe.rotation.x = 0.28;
+      g.add(stripe);
+    }
+
+    // 1) Compact sidewalk bistro table + 2 chairs on front-left sidewalk
     const bistroX = -W / 2 + 0.94;
     const bistroZ = D / 2 + 0.48;
 
@@ -645,8 +782,7 @@ export function createShopfront(store, index = 0) {
     tableBase.position.set(bistroX, 0.02, bistroZ);
     g.add(tableBase);
 
-    const chairOffsets = W >= 3.25 ? [-0.34, 0.34] : [0.34];
-    for (const cx of chairOffsets) {
+    for (const cx of [-0.34, 0.34]) {
       const seat = createInkCylinder(0.11, 0.11, 0.035, 8, '#7a583b', {
         castShadow: false,
         receiveShadow: false,
@@ -671,7 +807,19 @@ export function createShopfront(store, index = 0) {
       g.add(back);
     }
 
-    // 2) Subtle warm fairy-bulb strip tucked under front awning valance
+    // 2) Blackboard A-frame menu stand on right sidewalk
+    const boardX = W / 2 - 0.38;
+    const boardZ = D / 2 + 0.46;
+    const boardFrame = createInkBox(0.32, 0.48, 0.05, '#8c623d', { castShadow: false, receiveShadow: false });
+    boardFrame.position.set(boardX, 0.24, boardZ);
+    boardFrame.rotation.x = -0.16;
+    g.add(boardFrame);
+    const chalkFace = createInkBox(0.24, 0.36, 0.06, '#2a2d32', { edges: false, castShadow: false, receiveShadow: false });
+    chalkFace.position.set(boardX, 0.25, boardZ + 0.005);
+    chalkFace.rotation.x = -0.16;
+    g.add(chalkFace);
+
+    // 3) Subtle warm fairy-bulb strip tucked under front awning valance
     const stripW = awningW - 0.34;
     const stripY = H - 0.9;
     const stripZ = D / 2 + 0.8;

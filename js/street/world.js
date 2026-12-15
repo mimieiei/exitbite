@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.14-1';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.14-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.14-1';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.14-1';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.15-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.15-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.15-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -25,6 +25,91 @@ const NIGHT_AMB_COLOR = new THREE.Color('#263959');
 
 const tmpColor = new THREE.Color();
 const tmpVec = new THREE.Vector3();
+
+// Shared ghost outline material for closed stores when "只看營業中" 3D Ghost Mode is active (never mutates INK_LINE_MAT)
+const GHOST_INK_LINE_MAT = new THREE.LineBasicMaterial({
+  color: 0x1a1a1a,
+  transparent: true,
+  opacity: 0.15,
+  depthWrite: false,
+});
+GHOST_INK_LINE_MAT.userData = { shared: true };
+
+/**
+ * Restore a store group from 3D Ghost Mode back to its exact original opacity, line materials, and shadows.
+ */
+function unghostStoreGroup(group) {
+  if (!group || !group.userData.__isGhosted) return;
+  group.userData.__isGhosted = false;
+  group.traverse((obj) => {
+    if (obj.isLineSegments || obj.isLine) {
+      if (obj.userData.__origLineMat) {
+        obj.material = obj.userData.__origLineMat;
+        delete obj.userData.__origLineMat;
+      }
+      return;
+    }
+    if (!obj.isMesh) return;
+    if (obj.userData._isInkEdge) {
+      obj.visible = true;
+      return;
+    }
+    if (obj.userData.__origCastShadow !== undefined) {
+      obj.castShadow = obj.userData.__origCastShadow;
+      delete obj.userData.__origCastShadow;
+    }
+    const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+    for (const mat of mats) {
+      if (!mat || !mat.userData?.__origGhost) continue;
+      mat.transparent = mat.userData.__origGhost.transparent;
+      mat.opacity = mat.userData.__origGhost.opacity;
+      mat.depthWrite = mat.userData.__origGhost.depthWrite;
+      delete mat.userData.__origGhost;
+      mat.needsUpdate = true;
+    }
+  });
+}
+
+/**
+ * Turn a closed store group into a soft ~18% opacity architectural ghost silhouette.
+ */
+function ghostStoreGroup(group) {
+  if (!group || group.userData.__isGhosted) return;
+  group.userData.__isGhosted = true;
+  group.traverse((obj) => {
+    if (obj.isLineSegments || obj.isLine) {
+      if (!obj.userData.__origLineMat) {
+        obj.userData.__origLineMat = obj.material;
+      }
+      obj.material = GHOST_INK_LINE_MAT;
+      return;
+    }
+    if (!obj.isMesh) return;
+    if (obj.userData._isInkEdge) {
+      obj.visible = false;
+      return;
+    }
+    if (obj.userData.__origCastShadow === undefined) {
+      obj.userData.__origCastShadow = obj.castShadow;
+    }
+    obj.castShadow = false;
+    const mats = Array.isArray(obj.material) ? obj.material : obj.material ? [obj.material] : [];
+    for (const mat of mats) {
+      if (!mat || mat.userData?.shared === true) continue;
+      if (!mat.userData.__origGhost) {
+        mat.userData.__origGhost = {
+          opacity: mat.opacity,
+          transparent: mat.transparent,
+          depthWrite: mat.depthWrite,
+        };
+      }
+      mat.transparent = true;
+      mat.opacity = mat.userData.__origGhost.opacity * 0.18;
+      mat.depthWrite = false;
+      mat.needsUpdate = true;
+    }
+  });
+}
 
 // Smooth 24-hour ambient street activity knots: [minutes, pedRatio, vehRatio, vehSpeedMult]
 const TRAFFIC_KNOTS = [
@@ -245,6 +330,7 @@ export function createStreetWorld(canvas, options = {}) {
   let currentWeather = { condition: 'sunny', label: '晴', tempC: 27, rainProb: 10 };
   let currentNightFactor = 0;
   let currentIsRaining = false;
+  let openOnlyMode = false;
   let currentTrafficProfile = getTrafficActivityProfile(currentMinutes);
   let selectedStoreId = null;
   let activeZoneId = null;
@@ -412,15 +498,22 @@ export function createStreetWorld(canvas, options = {}) {
     }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
-    // 5. Store open/closed & selection states
+    // 5. Store open/closed, selection & 3D Ghost Mode states
     for (const sEntry of layout.storeEntries) {
       const status = getStoreStatus(sEntry.store, currentDayIndex, currentMinutes);
       sEntry.isOpen = status.isOpen;
+      const isSelected = selectedStoreId === sEntry.id;
+      const shouldGhost = openOnlyMode && !status.isOpen && !isSelected;
+
+      unghostStoreGroup(sEntry.shopObj.group);
       sEntry.shopObj.setState({
         isOpen: status.isOpen,
         nightFactor: nf,
-        selected: selectedStoreId === sEntry.id,
+        selected: isSelected,
       });
+      if (shouldGhost) {
+        ghostStoreGroup(sEntry.shopObj.group);
+      }
     }
   }
 
@@ -479,6 +572,9 @@ export function createStreetWorld(canvas, options = {}) {
       let obj = hit.object;
       while (obj && obj !== layout.root) {
         if (obj.userData && (obj.userData.kind === 'store' || obj.userData.kind === 'zone')) {
+          if (openOnlyMode && obj.userData.kind === 'store' && obj.userData.__isGhosted) {
+            break;
+          }
           return obj.userData;
         }
         obj = obj.parent;
@@ -660,11 +756,16 @@ export function createStreetWorld(canvas, options = {}) {
         }
       }
 
-      // Sidewalk pets gently strolling or lounging with tail wag
+      // Sidewalk pets gently strolling, sitting (head turn), or lounging (tail twitch)
       for (const pet of layout.pets || []) {
         if (!pet.obj.group.visible) continue;
         if (pet.obj.isLounging) {
           pet.obj.tail.rotation.y = Math.sin(tSec * 2.4 + pet.phase) * 0.25;
+        } else if (pet.obj.isSitting) {
+          if (pet.obj.headGroup) {
+            pet.obj.headGroup.rotation.y = Math.sin(tSec * 1.15 + pet.phase) * 0.35;
+          }
+          pet.obj.tail.rotation.y = Math.sin(tSec * 2.8 + pet.phase) * 0.22;
         } else {
           pet.x += pet.dir * pet.speed * dt;
           if (pet.x > pet.maxX) {
@@ -996,12 +1097,27 @@ export function createStreetWorld(canvas, options = {}) {
     selectedStoreId = storeId || null;
     if (!layout) return;
     for (const sEntry of layout.storeEntries) {
+      const isOpen = sEntry.isOpen !== undefined ? sEntry.isOpen : true;
+      const isSelected = selectedStoreId === sEntry.id;
+      const shouldGhost = openOnlyMode && !isOpen && !isSelected;
+
+      unghostStoreGroup(sEntry.shopObj.group);
       sEntry.shopObj.setState({
-        isOpen: sEntry.isOpen !== undefined ? sEntry.isOpen : true,
+        isOpen,
         nightFactor: currentNightFactor,
-        selected: selectedStoreId === sEntry.id,
+        selected: isSelected,
       });
+      if (shouldGhost) {
+        ghostStoreGroup(sEntry.shopObj.group);
+      }
     }
+  }
+
+  function setOpenOnly(enabled) {
+    const next = Boolean(enabled);
+    if (next === openOnlyMode) return;
+    openOnlyMode = next;
+    applyLightingAndStates();
   }
 
   function getProjectedAnchors() {
@@ -1154,8 +1270,22 @@ export function createStreetWorld(canvas, options = {}) {
         if (b.obj.group.visible) visibleBuses++;
       }
     }
+    let ghostedStores = 0;
+    const cuisineThemes = {};
+    if (layout) {
+      for (const sEntry of layout.storeEntries || []) {
+        if (sEntry.shopObj?.group?.userData?.__isGhosted) ghostedStores++;
+        const theme =
+          sEntry.shopObj?.group?.userData?.cuisineTheme ||
+          (sEntry.store?.archetype === 'stall' || sEntry.store?.roofStyle === 'canopy' ? 'stall' : 'neutral');
+        cuisineThemes[theme] = (cuisineThemes[theme] || 0) + 1;
+      }
+    }
     return {
       isRaining: currentIsRaining,
+      openOnly: openOnlyMode,
+      ghostedStores,
+      cuisineThemes,
       umbrellaVisibleCount,
       totalPeds,
       visiblePedestrians,
@@ -1185,6 +1315,7 @@ export function createStreetWorld(canvas, options = {}) {
     setTime,
     setWeather,
     setYouBikeData,
+    setOpenOnly,
     focusZone,
     focusStore,
     setSelectedStore,

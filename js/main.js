@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.14-1';
+} from './core/clock.js?v=2026.12.15-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.14-1';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.14-1';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.14-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.14-1';
-import { createHudController } from './ui/hud.js?v=2026.12.14-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.14-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.14-1';
-import { createListController } from './ui/list.js?v=2026.12.14-1';
+} from './core/storage.js?v=2026.12.15-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.15-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.15-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.15-1';
+import { createHudController } from './ui/hud.js?v=2026.12.15-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.15-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.15-1';
+import { createListController } from './ui/list.js?v=2026.12.15-1';
 
 let userState = loadUserState();
 
@@ -186,8 +186,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.14-1'),
-      fetch('./data/stores.json?v=2026.12.14-1'),
+      fetch('./data/zones.json?v=2026.12.15-1'),
+      fetch('./data/stores.json?v=2026.12.15-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -344,8 +344,10 @@ async function init() {
       state.openOnly = !state.openOnly;
       hud.setOpenOnly(state.openOnly);
       labels.setOpenOnly(state.openOnly);
+      world.setOpenOnly(state.openOnly);
+      listDrawer.setOpenOnly(state.openOnly);
       labelsDirty = true;
-      showToast(state.openOnly ? '● 只顯示目前營業中店家標籤' : '已顯示全部店家標籤');
+      showToast(state.openOnly ? '● 只看營業中：休息中店家已半透明淡化' : '已顯示全部店家');
     },
     onVisitedClick: () => {
       const activeStores = getActiveStores();
@@ -825,6 +827,7 @@ async function init() {
     });
 
     applyTimeUpdate();
+    world.setOpenOnly(state.openOnly);
 
     if (state.selectedStoreId) {
       world.setSelectedStore(state.selectedStoreId);
