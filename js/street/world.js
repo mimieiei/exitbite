@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-4';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.15-4';
-import { buildStreetLayout } from './layout.js?v=2026.12.15-4';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.15-4';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-5';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.15-5';
+import { buildStreetLayout } from './layout.js?v=2026.12.15-5';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.15-5';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -246,6 +246,42 @@ function countLaneOverlaps(lanes) {
 }
 
 /**
+ * Count any 2D bounding overlaps across all visible sidewalk actors (ped↔ped, ped↔pet, pet↔pet).
+ */
+function countSidewalkOverlaps(layout) {
+  if (!layout) return 0;
+  const peds = (layout.pedestrians || []).filter((p) => p.obj.group.visible);
+  const pets = (layout.pets || []).filter((p) => p.obj.group.visible);
+  let overlaps = 0;
+
+  // Ped vs Ped
+  for (let i = 0; i < peds.length; i++) {
+    const a = peds[i];
+    for (let j = i + 1; j < peds.length; j++) {
+      const b = peds[j];
+      if (Math.abs(a.z - b.z) < 0.24 && Math.abs(a.x - b.x) < 0.36) overlaps++;
+    }
+  }
+  // Ped vs Pet
+  for (let i = 0; i < peds.length; i++) {
+    const a = peds[i];
+    for (let j = 0; j < pets.length; j++) {
+      const b = pets[j];
+      if (Math.abs(a.z - b.z) < 0.24 && Math.abs(a.x - b.x) < 0.4) overlaps++;
+    }
+  }
+  // Pet vs Pet
+  for (let i = 0; i < pets.length; i++) {
+    const a = pets[i];
+    for (let j = i + 1; j < pets.length; j++) {
+      const b = pets[j];
+      if (Math.abs(a.z - b.z) < 0.24 && Math.abs(a.x - b.x) < 0.45) overlaps++;
+    }
+  }
+  return overlaps;
+}
+
+/**
  * Create the interactive 3D WebGL Roosevelt & Campus Food Street world.
  *
  * Exported Contract:
@@ -466,6 +502,12 @@ export function createStreetWorld(canvas, options = {}) {
       if (p.obj.umbrella) {
         p.obj.umbrella.visible = currentIsRaining;
       }
+    }
+    if (layout.pedLanes) {
+      resolveLaneOverlaps(layout.pedLanes.backPos, 1, 0.65);
+      resolveLaneOverlaps(layout.pedLanes.backNeg, -1, 0.65);
+      resolveLaneOverlaps(layout.pedLanes.frontPos, 1, 0.65);
+      resolveLaneOverlaps(layout.pedLanes.frontNeg, -1, 0.65);
     }
     // Sidewalk pets & cyclists: sparse daytime/evening life (shelter indoors during rain or deep night)
     const petRatio = currentIsRaining ? 0 : pedRatio < 0.2 ? 0 : Math.min(1, pedRatio * 1.15);
@@ -737,31 +779,67 @@ export function createStreetWorld(canvas, options = {}) {
     if (layout) {
       const tSec = now * 0.001;
 
-      // Pedestrians strolling with gentle bob & leg swing
-      for (const p of layout.pedestrians) {
-        if (!p.obj.group.visible) continue;
-        p.x += p.dir * p.speed * dt;
-        if (p.x > p.maxX) {
-          p.x = p.maxX;
-          p.dir = -1;
-          p.obj.group.rotation.y = -Math.PI / 2;
-        } else if (p.x < p.minX) {
-          p.x = p.minX;
-          p.dir = 1;
-          p.obj.group.rotation.y = Math.PI / 2;
+      // Pedestrians strolling in 4 strict non-overlapping directional Z lanes (wrap cleanly + 1D same-lane spacing)
+      const stepPedLane = (laneList, dir) => {
+        const vis = (laneList || []).filter((p) => p.obj.group.visible);
+        if (vis.length === 0) return;
+        const pMinX = vis[0].minX;
+        const pMaxX = vis[0].maxX;
+        const pSpan = Math.max(1, pMaxX - pMinX);
+        vis.sort((a, b) => (a.x - b.x) * dir);
+
+        for (let i = 0; i < vis.length; i++) {
+          const p = vis[i];
+          const ahead = vis.length > 1 ? vis[(i + 1) % vis.length] : null;
+          let gap = Infinity;
+          if (ahead) {
+            let dx = (ahead.x - p.x) * dir;
+            if (dx <= 0) dx += pSpan;
+            gap = dx - 0.42;
+          }
+
+          let targetSpeed = p.speed;
+          if (ahead && gap < 1.1) {
+            targetSpeed = gap <= 0.65 ? 0 : Math.min(targetSpeed, ahead.currentSpeed);
+          }
+          p.currentSpeed += (targetSpeed - p.currentSpeed) * (1 - Math.exp(-6.0 * dt));
+          let step = p.currentSpeed * dt;
+          if (ahead) {
+            const maxStep = Math.max(0, gap - 0.65);
+            if (step > maxStep) {
+              step = maxStep;
+              p.currentSpeed = Math.min(p.currentSpeed, maxStep / Math.max(0.001, dt));
+            }
+          }
+
+          let nextX = p.x + dir * step;
+          if (dir > 0 && nextX > pMaxX) nextX = pMinX + (nextX - pMaxX);
+          else if (dir < 0 && nextX < pMinX) nextX = pMaxX - (pMinX - nextX);
+          p.x = nextX;
+
+          const stride = tSec * 7.5 + p.phase;
+          const speedFrac = Math.min(1, p.currentSpeed / Math.max(0.2, p.speed));
+          p.obj.group.position.set(p.x, Math.abs(Math.sin(stride)) * 0.045 * speedFrac, p.z);
+          p.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32 * speedFrac;
+          p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32 * speedFrac;
+          if (p.obj.umbrella && p.obj.umbrella.visible) {
+            p.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
+            p.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
+          }
         }
-        const stride = tSec * 7.5 + p.phase;
-        p.obj.group.position.set(p.x, Math.abs(Math.sin(stride)) * 0.045, p.z);
-        p.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32;
-        p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32;
-        if (p.obj.umbrella && p.obj.umbrella.visible) {
-          p.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
-          p.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
-        }
+      };
+
+      if (layout.pedLanes) {
+        stepPedLane(layout.pedLanes.backPos, 1);
+        stepPedLane(layout.pedLanes.backNeg, -1);
+        stepPedLane(layout.pedLanes.frontPos, 1);
+        stepPedLane(layout.pedLanes.frontNeg, -1);
       }
 
-      // Sidewalk pets gently strolling, sitting (head turn), or lounging (tail twitch)
-      for (const pet of layout.pets || []) {
+      // Sidewalk pets gently strolling (with pet-vs-pet collision avoidance), sitting (head turn), or lounging (tail twitch)
+      const allPets = layout.pets || [];
+      for (let i = 0; i < allPets.length; i++) {
+        const pet = allPets[i];
         if (!pet.obj.group.visible) continue;
         if (pet.obj.isLounging) {
           pet.obj.tail.rotation.y = Math.sin(tSec * 2.4 + pet.phase) * 0.25;
@@ -771,15 +849,32 @@ export function createStreetWorld(canvas, options = {}) {
           }
           pet.obj.tail.rotation.y = Math.sin(tSec * 2.8 + pet.phase) * 0.22;
         } else {
-          pet.x += pet.dir * pet.speed * dt;
-          if (pet.x > pet.maxX) {
-            pet.x = pet.maxX;
-            pet.dir = -1;
-            pet.obj.group.rotation.y = Math.PI;
-          } else if (pet.x < pet.minX) {
-            pet.x = pet.minX;
-            pet.dir = 1;
-            pet.obj.group.rotation.y = 0;
+          // Reverse smoothly if approaching ANY other visible pet on the same sidewalk within 0.85u
+          let blockedAhead = false;
+          for (let j = 0; j < allPets.length; j++) {
+            if (i === j) continue;
+            const other = allPets[j];
+            if (!other.obj.group.visible || Math.abs(other.z - pet.z) >= 0.25) continue;
+            const signedDx = (other.x - pet.x) * pet.dir;
+            if (signedDx > -0.1 && signedDx < 0.85) {
+              blockedAhead = true;
+              break;
+            }
+          }
+          if (blockedAhead) {
+            pet.dir = -pet.dir;
+            pet.obj.group.rotation.y = pet.dir > 0 ? 0 : Math.PI;
+          } else {
+            pet.x += pet.dir * pet.speed * dt;
+            if (pet.x > pet.maxX) {
+              pet.x = pet.maxX;
+              pet.dir = -1;
+              pet.obj.group.rotation.y = Math.PI;
+            } else if (pet.x < pet.minX) {
+              pet.x = pet.minX;
+              pet.dir = 1;
+              pet.obj.group.rotation.y = 0;
+            }
           }
           const trot = tSec * 9.5 + pet.phase;
           pet.obj.group.position.set(pet.x, Math.abs(Math.sin(trot)) * 0.025, pet.z);
@@ -1337,6 +1432,7 @@ export function createStreetWorld(canvas, options = {}) {
       visibleBuses,
       totalBuses: (layout?.buses || []).length,
       laneOverlapCount: countLaneOverlaps(layout?.lanes),
+      sidewalkOverlapCount: countSidewalkOverlaps(layout),
     };
   }
 
