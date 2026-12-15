@@ -8,8 +8,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.15-3';
-import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.15-3';
+} from '../core/toon.js?v=2026.12.15-4';
+import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.15-4';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';

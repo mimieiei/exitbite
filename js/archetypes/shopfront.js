@@ -9,8 +9,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.15-3';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.15-3';
+} from '../core/toon.js?v=2026.12.15-4';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.15-4';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -84,7 +84,12 @@ export function createShopfront(store, index = 0) {
 
   const W = Number((3.45 * widthScale).toFixed(3));
   const D = 3.3; // Depth: back at -D/2 (-1.65), front at +D/2 (+1.65)
-  const H = style === 'hotpot-large' ? 2.48 : 2.28; // Taller grand header for hotpot/AYCE dining halls
+  const H =
+    style === 'hotpot-large'
+      ? 2.68
+      : style === 'korean-bbq'
+        ? 2.42
+        : 2.28; // Varied multi-height skyline across flagship halls & classic shops
   const wallT = 0.16;
 
   const archetype = store?.archetype || 'shopfront';
@@ -205,15 +210,94 @@ export function createShopfront(store, index = 0) {
   rightCoping.position.set(W / 2 - wallT / 2, H + 0.045, 0);
   g.add(rightCoping);
 
-  // Front roofline / fascia tailored cleanly to each of the 8 storefront styles!
-  if (cuisineTheme === 'chinese-banquet') {
-    // Dark redwood pitched cornice / eave fascia (#6e2c22)
-    const redwoodCornice = createInkBox(W + 0.16, 0.18, 0.36, '#6e2c22');
-    redwoodCornice.position.set(0, H + 0.1, D / 2 - 0.02);
-    redwoodCornice.rotation.x = 0.22;
-    g.add(redwoodCornice);
+  // Front roofline / fascia & SKYLINE-BREAKING UPPER MASSING tailored to all 6 silhouette variations!
+  const warmGlowProps = [];
+  const fairyBulbMats = [];
+
+  if (cuisineTheme === 'chinese-banquet' || cuisineTheme === 'hk-roast') {
+    // 1) Partial 2nd-Story Back Mezzanine + Taipei Iron Window Grille (老宅二樓＋鐵窗花, rear 45% raised to H = 3.35!)
+    const h2 = 1.07;
+    const d2 = 1.48;
+    const z2 = -D / 2 + d2 / 2;
+    const upper2F = createInkBox(W, h2, d2, wallColor);
+    upper2F.position.set(0, H + h2 / 2, z2);
+    g.add(upper2F);
+
+    const roof2FColor = cuisineTheme === 'hk-roast' ? '#384742' : '#5c2d24';
+    const roof2F = createInkBox(W + 0.2, 0.14, d2 + 0.24, roof2FColor);
+    roof2F.position.set(0, H + h2 + 0.08, z2 + 0.04);
+    roof2F.rotation.x = 0.16;
+    g.add(roof2F);
+
+    // 2F warm glowing window + classic Taipei iron grille (鐵窗花) + recessed balcony rail
+    const win2Mat = createToonMaterial('#5c6f7e', {
+      emissive: new THREE.Color('#ffd88a'),
+      emissiveIntensity: 0.06,
+    });
+    warmGlowProps.push({
+      mat: win2Mat,
+      openHex: 0xf0d69c,
+      closedHex: 0x5c6f7e,
+      baseEmissive: 0.06,
+      nightEmissive: 0.85,
+    });
+    const win2W = Math.min(1.55, W * 0.48);
+    const win2 = new THREE.Mesh(new THREE.BoxGeometry(win2W, 0.54, 0.06), win2Mat);
+    win2.position.set(-0.15, H + 0.56, z2 + d2 / 2 + 0.02);
+    win2.castShadow = false;
+    addInkEdges(win2, 25, INK_LINE_MAT);
+    g.add(win2);
+
+    const grilleColor = cuisineTheme === 'hk-roast' ? '#5ea88d' : '#2d3238';
+    for (let gi = -2; gi <= 2; gi++) {
+      const vBar = createInkBox(0.028, 0.54, 0.04, grilleColor, { edges: false, castShadow: false });
+      vBar.position.set(-0.15 + gi * (win2W * 0.22), H + 0.56, z2 + d2 / 2 + 0.055);
+      g.add(vBar);
+    }
+    for (const gy of [-0.14, 0.14]) {
+      const hBar = createInkBox(win2W, 0.028, 0.04, grilleColor, { edges: false, castShadow: false });
+      hBar.position.set(-0.15, H + 0.56 + gy, z2 + d2 / 2 + 0.055);
+      g.add(hBar);
+    }
+    const balcRail = createInkBox(W - 0.16, 0.06, 0.06, '#3b3c3f', { castShadow: false });
+    balcRail.position.set(0, H + 0.28, z2 + d2 / 2 + 0.14);
+    g.add(balcRail);
+
+    if (cuisineTheme === 'chinese-banquet') {
+      const redwoodCornice = createInkBox(W + 0.16, 0.18, 0.36, '#6e2c22');
+      redwoodCornice.position.set(0, H + 0.1, D / 2 - 0.02);
+      redwoodCornice.rotation.x = 0.22;
+      g.add(redwoodCornice);
+    } else {
+      const hkFascia = createInkBox(W + 0.12, 0.14, 0.26, '#1f6e50');
+      hkFascia.position.set(0, H + 0.06, D / 2 - 0.04);
+      g.add(hkFascia);
+    }
+  } else if (cuisineTheme === 'jp-machiya') {
+    // 2) Half-Gable Pitched Machiya Roof (切妻半斜木造屋頂, rear 42% peaking at y = 3.05, front-right 65% open cutaway!)
+    const ridgeY = H + 0.72;
+    const rearSlope = createInkBox(W + 0.22, 0.14, 1.56, '#3b4046');
+    rearSlope.position.set(0, H + 0.42, -D / 2 + 0.72);
+    rearSlope.rotation.x = 0.34;
+    g.add(rearSlope);
+
+    const ridgeBeam = createInkBox(W + 0.26, 0.14, 0.22, '#2b2f34');
+    ridgeBeam.position.set(0, ridgeY, -D / 2 + 0.12);
+    g.add(ridgeBeam);
+
+    // Warm cedar gable bargeboards along left & right eaves
+    for (const sx of [-1, 1]) {
+      const barge = createInkBox(0.1, 0.18, 1.56, '#8c5e35', { castShadow: false });
+      barge.position.set(sx * (W / 2 + 0.08), H + 0.42, -D / 2 + 0.72);
+      barge.rotation.x = 0.34;
+      g.add(barge);
+    }
+
+    const jpFascia = createInkBox(W + 0.12, 0.14, 0.26, '#3b3c3f');
+    jpFascia.position.set(0, H + 0.06, D / 2 - 0.04);
+    g.add(jpFascia);
   } else if (cuisineTheme === 'korean-bbq') {
-    // Hanok dark blue-gray curved tile roof trim (#3c4756) with upturned corner eave tips
+    // 6B) Hanok dark blue-gray curved hip-roof eaves + shiny silver BBQ exhaust stack rising above roofline!
     const hanokRoof = createInkBox(W + 0.18, 0.16, 0.48, '#3c4756');
     hanokRoof.position.set(0, H + 0.12, D / 2 + 0.04);
     hanokRoof.rotation.x = 0.25;
@@ -224,29 +308,57 @@ export function createShopfront(store, index = 0) {
       tip.rotation.z = sx * 0.28;
       g.add(tip);
     }
+    // Silver rooftop BBQ exhaust chimney stack rising visibly above roofline (y = 3.12)
+    const stackPipe = createInkCylinder(0.14, 0.16, 0.76, 10, '#cfd6db', { castShadow: false });
+    stackPipe.position.set(-W * 0.26, H + 0.38, -D / 2 + 0.36);
+    g.add(stackPipe);
+    const stackCap = createInkCylinder(0.24, 0.14, 0.14, 10, '#aeb6bc', { castShadow: false });
+    stackCap.position.set(-W * 0.26, H + 0.8, -D / 2 + 0.36);
+    g.add(stackCap);
   } else if (cuisineTheme === 'bistro-cafe') {
-    // Clean European low stepped parapet cornice trim
-    const parapet = createInkBox(W + 0.12, 0.2, 0.24, '#e7e2d5');
-    parapet.position.set(0, H + 0.12, D / 2 - 0.04);
+    // 3) Stepped European Curved Parapet Gable (H = 2.76 center arch crest + side finials!)
+    const parapet = createInkBox(W + 0.12, 0.22, 0.24, '#e7e2d5');
+    parapet.position.set(0, H + 0.13, D / 2 - 0.04);
     g.add(parapet);
-    const crown = createInkBox(W + 0.18, 0.07, 0.3, '#cfc8b8', { castShadow: false });
-    crown.position.set(0, H + 0.24, D / 2 - 0.04);
-    g.add(crown);
+    const archGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.22, 12, 1, false, 0, Math.PI);
+    archGeo.rotateZ(Math.PI / 2);
+    archGeo.rotateY(Math.PI / 2);
+    const archCrest = new THREE.Mesh(archGeo, createToonMaterial('#e7e2d5'));
+    archCrest.position.set(0, H + 0.2, D / 2 - 0.04);
+    archCrest.scale.set(1.15, 0.72, 1.0);
+    archCrest.castShadow = false;
+    addInkEdges(archCrest, 28, INK_LINE_MAT);
+    g.add(archCrest);
+    for (const sx of [-1, 1]) {
+      const finial = createInkSphere(0.085, 8, 6, '#cfc8b8', { silhouette: true, silhouetteScale: 1.12, castShadow: false });
+      finial.position.set(sx * (W / 2 - 0.04), H + 0.32, D / 2 - 0.04);
+      g.add(finial);
+    }
   } else if (cuisineTheme === 'hotpot-large') {
-    // Grand double-tier architectural cornice + warm brass accent bar for Hotpot / AYCE halls
+    // 6A) Double-Height Glass Atrium + Stepped Setback Illuminated Light-Box Crown (y = 3.12)!
     const grandCornice = createInkBox(W + 0.18, 0.2, 0.34, '#3a2e2a');
     grandCornice.position.set(0, H + 0.1, D / 2 - 0.02);
     g.add(grandCornice);
-    const brassStrip = createInkBox(W + 0.2, 0.06, 0.36, '#d4a84b', { edges: false, castShadow: false });
-    brassStrip.position.set(0, H + 0.22, D / 2 - 0.02);
-    g.add(brassStrip);
+    const crownBox = createInkBox(W * 0.78, 0.34, 0.44, '#3a2e2a');
+    crownBox.position.set(0, H + 0.34, D / 2 - 0.16);
+    g.add(crownBox);
+    const crownGlowMat = createToonMaterial('#f5d896', {
+      emissive: new THREE.Color('#ffbe5c'),
+      emissiveIntensity: 0.18,
+    });
+    warmGlowProps.push({
+      mat: crownGlowMat,
+      openHex: 0xf5d896,
+      closedHex: 0x8a7e68,
+      baseEmissive: 0.16,
+      nightEmissive: 1.1,
+    });
+    const crownLight = new THREE.Mesh(new THREE.BoxGeometry(W * 0.72, 0.12, 0.46), crownGlowMat);
+    crownLight.position.set(0, H + 0.34, D / 2 - 0.16);
+    crownLight.castShadow = false;
+    g.add(crownLight);
   } else {
-    const fasciaColor =
-      cuisineTheme === 'exotic-casual'
-        ? '#8c5d38'
-        : cuisineTheme === 'hk-roast'
-          ? '#1f6e50'
-          : '#3b3c3f';
+    const fasciaColor = cuisineTheme === 'exotic-casual' ? '#8c5d38' : '#3b3c3f';
     const fasciaBar = createInkBox(W + 0.12, 0.14, 0.26, fasciaColor);
     fasciaBar.position.set(0, H + 0.06, D / 2 - 0.04);
     g.add(fasciaBar);
@@ -333,23 +445,22 @@ export function createShopfront(store, index = 0) {
   addInkEdges(signBoard, 22, INK_LINE_MAT);
   g.add(signBoard);
 
-  // === 4. SLOPED AWNING / JAPANESE MACHIYA TILED EAVE ===
+  // === 4. STYLE-SPECIFIC CANOPY / EAVE / CURVED AWNING / TIMBER PERGOLA / QILOU RAIN LIP ===
   const awningW = W - 0.12;
-  const awningD = 0.92;
+  const awningD = 0.88;
   const awningGroup = new THREE.Group();
-  awningGroup.position.set(0, H - (cuisineTheme === 'hotpot-large' ? 0.72 : 0.62), D / 2 + 0.42);
+  awningGroup.position.set(0, H - (cuisineTheme === 'hotpot-large' ? 0.76 : 0.62), D / 2 + 0.4);
 
   if (cuisineTheme === 'jp-machiya') {
     // Deep charcoal pitched Japanese tiled machiya eave (no fabric awning)
-    const tileEave = createInkBox(awningW + 0.16, 0.12, awningD + 0.08, '#3b4046');
+    const tileEave = createInkBox(awningW + 0.16, 0.12, awningD + 0.06, '#3b4046');
     tileEave.rotation.x = 0.3;
     awningGroup.add(tileEave);
 
     const tileLip = createInkBox(awningW + 0.18, 0.08, 0.08, '#2b2f34', { castShadow: false });
-    tileLip.position.set(0, -0.17, (awningD + 0.08) / 2 - 0.04);
+    tileLip.position.set(0, -0.17, (awningD + 0.06) / 2 - 0.04);
     awningGroup.add(tileLip);
 
-    // Crisp parallel machiya roof tile ribs
     const tileRibVerts = [];
     const tileCount = Math.max(7, Math.round(awningW / 0.28));
     for (let i = 1; i < tileCount; i++) {
@@ -362,6 +473,69 @@ export function createShopfront(store, index = 0) {
     tileRibs.rotation.x = 0.3;
     tileRibs.raycast = () => {};
     awningGroup.add(tileRibs);
+  } else if (cuisineTheme === 'bistro-cafe') {
+    // Quarter-round curved striped European café awning!
+    awningGroup.position.set(0, H - 0.68, D / 2);
+    const arcR = 0.74;
+    const stripeTotal = 7;
+    const segW = awningW / stripeTotal;
+    const arcGeo = new THREE.CylinderGeometry(arcR, arcR, segW * 0.99, 8, 1, false, 0, Math.PI * 0.5);
+    arcGeo.rotateZ(Math.PI / 2);
+    for (let s = 0; s < stripeTotal; s++) {
+      const segColor = s % 2 === 0 ? awningHex : '#f6efe0';
+      const seg = new THREE.Mesh(arcGeo, createToonMaterial(segColor, { side: THREE.DoubleSide }));
+      seg.position.set(-awningW / 2 + (s + 0.5) * segW, -0.26, 0);
+      seg.castShadow = false;
+      addInkEdges(seg, 35, SOFT_INK_LINE_MAT);
+      awningGroup.add(seg);
+    }
+  } else if (cuisineTheme === 'exotic-casual') {
+    // Slatted natural-timber pergola overhang (5-6 slim beams + translucent rain sheet, projects to z = -0.44!)
+    awningGroup.position.set(0, H - 0.64, D / 2 + 0.38);
+    const pergD = 0.76;
+    for (const sx of [-1, 1]) {
+      const beam = createInkBox(0.08, 0.1, pergD, '#6e4729', { castShadow: false });
+      beam.position.set(sx * (awningW / 2 - 0.06), 0, 0);
+      awningGroup.add(beam);
+    }
+    const frontRail = createInkBox(awningW, 0.09, 0.08, '#6e4729', { castShadow: false });
+    frontRail.position.set(0, 0, pergD / 2 - 0.04);
+    awningGroup.add(frontRail);
+    const slatCount = 6;
+    for (let k = 0; k < slatCount; k++) {
+      const sx = -(awningW - 0.36) / 2 + (k / (slatCount - 1)) * (awningW - 0.36);
+      const slat = createInkBox(0.07, 0.055, pergD - 0.04, '#b88652', { castShadow: false });
+      slat.position.set(sx, 0.06, 0);
+      awningGroup.add(slat);
+    }
+    const glassTop = createInkBox(awningW - 0.1, 0.02, pergD - 0.08, '#e8efe8', {
+      edges: false,
+      castShadow: false,
+      matOpts: { transparent: true, opacity: 0.28 },
+    });
+    glassTop.position.set(0, 0.095, 0);
+    awningGroup.add(glassTop);
+  } else if (cuisineTheme === 'taipei-classic') {
+    // Classic Taipei corrugated metal rain lip (鐵皮雨遮) over recessed qilou porch!
+    awningGroup.position.set(0, H - 0.64, D / 2 + 0.28);
+    const lipD = 0.58;
+    const rainLip = createInkBox(awningW + 0.04, 0.07, lipD, awningHex, { castShadow: false });
+    rainLip.rotation.x = 0.22;
+    awningGroup.add(rainLip);
+
+    // Subtle corrugated sheet lines
+    const corrVerts = [];
+    const corrCount = Math.max(6, Math.round(awningW / 0.35));
+    for (let i = 1; i < corrCount; i++) {
+      const rx = -awningW / 2 + (i / corrCount) * awningW;
+      corrVerts.push(rx, 0.045, -lipD / 2 + 0.02, rx, 0.045, lipD / 2 - 0.02);
+    }
+    const corrGeo = new THREE.BufferGeometry();
+    corrGeo.setAttribute('position', new THREE.Float32BufferAttribute(corrVerts, 3));
+    const corrLines = new THREE.LineSegments(corrGeo, SOFT_INK_LINE_MAT);
+    corrLines.rotation.x = 0.22;
+    corrLines.raycast = () => {};
+    awningGroup.add(corrLines);
   } else {
     const awningSlab = createInkBox(awningW, 0.1, awningD, awningHex);
     awningSlab.rotation.x = 0.34;
@@ -372,7 +546,6 @@ export function createShopfront(store, index = 0) {
     valance.position.set(0, -0.22, awningD / 2 - 0.04);
     awningGroup.add(valance);
 
-    // Subtle dark ink fabric rib seams on top of awning
     const ribPositions = [];
     const ribCount = Math.max(4, Math.round(awningW / 0.45));
     for (let i = 1; i < ribCount; i++) {
@@ -388,8 +561,8 @@ export function createShopfront(store, index = 0) {
       awningGroup.add(ribs);
     }
 
-    // Striped awnings ONLY for hk-roast (red-white) and bistro-cafe (awningColor + cream)
-    if (cuisineTheme === 'hk-roast' || cuisineTheme === 'bistro-cafe') {
+    // Classic red-white stripes for hk-roast
+    if (cuisineTheme === 'hk-roast') {
       const stripeTotal = 7;
       const stripeW = awningW / stripeTotal;
       for (let s = 1; s < stripeTotal; s += 2) {
@@ -406,9 +579,11 @@ export function createShopfront(store, index = 0) {
   }
   g.add(awningGroup);
 
-  // === 5. STOREFRONT GLASS + DOORWAY + ROLLING SHUTTER (CLOSED STATE) ===
+  // === 5. STOREFRONT GLASS + DOORWAY + ROLLING SHUTTER (with Taipei Qilou recess for taipei-classic!) ===
   const openingW = W - pilasterW * 2 - 0.06;
   const openingH = pilasterH - 0.08;
+  const frontRecess = cuisineTheme === 'taipei-classic' ? 0.46 : 0;
+  const glassPlaneZ = D / 2 - wallT / 2 - frontRecess;
 
   const glassMat = new THREE.MeshToonMaterial({
     color: 0xd9e8ee,
@@ -419,25 +594,57 @@ export function createShopfront(store, index = 0) {
     emissiveIntensity: 0.08,
   });
   const frontGlass = new THREE.Mesh(new THREE.BoxGeometry(openingW, openingH, 0.05), glassMat);
-  frontGlass.position.set(0, openingH / 2 + 0.06, D / 2 - wallT / 2);
+  frontGlass.position.set(0, openingH / 2 + 0.06, glassPlaneZ);
   addInkEdges(frontGlass, 25, INK_LINE_MAT);
   g.add(frontGlass);
 
+  // Taipei Qilou arcade soffit & recessed side cheek walls for taipei-classic
+  if (frontRecess > 0) {
+    const qilouSoffit = createInkBox(openingW + 0.12, 0.08, frontRecess + 0.12, '#dfd7c6', { castShadow: false });
+    qilouSoffit.position.set(0, openingH + 0.08, D / 2 - frontRecess / 2 - 0.04);
+    g.add(qilouSoffit);
+  }
+
+  // Mullioned double-height glass frame for hotpot-large
+  if (cuisineTheme === 'hotpot-large') {
+    const mullionColor = '#3a2e2a';
+    for (const mx of [-openingW * 0.25, 0, openingW * 0.25]) {
+      const vMul = createInkBox(0.045, openingH, 0.07, mullionColor, { edges: false, castShadow: false });
+      vMul.position.set(mx, openingH / 2 + 0.06, glassPlaneZ);
+      g.add(vMul);
+    }
+    const hMul = createInkBox(openingW, 0.045, 0.07, mullionColor, { edges: false, castShadow: false });
+    hMul.position.set(0, openingH * 0.62, glassPlaneZ);
+    g.add(hMul);
+  }
+
+  // Arched transom accent for bistro-cafe
+  if (cuisineTheme === 'bistro-cafe') {
+    const transGeo = new THREE.CylinderGeometry(0.36, 0.36, 0.07, 10, 1, false, 0, Math.PI);
+    transGeo.rotateZ(Math.PI / 2);
+    transGeo.rotateY(Math.PI / 2);
+    const transom = new THREE.Mesh(transGeo, createToonMaterial('#5a5046'));
+    transom.position.set(openingW / 2 - 0.44, openingH - 0.26, glassPlaneZ + 0.03);
+    transom.scale.set(1.0, 0.65, 1.0);
+    transom.castShadow = false;
+    g.add(transom);
+  }
+
   // Doorway frame on right side of front facade
   const doorFrame = createInkBox(0.76, openingH - 0.04, 0.09, '#7a583b');
-  doorFrame.position.set(openingW / 2 - 0.44, openingH / 2 + 0.04, D / 2 - wallT / 2 + 0.02);
+  doorFrame.position.set(openingW / 2 - 0.44, openingH / 2 + 0.04, glassPlaneZ + 0.02);
   g.add(doorFrame);
 
   const doorGlass = new THREE.Mesh(
     new THREE.BoxGeometry(0.56, openingH - 0.34, 0.11),
     glassMat
   );
-  doorGlass.position.set(openingW / 2 - 0.44, openingH / 2 + 0.12, D / 2 - wallT / 2 + 0.02);
+  doorGlass.position.set(openingW / 2 - 0.44, openingH / 2 + 0.12, glassPlaneZ + 0.02);
   g.add(doorGlass);
 
   // Corrugated security shutter (lowers cleanly when store is CLOSED!)
   const shutterGroup = new THREE.Group();
-  shutterGroup.position.set(0, openingH + 0.04, D / 2 - 0.02);
+  shutterGroup.position.set(0, openingH + 0.04, glassPlaneZ + 0.06);
 
   const shutterPanel = createInkBox(openingW + 0.04, openingH, 0.07, '#9c988e');
   shutterPanel.position.y = -openingH / 2;
@@ -582,9 +789,6 @@ export function createShopfront(store, index = 0) {
   }
 
   // === 7. DATA-DRIVEN 8-STYLE STOREFRONT ACCENTS (Compact, editorial, castShadow = false) ===
-  const warmGlowProps = [];
-  const fairyBulbMats = [];
-
   if (cuisineTheme === 'chinese-banquet') {
     // 1) 2x larger unmistakable flanking red round lanterns (radius 0.23, warm night glow!)
     const lanternGeo = new THREE.SphereGeometry(0.23, 12, 8);
@@ -783,12 +987,12 @@ export function createShopfront(store, index = 0) {
       g.add(leaf);
     }
   } else if (cuisineTheme === 'hk-roast') {
-    // 1) Large rooftop-mounted elevated HK neon signboard frame ABOVE roof coping (never blocked by neighbors!)
-    const neonY = H + 0.62;
-    const neonZ = D / 2 - 0.02;
+    // 1) Towering 2F corner-mounted glowing HK neon signboard (unmistakable silhouette!)
+    const neonY = H + 0.88;
+    const neonZ = D / 2 - 0.18;
     for (const sx of [-0.72, 0.72]) {
-      const stanchion = createInkBox(0.06, 0.56, 0.06, '#2b2f34', { castShadow: false, receiveShadow: false });
-      stanchion.position.set(sx, H + 0.28, neonZ);
+      const stanchion = createInkBox(0.06, 0.78, 0.06, '#2b2f34', { castShadow: false, receiveShadow: false });
+      stanchion.position.set(sx, H + 0.42, neonZ);
       g.add(stanchion);
     }
     const neonOuter = createInkBox(1.88, 0.68, 0.14, '#1f6e50', { castShadow: false, receiveShadow: false });
@@ -1087,11 +1291,29 @@ export function createShopfront(store, index = 0) {
       g.add(bush);
     }
   } else if (cuisineTheme === 'taipei-classic') {
-    // Clean, authentic Taipei neighborhood eatery: simple stainless front prep counter behind glass (NO exotic clutter!)
+    // Clean, authentic Taipei neighborhood eatery: recessed stainless front prep counter + hanging acrylic mini-sign under qilou!
     const prepW = Math.min(1.1, openingW * 0.46);
     const prepCounter = createInkBox(prepW, 0.68, 0.44, '#cfd4d8', { castShadow: false, receiveShadow: false });
-    prepCounter.position.set(-openingW / 2 + prepW / 2 + 0.12, 0.42, D / 2 - 0.42);
+    prepCounter.position.set(-openingW / 2 + prepW / 2 + 0.12, 0.42, glassPlaneZ - 0.34);
     g.add(prepCounter);
+
+    // Compact hanging Taipei qilou acrylic mini-sign tucked under the arcade soffit
+    const miniSignMat = createToonMaterial('#fbf7eb', {
+      emissive: new THREE.Color('#ffebb8'),
+      emissiveIntensity: 0.08,
+    });
+    warmGlowProps.push({
+      mat: miniSignMat,
+      openHex: 0xfbf7eb,
+      closedHex: 0xb5afa3,
+      baseEmissive: 0.08,
+      nightEmissive: 0.82,
+    });
+    const miniSign = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.42, 0.28), miniSignMat);
+    miniSign.position.set(-W / 2 + 0.28, openingH - 0.24, D / 2 - 0.22);
+    miniSign.castShadow = false;
+    addInkEdges(miniSign, 25, INK_LINE_MAT);
+    g.add(miniSign);
   }
 
   // === 8. SIDEWALK POTTED PLANT & SELECTION PLINTH ===

@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.15-3';
+} from '../core/toon.js?v=2026.12.15-4';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -574,9 +574,10 @@ const PET_BREEDS = [
   { breed: 'shiba', kind: 'dog', body: '#d8a35c', belly: '#f4ecd8', accent: '#c48d48', shortLegs: false, floppyEars: false, curledTail: true },
   { breed: 'orange-cat', kind: 'cat', body: '#d88848', belly: '#f5ead4', accent: '#b8682e', tabby: true },
   { breed: 'corgi', kind: 'dog', body: '#c98847', belly: '#f6f2e8', accent: '#b47438', shortLegs: true, floppyEars: false, stubTail: true },
-  { breed: 'calico-cat', kind: 'cat', body: '#f3ede0', belly: '#faf6ee', accent: '#d48042', patch2: '#35373c', calico: true },
+  { breed: 'gray-cat', kind: 'cat', body: '#9ea4ab', belly: '#f4efe4', accent: '#7f868e' },
   { breed: 'yellow-dog', kind: 'dog', body: '#d4a24e', belly: '#ede0c0', accent: '#bc8a3b', shortLegs: false, floppyEars: true, curledTail: false },
   { breed: 'black-cat', kind: 'cat', body: '#2a2c32', belly: '#34373e', accent: '#d9a43b', collar: true },
+  { breed: 'cream-cat', kind: 'cat', body: '#f4ede0', belly: '#faf6ee', accent: '#cfa676', creamCat: true },
 ];
 
 const DOG_BREEDS = PET_BREEDS.filter((b) => b.kind === 'dog');
@@ -599,47 +600,74 @@ export function createSidewalkPet(seed = 0, forcedSpecies = null) {
   const pose = ['strolling', 'sitting', 'lounging'][(s + Math.floor(s / 3)) % 3];
   const legs = [];
 
-  // Shared helper to attach prominent, unmistakable ears & dark nose on EVERY breed & EVERY pose!
-  const attachEarsAndFace = (headGroup, headR) => {
-    // Clear tiny dark nose/snout
+  // Rounded Chibi helper: smooth organic geometry + inverted-hull ink silhouette (ZERO noisy internal edge lines!)
+  const makeRound = (geo, color, hullScale = 1.14) => {
+    const m = new THREE.Mesh(geo, createToonMaterial(color));
+    m.castShadow = false;
+    m.receiveShadow = true;
+    if (hullScale > 1) addSilhouetteHull(m, hullScale);
+    return m;
+  };
+
+  // Shared rounded chibi head: instant cat (round face + tall pointed ears) vs. dog (projecting cream snout + breed ears)
+  const attachChibiHead = (headGroup, headR) => {
+    const head = makeRound(new THREE.SphereGeometry(headR, 12, 10), spec.body, 1.13);
+    headGroup.add(head);
+
+    // Cute tiny dark dot eyes
+    const eyeGeo = new THREE.SphereGeometry(0.017, 6, 5);
+    const eyeMat = createToonMaterial('#1b1b1e');
+    for (const ez of [-0.048, 0.048]) {
+      const eye = new THREE.Mesh(eyeGeo, eyeMat);
+      eye.position.set(headR * 0.84, 0.024, ez);
+      eye.castShadow = false;
+      headGroup.add(eye);
+    }
+
     if (isDog) {
-      const snout = createInkBox(0.095, 0.062, 0.08, spec.belly, { edges: false, castShadow: false });
-      snout.position.set(headR * 0.82, -0.015, 0);
+      // Distinct projecting rounded cream oval muzzle/snout + crisp black nose tip!
+      const snout = makeRound(new THREE.SphereGeometry(0.062, 8, 6), spec.belly, 1.12);
+      snout.scale.set(1.18, 0.82, 0.94);
+      snout.position.set(headR * 0.85, -0.022, 0);
       headGroup.add(snout);
-      const nose = createInkBox(0.032, 0.028, 0.036, '#1f1e21', { edges: false, castShadow: false });
-      nose.position.set(headR * 0.82 + 0.052, 0.004, 0);
+
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.022, 6, 5), eyeMat);
+      nose.position.set(headR * 0.85 + 0.066, -0.008, 0);
+      nose.castShadow = false;
       headGroup.add(nose);
     } else {
-      const nose = createInkBox(0.028, 0.024, 0.03, '#d98c84', { edges: false, castShadow: false });
-      nose.position.set(headR * 0.96, -0.01, 0);
+      // Soft cat nose dot
+      const nose = new THREE.Mesh(
+        new THREE.SphereGeometry(0.017, 6, 5),
+        createToonMaterial(spec.breed === 'black-cat' ? '#525660' : '#d98c84')
+      );
+      nose.position.set(headR * 0.98, -0.008, 0);
+      nose.castShadow = false;
       headGroup.add(nose);
     }
 
-    // Prominent, clearly readable ears sticking cleanly ABOVE / beside the head
-    for (const ez of [-0.062, 0.062]) {
+    // Prominent, smooth ears (tall pointed cones for cats/Shiba/Corgi; rounded drooping ovals for yellow mix dog)
+    for (const ez of [-0.064, 0.064]) {
       if (spec.floppyEars) {
-        const ear = createInkBox(0.058, 0.098, 0.052, '#a8762c', { castShadow: false });
-        ear.position.set(-0.01, 0.01, ez * 1.48);
-        ear.rotation.x = ez > 0 ? 0.35 : -0.35;
+        const ear = makeRound(new THREE.SphereGeometry(0.042, 8, 6), '#a8762c', 1.14);
+        ear.scale.set(0.82, 1.45, 0.56);
+        ear.position.set(-0.012, 0.005, ez * 1.48);
+        ear.rotation.x = ez > 0 ? 0.28 : -0.28;
         headGroup.add(ear);
       } else {
-        const earH = spec.breed === 'corgi' ? 0.138 : isDog ? 0.112 : 0.108;
-        const earGeo = new THREE.ConeGeometry(0.048, earH, 4);
-        const earColor = spec.calico && ez > 0 ? spec.patch2 : spec.body;
-        const earMesh = new THREE.Mesh(earGeo, createToonMaterial(earColor));
-        earMesh.position.set(-0.005, headR + earH * 0.34, ez);
+        const earH = spec.breed === 'corgi' ? 0.135 : isDog ? 0.106 : 0.105;
+        const earColor = spec.creamCat ? spec.accent : spec.body;
+        const earMesh = makeRound(new THREE.ConeGeometry(0.046, earH, 8), earColor, 1.14);
+        earMesh.position.set(-0.006, headR + earH * 0.28, ez);
         earMesh.rotation.x = ez > 0 ? 0.18 : -0.18;
-        earMesh.castShadow = false;
-        addInkEdges(earMesh, 25, INK_LINE_MAT);
         headGroup.add(earMesh);
 
-        // Inner pink/cream ear accent facing forward
-        const innerGeo = new THREE.ConeGeometry(0.025, earH * 0.62, 4);
+        // Warm pink/cream inner ear accent
         const innerMesh = new THREE.Mesh(
-          innerGeo,
+          new THREE.ConeGeometry(0.024, earH * 0.6, 6),
           createToonMaterial(isDog ? '#f3dfc8' : '#ebb6ad')
         );
-        innerMesh.position.set(0.018, headR + earH * 0.28, ez);
+        innerMesh.position.set(0.018, headR + earH * 0.24, ez);
         innerMesh.rotation.x = ez > 0 ? 0.18 : -0.18;
         innerMesh.castShadow = false;
         headGroup.add(innerMesh);
@@ -647,165 +675,164 @@ export function createSidewalkPet(seed = 0, forcedSpecies = null) {
     }
   };
 
+  const tailColor = spec.creamCat ? spec.accent : spec.body;
+
   if (pose === 'lounging') {
-    // Cozy curled/lounging nap pose with clearly elevated eared head & visible tail!
-    const body = createInkBox(isDog ? 0.36 : 0.32, 0.14, isDog ? 0.22 : 0.2, spec.body, { castShadow: false });
-    body.position.set(0, 0.08, 0);
+    // Cozy curled rounded furball nap pose (NEVER a boxy butter loaf!)
+    const body = makeRound(new THREE.SphereGeometry(0.155, 12, 8), spec.body, 1.12);
+    body.scale.set(isDog ? 1.32 : 1.22, 0.72, 1.06);
+    body.position.set(-0.01, 0.105, 0);
     g.add(body);
 
-    if (spec.calico) {
-      const p1 = createInkBox(0.12, 0.145, 0.12, spec.accent, { edges: false, castShadow: false });
-      p1.position.set(-0.06, 0.082, 0.04);
-      g.add(p1);
-      const p2 = createInkBox(0.11, 0.145, 0.11, spec.patch2, { edges: false, castShadow: false });
-      p2.position.set(0.05, 0.082, -0.04);
-      g.add(p2);
-    } else if (spec.tabby) {
-      const stripe = createInkBox(0.14, 0.025, 0.19, spec.accent, { edges: false, castShadow: false });
-      stripe.position.set(-0.02, 0.155, 0);
+    if (spec.tabby) {
+      const stripe = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), createToonMaterial(spec.accent));
+      stripe.scale.set(0.6, 0.3, 0.92);
+      stripe.position.set(-0.03, 0.195, 0);
+      stripe.castShadow = false;
       g.add(stripe);
     }
 
     const headGroup = new THREE.Group();
-    headGroup.position.set(0.16, 0.17, 0);
-    const headR = isDog ? 0.105 : 0.095;
-    const head = createInkSphere(headR, 8, 6, spec.body, {
-      silhouette: true,
-      silhouetteScale: 1.15,
-      castShadow: false,
-    });
-    headGroup.add(head);
-    attachEarsAndFace(headGroup, headR);
+    headGroup.position.set(0.15, 0.185, 0);
+    attachChibiHead(headGroup, isDog ? 0.12 : 0.112);
     g.add(headGroup);
 
-    const tail = createInkCylinder(0.022, 0.028, spec.stubTail ? 0.09 : 0.25, 6, spec.body, {
-      edges: false,
-      castShadow: false,
-    });
-    tail.rotation.z = Math.PI / 2 - 0.22;
-    tail.position.set(-0.22, 0.12, 0.06);
+    // Soft wrapped curved tail
+    const tail = makeRound(
+      new THREE.CylinderGeometry(0.022, 0.03, spec.stubTail ? 0.08 : 0.24, 8),
+      tailColor,
+      1.15
+    );
+    tail.rotation.z = Math.PI / 2 - 0.18;
+    tail.position.set(-0.21, 0.11, 0.07);
     g.add(tail);
 
-    g.scale.setScalar(1.18);
-    return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: true, isSitting: false, tail, headGroup, legs };
+    g.scale.setScalar(1.16);
+    return { group: g, kind: spec.kind, species: spec.kind, breed: spec.breed, pose, isLounging: true, isSitting: false, tail, headGroup, legs };
   }
 
   if (pose === 'sitting') {
-    // Upright sitting pose watching passersby near shop entrances / planters
-    const torsoH = isDog ? 0.28 : 0.24;
-    const torsoW = isDog ? 0.17 : 0.14;
-    const torso = createInkBox(0.18, torsoH, torsoW, spec.body, { castShadow: false });
-    torso.position.set(-0.02, torsoH / 2 + 0.03, 0);
-    torso.rotation.z = -0.22;
+    // Adorable upright rounded chibi sitting pose watching passersby
+    const torso = makeRound(new THREE.SphereGeometry(0.135, 12, 8), spec.body, 1.13);
+    torso.scale.set(0.96, isDog ? 1.28 : 1.18, 0.96);
+    torso.position.set(-0.02, 0.165, 0);
+    torso.rotation.z = -0.18;
     g.add(torso);
 
-    const chest = createInkBox(0.09, torsoH * 0.72, torsoW * 0.75, spec.belly, { edges: false, castShadow: false });
-    chest.position.set(0.05, torsoH * 0.48, 0);
+    const chest = new THREE.Mesh(new THREE.SphereGeometry(0.095, 8, 6), createToonMaterial(spec.belly));
+    chest.scale.set(0.75, 1.05, 0.85);
+    chest.position.set(0.055, 0.165, 0);
+    chest.castShadow = false;
     g.add(chest);
 
-    if (spec.calico) {
-      const patch = createInkBox(0.1, 0.12, torsoW + 0.01, spec.accent, { edges: false, castShadow: false });
-      patch.position.set(-0.05, torsoH * 0.55, 0);
-      g.add(patch);
-    } else if (spec.collar) {
-      const collar = createInkCylinder(0.075, 0.08, 0.03, 8, spec.accent, { edges: false, castShadow: false });
-      collar.position.set(0.02, torsoH + 0.02, 0);
+    if (spec.collar) {
+      const collar = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.078, 0.085, 0.032, 10),
+        createToonMaterial(spec.accent)
+      );
+      collar.position.set(0.015, 0.285, 0);
+      collar.castShadow = false;
       g.add(collar);
     }
 
-    // Planted front paws
-    for (const lz of [-0.045, 0.045]) {
-      const paw = createInkBox(0.06, 0.16, 0.045, spec.belly, { edges: false, castShadow: false });
-      paw.position.set(0.09, 0.08, lz);
+    // Two cute rounded front paws planted neatly
+    for (const lz of [-0.048, 0.048]) {
+      const paw = makeRound(new THREE.SphereGeometry(0.036, 8, 6), spec.belly, 1.15);
+      paw.scale.set(1.15, 1.4, 0.88);
+      paw.position.set(0.095, 0.052, lz);
       g.add(paw);
     }
 
-    // Head group for gentle curious head turns
     const headGroup = new THREE.Group();
-    headGroup.position.set(0.04, torsoH + 0.11, 0);
-    const headR = isDog ? 0.108 : 0.094;
-    const head = createInkSphere(headR, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
-    headGroup.add(head);
-    attachEarsAndFace(headGroup, headR);
+    headGroup.position.set(0.035, isDog ? 0.36 : 0.335, 0);
+    attachChibiHead(headGroup, isDog ? 0.122 : 0.114);
     g.add(headGroup);
 
-    const tail = createInkCylinder(0.02, 0.028, spec.stubTail ? 0.09 : 0.24, 6, spec.body, {
-      edges: false,
-      castShadow: false,
-    });
-    tail.position.set(-0.15, 0.13, 0.04);
-    tail.rotation.z = 0.85;
+    const tail = makeRound(
+      new THREE.CylinderGeometry(0.02, 0.028, spec.stubTail ? 0.08 : 0.23, 8),
+      tailColor,
+      1.15
+    );
+    tail.position.set(-0.15, 0.12, 0.04);
+    tail.rotation.z = 0.82;
     g.add(tail);
 
-    g.scale.setScalar(1.18);
-    return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: true, tail, headGroup, legs };
+    g.scale.setScalar(1.16);
+    return { group: g, kind: spec.kind, species: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: true, tail, headGroup, legs };
   }
 
-  // Strolling dog or neighborhood cat (+X forward)
-  const bodyLen = spec.breed === 'corgi' ? 0.42 : isDog ? 0.36 : 0.3;
-  const bodyH = isDog ? 0.17 : 0.13;
-  const bodyW = isDog ? 0.16 : 0.13;
-  const legH = spec.shortLegs ? 0.08 : isDog ? 0.12 : 0.11;
+  // Strolling rounded chibi dog or cat (+X forward)
+  const legH = spec.shortLegs ? 0.075 : isDog ? 0.115 : 0.105;
+  const torsoScaleX = spec.breed === 'corgi' ? 1.62 : isDog ? 1.38 : 1.24;
+  const torsoR = isDog ? 0.132 : 0.118;
 
-  const body = createInkBox(bodyLen, bodyH, bodyW, spec.body, { castShadow: false });
-  body.position.set(0, legH + bodyH / 2, 0);
+  const body = makeRound(new THREE.SphereGeometry(torsoR, 12, 8), spec.body, 1.13);
+  body.scale.set(torsoScaleX, 0.88, 0.86);
+  body.position.set(0, legH + torsoR * 0.82, 0);
   g.add(body);
 
-  const chest = createInkBox(bodyLen * 0.42, bodyH * 0.65, bodyW + 0.01, spec.belly, { edges: false, castShadow: false });
-  chest.position.set(bodyLen * 0.24, legH + bodyH * 0.36, 0);
-  g.add(chest);
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(torsoR * 0.85, 8, 6), createToonMaterial(spec.belly));
+  belly.scale.set(torsoScaleX * 0.82, 0.65, 0.82);
+  belly.position.set(0.02, legH + torsoR * 0.62, 0);
+  belly.castShadow = false;
+  g.add(belly);
 
-  if (spec.calico) {
-    const p1 = createInkBox(0.11, bodyH + 0.01, bodyW + 0.012, spec.accent, { edges: false, castShadow: false });
-    p1.position.set(-0.05, legH + bodyH / 2, 0);
-    g.add(p1);
-    const p2 = createInkBox(0.08, bodyH * 0.7, bodyW + 0.014, spec.patch2, { edges: false, castShadow: false });
-    p2.position.set(0.05, legH + bodyH * 0.62, 0);
-    g.add(p2);
-  } else if (spec.tabby) {
-    for (const sx of [-0.07, 0.02]) {
-      const stripe = createInkBox(0.04, 0.022, bodyW + 0.01, spec.accent, { edges: false, castShadow: false });
-      stripe.position.set(sx, legH + bodyH + 0.004, 0);
+  if (spec.tabby) {
+    for (const sx of [-0.06, 0.02]) {
+      const stripe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 6, 5), createToonMaterial(spec.accent));
+      stripe.scale.set(0.55, 0.35, 1.55);
+      stripe.position.set(sx, legH + torsoR * 1.52, 0);
+      stripe.castShadow = false;
       g.add(stripe);
     }
   } else if (spec.collar) {
-    const collar = createInkBox(0.04, bodyH * 0.75, bodyW + 0.02, spec.accent, { edges: false, castShadow: false });
-    collar.position.set(bodyLen * 0.42, legH + bodyH * 0.55, 0);
+    const collar = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.075, 0.082, 0.032, 10),
+      createToonMaterial(spec.accent)
+    );
+    collar.rotation.z = Math.PI / 2 - 0.35;
+    collar.position.set(torsoR * torsoScaleX * 0.72, legH + torsoR * 0.95, 0);
+    collar.castShadow = false;
     g.add(collar);
   }
 
-  // Four tiny legs
-  const legCoords = [
-    [bodyLen * 0.32, -bodyW * 0.32],
-    [bodyLen * 0.32, bodyW * 0.32],
-    [-bodyLen * 0.32, -bodyW * 0.32],
-    [-bodyLen * 0.32, bodyW * 0.32],
-  ];
-  for (const [lx, lz] of legCoords) {
-    const leg = createInkBox(0.05, legH, 0.05, spec.belly, { edges: false, castShadow: false });
+  // Four cute rounded capsule legs
+  const legSpanX = torsoR * torsoScaleX * 0.58;
+  const legSpanZ = torsoR * 0.48;
+  for (const [lx, lz] of [[legSpanX, -legSpanZ], [legSpanX, legSpanZ], [-legSpanX, -legSpanZ], [-legSpanX, legSpanZ]]) {
+    const leg = makeRound(new THREE.CylinderGeometry(0.028, 0.024, legH, 6), spec.belly, 1.16);
     leg.position.set(lx, legH / 2, lz);
     g.add(leg);
     legs.push(leg);
   }
 
-  // Head + prominent ears + snout/nose
   const headGroup = new THREE.Group();
-  headGroup.position.set(bodyLen * 0.52, legH + bodyH + 0.03, 0);
-  const headR = isDog ? 0.11 : 0.094;
-  const head = createInkSphere(headR, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
-  headGroup.add(head);
-  attachEarsAndFace(headGroup, headR);
+  headGroup.position.set(torsoR * torsoScaleX * 0.84, legH + torsoR * 1.38, 0);
+  attachChibiHead(headGroup, isDog ? 0.124 : 0.114);
   g.add(headGroup);
 
-  // Wagging curled/upright/stubby tail
-  const tailLen = spec.stubTail ? 0.08 : isDog ? 0.18 : 0.25;
-  const tail = createInkCylinder(0.022, 0.03, tailLen, 6, spec.body, { edges: false, castShadow: false });
-  tail.position.set(-bodyLen * 0.52, legH + bodyH + (spec.stubTail ? 0.02 : 0.06), 0);
-  tail.rotation.z = spec.curledTail ? 0.72 : isDog ? 0.45 : 0.25;
+  // Breed-authentic rounded tail (cinnamon-roll Shiba curl, stubby Corgi puff, upright cat J-tail)
+  let tail;
+  if (spec.curledTail) {
+    tail = makeRound(new THREE.SphereGeometry(0.058, 8, 6), tailColor, 1.15);
+    tail.scale.set(0.85, 1.15, 0.85);
+    tail.position.set(-torsoR * torsoScaleX * 0.88, legH + torsoR * 1.36, 0);
+  } else if (spec.stubTail) {
+    tail = makeRound(new THREE.SphereGeometry(0.048, 8, 6), spec.belly, 1.15);
+    tail.position.set(-torsoR * torsoScaleX * 0.94, legH + torsoR * 1.02, 0);
+  } else {
+    tail = makeRound(
+      new THREE.CylinderGeometry(0.02, 0.028, isDog ? 0.19 : 0.25, 8),
+      tailColor,
+      1.15
+    );
+    tail.position.set(-torsoR * torsoScaleX * 0.88, legH + torsoR * 1.35, 0);
+    tail.rotation.z = isDog ? 0.45 : 0.24;
+  }
   g.add(tail);
 
-  g.scale.setScalar(1.18);
-  return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: false, tail, headGroup, legs };
+  g.scale.setScalar(1.16);
+  return { group: g, kind: spec.kind, species: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: false, tail, headGroup, legs };
 }
 
 /**

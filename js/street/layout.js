@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.15-3';
+} from '../core/toon.js?v=2026.12.15-4';
 import {
   createStreetTree,
   createBusShelter,
@@ -17,10 +17,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.15-3';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-3';
-import { createStall } from '../archetypes/stall.js?v=2026.12.15-3';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-3';
+} from '../archetypes/parts.js?v=2026.12.15-4';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-4';
+import { createStall } from '../archetypes/stall.js?v=2026.12.15-4';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-4';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -345,34 +345,42 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const busStopXs = [...busXs].sort((a, b) => a - b);
 
   // Front sidewalk street trees (skipping bus shelter footprints, shifted +1.4 to z = 6.82)
+  const frontTreeXs = [];
   let treeIdx = 0;
   for (let tx = startX + 2.4; tx < endX - 2.0; tx += 6.2) {
     const nearShelter = busXs.some((bx) => Math.abs(tx - bx) < 2.4);
     if (nearShelter) continue;
+    frontTreeXs.push(tx);
     const tree = createStreetTree(treeIdx++);
     tree.position.set(tx, 0, 6.82);
     root.add(tree);
   }
 
   // Wooden benches on front sidewalk (shifted +1.4 to z = 7.28)
+  const benchXs = [];
   for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
     const nearShelter = busXs.some((sx) => Math.abs(bx - sx) < 3.0);
     if (nearShelter) continue;
+    benchXs.push(bx);
     const bench = createBench();
     bench.position.set(bx, 0, 7.28);
     root.add(bench);
   }
 
-  // Editorial streetlamps along BOTH curbs for warm rhythmic night light pools
+  // Editorial streetlamps along BOTH curbs (back lamps at curb edge z = +0.46 so poles/arms NEVER clip shop awnings!)
+  const backLampXs = [];
   for (let lx = startX + 3.2; lx < endX - 2.0; lx += 8.6) {
+    backLampXs.push(lx);
     const backLamp = createStreetLamp(1);
-    backLamp.group.position.set(lx, 0, 0.34);
+    backLamp.group.position.set(lx, 0, 0.46);
     root.add(backLamp.group);
     lamps.push(backLamp);
   }
+  const frontLampXs = [];
   for (let lx = startX + 7.5; lx < endX - 2.0; lx += 10.4) {
     const nearShelter = busXs.some((sx) => Math.abs(lx - sx) < 2.2);
     if (nearShelter) continue;
+    frontLampXs.push(lx);
     const frontLamp = createStreetLamp(-1);
     frontLamp.group.position.set(lx, 0, 6.02);
     root.add(frontLamp.group);
@@ -404,21 +412,27 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 4B. SIDEWALK PETS (GUARANTEED 4 CATS + 4 DOGS PER ACTIVE ZONE = 64 PETS ACROSS 8 ZONES!) ===
-  const benchXs = [];
-  for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
-    if (!busXs.some((sx) => Math.abs(bx - sx) < 3.0)) benchXs.push(bx);
-  }
+  // === 4B. SIDEWALK PETS (GUARANTEED 4 CATS + 4 DOGS PER ACTIVE ZONE = 64 PETS, ZERO PROP CLIPPING!) ===
   const zonePetOrder = [
     { species: 'cat', breed: 'orange-cat' },
     { species: 'dog', breed: 'shiba' },
-    { species: 'cat', breed: 'calico-cat' },
+    { species: 'cat', breed: 'gray-cat' },
     { species: 'dog', breed: 'corgi' },
     { species: 'cat', breed: 'black-cat' },
     { species: 'dog', breed: 'yellow-dog' },
-    { species: 'cat', breed: 'calico-cat' },
+    { species: 'cat', breed: 'cream-cat' },
     { species: 'dog', breed: 'shiba' },
   ];
+  const findClearPetX = (candidateX, minBound, maxBound, obstacles, minClear = 1.25) => {
+    const isClear = (x) => obstacles.every((ox) => Math.abs(x - ox) >= minClear);
+    if (isClear(candidateX)) return candidateX;
+    for (let step = 0.5; step <= 6.0; step += 0.5) {
+      if (candidateX + step <= maxBound && isClear(candidateX + step)) return candidateX + step;
+      if (candidateX - step >= minBound && isClear(candidateX - step)) return candidateX - step;
+    }
+    return candidateX;
+  };
+
   let petGlobalIdx = 0;
   for (let zi = 0; zi < zoneEntries.length; zi++) {
     const zEntry = zoneEntries[zi];
@@ -430,16 +444,23 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       let baseX = zEntry.spanStart + zSpan * (0.07 + (pi / zonePetOrder.length) * 0.85);
 
       const onFrontSidewalk = pi % 2 === 1;
-      if (onFrontSidewalk && (pet.isLounging || pet.isSitting)) {
-        const hitsFurniture =
-          busXs.some((sx) => Math.abs(baseX - sx) < 1.9) ||
-          benchXs.some((bx) => Math.abs(baseX - bx) < 1.1);
-        if (hitsFurniture) baseX += 2.2;
+      const isStaticPose = pet.isLounging || pet.isSitting;
+      if (onFrontSidewalk) {
+        if (isStaticPose) {
+          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, [...busXs, ...benchXs, ...frontTreeXs, ...frontLampXs], 1.25);
+        }
+      } else {
+        // Back promenade: keep clear of back lamp poles (z = +0.46) and well forward of shopfront planters (z = -0.92)
+        if (isStaticPose) {
+          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, backLampXs, 1.25);
+        }
       }
 
+      // Back promenade: sitting/lounging at z = +0.16 (sunny curb-side, >0.94u clear of planters!), strolling at z = +0.02
+      // Front sidewalk: sitting/lounging at z = +7.56, strolling at z = +7.64 (clear of trees 6.82, shelters 6.35, benches 7.28)
       const z = onFrontSidewalk
-        ? (pet.isLounging || pet.isSitting ? 7.45 : 7.05)
-        : (pet.isLounging || pet.isSitting ? -0.92 : -0.58);
+        ? (isStaticPose ? 7.56 : 7.64)
+        : (isStaticPose ? 0.16 : 0.02);
       const dir = (zi + pi) % 2 === 0 ? 1 : -1;
       pet.group.position.set(baseX, 0, z);
       pet.group.rotation.y = dir > 0 ? 0 : Math.PI;
@@ -453,7 +474,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
         x: baseX,
         z,
         dir,
-        speed: pet.isLounging || pet.isSitting ? 0 : 0.48 + (petGlobalIdx % 3) * 0.1,
+        speed: isStaticPose ? 0 : 0.48 + (petGlobalIdx % 3) * 0.1,
         phase: petGlobalIdx * 1.9,
         minX: Math.max(startX + 2.0, baseX - 9),
         maxX: Math.min(endX - 2.0, baseX + 9),
