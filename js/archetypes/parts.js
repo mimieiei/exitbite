@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.15-2';
+} from '../core/toon.js?v=2026.12.15-3';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -579,12 +579,24 @@ const PET_BREEDS = [
   { breed: 'black-cat', kind: 'cat', body: '#2a2c32', belly: '#34373e', accent: '#d9a43b', collar: true },
 ];
 
-export function createSidewalkPet(seed = 0) {
+const DOG_BREEDS = PET_BREEDS.filter((b) => b.kind === 'dog');
+const CAT_BREEDS = PET_BREEDS.filter((b) => b.kind === 'cat');
+
+export function createSidewalkPet(seed = 0, forcedSpecies = null) {
   const g = new THREE.Group();
   const s = Math.abs(seed);
-  const spec = PET_BREEDS[s % PET_BREEDS.length];
+  let spec;
+  if (forcedSpecies === 'cat') {
+    spec = CAT_BREEDS[s % CAT_BREEDS.length];
+  } else if (forcedSpecies === 'dog') {
+    spec = DOG_BREEDS[s % DOG_BREEDS.length];
+  } else if (typeof forcedSpecies === 'string') {
+    spec = PET_BREEDS.find((b) => b.breed === forcedSpecies) || PET_BREEDS[s % PET_BREEDS.length];
+  } else {
+    spec = PET_BREEDS[s % PET_BREEDS.length];
+  }
   const isDog = spec.kind === 'dog';
-  const pose = ['strolling', 'sitting', 'lounging'][(s + Math.floor(s / PET_BREEDS.length)) % 3];
+  const pose = ['strolling', 'sitting', 'lounging'][(s + Math.floor(s / 3)) % 3];
   const legs = [];
 
   // Shared helper to attach prominent, unmistakable ears & dark nose on EVERY breed & EVERY pose!

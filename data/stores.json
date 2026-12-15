@@ -2,8 +2,8 @@
   "meta": {
     "title": "羅斯福路美食街",
     "subtitle": "中正紀念堂 · 古亭 · 台電大樓 · 公館 · 萬隆 · 景美 · 師大 · 台大",
-    "version": "2026.12.09-1",
-    "updatedAt": "2026-12-09",
+    "version": "2026.12.15-3",
+    "updatedAt": "2026-12-15",
     "selectionCriteria": [
       {
         "title": "8 區 × 18 店（12 午晚餐＋6 宵夜）＝ 144 家零重複",
@@ -43,7 +43,7 @@
       "reviewCount": "3,800+",
       "accentColor": "#b84634",
       "archetype": "stall",
-      "awningColor": "#d16247",
+      "awningColor": "#c95f44",
       "roofStyle": "canopy",
       "widthScale": 1.02,
       "signShort": "合歡刀削麵",
@@ -107,7 +107,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "11:30–13:30 排隊最長，建議 11:00 前或 14:00 後前往"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#9e3729",
+      "signText": "#f7ebd2",
+      "wallTone": "#ede3d2"
     },
     {
       "id": "ck-02",
@@ -124,9 +128,9 @@
       "reviewCount": "8,900+",
       "accentColor": "#a84438",
       "archetype": "shopfront",
-      "awningColor": "#c45b4a",
+      "awningColor": "#a83c32",
       "roofStyle": "cutaway",
-      "widthScale": 1.18,
+      "widthScale": 1.32,
       "signShort": "杭州小籠包",
       "signatureDishes": [
         "招牌小籠湯包",
@@ -221,7 +225,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "假日與晚餐常需候位 15–25 分鐘，開門前半小時到最穩"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#7d241f",
+      "signText": "#f4d78c",
+      "wallTone": "#e8dac5"
     },
     {
       "id": "ck-03",
@@ -238,7 +246,7 @@
       "reviewCount": "3,500+",
       "accentColor": "#8c5b3e",
       "archetype": "shopfront",
-      "awningColor": "#a87454",
+      "awningColor": "#9b6b4d",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "黃龍莊湯包",
@@ -297,7 +305,11 @@
         "小籠湯包",
         "免服務費"
       ],
-      "googleMapsQuery": "黃龍莊 台北市中正區牯嶺街43號"
+      "googleMapsQuery": "黃龍莊 台北市中正區牯嶺街43號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f3ece0",
+      "signText": "#3c291f",
+      "wallTone": "#efe6d8"
     },
     {
       "id": "ck-04",
@@ -314,7 +326,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#c97a2b",
       "archetype": "stall",
-      "awningColor": "#de9545",
+      "awningColor": "#d18a3f",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "國賓炒飯麵",
@@ -378,7 +390,11 @@
         "level": "fast",
         "label": "現炒出餐快",
         "tip": "午間號碼牌消化迅速，常伴隨合歡刀削麵分流人潮"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#2f3d4c",
+      "signText": "#f5e9cf",
+      "wallTone": "#ebe2d3"
     },
     {
       "id": "ck-05",
@@ -395,7 +411,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#9e5236",
       "archetype": "shopfront",
-      "awningColor": "#ba6c4d",
+      "awningColor": "#4f7282",
       "roofStyle": "cutaway",
       "widthScale": 0.95,
       "signShort": "福州傻瓜麵",
@@ -475,7 +491,11 @@
         "巷弄老店",
         "銅板正餐"
       ],
-      "googleMapsQuery": "南門福州傻瓜乾麵 台北市中正區南昌路一段59巷32號"
+      "googleMapsQuery": "南門福州傻瓜乾麵 台北市中正區南昌路一段59巷32號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f5f0e6",
+      "signText": "#8f2f27",
+      "wallTone": "#e9e2d5"
     },
     {
       "id": "ck-06",
@@ -492,9 +512,9 @@
       "reviewCount": "900+",
       "accentColor": "#a63b2d",
       "archetype": "shopfront",
-      "awningColor": "#c45343",
+      "awningColor": "#b84639",
       "roofStyle": "canopy",
-      "widthScale": 1.0,
+      "widthScale": 1.02,
       "signShort": "1+1燒臘",
       "signatureDishes": [
         "招牌港式三寶飯",
@@ -584,7 +604,11 @@
         "上班族便當",
         "脆皮烤鴨"
       ],
-      "googleMapsQuery": "1+1 燒臘 台北市中正區南昌路一段40號"
+      "googleMapsQuery": "1+1 燒臘 台北市中正區南昌路一段40號",
+      "storefrontStyle": "hk-roast",
+      "signBg": "#1f5f47",
+      "signText": "#f5d98a",
+      "wallTone": "#e6ebe3"
     },
     {
       "id": "ck-07",
@@ -601,7 +625,7 @@
       "reviewCount": "1,000+",
       "accentColor": "#7a3b2e",
       "archetype": "shopfront",
-      "awningColor": "#965040",
+      "awningColor": "#8c493a",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "老熊牛肉麵",
@@ -660,7 +684,11 @@
         "家常寬麵",
         "在地老店"
       ],
-      "googleMapsQuery": "老熊牛肉麵 台北市中正區南海路38之2號"
+      "googleMapsQuery": "老熊牛肉麵 台北市中正區南海路38之2號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#2b2421",
+      "signText": "#f3e2c4",
+      "wallTone": "#e8dfd2"
     },
     {
       "id": "ck-08",
@@ -677,7 +705,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#4c7066",
       "archetype": "shopfront",
-      "awningColor": "#638a7e",
+      "awningColor": "#5b8278",
       "roofStyle": "cutaway",
       "widthScale": 0.96,
       "signShort": "福井麵疙瘩",
@@ -760,7 +788,11 @@
         "清爽正餐",
         "高分小館"
       ],
-      "googleMapsQuery": "福井麵疙瘩 台北市中正區寧波西街87-3號"
+      "googleMapsQuery": "福井麵疙瘩 台北市中正區寧波西街87-3號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4efe4",
+      "signText": "#284c47",
+      "wallTone": "#edf0ea"
     },
     {
       "id": "ck-09",
@@ -777,9 +809,9 @@
       "reviewCount": "2,100+",
       "accentColor": "#8f3229",
       "archetype": "bistro",
-      "awningColor": "#a8443a",
+      "awningColor": "#963c35",
       "roofStyle": "cutaway",
-      "widthScale": 1.2,
+      "widthScale": 1.12,
       "signShort": "水牛城牛排",
       "signatureDishes": [
         "美國濕式熟成碳烤沙朗牛排",
@@ -857,7 +889,11 @@
         "大份量聚餐",
         "高CP值"
       ],
-      "googleMapsQuery": "水牛城美式碳烤牛排 台北市中正區杭州南路二段94號"
+      "googleMapsQuery": "水牛城美式碳烤牛排 台北市中正區杭州南路二段94號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#263a59",
+      "signText": "#f6efe2",
+      "wallTone": "#e5d8c8"
     },
     {
       "id": "ck-10",
@@ -874,7 +910,7 @@
       "reviewCount": "700+",
       "accentColor": "#6b7d5c",
       "archetype": "bistro",
-      "awningColor": "#849673",
+      "awningColor": "#6f8262",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "家食堂定食",
@@ -928,7 +964,11 @@
         "二樓秘境",
         "舒服聚餐"
       ],
-      "googleMapsQuery": "家食堂 台北市中正區南昌路一段96號2樓"
+      "googleMapsQuery": "家食堂 台北市中正區南昌路一段96號2樓",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#544132",
+      "signText": "#f3eadb",
+      "wallTone": "#e8e3d5"
     },
     {
       "id": "ck-11",
@@ -945,7 +985,7 @@
       "reviewCount": "850+",
       "accentColor": "#b8823c",
       "archetype": "shopfront",
-      "awningColor": "#d19b54",
+      "awningColor": "#c49456",
       "roofStyle": "cutaway",
       "widthScale": 0.98,
       "signShort": "有煎餃子館",
@@ -1009,7 +1049,11 @@
         "出口即達",
         "創意內餡"
       ],
-      "googleMapsQuery": "有煎餃子館 台北市中正區寧波西街7號"
+      "googleMapsQuery": "有煎餃子館 台北市中正區寧波西街7號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#f2ece1",
+      "signText": "#3a3530",
+      "wallTone": "#ece8e0"
     },
     {
       "id": "ck-12",
@@ -1026,9 +1070,9 @@
       "reviewCount": "1,400+",
       "accentColor": "#8c6d46",
       "archetype": "stall",
-      "awningColor": "#a8875d",
+      "awningColor": "#9c7c54",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "豆味行甜不辣",
       "signatureDishes": [
         "招牌綜合甜不辣",
@@ -1085,7 +1129,11 @@
         "在地老店",
         "銅板小吃"
       ],
-      "googleMapsQuery": "豆味行 台北市中正區南昌路一段64號"
+      "googleMapsQuery": "豆味行 台北市中正區南昌路一段64號",
+      "storefrontStyle": "stall",
+      "signBg": "#63422b",
+      "signText": "#f5e7cb",
+      "wallTone": "#ebe1d1"
     },
     {
       "id": "ck-13",
@@ -1102,9 +1150,9 @@
       "reviewCount": "14,000+",
       "accentColor": "#a33c29",
       "archetype": "shopfront",
-      "awningColor": "#c2513a",
+      "awningColor": "#b84835",
       "roofStyle": "cutaway",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "金峰魯肉飯",
       "signatureDishes": [
         "招牌魯肉飯配醃蘿蔔",
@@ -1166,7 +1214,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "雖常見排隊但翻桌極快，內用通常 5–10 分鐘即可入座"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#9c2820",
+      "signText": "#f5dc82",
+      "wallTone": "#e8dfd0"
     },
     {
       "id": "ck-14",
@@ -1183,7 +1235,7 @@
       "reviewCount": "1,500+",
       "accentColor": "#c4842f",
       "archetype": "shopfront",
-      "awningColor": "#db9d48",
+      "awningColor": "#cf903e",
       "roofStyle": "canopy",
       "widthScale": 1.06,
       "signShort": "大台北豆漿",
@@ -1247,7 +1299,11 @@
         "現煎蛋餅",
         "中式熱食"
       ],
-      "googleMapsQuery": "大台北永和豆漿大王 台北市中正區汀州路一段97號"
+      "googleMapsQuery": "大台北永和豆漿大王 台北市中正區汀州路一段97號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4ede0",
+      "signText": "#9c3024",
+      "wallTone": "#efe7d6"
     },
     {
       "id": "ck-15",
@@ -1264,9 +1320,9 @@
       "reviewCount": "2,100+",
       "accentColor": "#8c2824",
       "archetype": "bistro",
-      "awningColor": "#a83832",
+      "awningColor": "#9e312b",
       "roofStyle": "cutaway",
-      "widthScale": 1.15,
+      "widthScale": 1.34,
       "signShort": "藍記麻辣鍋",
       "signatureDishes": [
         "溫潤中藥紅湯鴨血豆腐",
@@ -1328,7 +1384,11 @@
         "level": "high",
         "label": "現場候位",
         "tip": "不接受電話訂位且須全員到齊入座，深夜 23:00 後較易直接入座"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#a82b24",
+      "signText": "#f6dc7a",
+      "wallTone": "#e5d8c6"
     },
     {
       "id": "ck-16",
@@ -1345,7 +1405,7 @@
       "reviewCount": "750+",
       "accentColor": "#404d66",
       "archetype": "bistro",
-      "awningColor": "#546582",
+      "awningColor": "#46556e",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "下酒菜居酒",
@@ -1404,7 +1464,11 @@
         "炭火串燒",
         "深夜食堂"
       ],
-      "googleMapsQuery": "下酒菜串燒居酒屋 台北市中正區金山南路一段81-1號"
+      "googleMapsQuery": "下酒菜串燒居酒屋 台北市中正區金山南路一段81-1號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2f2722",
+      "signText": "#f2e2c6",
+      "wallTone": "#ddd5c7"
     },
     {
       "id": "ck-17",
@@ -1420,10 +1484,10 @@
       "rating": 4.3,
       "reviewCount": "1,400+",
       "accentColor": "#c9402e",
-      "awningColor": "#9e2e20",
+      "awningColor": "#992e22",
       "archetype": "bistro",
       "roofStyle": "cutaway",
-      "widthScale": 1.15,
+      "widthScale": 1.32,
       "signShort": "打咔熱炒",
       "signatureDishes": [
         "金沙軟絲",
@@ -1491,7 +1555,11 @@
         "level": "high",
         "label": "晚間熱門",
         "tip": "週五六晚間與宵夜時段桌位搶手，四人以上建議先電話訂位。"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#204c5c",
+      "signText": "#f6e3b0",
+      "wallTone": "#e6ddd0"
     },
     {
       "id": "ck-18",
@@ -1508,7 +1576,7 @@
       "reviewCount": "2,400+",
       "accentColor": "#b85d3b",
       "archetype": "stall",
-      "awningColor": "#d17a54",
+      "awningColor": "#c7714d",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "24H黑白切",
@@ -1572,7 +1640,11 @@
         "深夜麵攤",
         "全年無休"
       ],
-      "googleMapsQuery": "24小時黑白切 台北市中正區中華路二段311巷28號"
+      "googleMapsQuery": "24小時黑白切 台北市中正區中華路二段311巷28號",
+      "storefrontStyle": "stall",
+      "signBg": "#f3ece0",
+      "signText": "#7d2c22",
+      "wallTone": "#eae1d2"
     },
     {
       "id": "gt-01",
@@ -1589,9 +1661,9 @@
       "reviewCount": "3,600+",
       "accentColor": "#b85d3b",
       "archetype": "stall",
-      "awningColor": "#d48a4e",
+      "awningColor": "#c98047",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "同安街麵線",
       "signatureDishes": [
         "沙茶肉羹麵線",
@@ -1653,7 +1725,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "午間常排隊但翻桌極快，約 5–10 分鐘即可入座"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#7a3b26",
+      "signText": "#f5e7cb",
+      "wallTone": "#ece2d3"
     },
     {
       "id": "gt-02",
@@ -1670,9 +1746,9 @@
       "reviewCount": "1,900+",
       "accentColor": "#5b7355",
       "archetype": "shopfront",
-      "awningColor": "#6e8664",
+      "awningColor": "#5f7857",
       "roofStyle": "gable",
-      "widthScale": 1.18,
+      "widthScale": 1.12,
       "signShort": "晉江茶堂",
       "signatureDishes": [
         "冷泉油雞",
@@ -1762,7 +1838,11 @@
         "聚餐合菜",
         "免服務費"
       ],
-      "googleMapsQuery": "晉江茶堂 台北市中正區晉江街1號"
+      "googleMapsQuery": "晉江茶堂 台北市中正區晉江街1號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#3f4c3a",
+      "signText": "#efe6d5",
+      "wallTone": "#dfe3d8"
     },
     {
       "id": "gt-03",
@@ -1779,9 +1859,9 @@
       "reviewCount": "4,000+",
       "accentColor": "#a84438",
       "archetype": "bistro",
-      "awningColor": "#c25b4b",
+      "awningColor": "#b05142",
       "roofStyle": "gable",
-      "widthScale": 1.22,
+      "widthScale": 1.38,
       "signShort": "台電勵進鍋",
       "signatureDishes": [
         "炭燒長煙囪酸菜白肉鍋",
@@ -1867,7 +1947,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "餐期極熱門，建議提前訂位或開門前 15 分鐘現場排隊"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#6b2b24",
+      "signText": "#f4deaa",
+      "wallTone": "#e7d9c8"
     },
     {
       "id": "gt-04",
@@ -1884,7 +1968,7 @@
       "reviewCount": "2,000+",
       "accentColor": "#4c6c7c",
       "archetype": "shopfront",
-      "awningColor": "#5e8394",
+      "awningColor": "#547788",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "五草車食館",
@@ -1953,7 +2037,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "12:00–13:00 上班族與家庭客滿座，建議 11:40 前入座"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#2c3d4a",
+      "signText": "#f2ebe0",
+      "wallTone": "#e9ecee"
     },
     {
       "id": "gt-05",
@@ -1970,9 +2058,9 @@
       "reviewCount": "4,200+",
       "accentColor": "#8f4a3c",
       "archetype": "shopfront",
-      "awningColor": "#a85d4d",
+      "awningColor": "#9c5243",
       "roofStyle": "cutaway",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "蘇杭點心店",
       "signatureDishes": [
         "黃金十八摺蘇杭小籠包",
@@ -2039,7 +2127,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "午晚餐尖峰常需候位，下午不斷電時段最悠閒"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#632a22",
+      "signText": "#f3d997",
+      "wallTone": "#eadfd0"
     },
     {
       "id": "gt-06",
@@ -2056,7 +2148,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#c48435",
       "archetype": "shopfront",
-      "awningColor": "#d99b4a",
+      "awningColor": "#c99044",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "芝生食堂",
@@ -2153,7 +2245,11 @@
         "level": "fast",
         "label": "座位舒適",
         "tip": "古亭站 4 號出口 1 分鐘，平日午餐空間明亮舒適"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#f3ece0",
+      "signText": "#4a3b2c",
+      "wallTone": "#eee8dc"
     },
     {
       "id": "gt-07",
@@ -2170,7 +2266,7 @@
       "reviewCount": "2,400+",
       "accentColor": "#7a5338",
       "archetype": "shopfront",
-      "awningColor": "#96694a",
+      "awningColor": "#8c6143",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "金華麵店",
@@ -2234,7 +2330,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "中午人潮多但座位數足、翻桌很快，下午離峰免排隊"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4eee2",
+      "signText": "#6e2c22",
+      "wallTone": "#eae0d2"
     },
     {
       "id": "gt-08",
@@ -2251,7 +2351,7 @@
       "reviewCount": "1,800+",
       "accentColor": "#8c3a32",
       "archetype": "shopfront",
-      "awningColor": "#a84c42",
+      "awningColor": "#9e463d",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "老王牛肉麵",
@@ -2315,7 +2415,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "平日中午周邊上班族密集，建議 11:45 前或 13:15 後前往"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#2e2724",
+      "signText": "#f3dfb8",
+      "wallTone": "#e6dcd0"
     },
     {
       "id": "gt-09",
@@ -2332,7 +2436,7 @@
       "reviewCount": "4,800+",
       "accentColor": "#c93b2b",
       "archetype": "shopfront",
-      "awningColor": "#de5243",
+      "awningColor": "#cc4d3f",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "すき家24H",
@@ -2401,7 +2505,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "24 小時營業、出餐極快，趕時間或加班隨時有位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#b8362a",
+      "signText": "#f7e3a1",
+      "wallTone": "#efe6d8"
     },
     {
       "id": "gt-10",
@@ -2418,7 +2526,7 @@
       "reviewCount": "600+",
       "accentColor": "#c77d38",
       "archetype": "shopfront",
-      "awningColor": "#de954e",
+      "awningColor": "#cf8947",
       "roofStyle": "cutaway",
       "widthScale": 0.98,
       "signShort": "福園簡餐",
@@ -2497,7 +2605,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "招牌炸雞腿飯平日中午常提早售完，建議 11:45 前抵達"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4efe4",
+      "signText": "#2b4d3f",
+      "wallTone": "#ece6d9"
     },
     {
       "id": "gt-11",
@@ -2514,7 +2626,7 @@
       "reviewCount": "600+",
       "accentColor": "#b84b3e",
       "archetype": "shopfront",
-      "awningColor": "#d16254",
+      "awningColor": "#c45a4d",
       "roofStyle": "cutaway",
       "widthScale": 0.96,
       "signShort": "金家飯捲",
@@ -2597,7 +2709,11 @@
         "韓國人經營",
         "一人友善"
       ],
-      "googleMapsQuery": "金家飯捲 台北市中正區金門街2-3號"
+      "googleMapsQuery": "金家飯捲 台北市中正區金門街2-3號",
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#f5efe6",
+      "signText": "#2c3547",
+      "wallTone": "#ede8e0"
     },
     {
       "id": "gt-12",
@@ -2614,9 +2730,9 @@
       "reviewCount": "2,000+",
       "accentColor": "#8c3b32",
       "archetype": "bistro",
-      "awningColor": "#a85248",
+      "awningColor": "#96463d",
       "roofStyle": "cutaway",
-      "widthScale": 1.1,
+      "widthScale": 1.34,
       "signShort": "泰和樓",
       "signatureDishes": [
         "絲瓜蛤蠣蝦仁湯包",
@@ -2706,7 +2822,11 @@
         "部門聚餐",
         "兩千則好評"
       ],
-      "googleMapsQuery": "泰和樓 台北市大安區杭州南路二段61-20號"
+      "googleMapsQuery": "泰和樓 台北市大安區杭州南路二段61-20號",
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#7a2320",
+      "signText": "#f5df9c",
+      "wallTone": "#e8ddd0"
     },
     {
       "id": "gt-13",
@@ -2723,7 +2843,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#8c3b2f",
       "archetype": "bistro",
-      "awningColor": "#a84e3f",
+      "awningColor": "#6e463a",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "渣男古亭四渣",
@@ -2792,7 +2912,11 @@
         "level": "high",
         "label": "週末易客滿",
         "tip": "週五六 21:00 後常滿座，建議提前線上訂位，餐點最後加點至 00:30"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#f3eee4",
+      "signText": "#22201e",
+      "wallTone": "#e3dbd0"
     },
     {
       "id": "gt-14",
@@ -2809,9 +2933,9 @@
       "reviewCount": "4,500+",
       "accentColor": "#9e332c",
       "archetype": "bistro",
-      "awningColor": "#b8443b",
+      "awningColor": "#a83d35",
       "roofStyle": "gable",
-      "widthScale": 1.18,
+      "widthScale": 1.42,
       "signShort": "和牛涮鍋物",
       "signatureDishes": [
         "極上和牛霜降與雪花吃到飽",
@@ -2878,7 +3002,11 @@
         "level": "high",
         "label": "宵夜熱門",
         "tip": "週末 21:30 後的宵夜場也常客滿，建議提前透過 inline 訂位"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#2a2423",
+      "signText": "#f4d78e",
+      "wallTone": "#e7ded2"
     },
     {
       "id": "gt-15",
@@ -2895,9 +3023,9 @@
       "reviewCount": "450+",
       "accentColor": "#c97a2b",
       "archetype": "stall",
-      "awningColor": "#de9240",
+      "awningColor": "#d1873b",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "潮雞派炸物",
       "signatureDishes": [
         "招牌脫油無骨鹹酥雞",
@@ -2959,7 +3087,11 @@
         "level": "fast",
         "label": "現點現炸",
         "tip": "22:00–23:30 宵夜尖峰約等 10–15 分鐘，可先加官方 LINE 預訂自取"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#302825",
+      "signText": "#f6df98",
+      "wallTone": "#ebe2d4"
     },
     {
       "id": "gt-16",
@@ -2976,7 +3108,7 @@
       "reviewCount": "650+",
       "accentColor": "#b84f2c",
       "archetype": "stall",
-      "awningColor": "#d1653f",
+      "awningColor": "#c25c39",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "焦糖楓串燒",
@@ -3045,7 +3177,11 @@
         "level": "fast",
         "label": "可線上預訂",
         "tip": "現烤約需 10–15 分鐘，建議先以 iCHEF 線上點餐免現場久候"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#4d2a1f",
+      "signText": "#f5e3c2",
+      "wallTone": "#e8dfd2"
     },
     {
       "id": "gt-17",
@@ -3062,7 +3198,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#6e4e37",
       "archetype": "shopfront",
-      "awningColor": "#876348",
+      "awningColor": "#7c5b43",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "SugarMan深夜",
@@ -3131,7 +3267,11 @@
         "level": "fast",
         "label": "深夜不限時",
         "tip": "凌晨 00:00 後仍有穩定人潮但多半有位，水餃與炒麵供應至打烊前"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3d332c",
+      "signText": "#efe4d2",
+      "wallTone": "#e4dcd0"
     },
     {
       "id": "gt-18",
@@ -3147,7 +3287,7 @@
       "rating": 4.4,
       "reviewCount": "1,100+",
       "accentColor": "#3d4c5c",
-      "awningColor": "#28333e",
+      "awningColor": "#3b4754",
       "archetype": "bistro",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
@@ -3213,7 +3353,11 @@
         "古亭宵夜",
         "夜貓首選"
       ],
-      "googleMapsQuery": "暗角咖啡 台北市中正區廈門街1號"
+      "googleMapsQuery": "暗角咖啡 台北市中正區廈門街1號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#262d36",
+      "signText": "#e8dfd0",
+      "wallTone": "#d8dde0"
     },
     {
       "id": "tp-01",
@@ -3230,7 +3374,7 @@
       "reviewCount": "2,100+",
       "accentColor": "#3b768c",
       "archetype": "shopfront",
-      "awningColor": "#4f8fa6",
+      "awningColor": "#4a8296",
       "roofStyle": "cutaway",
       "widthScale": 0.96,
       "signShort": "真劍拉麵",
@@ -3327,7 +3471,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "開門前常有排隊人潮，建議 11:20 或 17:15 提早候位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#283842",
+      "signText": "#edf2f5",
+      "wallTone": "#e2e6e8"
     },
     {
       "id": "tp-02",
@@ -3344,7 +3492,7 @@
       "reviewCount": "1,500+",
       "accentColor": "#c98b32",
       "archetype": "bistro",
-      "awningColor": "#d9a043",
+      "awningColor": "#cc953d",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "銀兔湯咖哩",
@@ -3441,7 +3589,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "晚餐與假日尖峰常候位，建議先看即時人潮或提早到"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#5c4128",
+      "signText": "#f6e7c4",
+      "wallTone": "#ede4d3"
     },
     {
       "id": "tp-03",
@@ -3458,9 +3610,9 @@
       "reviewCount": "2,100+",
       "accentColor": "#7c3f49",
       "archetype": "bistro",
-      "awningColor": "#94505c",
+      "awningColor": "#874854",
       "roofStyle": "gable",
-      "widthScale": 1.18,
+      "widthScale": 1.12,
       "signShort": "茱莉金牛排",
       "signatureDishes": [
         "爐烤乾式熟成肋眼牛排",
@@ -3541,7 +3693,11 @@
         "歐陸餐酒館",
         "慶生首選"
       ],
-      "googleMapsQuery": "LE SAGE 茱莉金牛排餐酒館 台北市大安區浦城街26巷2號"
+      "googleMapsQuery": "LE SAGE 茱莉金牛排餐酒館 台北市大安區浦城街26巷2號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#36252b",
+      "signText": "#f4e5d4",
+      "wallTone": "#e6ded8"
     },
     {
       "id": "tp-04",
@@ -3558,7 +3714,7 @@
       "reviewCount": "2,400+",
       "accentColor": "#2d6a6a",
       "archetype": "stall",
-      "awningColor": "#3e8585",
+      "awningColor": "#3c7a7a",
       "roofStyle": "canopy",
       "widthScale": 1.0,
       "signShort": "龍泉鮮魚湯",
@@ -3622,7 +3778,11 @@
         "營業到午夜",
         "在地老店"
       ],
-      "googleMapsQuery": "龍泉深海鮮魚湯 台北市大安區師大路117巷7號"
+      "googleMapsQuery": "龍泉深海鮮魚湯 台北市大安區師大路117巷7號",
+      "storefrontStyle": "stall",
+      "signBg": "#224a4f",
+      "signText": "#f2ebe0",
+      "wallTone": "#e6e9e6"
     },
     {
       "id": "tp-05",
@@ -3639,7 +3799,7 @@
       "reviewCount": "2,600+",
       "accentColor": "#b84336",
       "archetype": "bistro",
-      "awningColor": "#d1594b",
+      "awningColor": "#c25245",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "瑪莉珍披薩",
@@ -3731,7 +3891,11 @@
         "浦城街",
         "聚餐首選"
       ],
-      "googleMapsQuery": "瑪莉珍披薩 師大店 台北市大安區浦城街33-9號"
+      "googleMapsQuery": "瑪莉珍披薩 師大店 台北市大安區浦城街33-9號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3d2926",
+      "signText": "#f5e6cf",
+      "wallTone": "#e9ddd1"
     },
     {
       "id": "tp-06",
@@ -3748,9 +3912,9 @@
       "reviewCount": "2,200+",
       "accentColor": "#c97428",
       "archetype": "bistro",
-      "awningColor": "#de8b3e",
+      "awningColor": "#cf803a",
       "roofStyle": "gable",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "印渡風情",
       "signatureDishes": [
         "香料奶油雞咖哩",
@@ -3840,7 +4004,11 @@
         "坦都烤餅",
         "香料咖哩"
       ],
-      "googleMapsQuery": "印渡風情印度餐廳 師大店 台北市大安區浦城街13巷26號"
+      "googleMapsQuery": "印渡風情印度餐廳 師大店 台北市大安區浦城街13巷26號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#7a3524",
+      "signText": "#f6dc90",
+      "wallTone": "#ebd9c2"
     },
     {
       "id": "tp-07",
@@ -3857,7 +4025,7 @@
       "reviewCount": "700+",
       "accentColor": "#9e5232",
       "archetype": "bistro",
-      "awningColor": "#ba6a47",
+      "awningColor": "#ad6142",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "13_Burger",
@@ -3940,7 +4108,11 @@
         "師大巷弄",
         "手撕豬肉"
       ],
-      "googleMapsQuery": "13_Burger 台北市大安區師大路49巷13號1樓"
+      "googleMapsQuery": "13_Burger 台北市大安區師大路49巷13號1樓",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2d2a28",
+      "signText": "#f2e5d0",
+      "wallTone": "#e2dcd4"
     },
     {
       "id": "tp-08",
@@ -3957,7 +4129,7 @@
       "reviewCount": "1,300+",
       "accentColor": "#a8703a",
       "archetype": "shopfront",
-      "awningColor": "#c2884f",
+      "awningColor": "#b57e48",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "小鹿亭食堂",
@@ -4054,7 +4226,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "咖哩與丼飯出餐俐落，平日午間翻桌速度快"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#f3ece0",
+      "signText": "#543822",
+      "wallTone": "#ede5d7"
     },
     {
       "id": "tp-09",
@@ -4071,7 +4247,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#8c6142",
       "archetype": "shopfront",
-      "awningColor": "#a67856",
+      "awningColor": "#996f4f",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "糊塗麵館",
@@ -4130,7 +4306,11 @@
         "招牌糊塗麵",
         "下午有營業"
       ],
-      "googleMapsQuery": "糊塗麵 台北市大安區溫州街22巷11號"
+      "googleMapsQuery": "糊塗麵 台北市大安區溫州街22巷11號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f5f0e6",
+      "signText": "#8f2f27",
+      "wallTone": "#ece4d8"
     },
     {
       "id": "tp-10",
@@ -4147,9 +4327,9 @@
       "reviewCount": "1,200+",
       "accentColor": "#8f5b34",
       "archetype": "shopfront",
-      "awningColor": "#a87248",
+      "awningColor": "#8c5c3b",
       "roofStyle": "cutaway",
-      "widthScale": 1.04,
+      "widthScale": 1.06,
       "signShort": "龍涎居雞湯",
       "signatureDishes": [
         "蛤蜊土雞腿湯",
@@ -4211,7 +4391,11 @@
         "麻油麵線",
         "師大總店"
       ],
-      "googleMapsQuery": "龍涎居雞膳食坊 師大總店 台北市大安區師大路105巷3號"
+      "googleMapsQuery": "龍涎居雞膳食坊 師大總店 台北市大安區師大路105巷3號",
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#302722",
+      "signText": "#f0d494",
+      "wallTone": "#e5ddd0"
     },
     {
       "id": "tp-11",
@@ -4228,9 +4412,9 @@
       "reviewCount": "4,500+",
       "accentColor": "#c95b3c",
       "archetype": "bistro",
-      "awningColor": "#e07455",
+      "awningColor": "#cc4b3d",
       "roofStyle": "cutaway",
-      "widthScale": 1.08,
+      "widthScale": 1.36,
       "signShort": "錢都涮涮鍋",
       "signatureDishes": [
         "經典昆布培根牛肉鍋",
@@ -4297,7 +4481,11 @@
         "level": "fast",
         "label": "座位充足",
         "tip": "店面寬敞且開到凌晨兩點，下午與深夜幾乎免排隊"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#bd3328",
+      "signText": "#faf4ea",
+      "wallTone": "#efe6da"
     },
     {
       "id": "tp-12",
@@ -4314,9 +4502,9 @@
       "reviewCount": "2,000+",
       "accentColor": "#5c7a67",
       "archetype": "bistro",
-      "awningColor": "#749480",
+      "awningColor": "#6a8775",
       "roofStyle": "cutaway",
-      "widthScale": 1.12,
+      "widthScale": 1.32,
       "signShort": "貳樓師大店",
       "signatureDishes": [
         "香爆椒麻唐揚雞細扁麵",
@@ -4378,7 +4566,11 @@
         "同事聚餐",
         "兩千則好評"
       ],
-      "googleMapsQuery": "貳樓餐廳 師大店 台北市大安區師大路24號"
+      "googleMapsQuery": "貳樓餐廳 師大店 台北市大安區師大路24號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2f473b",
+      "signText": "#f3ece0",
+      "wallTone": "#e6ebe4"
     },
     {
       "id": "tp-13",
@@ -4395,7 +4587,7 @@
       "reviewCount": "950+",
       "accentColor": "#c28538",
       "archetype": "shopfront",
-      "awningColor": "#d99c4e",
+      "awningColor": "#cc9147",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "永和豆漿24H",
@@ -4464,7 +4656,11 @@
         "level": "fast",
         "label": "全天候現做",
         "tip": "凌晨 00:00–03:00 學生與夜班族多，現煎出餐快速無須久候"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4ede0",
+      "signText": "#9c3024",
+      "wallTone": "#ede5d6"
     },
     {
       "id": "tp-14",
@@ -4481,7 +4677,7 @@
       "reviewCount": "700+",
       "accentColor": "#4f627a",
       "archetype": "shopfront",
-      "awningColor": "#667c96",
+      "awningColor": "#5c708a",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "深夜未歸24H",
@@ -4550,7 +4746,11 @@
         "level": "fast",
         "label": "24H不打烊",
         "tip": "凌晨時段外送單量較多，內用點餐約 8–12 分鐘上桌"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#2c394a",
+      "signText": "#f3e7c8",
+      "wallTone": "#e4e7ec"
     },
     {
       "id": "tp-15",
@@ -4567,7 +4767,7 @@
       "reviewCount": "450+",
       "accentColor": "#4e5d4c",
       "archetype": "bistro",
-      "awningColor": "#667863",
+      "awningColor": "#5f705c",
       "roofStyle": "gable",
       "widthScale": 1.1,
       "signShort": "禾和食酒",
@@ -4636,7 +4836,11 @@
         "level": "high",
         "label": "板前席次有限",
         "tip": "週五六晚間與宵夜場建議提前透過 inline 訂位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2c302a",
+      "signText": "#efe5d3",
+      "wallTone": "#e1e3dc"
     },
     {
       "id": "tp-16",
@@ -4653,7 +4857,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#59483b",
       "archetype": "bistro",
-      "awningColor": "#735f4f",
+      "awningColor": "#6b5849",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "Rebirth食堂",
@@ -4722,7 +4926,11 @@
         "level": "high",
         "label": "晚間熱食人氣高",
         "tip": "黑板私廚主餐約 18:00 後供應，熱門菜色深夜可能完售，建議早點卡位"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#332b26",
+      "signText": "#efe3d0",
+      "wallTone": "#e2dbd2"
     },
     {
       "id": "tp-17",
@@ -4739,7 +4947,7 @@
       "reviewCount": "400+",
       "accentColor": "#3d6b68",
       "archetype": "bistro",
-      "awningColor": "#528582",
+      "awningColor": "#4c7a78",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "小島餐酒館",
@@ -4812,7 +5020,11 @@
         "level": "fast",
         "label": "氛圍放鬆",
         "tip": "週五六 22:00 後較熱鬧，多人聚餐建議先致電預約"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#284547",
+      "signText": "#f2ece2",
+      "wallTone": "#e3eae8"
     },
     {
       "id": "tp-18",
@@ -4829,9 +5041,9 @@
       "reviewCount": "500+",
       "accentColor": "#c95f2b",
       "archetype": "stall",
-      "awningColor": "#de7742",
+      "awningColor": "#cf6f3e",
       "roofStyle": "canopy",
-      "widthScale": 0.92,
+      "widthScale": 0.95,
       "signShort": "龍鹽酥雞",
       "signatureDishes": [
         "招牌無骨鹽酥雞佐洋蔥蒜末",
@@ -4898,7 +5110,11 @@
         "level": "fast",
         "label": "深夜出餐快",
         "tip": "凌晨 00:30 後師大夜市多數攤販已收，這裡依然現點現炸"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#8c3322",
+      "signText": "#f6e4b8",
+      "wallTone": "#ebe2d4"
     },
     {
       "id": "gg-01",
@@ -4915,9 +5131,9 @@
       "reviewCount": "6,500+",
       "accentColor": "#b5483a",
       "archetype": "shopfront",
-      "awningColor": "#cc5d4e",
+      "awningColor": "#b84d40",
       "roofStyle": "cutaway",
-      "widthScale": 1.12,
+      "widthScale": 1.1,
       "signShort": "藍家割包",
       "signatureDishes": [
         "綜合偏瘦割包",
@@ -4979,7 +5195,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "餐期排隊人潮多但外帶動線快，內用建議避開 12:15–13:00"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf4e6",
+      "signText": "#9c2f26",
+      "wallTone": "#f4efe2"
     },
     {
       "id": "gg-02",
@@ -4996,7 +5216,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#c46d2d",
       "archetype": "stall",
-      "awningColor": "#d98443",
+      "awningColor": "#cf7b3c",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "龍記炒燴",
@@ -5084,7 +5304,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "水源市場大火快炒出餐俐落，適合午休快速解決正餐"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "gg-03",
@@ -5101,9 +5325,9 @@
       "reviewCount": "3,000+",
       "accentColor": "#3e7861",
       "archetype": "bistro",
-      "awningColor": "#53947a",
+      "awningColor": "#467d68",
       "roofStyle": "cutaway",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "泰國小館",
       "signatureDishes": [
         "泰式月亮蝦餅",
@@ -5160,7 +5384,11 @@
         "社團聚餐",
         "公館經典"
       ],
-      "googleMapsQuery": "泰國小館 台北市中正區汀州路三段219號"
+      "googleMapsQuery": "泰國小館 台北市中正區汀州路三段219號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#2f5748",
+      "signText": "#f5e9ce",
+      "wallTone": "#ede6d6"
     },
     {
       "id": "gg-04",
@@ -5177,7 +5405,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#b84b6e",
       "archetype": "bistro",
-      "awningColor": "#cf6587",
+      "awningColor": "#ad506c",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "純愛小吃部",
@@ -5236,7 +5464,11 @@
         "復古霓虹",
         "週末開到凌晨"
       ],
-      "googleMapsQuery": "純愛小吃部 台北市中正區汀州路三段104巷9號"
+      "googleMapsQuery": "純愛小吃部 台北市中正區汀州路三段104巷9號",
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#382430",
+      "signText": "#f7d9e3",
+      "wallTone": "#ebe2d9"
     },
     {
       "id": "gg-05",
@@ -5253,7 +5485,7 @@
       "reviewCount": "2,200+",
       "accentColor": "#a84c32",
       "archetype": "bistro",
-      "awningColor": "#c26348",
+      "awningColor": "#9e4838",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "赤神豬排",
@@ -5317,7 +5549,11 @@
         "下午有營業",
         "聚餐首選"
       ],
-      "googleMapsQuery": "赤神日式豬排 公館店 台北市中正區羅斯福路三段286巷4弄14號"
+      "googleMapsQuery": "赤神日式豬排 公館店 台北市中正區羅斯福路三段286巷4弄14號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#3a2923",
+      "signText": "#f5ebd8",
+      "wallTone": "#efe6d6"
     },
     {
       "id": "gg-06",
@@ -5334,9 +5570,9 @@
       "reviewCount": "3,400+",
       "accentColor": "#8c3535",
       "archetype": "bistro",
-      "awningColor": "#a84949",
+      "awningColor": "#3b4c5e",
       "roofStyle": "gable",
-      "widthScale": 1.2,
+      "widthScale": 1.12,
       "signShort": "狗一下酒場",
       "signatureDishes": [
         "巨大明蝦毛毛蟲壽司",
@@ -5426,7 +5662,11 @@
         "毛毛蟲壽司",
         "公館宵夜"
       ],
-      "googleMapsQuery": "狗一下居酒食堂 公館店 台北市中正區汀州路三段271號"
+      "googleMapsQuery": "狗一下居酒食堂 公館店 台北市中正區汀州路三段271號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#8f2e28",
+      "signText": "#faf2e1",
+      "wallTone": "#f2eadb"
     },
     {
       "id": "gg-07",
@@ -5443,9 +5683,9 @@
       "reviewCount": "2,000+",
       "accentColor": "#4f8262",
       "archetype": "shopfront",
-      "awningColor": "#679c7b",
+      "awningColor": "#548567",
       "roofStyle": "cutaway",
-      "widthScale": 1.04,
+      "widthScale": 1.06,
       "signShort": "翠薪越南",
       "signatureDishes": [
         "招牌生牛肉河粉",
@@ -5526,7 +5766,11 @@
         "兩千則好評",
         "越式正餐"
       ],
-      "googleMapsQuery": "翠薪越南餐廳 台北市中正區羅斯福路四段24巷11號"
+      "googleMapsQuery": "翠薪越南餐廳 台北市中正區羅斯福路四段24巷11號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#f7f2e4",
+      "signText": "#2b593d",
+      "wallTone": "#e9ede4"
     },
     {
       "id": "gg-08",
@@ -5543,7 +5787,7 @@
       "reviewCount": "2,000+",
       "accentColor": "#3e5870",
       "archetype": "shopfront",
-      "awningColor": "#56728c",
+      "awningColor": "#48637a",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "墨洋拉麵",
@@ -5612,7 +5856,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "現場掃 QR Code 抽號碼牌，建議先抽號或離峰下午前往"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#d6ba8e",
+      "signText": "#23201c",
+      "wallTone": "#f3ecde"
     },
     {
       "id": "gg-09",
@@ -5629,9 +5877,9 @@
       "reviewCount": "450+",
       "accentColor": "#c97b2d",
       "archetype": "stall",
-      "awningColor": "#e09243",
+      "awningColor": "#d4883b",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "清華軒炒麵飯",
       "signatureDishes": [
         "招牌牛肉炒麵飯",
@@ -5717,7 +5965,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "現炒出餐快速、翻桌率高，午休趕時間好選擇"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "gg-10",
@@ -5734,9 +5986,9 @@
       "reviewCount": "600+",
       "accentColor": "#4c788a",
       "archetype": "shopfront",
-      "awningColor": "#6491a3",
+      "awningColor": "#4f7c91",
       "roofStyle": "cutaway",
-      "widthScale": 0.96,
+      "widthScale": 0.98,
       "signShort": "佳興魚丸",
       "signatureDishes": [
         "福州包餡魚丸湯麵",
@@ -5798,7 +6050,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "全天營業免午休，乾麵魚丸湯上桌超快幾乎免等"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf6ec",
+      "signText": "#244759",
+      "wallTone": "#f1ece0"
     },
     {
       "id": "gg-11",
@@ -5815,9 +6071,9 @@
       "reviewCount": "1,700+",
       "accentColor": "#b84438",
       "archetype": "shopfront",
-      "awningColor": "#d15b4f",
+      "awningColor": "#ad483e",
       "roofStyle": "cutaway",
-      "widthScale": 1.02,
+      "widthScale": 1.04,
       "signShort": "韓天閣",
       "signatureDishes": [
         "海鮮嫩豆腐鍋",
@@ -5907,7 +6163,11 @@
         "高CP值",
         "公館巷弄"
       ],
-      "googleMapsQuery": "韓天閣 台北市中正區羅斯福路四段78巷1弄11號"
+      "googleMapsQuery": "韓天閣 台北市中正區羅斯福路四段78巷1弄11號",
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#33282b",
+      "signText": "#f7efe0",
+      "wallTone": "#efe7d8"
     },
     {
       "id": "gg-12",
@@ -5924,7 +6184,7 @@
       "reviewCount": "4,000+",
       "accentColor": "#a85432",
       "archetype": "bistro",
-      "awningColor": "#c26c48",
+      "awningColor": "#415b75",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "小飯館兒",
@@ -6012,7 +6272,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "店內空間寬敞座位多，尖峰也較容易有位免久候"
-      }
+      },
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#f5efe0",
+      "signText": "#2a3e54",
+      "wallTone": "#f4eee0"
     },
     {
       "id": "gg-13",
@@ -6029,9 +6293,9 @@
       "reviewCount": "5,200+",
       "accentColor": "#a82824",
       "archetype": "bistro",
-      "awningColor": "#c23b36",
+      "awningColor": "#9e302c",
       "roofStyle": "gable",
-      "widthScale": 1.2,
+      "widthScale": 1.4,
       "signShort": "馬辣麻辣鍋",
       "signatureDishes": [
         "招牌四川麻辣與膠原蛋白鴛鴦鍋",
@@ -6098,7 +6362,11 @@
         "level": "high",
         "label": "最後入場24:00",
         "tip": "每日最後入場時間為 24:00，宵夜時段建議先線上訂位"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#24262b",
+      "signText": "#f5d79c",
+      "wallTone": "#e8dfd2"
     },
     {
       "id": "gg-14",
@@ -6115,9 +6383,9 @@
       "reviewCount": "3,100+",
       "accentColor": "#7a2c2c",
       "archetype": "bistro",
-      "awningColor": "#963d3d",
+      "awningColor": "#5c5750",
       "roofStyle": "gable",
-      "widthScale": 1.18,
+      "widthScale": 1.36,
       "signShort": "辛殿麻辣鍋",
       "signatureDishes": [
         "中藥材慢熬辛殿麻辣紅鍋與蒜香白鍋",
@@ -6184,7 +6452,11 @@
         "level": "high",
         "label": "建議預約",
         "tip": "最後入場時間為 23:30，平日宵夜較容易訂到座位"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#383531",
+      "signText": "#efe5d3",
+      "wallTone": "#dfd9ce"
     },
     {
       "id": "gg-15",
@@ -6201,9 +6473,9 @@
       "reviewCount": "600+",
       "accentColor": "#bf5428",
       "archetype": "stall",
-      "awningColor": "#d96c3d",
+      "awningColor": "#cc6438",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "老王炸烤",
       "signatureDishes": [
         "先炸後烤醬燒無骨鹹酥雞",
@@ -6270,7 +6542,11 @@
         "level": "fast",
         "label": "可線上點餐",
         "tip": "22:00 後外帶排隊人潮多，建議先透過 iCHEF 線上點餐再取餐"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "gg-16",
@@ -6287,7 +6563,7 @@
       "reviewCount": "1,500+",
       "accentColor": "#4c4361",
       "archetype": "bistro",
-      "awningColor": "#645a7d",
+      "awningColor": "#524a66",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "厭世會社",
@@ -6356,7 +6632,11 @@
         "level": "high",
         "label": "週末熱門",
         "tip": "週五六晚間至深夜常客滿，建議提前線上或電話訂位"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#25272d",
+      "signText": "#e8e2d5",
+      "wallTone": "#e6e0d6"
     },
     {
       "id": "gg-17",
@@ -6373,9 +6653,9 @@
       "reviewCount": "1,200+",
       "accentColor": "#2f5778",
       "archetype": "bistro",
-      "awningColor": "#426f94",
+      "awningColor": "#355c80",
       "roofStyle": "cutaway",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "89LOOP凌晨4點",
       "signatureDishes": [
         "美式水牛城辣雞翅與炸物大拼盤",
@@ -6442,7 +6722,11 @@
         "level": "fast",
         "label": "空間寬敞",
         "tip": "座位數多，遇重要球賽轉播夜或週末 23:00 後建議先預約"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#213c57",
+      "signText": "#f5efe0",
+      "wallTone": "#f2ece0"
     },
     {
       "id": "gg-18",
@@ -6459,9 +6743,9 @@
       "reviewCount": "2,400+",
       "accentColor": "#9e3c24",
       "archetype": "bistro",
-      "awningColor": "#b84e34",
+      "awningColor": "#a84830",
       "roofStyle": "gable",
-      "widthScale": 1.16,
+      "widthScale": 1.36,
       "signShort": "戰醬燒肉",
       "signatureDishes": [
         "炭火炙烤澳洲和牛與厚切牛舌",
@@ -6528,7 +6812,11 @@
         "level": "high",
         "label": "晚場熱門",
         "tip": "21:00 後宵夜場仍常有學生聚餐，建議提前電話訂位"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#2d2826",
+      "signText": "#f5dfc0",
+      "wallTone": "#ebe2d4"
     },
     {
       "id": "wl-01",
@@ -6545,9 +6833,9 @@
       "reviewCount": "1,600+",
       "accentColor": "#a83c32",
       "archetype": "bistro",
-      "awningColor": "#c95b48",
+      "awningColor": "#bf5340",
       "roofStyle": "cutaway",
-      "widthScale": 1.18,
+      "widthScale": 1.35,
       "signShort": "滾吧鍋物",
       "signatureDishes": [
         "麻雕爆炒花雕雞鍋",
@@ -6614,7 +6902,11 @@
         "level": "high",
         "label": "晚餐易客滿",
         "tip": "平日 18:30 後與週末尖峰建議先訂位，離峰時段入座較快"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#333942",
+      "signText": "#f7ebd0",
+      "wallTone": "#f3ebdc"
     },
     {
       "id": "wl-02",
@@ -6631,7 +6923,7 @@
       "reviewCount": "700+",
       "accentColor": "#8c3b2b",
       "archetype": "shopfront",
-      "awningColor": "#c4633e",
+      "awningColor": "#b85838",
       "roofStyle": "canopy",
       "widthScale": 1.0,
       "signShort": "萬隆燒臘",
@@ -6719,7 +7011,11 @@
         "level": "high",
         "label": "鴨腿易完售",
         "tip": "想吃鴨腿飯建議 11:45 前或 17:15 前到店購買"
-      }
+      },
+      "storefrontStyle": "hk-roast",
+      "signBg": "#1f5c45",
+      "signText": "#f7ecd2",
+      "wallTone": "#f1e8d6"
     },
     {
       "id": "wl-03",
@@ -6736,7 +7032,7 @@
       "reviewCount": "900+",
       "accentColor": "#2f6b55",
       "archetype": "bistro",
-      "awningColor": "#538d73",
+      "awningColor": "#4e8068",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "越來越河粉",
@@ -6824,7 +7120,11 @@
         "level": "high",
         "label": "尖峰易客滿",
         "tip": "店內座位精巧，午晚餐尖峰常需候位 10–15 分鐘"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#faf6ec",
+      "signText": "#2b4d3d",
+      "wallTone": "#e5ede4"
     },
     {
       "id": "wl-04",
@@ -6841,7 +7141,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#b86b27",
       "archetype": "shopfront",
-      "awningColor": "#d99242",
+      "awningColor": "#c9863a",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "神之臭豆腐",
@@ -6905,7 +7205,11 @@
         "level": "high",
         "label": "午後排隊熱點",
         "tip": "傍晚下班時段需抽號等候，售完會提早打烊"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf4e6",
+      "signText": "#6e381e",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "wl-05",
@@ -6922,7 +7226,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#a64d36",
       "archetype": "shopfront",
-      "awningColor": "#cf7655",
+      "awningColor": "#b86246",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "寶島肉圓店",
@@ -6986,7 +7290,11 @@
         "level": "fast",
         "label": "翻桌迅速",
         "tip": "餐期人潮不斷但出餐快，內用外帶多於 5 分鐘內取得"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#9e372c",
+      "signText": "#faf4e6",
+      "wallTone": "#efe6d4"
     },
     {
       "id": "wl-06",
@@ -7003,7 +7311,7 @@
       "reviewCount": "450+",
       "accentColor": "#59684a",
       "archetype": "bistro",
-      "awningColor": "#7f8f6b",
+      "awningColor": "#72825e",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "爐子煮賣所",
@@ -7078,7 +7386,11 @@
         "level": "high",
         "label": "座位有限需預約",
         "tip": "兩人小店席次不多，建議提前透過粉專或電話訂位"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#faf7ef",
+      "signText": "#3b4232",
+      "wallTone": "#ebd8a7"
     },
     {
       "id": "wl-07",
@@ -7095,7 +7407,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#2c4a63",
       "archetype": "bistro",
-      "awningColor": "#486b87",
+      "awningColor": "#3e5c78",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "竹壽司日料",
@@ -7183,7 +7495,11 @@
         "level": "high",
         "label": "晚餐常客滿",
         "tip": "週末與平日晚間 18:30 後建議先行致電訂位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#d8be92",
+      "signText": "#22201c",
+      "wallTone": "#f2eadb"
     },
     {
       "id": "wl-08",
@@ -7200,7 +7516,7 @@
       "reviewCount": "250+",
       "accentColor": "#2d3b4e",
       "archetype": "shopfront",
-      "awningColor": "#536880",
+      "awningColor": "#6e4e3a",
       "roofStyle": "canopy",
       "widthScale": 1.02,
       "signShort": "麵匡匡拉麵",
@@ -7297,7 +7613,11 @@
         "level": "fast",
         "label": "出餐快速",
         "tip": "吧檯與雙人席翻桌快，平日午晚餐多免久候"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2f353d",
+      "signText": "#f5eee0",
+      "wallTone": "#ede4d3"
     },
     {
       "id": "wl-09",
@@ -7314,7 +7634,7 @@
       "reviewCount": "200+",
       "accentColor": "#8f542e",
       "archetype": "shopfront",
-      "awningColor": "#bd7c4d",
+      "awningColor": "#b07043",
       "roofStyle": "canopy",
       "widthScale": 0.98,
       "signShort": "華品軒排骨",
@@ -7411,7 +7731,11 @@
         "level": "fast",
         "label": "出餐極快",
         "tip": "午間外帶排隊消化快，約 3–5 分鐘即可取餐"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf5e8",
+      "signText": "#5c331c",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "wl-10",
@@ -7428,7 +7752,7 @@
       "reviewCount": "300+",
       "accentColor": "#7d3228",
       "archetype": "shopfront",
-      "awningColor": "#ab5243",
+      "awningColor": "#9c473a",
       "roofStyle": "canopy",
       "widthScale": 1.04,
       "signShort": "萬隆牛肉麵",
@@ -7525,7 +7849,11 @@
         "level": "fast",
         "label": "座位寬敞",
         "tip": "店內席次多、翻桌流暢，午晚餐尖峰多免久候"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#8a2f26",
+      "signText": "#faf4e6",
+      "wallTone": "#efe6d6"
     },
     {
       "id": "wl-11",
@@ -7542,7 +7870,7 @@
       "reviewCount": "400+",
       "accentColor": "#965d32",
       "archetype": "shopfront",
-      "awningColor": "#c28855",
+      "awningColor": "#637c73",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "阿泔麵店",
@@ -7639,7 +7967,11 @@
         "level": "fast",
         "label": "上菜迅速",
         "tip": "社區型麵店翻桌快速，外帶內用皆無須久候"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf6ec",
+      "signText": "#2c3834",
+      "wallTone": "#f2eadb"
     },
     {
       "id": "wl-12",
@@ -7656,9 +7988,9 @@
       "reviewCount": "650+",
       "accentColor": "#467042",
       "archetype": "bistro",
-      "awningColor": "#6d9968",
+      "awningColor": "#5c8558",
       "roofStyle": "cutaway",
-      "widthScale": 1.16,
+      "widthScale": 1.12,
       "signShort": "福利開心素",
       "signatureDishes": [
         "塔香三杯猴頭菇",
@@ -7744,7 +8076,11 @@
         "level": "fast",
         "label": "桌數充足",
         "tip": "平日多可直接入座，週末家庭聚餐建議提前訂桌"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#385736",
+      "signText": "#f4e6c4",
+      "wallTone": "#edf0e4"
     },
     {
       "id": "wl-13",
@@ -7761,9 +8097,9 @@
       "reviewCount": "1,500+",
       "accentColor": "#8f2c24",
       "archetype": "bistro",
-      "awningColor": "#bd4b3e",
+      "awningColor": "#ad4236",
       "roofStyle": "cutaway",
-      "widthScale": 1.2,
+      "widthScale": 1.12,
       "signShort": "雞老闆烤雞",
       "signatureDishes": [
         "現烤藥膳脆皮桶仔雞",
@@ -7825,7 +8161,11 @@
         "level": "high",
         "label": "週末夜易客滿",
         "tip": "桶仔雞現烤需候約 30 分鐘，五六晚間建議提前訂位"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#5e221d",
+      "signText": "#f5db9e",
+      "wallTone": "#efe5d4"
     },
     {
       "id": "wl-14",
@@ -7842,9 +8182,9 @@
       "reviewCount": "60+",
       "accentColor": "#6e4b32",
       "archetype": "stall",
-      "awningColor": "#9c704e",
+      "awningColor": "#946846",
       "roofStyle": "canopy",
-      "widthScale": 0.92,
+      "widthScale": 0.95,
       "signShort": "校門口那家",
       "signatureDishes": [
         "古早味手切滷肉飯",
@@ -7901,7 +8241,11 @@
         "level": "fast",
         "label": "深夜免久候",
         "tip": "22:00 後學生宵夜時段人較多，出餐迅速"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "wl-15",
@@ -7917,7 +8261,7 @@
       "rating": 4.0,
       "reviewCount": "2,600+",
       "accentColor": "#d92b2b",
-      "awningColor": "#a81d1d",
+      "awningColor": "#a82d28",
       "archetype": "shopfront",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
@@ -7987,7 +8331,11 @@
         "level": "fast",
         "label": "出餐快速",
         "tip": "24小時營業（凌晨約03:45–04:45清潔維護可能僅限部分品項），宵夜時段自助點餐機免久候。"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#9e2622",
+      "signText": "#f5c84c",
+      "wallTone": "#f2ece0"
     },
     {
       "id": "wl-16",
@@ -8004,9 +8352,9 @@
       "reviewCount": "500+",
       "accentColor": "#b5482a",
       "archetype": "stall",
-      "awningColor": "#de6d49",
+      "awningColor": "#d16543",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "218鹽酥雞",
       "signatureDishes": [
         "嚴選里肌無骨鹽酥雞",
@@ -8068,7 +8416,11 @@
         "level": "high",
         "label": "熱門常排隊",
         "tip": "熟客多會提前致電預訂，現場點餐約需等 10–15 分鐘"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "wl-17",
@@ -8085,7 +8437,7 @@
       "reviewCount": "1,000+",
       "accentColor": "#7a5b3e",
       "archetype": "shopfront",
-      "awningColor": "#a8835e",
+      "awningColor": "#9c7854",
       "roofStyle": "canopy",
       "widthScale": 0.98,
       "signShort": "谷家四神湯",
@@ -8154,7 +8506,11 @@
         "level": "fast",
         "label": "出餐快速",
         "tip": "下午與深夜皆不斷電，外帶內用多於 5 分鐘內上桌"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf5e8",
+      "signText": "#4a3623",
+      "wallTone": "#f3ebdc"
     },
     {
       "id": "wl-18",
@@ -8170,10 +8526,10 @@
       "rating": 4.4,
       "reviewCount": "450+",
       "accentColor": "#8c3b2b",
-      "awningColor": "#5e261b",
+      "awningColor": "#592b22",
       "archetype": "bistro",
       "roofStyle": "cutaway",
-      "widthScale": 1.05,
+      "widthScale": 1.06,
       "signShort": "燒酒食堂",
       "signatureDishes": [
         "鹽焗烤魚",
@@ -8231,7 +8587,11 @@
         "串燒小酌",
         "文山宵夜"
       ],
-      "googleMapsQuery": "燒酒深夜食堂 台北市文山區興隆路三段36巷3號"
+      "googleMapsQuery": "燒酒深夜食堂 台北市文山區興隆路三段36巷3號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2c2523",
+      "signText": "#f5e6cc",
+      "wallTone": "#ebe2d2"
     },
     {
       "id": "jm-01",
@@ -8248,9 +8608,9 @@
       "reviewCount": "1,400+",
       "accentColor": "#9c3d28",
       "archetype": "bistro",
-      "awningColor": "#c4623e",
+      "awningColor": "#a84c32",
       "roofStyle": "cutaway",
-      "widthScale": 1.18,
+      "widthScale": 1.32,
       "signShort": "義興樓台菜",
       "signatureDishes": [
         "金錢蝦餅",
@@ -8345,7 +8705,11 @@
         "level": "high",
         "label": "假日建議訂位",
         "tip": "週末午晚餐圓桌易客滿，建議提前去電預約，僅收現金"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#66261e",
+      "signText": "#f4d898",
+      "wallTone": "#efe4d2"
     },
     {
       "id": "jm-02",
@@ -8362,7 +8726,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#a85232",
       "archetype": "shopfront",
-      "awningColor": "#d17e47",
+      "awningColor": "#c27340",
       "roofStyle": "cutaway",
       "widthScale": 1.05,
       "signShort": "鵝媽媽切仔麵",
@@ -8426,7 +8790,11 @@
         "level": "high",
         "label": "晚餐易排隊",
         "tip": "傍晚 6 點後內用與外帶人潮多，建議避開尖峰或提前點切盤"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf5e8",
+      "signText": "#7a3022",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "jm-03",
@@ -8443,7 +8811,7 @@
       "reviewCount": "2,400+",
       "accentColor": "#8c4a2f",
       "archetype": "stall",
-      "awningColor": "#c97a40",
+      "awningColor": "#c2733c",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "高雙管四神湯",
@@ -8507,7 +8875,11 @@
         "level": "fast",
         "label": "排隊但出餐快",
         "tip": "點餐動線順暢翻桌快，通常 5–10 分鐘內即可入座"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "jm-04",
@@ -8524,9 +8896,9 @@
       "reviewCount": "260+",
       "accentColor": "#7a3424",
       "archetype": "stall",
-      "awningColor": "#b85c3a",
+      "awningColor": "#a84e34",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "祖傳牛肉麵",
       "signatureDishes": [
         "紅燒牛肉麵",
@@ -8588,7 +8960,11 @@
         "市場隱藏美食",
         "午晚不斷電"
       ],
-      "googleMapsQuery": "景美祖傳牛肉麵 台北市文山區景文街133號"
+      "googleMapsQuery": "景美祖傳牛肉麵 台北市文山區景文街133號",
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "jm-05",
@@ -8605,9 +8981,9 @@
       "reviewCount": "450+",
       "accentColor": "#8f5b28",
       "archetype": "bistro",
-      "awningColor": "#c98b3e",
+      "awningColor": "#b57c36",
       "roofStyle": "cutaway",
-      "widthScale": 1.02,
+      "widthScale": 1.04,
       "signShort": "利庵咖哩",
       "signatureDishes": [
         "手打漢堡排歐風咖哩",
@@ -8693,7 +9069,11 @@
         "level": "high",
         "label": "每日限量售完為止",
         "tip": "咖哩每日限量約 50 份，建議開門後早點抵達，僅收現金"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#d4b78a",
+      "signText": "#2b241c",
+      "wallTone": "#f3ebdc"
     },
     {
       "id": "jm-06",
@@ -8710,9 +9090,9 @@
       "reviewCount": "5,000+",
       "accentColor": "#3d7a64",
       "archetype": "bistro",
-      "awningColor": "#5fa389",
+      "awningColor": "#4f947a",
       "roofStyle": "cutaway",
-      "widthScale": 1.15,
+      "widthScale": 1.12,
       "signShort": "綠薄荷義麵",
       "signatureDishes": [
         "粉紅醬起司雞肉麵",
@@ -8779,7 +9159,11 @@
         "level": "high",
         "label": "尖峰常客滿",
         "tip": "內用座位多但翻桌快，僅收現金且供餐至 21:00"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#faf7ef",
+      "signText": "#2c5e4b",
+      "wallTone": "#e0ede6"
     },
     {
       "id": "jm-07",
@@ -8796,7 +9180,7 @@
       "reviewCount": "4,000+",
       "accentColor": "#3e6e48",
       "archetype": "shopfront",
-      "awningColor": "#63966d",
+      "awningColor": "#b5483d",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "景美越南小吃",
@@ -8876,7 +9260,11 @@
         "level": "fast",
         "label": "出餐快翻桌快",
         "tip": "用餐尖峰人多但店員手腳俐落，入座後很快就能上菜"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#b0362e",
+      "signText": "#faf4e6",
+      "wallTone": "#f4efe2"
     },
     {
       "id": "jm-08",
@@ -8893,9 +9281,9 @@
       "reviewCount": "320+",
       "accentColor": "#a6562e",
       "archetype": "shopfront",
-      "awningColor": "#d6824b",
+      "awningColor": "#c98538",
       "roofStyle": "cutaway",
-      "widthScale": 0.95,
+      "widthScale": 0.98,
       "signShort": "泰船屋船麵",
       "signatureDishes": [
         "招牌濃郁牛肉船麵",
@@ -8976,7 +9364,11 @@
         "巷弄隱藏店",
         "Google高分"
       ],
-      "googleMapsQuery": "泰船屋 台北市文山區羅斯福路六段319號後棟1樓"
+      "googleMapsQuery": "泰船屋 台北市文山區羅斯福路六段319號後棟1樓",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#285954",
+      "signText": "#f5e6c4",
+      "wallTone": "#efe2cc"
     },
     {
       "id": "jm-09",
@@ -8993,7 +9385,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#2e4d66",
       "archetype": "bistro",
-      "awningColor": "#4f7494",
+      "awningColor": "#416380",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "石川日本料理",
@@ -9081,7 +9473,11 @@
         "level": "high",
         "label": "假日易客滿",
         "tip": "店內座位有限且在地回頭客多，週末用餐建議提前致電訂位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2b3847",
+      "signText": "#f5eee0",
+      "wallTone": "#efe7d8"
     },
     {
       "id": "jm-10",
@@ -9098,7 +9494,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#965434",
       "archetype": "shopfront",
-      "awningColor": "#c97d4b",
+      "awningColor": "#b56e43",
       "roofStyle": "canopy",
       "widthScale": 0.98,
       "signShort": "巷仔內米粉湯",
@@ -9167,7 +9563,11 @@
         "level": "fast",
         "label": "翻桌速度極快",
         "tip": "晚餐尖峰雖常排隊但上菜神速，稍候片刻即可入座"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf5e8",
+      "signText": "#3b2c22",
+      "wallTone": "#f2eadb"
     },
     {
       "id": "jm-11",
@@ -9184,7 +9584,7 @@
       "reviewCount": "1,300+",
       "accentColor": "#87432a",
       "archetype": "stall",
-      "awningColor": "#bd6b42",
+      "awningColor": "#b5643e",
       "roofStyle": "canopy",
       "widthScale": 0.95,
       "signShort": "楊家手工水餃",
@@ -9248,7 +9648,11 @@
         "level": "high",
         "label": "尖峰須抽號碼牌",
         "tip": "傍晚 6–8 點排隊人潮多，內用有最低顆數限制，建議早點到"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "jm-12",
@@ -9265,7 +9669,7 @@
       "reviewCount": "950+",
       "accentColor": "#a14626",
       "archetype": "stall",
-      "awningColor": "#d16d3b",
+      "awningColor": "#c46335",
       "roofStyle": "canopy",
       "widthScale": 0.97,
       "signShort": "蔡家炒羊肉",
@@ -9324,7 +9728,11 @@
         "景美夜市招牌",
         "高CP值"
       ],
-      "googleMapsQuery": "蔡家炒羊肉 台北市文山區景美街123-1號"
+      "googleMapsQuery": "蔡家炒羊肉 台北市文山區景美街123-1號",
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "jm-13",
@@ -9341,9 +9749,9 @@
       "reviewCount": "280+",
       "accentColor": "#b54924",
       "archetype": "bistro",
-      "awningColor": "#de6e3a",
+      "awningColor": "#c96236",
       "roofStyle": "cutaway",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "雞老闆桶仔雞",
       "signatureDishes": [
         "藥膳現烤桶仔雞",
@@ -9410,7 +9818,11 @@
         "level": "high",
         "label": "烤雞須現烤等候",
         "tip": "桶仔雞現烤約需 40 分鐘，建議訂位時提前預訂烤雞"
-      }
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#6b281f",
+      "signText": "#f5dfa6",
+      "wallTone": "#efe5d5"
     },
     {
       "id": "jm-14",
@@ -9427,9 +9839,9 @@
       "reviewCount": "2,700+",
       "accentColor": "#a82d2d",
       "archetype": "bistro",
-      "awningColor": "#d14d43",
+      "awningColor": "#bd3e36",
       "roofStyle": "cutaway",
-      "widthScale": 1.2,
+      "widthScale": 1.38,
       "signShort": "肉多多火鍋",
       "signatureDishes": [
         "爆炒招牌石頭鍋",
@@ -9516,7 +9928,11 @@
         "level": "high",
         "label": "晚餐與宵夜熱門",
         "tip": "最後點餐至凌晨 01:00，週末晚間建議線上先訂位"
-      }
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#9c2822",
+      "signText": "#faf2df",
+      "wallTone": "#f2eadc"
     },
     {
       "id": "jm-15",
@@ -9533,7 +9949,7 @@
       "reviewCount": "4,600+",
       "accentColor": "#364559",
       "archetype": "bistro",
-      "awningColor": "#5c708a",
+      "awningColor": "#4a5c73",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "老酒霸居酒屋",
@@ -9602,7 +10018,11 @@
         "level": "high",
         "label": "週五六常客滿",
         "tip": "週末晚間與宵夜時段座位搶手，建議提前訂位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2a2f38",
+      "signText": "#f5ebd6",
+      "wallTone": "#ebe2d2"
     },
     {
       "id": "jm-16",
@@ -9619,7 +10039,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#9e2f24",
       "archetype": "shopfront",
-      "awningColor": "#cc503d",
+      "awningColor": "#b84635",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "口吅品麻辣",
@@ -9683,7 +10103,11 @@
         "夜市深夜內用",
         "腸旺細粉"
       ],
-      "googleMapsQuery": "口吅品麻辣臭豆腐（景美店） 台北市文山區景美街125號"
+      "googleMapsQuery": "口吅品麻辣臭豆腐（景美店） 台北市文山區景美街125號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#a33326",
+      "signText": "#faf3e3",
+      "wallTone": "#f3ebdc"
     },
     {
       "id": "jm-17",
@@ -9700,7 +10124,7 @@
       "reviewCount": "800+",
       "accentColor": "#d46422",
       "archetype": "shopfront",
-      "awningColor": "#e6853c",
+      "awningColor": "#cf7634",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "吉野家牛丼",
@@ -9764,7 +10188,11 @@
         "獨食友善",
         "深夜熱食"
       ],
-      "googleMapsQuery": "吉野家（景美店） 台北市文山區景文街99號"
+      "googleMapsQuery": "吉野家（景美店） 台北市文山區景文街99號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2b2926",
+      "signText": "#f5c26b",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "jm-18",
@@ -9781,7 +10209,7 @@
       "reviewCount": "420+",
       "accentColor": "#8f3f26",
       "archetype": "stall",
-      "awningColor": "#bf613b",
+      "awningColor": "#b35836",
       "roofStyle": "canopy",
       "widthScale": 0.96,
       "signShort": "阿華熱炒",
@@ -9845,7 +10273,11 @@
         "平價熱炒",
         "深夜鑊氣"
       ],
-      "googleMapsQuery": "景美阿華熱炒 台北市文山區景美街13號"
+      "googleMapsQuery": "景美阿華熱炒 台北市文山區景美街13號",
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "nu-01",
@@ -9862,7 +10294,7 @@
       "reviewCount": "2,700+",
       "accentColor": "#b83b3b",
       "archetype": "shopfront",
-      "awningColor": "#d15454",
+      "awningColor": "#c24b4b",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "燈籠滷味",
@@ -9926,7 +10358,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "晚餐至宵夜人潮最多，點餐後約需等 10–15 分鐘現滷"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#9e2929",
+      "signText": "#f7e19b",
+      "wallTone": "#ebe1d3"
     },
     {
       "id": "nu-02",
@@ -9943,7 +10379,7 @@
       "reviewCount": "1,900+",
       "accentColor": "#8c3b32",
       "archetype": "shopfront",
-      "awningColor": "#a84e44",
+      "awningColor": "#8f4a3f",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "牛老大刀削",
@@ -10040,7 +10476,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "內用座位多、上麵快，晚餐一路開到近十一點"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4eee2",
+      "signText": "#7d2820",
+      "wallTone": "#e6dcd0"
     },
     {
       "id": "nu-03",
@@ -10057,7 +10497,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#537a46",
       "archetype": "shopfront",
-      "awningColor": "#6a945b",
+      "awningColor": "#628a55",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "師大第一腿",
@@ -10126,7 +10566,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "全天不斷電且出餐快速，翻桌率高適合日常正餐"
-      }
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#2d5742",
+      "signText": "#f5e8c8",
+      "wallTone": "#e5ebd8"
     },
     {
       "id": "nu-04",
@@ -10143,7 +10587,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#b8443b",
       "archetype": "bistro",
-      "awningColor": "#d15c52",
+      "awningColor": "#c2554b",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "飯館兒韓式",
@@ -10207,7 +10651,11 @@
         "社團聚餐",
         "龍泉街人氣"
       ],
-      "googleMapsQuery": "飯館兒 台北市大安區龍泉街55號"
+      "googleMapsQuery": "飯館兒 台北市大安區龍泉街55號",
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#3a2d3d",
+      "signText": "#f5e6d0",
+      "wallTone": "#e8dfd6"
     },
     {
       "id": "nu-05",
@@ -10224,7 +10672,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#5b7c68",
       "archetype": "shopfront",
-      "awningColor": "#729680",
+      "awningColor": "#668773",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "數寄屋辻葉",
@@ -10288,7 +10736,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "僅供晚餐且湯頭售完提早打烊，建議 16:30 開門即到"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#f4f0e8",
+      "signText": "#2c2f2d",
+      "wallTone": "#eceae3"
     },
     {
       "id": "nu-06",
@@ -10305,7 +10757,7 @@
       "reviewCount": "150+",
       "accentColor": "#597562",
       "archetype": "shopfront",
-      "awningColor": "#72917b",
+      "awningColor": "#877057",
       "roofStyle": "cutaway",
       "widthScale": 0.98,
       "signShort": "泰順食堂",
@@ -10379,7 +10831,11 @@
         "舒肥蓋飯",
         "質感定食"
       ],
-      "googleMapsQuery": "泰順食堂 台北市大安區泰順街38之4號"
+      "googleMapsQuery": "泰順食堂 台北市大安區泰順街38之4號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#4a3c2f",
+      "signText": "#f3e9d8",
+      "wallTone": "#e9e3d7"
     },
     {
       "id": "nu-07",
@@ -10396,7 +10852,7 @@
       "reviewCount": "300+",
       "accentColor": "#a84438",
       "archetype": "shopfront",
-      "awningColor": "#c25c4f",
+      "awningColor": "#b5564a",
       "roofStyle": "cutaway",
       "widthScale": 0.98,
       "signShort": "郁川軒拉麵",
@@ -10488,7 +10944,11 @@
         "師大49巷",
         "午晚餐皆開"
       ],
-      "googleMapsQuery": "郁川軒拉麵 台北市大安區師大路49巷6號"
+      "googleMapsQuery": "郁川軒拉麵 台北市大安區師大路49巷6號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#332a25",
+      "signText": "#f4dfba",
+      "wallTone": "#e3dbd0"
     },
     {
       "id": "nu-08",
@@ -10505,7 +10965,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#537a57",
       "archetype": "bistro",
-      "awningColor": "#6b9470",
+      "awningColor": "#5f8566",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "雲南小鎮",
@@ -10597,7 +11057,11 @@
         "泰順街",
         "聚餐合菜"
       ],
-      "googleMapsQuery": "雲南小鎮餐坊 台北市大安區泰順街40巷38號"
+      "googleMapsQuery": "雲南小鎮餐坊 台北市大安區泰順街40巷38號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#3a5c47",
+      "signText": "#f5e7c6",
+      "wallTone": "#e6e8dc"
     },
     {
       "id": "nu-09",
@@ -10614,7 +11078,7 @@
       "reviewCount": "5,000+",
       "accentColor": "#c95638",
       "archetype": "shopfront",
-      "awningColor": "#e06f51",
+      "awningColor": "#cf664a",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "瑪丘墨式",
@@ -10678,7 +11142,11 @@
         "下午有營業",
         "份量十足"
       ],
-      "googleMapsQuery": "瑪丘墨式餅舖 師大店 台北市大安區師大路93巷1號"
+      "googleMapsQuery": "瑪丘墨式餅舖 師大店 台北市大安區師大路93巷1號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#a83e2c",
+      "signText": "#f7ebd0",
+      "wallTone": "#efe2d2"
     },
     {
       "id": "nu-10",
@@ -10695,7 +11163,7 @@
       "reviewCount": "200+",
       "accentColor": "#b87a30",
       "archetype": "bistro",
-      "awningColor": "#d19347",
+      "awningColor": "#c48840",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "Salt&Spice",
@@ -10787,7 +11255,11 @@
         "師大49巷",
         "清爽沙拉套餐"
       ],
-      "googleMapsQuery": "Salt & Spice 台北市大安區師大路49巷4號"
+      "googleMapsQuery": "Salt & Spice 台北市大安區師大路49巷4號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#5e3d28",
+      "signText": "#f5dfaa",
+      "wallTone": "#ecdfc8"
     },
     {
       "id": "nu-11",
@@ -10804,7 +11276,7 @@
       "reviewCount": "2,000+",
       "accentColor": "#96342c",
       "archetype": "shopfront",
-      "awningColor": "#b34940",
+      "awningColor": "#a6433b",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "牛魔王牛排",
@@ -10896,7 +11368,11 @@
         "大口吃肉",
         "開到22:30"
       ],
-      "googleMapsQuery": "牛魔王牛排 師大龍泉店 台北市大安區師大路49巷8號"
+      "googleMapsQuery": "牛魔王牛排 師大龍泉店 台北市大安區師大路49巷8號",
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#292322",
+      "signText": "#f5d78c",
+      "wallTone": "#e6dcd2"
     },
     {
       "id": "nu-12",
@@ -10913,9 +11389,9 @@
       "reviewCount": "700+",
       "accentColor": "#7a4938",
       "archetype": "bistro",
-      "awningColor": "#96604d",
+      "awningColor": "#875343",
       "roofStyle": "cutaway",
-      "widthScale": 1.1,
+      "widthScale": 1.36,
       "signShort": "水粵香粵菜",
       "signatureDishes": [
         "鑊氣干炒牛河",
@@ -11005,7 +11481,11 @@
         "干炒牛河",
         "商務聚餐"
       ],
-      "googleMapsQuery": "水粵香 粵菜餐廳 台北市大安區和平東路一段129-1號B1"
+      "googleMapsQuery": "水粵香 粵菜餐廳 台北市大安區和平東路一段129-1號B1",
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#592421",
+      "signText": "#f2d282",
+      "wallTone": "#e8dfd2"
     },
     {
       "id": "nu-13",
@@ -11022,7 +11502,7 @@
       "reviewCount": "2,100+",
       "accentColor": "#8c462b",
       "archetype": "stall",
-      "awningColor": "#a85a3b",
+      "awningColor": "#9e5336",
       "roofStyle": "canopy",
       "widthScale": 1.0,
       "signShort": "大台北滷味",
@@ -11091,7 +11571,11 @@
         "level": "high",
         "label": "宵夜排隊名店",
         "tip": "22:00–00:30 宵夜人潮最多，但出餐速度俐落約等 10 分鐘"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#662f1e",
+      "signText": "#f5e4c3",
+      "wallTone": "#eae0d2"
     },
     {
       "id": "nu-14",
@@ -11108,7 +11592,7 @@
       "reviewCount": "4,600+",
       "accentColor": "#c46c2b",
       "archetype": "shopfront",
-      "awningColor": "#db8340",
+      "awningColor": "#cf7a3b",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "師園鹽酥雞",
@@ -11177,7 +11661,11 @@
         "level": "high",
         "label": "高人氣排隊",
         "tip": "點餐叫號制，21:30–23:30 尖峰約需候餐 15 分鐘"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f5efe2",
+      "signText": "#9c3b1f",
+      "wallTone": "#efe7d8"
     },
     {
       "id": "nu-15",
@@ -11194,7 +11682,7 @@
       "reviewCount": "2,800+",
       "accentColor": "#7d3528",
       "archetype": "bistro",
-      "awningColor": "#964637",
+      "awningColor": "#874134",
       "roofStyle": "gable",
       "widthScale": 1.12,
       "signShort": "吳留手居酒屋",
@@ -11263,7 +11751,11 @@
         "level": "high",
         "label": "一位難求",
         "tip": "餐點最後加點為 23:30，平日與週末均強烈建議提前 inline 訂位"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2e2520",
+      "signText": "#f3e1be",
+      "wallTone": "#dfd6c8"
     },
     {
       "id": "nu-16",
@@ -11280,7 +11772,7 @@
       "reviewCount": "1,100+",
       "accentColor": "#b87a35",
       "archetype": "shopfront",
-      "awningColor": "#d1924b",
+      "awningColor": "#c78946",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "四海豆漿宵夜",
@@ -11349,7 +11841,11 @@
         "level": "fast",
         "label": "翻桌極快",
         "tip": "凌晨 00:00–02:00 宵夜客絡繹不絕，內用外帶出餐都很快"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f4ede0",
+      "signText": "#2b4a6e",
+      "wallTone": "#ede5d7"
     },
     {
       "id": "nu-17",
@@ -11366,7 +11862,7 @@
       "reviewCount": "750+",
       "accentColor": "#5c4d66",
       "archetype": "bistro",
-      "awningColor": "#756480",
+      "awningColor": "#6d5d78",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "BistroO避世所",
@@ -11425,7 +11921,11 @@
         "level": "fast",
         "label": "週一二公休",
         "tip": "週五六餐點最後加點至 23:30，建議提前致電預約靠窗沙發座"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#383042",
+      "signText": "#efe7f2",
+      "wallTone": "#e4e0e6"
     },
     {
       "id": "nu-18",
@@ -11442,7 +11942,7 @@
       "reviewCount": "1,300+",
       "accentColor": "#8c4a3c",
       "archetype": "bistro",
-      "awningColor": "#a65e4e",
+      "awningColor": "#9c5648",
       "roofStyle": "gable",
       "widthScale": 1.12,
       "signShort": "VinoVino深夜",
@@ -11511,7 +12011,11 @@
         "level": "fast",
         "label": "座位寬敞",
         "tip": "一、二樓皆有座位，週五六深夜建議提前致電留位"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#4d2c28",
+      "signText": "#f3e4d3",
+      "wallTone": "#e9dfd4"
     },
     {
       "id": "tu-01",
@@ -11528,7 +12032,7 @@
       "reviewCount": "4,500+",
       "accentColor": "#a83c32",
       "archetype": "shopfront",
-      "awningColor": "#c45247",
+      "awningColor": "#b84036",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "鳳城燒臘",
@@ -11597,7 +12101,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "午晚餐門口必排隊，但切肉出餐極快、推進速度很快"
-      }
+      },
+      "storefrontStyle": "hk-roast",
+      "signBg": "#1f5e46",
+      "signText": "#f7ebd0",
+      "wallTone": "#f4efe2"
     },
     {
       "id": "tu-02",
@@ -11614,7 +12122,7 @@
       "reviewCount": "480+",
       "accentColor": "#9c563a",
       "archetype": "shopfront",
-      "awningColor": "#b86f51",
+      "awningColor": "#5f7585",
       "roofStyle": "cutaway",
       "widthScale": 0.98,
       "signShort": "五九麵館",
@@ -11702,7 +12210,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "118 巷人氣麵館，12:00–12:50 易客滿，建議錯開正中午"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf6ec",
+      "signText": "#2b3036",
+      "wallTone": "#efe7d6"
     },
     {
       "id": "tu-03",
@@ -11719,7 +12231,7 @@
       "reviewCount": "2,100+",
       "accentColor": "#2e6b5e",
       "archetype": "bistro",
-      "awningColor": "#428577",
+      "awningColor": "#2f6e5e",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "池先生大馬",
@@ -11803,7 +12315,11 @@
         "台大後門",
         "咖哩叻沙"
       ],
-      "googleMapsQuery": "池先生 大安店 台北市大安區復興南路二段385號"
+      "googleMapsQuery": "池先生 大安店 台北市大安區復興南路二段385號",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#214f43",
+      "signText": "#f5e6c4",
+      "wallTone": "#f1ead9"
     },
     {
       "id": "tu-04",
@@ -11820,7 +12336,7 @@
       "reviewCount": "2,400+",
       "accentColor": "#c95b3c",
       "archetype": "bistro",
-      "awningColor": "#de7354",
+      "awningColor": "#b85c42",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "泰街頭料理",
@@ -11917,7 +12433,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "用餐時段常需小等 10–15 分鐘，建議 11:30 或 17:00 開門就去"
-      }
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#4a3328",
+      "signText": "#f7ead4",
+      "wallTone": "#e8d5c2"
     },
     {
       "id": "tu-05",
@@ -11934,9 +12454,9 @@
       "reviewCount": "1,700+",
       "accentColor": "#b5493a",
       "archetype": "shopfront",
-      "awningColor": "#cf6152",
+      "awningColor": "#8f3c38",
       "roofStyle": "cutaway",
-      "widthScale": 1.02,
+      "widthScale": 1.04,
       "signShort": "韓庭州韓食",
       "signatureDishes": [
         "牛肉石鍋拌飯",
@@ -12026,7 +12546,11 @@
         "石鍋拌飯",
         "台大學生愛店"
       ],
-      "googleMapsQuery": "韓庭州 台北市大安區溫州街87號"
+      "googleMapsQuery": "韓庭州 台北市大安區溫州街87號",
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#2e3545",
+      "signText": "#f7f1e3",
+      "wallTone": "#ebe4d6"
     },
     {
       "id": "tu-06",
@@ -12043,9 +12567,9 @@
       "reviewCount": "1,100+",
       "accentColor": "#7c3b36",
       "archetype": "bistro",
-      "awningColor": "#964f49",
+      "awningColor": "#873934",
       "roofStyle": "gable",
-      "widthScale": 1.18,
+      "widthScale": 1.16,
       "signShort": "腹響圓上海",
       "signatureDishes": [
         "招牌銷魂東坡肉附刈包",
@@ -12126,7 +12650,11 @@
         "家庭聚餐",
         "4.5星好評"
       ],
-      "googleMapsQuery": "腹響圓上海食府 台北市大安區新生南路三段86巷6號"
+      "googleMapsQuery": "腹響圓上海食府 台北市大安區新生南路三段86巷6號",
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#632420",
+      "signText": "#f3d89b",
+      "wallTone": "#f0e5d4"
     },
     {
       "id": "tu-07",
@@ -12143,7 +12671,7 @@
       "reviewCount": "800+",
       "accentColor": "#467a5c",
       "archetype": "shopfront",
-      "awningColor": "#5d9474",
+      "awningColor": "#4e6e58",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "高和食堂",
@@ -12235,7 +12763,11 @@
         "免費加飯加麵",
         "平價咖哩"
       ],
-      "googleMapsQuery": "高和食堂 台北市大安區和平東路二段118巷60號"
+      "googleMapsQuery": "高和食堂 台北市大安區和平東路二段118巷60號",
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#d9bd92",
+      "signText": "#24211d",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "tu-08",
@@ -12252,9 +12784,9 @@
       "reviewCount": "1,000+",
       "accentColor": "#5c6e54",
       "archetype": "bistro",
-      "awningColor": "#758a6b",
+      "awningColor": "#5b7058",
       "roofStyle": "cutaway",
-      "widthScale": 1.12,
+      "widthScale": 1.34,
       "signShort": "曉鹿鳴樓",
       "signatureDishes": [
         "銷魂東坡肉佐割包",
@@ -12344,7 +12876,11 @@
         "東坡肉",
         "聚餐首選"
       ],
-      "googleMapsQuery": "曉鹿鳴樓 台北市大安區羅斯福路四段85號1樓"
+      "googleMapsQuery": "曉鹿鳴樓 台北市大安區羅斯福路四段85號1樓",
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#3c4d3a",
+      "signText": "#f2dfb8",
+      "wallTone": "#f2ebdc"
     },
     {
       "id": "tu-09",
@@ -12361,7 +12897,7 @@
       "reviewCount": "1,000+",
       "accentColor": "#b88a32",
       "archetype": "shopfront",
-      "awningColor": "#d1a349",
+      "awningColor": "#c9963a",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "林記海南雞",
@@ -12430,7 +12966,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "全天營業無午休、出餐迅速，118 巷快速午餐首選"
-      }
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#b83f34",
+      "signText": "#faf4e6",
+      "wallTone": "#f5eee0"
     },
     {
       "id": "tu-10",
@@ -12447,9 +12987,9 @@
       "reviewCount": "600+",
       "accentColor": "#9c6234",
       "archetype": "bistro",
-      "awningColor": "#b57a4a",
+      "awningColor": "#9c633c",
       "roofStyle": "cutaway",
-      "widthScale": 1.02,
+      "widthScale": 1.04,
       "signShort": "阿布都中東",
       "signatureDishes": [
         "曼迪香料中東手抓飯",
@@ -12530,7 +13070,11 @@
         "台大正對面",
         "異國正餐"
       ],
-      "googleMapsQuery": "阿布都中東料理 台北市大安區新生南路三段106號2樓之1"
+      "googleMapsQuery": "阿布都中東料理 台北市大安區新生南路三段106號2樓之1",
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#384b5c",
+      "signText": "#f4e5c3",
+      "wallTone": "#ebd9c0"
     },
     {
       "id": "tu-11",
@@ -12547,9 +13091,9 @@
       "reviewCount": "400+",
       "accentColor": "#5e756c",
       "archetype": "stall",
-      "awningColor": "#778f86",
+      "awningColor": "#6a8279",
       "roofStyle": "canopy",
-      "widthScale": 0.94,
+      "widthScale": 0.95,
       "signShort": "文哥米粉湯",
       "signatureDishes": [
         "大骨濃郁粗米粉湯",
@@ -12631,7 +13175,11 @@
         "level": "fast",
         "label": "出餐翻桌快",
         "tip": "古早味現撈米粉湯上桌極快，百元內迅速吃飽"
-      }
+      },
+      "storefrontStyle": "stall",
+      "signBg": "#fff9eb",
+      "signText": "#1a1a1a",
+      "wallTone": "#f3ecdd"
     },
     {
       "id": "tu-12",
@@ -12648,9 +13196,9 @@
       "reviewCount": "1,000+",
       "accentColor": "#455a6e",
       "archetype": "shopfront",
-      "awningColor": "#5d748a",
+      "awningColor": "#3e5369",
       "roofStyle": "cutaway",
-      "widthScale": 0.98,
+      "widthScale": 1.0,
       "signShort": "壹之穴沾麵",
       "signatureDishes": [
         "招牌肉盛魚介沾麵",
@@ -12736,7 +13284,11 @@
         "level": "high",
         "label": "尖峰易排隊",
         "tip": "座位數不多，午間尖峰常需小排 10–15 分鐘"
-      }
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#2a3038",
+      "signText": "#f5eee0",
+      "wallTone": "#ebe3d5"
     },
     {
       "id": "tu-13",
@@ -12755,7 +13307,7 @@
       "archetype": "shopfront",
       "awningColor": "#a6693d",
       "roofStyle": "cutaway",
-      "widthScale": 1.16,
+      "widthScale": 1.12,
       "signShort": "小李子清粥",
       "signatureDishes": [
         "無限續碗甘甜地瓜稀飯",
@@ -12817,7 +13369,11 @@
         "level": "high",
         "label": "越夜越熱鬧",
         "tip": "週一公休；深夜 00:00–02:30 人潮最旺，但座位多翻桌快"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf4e6",
+      "signText": "#8c332b",
+      "wallTone": "#f3ead8"
     },
     {
       "id": "tu-14",
@@ -12834,7 +13390,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#5b7369",
       "archetype": "shopfront",
-      "awningColor": "#728c81",
+      "awningColor": "#58786e",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "大安米粉湯",
@@ -12903,7 +13459,11 @@
         "level": "fast",
         "label": "出餐快速",
         "tip": "凌晨 00:00 後仍有穩定宵夜客群，翻桌迅速免久候"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f7f2e6",
+      "signText": "#23302c",
+      "wallTone": "#ede5d5"
     },
     {
       "id": "tu-15",
@@ -12920,7 +13480,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#a85a32",
       "archetype": "shopfront",
-      "awningColor": "#c27148",
+      "awningColor": "#bd6340",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "二師兄肉羹24H",
@@ -12989,7 +13549,11 @@
         "level": "fast",
         "label": "24H隨到隨吃",
         "tip": "全天候供餐，凌晨時段內用安靜舒適、出餐極快"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#a83c32",
+      "signText": "#faf4e6",
+      "wallTone": "#f4ede0"
     },
     {
       "id": "tu-16",
@@ -13006,7 +13570,7 @@
       "reviewCount": "2,200+",
       "accentColor": "#b88235",
       "archetype": "shopfront",
-      "awningColor": "#d19b4d",
+      "awningColor": "#c48f3d",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "瑞安豆漿24H",
@@ -13075,7 +13639,11 @@
         "level": "fast",
         "label": "全年無休",
         "tip": "凌晨 00:00–03:00 宵夜時段免排隊，燒餅與蛋餅皆現做熱呼呼"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#faf6ec",
+      "signText": "#2e4866",
+      "wallTone": "#efe6d4"
     },
     {
       "id": "tu-17",
@@ -13092,7 +13660,7 @@
       "reviewCount": "1,500+",
       "accentColor": "#8c4a32",
       "archetype": "shopfront",
-      "awningColor": "#a65f44",
+      "awningColor": "#8f4e3c",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "胡記米粉湯",
@@ -13161,7 +13729,11 @@
         "level": "fast",
         "label": "宵夜免排隊",
         "tip": "23:00 後依然有豐富黑白切小菜可切，出餐迅速"
-      }
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#f8f2e4",
+      "signText": "#6e2922",
+      "wallTone": "#f2e9d8"
     },
     {
       "id": "tu-18",
@@ -13178,9 +13750,9 @@
       "reviewCount": "1,600+",
       "accentColor": "#45526b",
       "archetype": "bistro",
-      "awningColor": "#5b6a87",
+      "awningColor": "#4c5c78",
       "roofStyle": "gable",
-      "widthScale": 1.14,
+      "widthScale": 1.12,
       "signShort": "小閣樓餐酒",
       "signatureDishes": [
         "炙燒干貝明太子奶油燉飯",
@@ -13247,7 +13819,11 @@
         "level": "high",
         "label": "週末易客滿",
         "tip": "週五六晚間與深夜時段極熱門，建議提前線上訂位"
-      }
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2a3140",
+      "signText": "#f2e7d0",
+      "wallTone": "#eae3d7"
     }
   ]
 }

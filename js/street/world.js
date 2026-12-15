@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-2';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.15-2';
-import { buildStreetLayout } from './layout.js?v=2026.12.15-2';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.15-2';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-3';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.15-3';
+import { buildStreetLayout } from './layout.js?v=2026.12.15-3';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.15-3';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -1255,13 +1255,36 @@ export function createStreetWorld(canvas, options = {}) {
       }
     }
     let visiblePets = 0;
+    let totalCats = 0;
+    let visibleCats = 0;
+    let totalDogs = 0;
+    let visibleDogs = 0;
+    const petsPerZone = {};
     let visibleCyclists = 0;
     let visibleScooters = 0;
     let visibleVehicles = 0;
     let visibleBuses = 0;
     if (layout) {
       for (const pet of layout.pets || []) {
-        if (pet.obj.group.visible) visiblePets++;
+        const isVis = Boolean(pet.obj.group.visible);
+        if (isVis) visiblePets++;
+        const isCat = pet.kind === 'cat' || pet.obj.kind === 'cat';
+        if (isCat) {
+          totalCats++;
+          if (isVis) visibleCats++;
+        } else {
+          totalDogs++;
+          if (isVis) visibleDogs++;
+        }
+        const zid = pet.zoneId || 'unknown';
+        if (!petsPerZone[zid]) petsPerZone[zid] = { cats: 0, dogs: 0, visibleCats: 0, visibleDogs: 0 };
+        if (isCat) {
+          petsPerZone[zid].cats++;
+          if (isVis) petsPerZone[zid].visibleCats++;
+        } else {
+          petsPerZone[zid].dogs++;
+          if (isVis) petsPerZone[zid].visibleDogs++;
+        }
       }
       for (const cyc of layout.cyclists || []) {
         if (cyc.obj.group.visible) visibleCyclists++;
@@ -1283,7 +1306,7 @@ export function createStreetWorld(canvas, options = {}) {
         if (sEntry.shopObj?.group?.userData?.__isGhosted) ghostedStores++;
         const theme =
           sEntry.shopObj?.group?.userData?.cuisineTheme ||
-          (sEntry.store?.archetype === 'stall' || sEntry.store?.roofStyle === 'canopy' ? 'stall' : 'neutral');
+          (sEntry.store?.archetype === 'stall' || sEntry.store?.roofStyle === 'canopy' ? 'stall' : 'taipei-classic');
         cuisineThemes[theme] = (cuisineThemes[theme] || 0) + 1;
       }
     }
@@ -1300,6 +1323,11 @@ export function createStreetWorld(canvas, options = {}) {
       dwellingTrains,
       visiblePets,
       totalPets: (layout?.pets || []).length,
+      totalCats,
+      visibleCats,
+      totalDogs,
+      visibleDogs,
+      petsPerZone,
       visibleCyclists,
       totalCyclists: (layout?.cyclists || []).length,
       visibleScooters,
