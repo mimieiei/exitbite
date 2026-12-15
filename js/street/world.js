@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-1';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.15-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.15-1';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.15-1';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.15-2';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.15-2';
+import { buildStreetLayout } from './layout.js?v=2026.12.15-2';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.15-2';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -215,7 +215,7 @@ function resolveLaneOverlaps(list, dir, minGap = 0.6) {
 }
 
 /**
- * Count any bumper-to-bumper overlaps across all 4 road lanes (for live QA diagnostics).
+ * Count any bumper-to-bumper overlaps across all 6 separated road tracks (for live QA diagnostics).
  */
 function countLaneOverlaps(lanes) {
   if (!lanes) return 0;
@@ -223,8 +223,10 @@ function countLaneOverlaps(lanes) {
   const pairs = [
     [lanes.innerPos, 1],
     [lanes.innerNeg, -1],
-    [lanes.outerPos, 1],
-    [lanes.outerNeg, -1],
+    [lanes.scooterPos, 1],
+    [lanes.scooterNeg, -1],
+    [lanes.cyclistPos, 1],
+    [lanes.cyclistNeg, -1],
   ];
   for (const [list, dir] of pairs) {
     const vis = (list || []).filter((a) => a.obj.group.visible);
@@ -493,8 +495,10 @@ export function createStreetWorld(canvas, options = {}) {
     if (layout.lanes) {
       resolveLaneOverlaps(layout.lanes.innerPos, 1);
       resolveLaneOverlaps(layout.lanes.innerNeg, -1);
-      resolveLaneOverlaps(layout.lanes.outerPos, 1);
-      resolveLaneOverlaps(layout.lanes.outerNeg, -1);
+      resolveLaneOverlaps(layout.lanes.scooterPos, 1);
+      resolveLaneOverlaps(layout.lanes.scooterNeg, -1);
+      resolveLaneOverlaps(layout.lanes.cyclistPos, 1);
+      resolveLaneOverlaps(layout.lanes.cyclistNeg, -1);
     }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
@@ -913,8 +917,10 @@ export function createStreetWorld(canvas, options = {}) {
       if (layout.lanes) {
         stepLane(layout.lanes.innerPos, 1, true);
         stepLane(layout.lanes.innerNeg, -1, true);
-        stepLane(layout.lanes.outerPos, 1, false);
-        stepLane(layout.lanes.outerNeg, -1, false);
+        stepLane(layout.lanes.scooterPos, 1, false);
+        stepLane(layout.lanes.scooterNeg, -1, false);
+        stepLane(layout.lanes.cyclistPos, 1, false);
+        stepLane(layout.lanes.cyclistNeg, -1, false);
       }
 
       // Taipei MRT Green Line trains gliding along elevated viaduct with smooth station deceleration & 2s dwell

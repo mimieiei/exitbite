@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.15-1';
+} from '../core/toon.js?v=2026.12.15-2';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -587,8 +587,56 @@ export function createSidewalkPet(seed = 0) {
   const pose = ['strolling', 'sitting', 'lounging'][(s + Math.floor(s / PET_BREEDS.length)) % 3];
   const legs = [];
 
+  // Shared helper to attach prominent, unmistakable ears & dark nose on EVERY breed & EVERY pose!
+  const attachEarsAndFace = (headGroup, headR) => {
+    // Clear tiny dark nose/snout
+    if (isDog) {
+      const snout = createInkBox(0.095, 0.062, 0.08, spec.belly, { edges: false, castShadow: false });
+      snout.position.set(headR * 0.82, -0.015, 0);
+      headGroup.add(snout);
+      const nose = createInkBox(0.032, 0.028, 0.036, '#1f1e21', { edges: false, castShadow: false });
+      nose.position.set(headR * 0.82 + 0.052, 0.004, 0);
+      headGroup.add(nose);
+    } else {
+      const nose = createInkBox(0.028, 0.024, 0.03, '#d98c84', { edges: false, castShadow: false });
+      nose.position.set(headR * 0.96, -0.01, 0);
+      headGroup.add(nose);
+    }
+
+    // Prominent, clearly readable ears sticking cleanly ABOVE / beside the head
+    for (const ez of [-0.062, 0.062]) {
+      if (spec.floppyEars) {
+        const ear = createInkBox(0.058, 0.098, 0.052, '#a8762c', { castShadow: false });
+        ear.position.set(-0.01, 0.01, ez * 1.48);
+        ear.rotation.x = ez > 0 ? 0.35 : -0.35;
+        headGroup.add(ear);
+      } else {
+        const earH = spec.breed === 'corgi' ? 0.138 : isDog ? 0.112 : 0.108;
+        const earGeo = new THREE.ConeGeometry(0.048, earH, 4);
+        const earColor = spec.calico && ez > 0 ? spec.patch2 : spec.body;
+        const earMesh = new THREE.Mesh(earGeo, createToonMaterial(earColor));
+        earMesh.position.set(-0.005, headR + earH * 0.34, ez);
+        earMesh.rotation.x = ez > 0 ? 0.18 : -0.18;
+        earMesh.castShadow = false;
+        addInkEdges(earMesh, 25, INK_LINE_MAT);
+        headGroup.add(earMesh);
+
+        // Inner pink/cream ear accent facing forward
+        const innerGeo = new THREE.ConeGeometry(0.025, earH * 0.62, 4);
+        const innerMesh = new THREE.Mesh(
+          innerGeo,
+          createToonMaterial(isDog ? '#f3dfc8' : '#ebb6ad')
+        );
+        innerMesh.position.set(0.018, headR + earH * 0.28, ez);
+        innerMesh.rotation.x = ez > 0 ? 0.18 : -0.18;
+        innerMesh.castShadow = false;
+        headGroup.add(innerMesh);
+      }
+    }
+  };
+
   if (pose === 'lounging') {
-    // Cozy curled/lounging nap pose near benches or storefronts
+    // Cozy curled/lounging nap pose with clearly elevated eared head & visible tail!
     const body = createInkBox(isDog ? 0.36 : 0.32, 0.14, isDog ? 0.22 : 0.2, spec.body, { castShadow: false });
     body.position.set(0, 0.08, 0);
     g.add(body);
@@ -607,38 +655,26 @@ export function createSidewalkPet(seed = 0) {
     }
 
     const headGroup = new THREE.Group();
-    headGroup.position.set(0.16, 0.14, 0);
-    const head = createInkSphere(isDog ? 0.105 : 0.095, 8, 6, spec.body, {
+    headGroup.position.set(0.16, 0.17, 0);
+    const headR = isDog ? 0.105 : 0.095;
+    const head = createInkSphere(headR, 8, 6, spec.body, {
       silhouette: true,
       silhouetteScale: 1.15,
       castShadow: false,
     });
     headGroup.add(head);
-
-    if (isDog) {
-      const snout = createInkBox(0.08, 0.055, 0.075, spec.belly, { edges: false, castShadow: false });
-      snout.position.set(0.08, -0.01, 0);
-      headGroup.add(snout);
-    }
-    for (const ez of [-0.055, 0.055]) {
-      const ear = createInkBox(0.04, spec.floppyEars ? 0.05 : 0.065, 0.035, spec.calico && ez > 0 ? spec.patch2 : spec.body, {
-        edges: false,
-        castShadow: false,
-      });
-      ear.position.set(0.01, spec.floppyEars ? 0.04 : 0.09, ez);
-      if (spec.floppyEars) ear.rotation.x = ez > 0 ? 0.45 : -0.45;
-      headGroup.add(ear);
-    }
+    attachEarsAndFace(headGroup, headR);
     g.add(headGroup);
 
-    const tail = createInkCylinder(0.02, 0.025, spec.stubTail ? 0.08 : 0.24, 6, spec.body, {
+    const tail = createInkCylinder(0.022, 0.028, spec.stubTail ? 0.09 : 0.25, 6, spec.body, {
       edges: false,
       castShadow: false,
     });
-    tail.rotation.z = Math.PI / 2;
-    tail.position.set(-0.2, 0.08, 0.06);
+    tail.rotation.z = Math.PI / 2 - 0.22;
+    tail.position.set(-0.22, 0.12, 0.06);
     g.add(tail);
 
+    g.scale.setScalar(1.18);
     return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: true, isSitting: false, tail, headGroup, legs };
   }
 
@@ -675,35 +711,21 @@ export function createSidewalkPet(seed = 0) {
     // Head group for gentle curious head turns
     const headGroup = new THREE.Group();
     headGroup.position.set(0.04, torsoH + 0.11, 0);
-    const headR = isDog ? 0.108 : 0.092;
+    const headR = isDog ? 0.108 : 0.094;
     const head = createInkSphere(headR, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
     headGroup.add(head);
-
-    if (isDog) {
-      const snout = createInkBox(0.085, 0.06, 0.075, spec.belly, { edges: false, castShadow: false });
-      snout.position.set(0.085, -0.015, 0);
-      headGroup.add(snout);
-    }
-    for (const ez of [-0.055, 0.055]) {
-      const earH = spec.breed === 'corgi' ? 0.09 : spec.floppyEars ? 0.055 : 0.072;
-      const ear = createInkBox(0.04, earH, 0.035, spec.calico && ez < 0 ? spec.patch2 : spec.body, {
-        edges: false,
-        castShadow: false,
-      });
-      ear.position.set(0, spec.floppyEars ? 0.03 : headR + 0.025, ez);
-      if (spec.floppyEars) ear.rotation.x = ez > 0 ? 0.45 : -0.45;
-      headGroup.add(ear);
-    }
+    attachEarsAndFace(headGroup, headR);
     g.add(headGroup);
 
-    const tail = createInkCylinder(0.018, 0.025, spec.stubTail ? 0.08 : 0.22, 6, spec.body, {
+    const tail = createInkCylinder(0.02, 0.028, spec.stubTail ? 0.09 : 0.24, 6, spec.body, {
       edges: false,
       castShadow: false,
     });
-    tail.position.set(-0.14, 0.12, 0.04);
+    tail.position.set(-0.15, 0.13, 0.04);
     tail.rotation.z = 0.85;
     g.add(tail);
 
+    g.scale.setScalar(1.18);
     return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: true, tail, headGroup, legs };
   }
 
@@ -717,7 +739,6 @@ export function createSidewalkPet(seed = 0) {
   body.position.set(0, legH + bodyH / 2, 0);
   g.add(body);
 
-  // Breed markings (chest, tabby stripe, calico patches, black-cat gold collar)
   const chest = createInkBox(bodyLen * 0.42, bodyH * 0.65, bodyW + 0.01, spec.belly, { edges: false, castShadow: false });
   chest.position.set(bodyLen * 0.24, legH + bodyH * 0.36, 0);
   g.add(chest);
@@ -755,38 +776,23 @@ export function createSidewalkPet(seed = 0) {
     legs.push(leg);
   }
 
-  // Head + pointy/floppy ears + snout
+  // Head + prominent ears + snout/nose
   const headGroup = new THREE.Group();
   headGroup.position.set(bodyLen * 0.52, legH + bodyH + 0.03, 0);
-  const headR = isDog ? 0.11 : 0.092;
+  const headR = isDog ? 0.11 : 0.094;
   const head = createInkSphere(headR, 8, 6, spec.body, { silhouette: true, silhouetteScale: 1.15, castShadow: false });
   headGroup.add(head);
-
-  if (isDog) {
-    const snout = createInkBox(0.09, 0.065, 0.08, spec.belly, { edges: false, castShadow: false });
-    snout.position.set(0.09, -0.02, 0);
-    headGroup.add(snout);
-  }
-
-  for (const ez of [-0.055, 0.055]) {
-    const earH = spec.breed === 'corgi' ? 0.095 : spec.floppyEars ? 0.055 : 0.075;
-    const ear = createInkBox(0.042, earH, 0.036, spec.calico && ez > 0 ? spec.patch2 : spec.body, {
-      edges: false,
-      castShadow: false,
-    });
-    ear.position.set(-0.01, spec.floppyEars ? 0.025 : headR + 0.015, ez);
-    if (spec.floppyEars) ear.rotation.x = ez > 0 ? 0.5 : -0.5;
-    headGroup.add(ear);
-  }
+  attachEarsAndFace(headGroup, headR);
   g.add(headGroup);
 
   // Wagging curled/upright/stubby tail
-  const tailLen = spec.stubTail ? 0.07 : isDog ? 0.17 : 0.24;
-  const tail = createInkCylinder(0.02, 0.028, tailLen, 6, spec.body, { edges: false, castShadow: false });
+  const tailLen = spec.stubTail ? 0.08 : isDog ? 0.18 : 0.25;
+  const tail = createInkCylinder(0.022, 0.03, tailLen, 6, spec.body, { edges: false, castShadow: false });
   tail.position.set(-bodyLen * 0.52, legH + bodyH + (spec.stubTail ? 0.02 : 0.06), 0);
   tail.rotation.z = spec.curledTail ? 0.72 : isDog ? 0.45 : 0.25;
   g.add(tail);
 
+  g.scale.setScalar(1.18);
   return { group: g, kind: spec.kind, breed: spec.breed, pose, isLounging: false, isSitting: false, tail, headGroup, legs };
 }
 

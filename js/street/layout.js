@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.15-1';
+} from '../core/toon.js?v=2026.12.15-2';
 import {
   createStreetTree,
   createBusShelter,
@@ -17,10 +17,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.15-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.15-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-1';
+} from '../archetypes/parts.js?v=2026.12.15-2';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-2';
+import { createStall } from '../archetypes/stall.js?v=2026.12.15-2';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-2';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -118,8 +118,8 @@ function buildRoadAndDioramaBase(startX, endX) {
     g.add(edgeLine);
   }
 
-  // 5B. Subtle fast/slow lane separator lines (z = 1.90 westbound, z = 4.50 eastbound)
-  for (const sz of [1.9, 4.5]) {
+  // 5B. Subtle fast/slow lane separator lines (z = 1.92 westbound, z = 4.48 eastbound)
+  for (const sz of [1.92, 4.48]) {
     const sepLine = createInkBox(len - 0.6, 0.012, 0.06, '#d9d2c3', {
       edges: false,
       castShadow: false,
@@ -404,8 +404,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 4B. SIDEWALK PETS (~28 across 8 zones: 6 breeds × strolling / sitting / lounging) ===
-  const petCount = Math.max(12, Math.min(28, Math.round(activeZones.length * 3.5)));
+  // === 4B. SIDEWALK PETS (~44 across 8 zones: 6 eared breeds × strolling / sitting / lounging) ===
+  const petCount = Math.max(20, Math.min(44, Math.round(activeZones.length * 5.5)));
   const benchXs = [];
   for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
     if (!busXs.some((sx) => Math.abs(bx - sx) < 3.0)) benchXs.push(bx);
@@ -448,19 +448,21 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 5. 4-LANE SEPARATED ROAD TRAFFIC (INNER FAST: BUSES + CARS/TAXIS; OUTER SLOW: SCOOTERS + CYCLISTS) ===
+  // === 5. 6-TRACK SEPARATED ROAD TRAFFIC (INNER: BUSES+CARS; SLOW: SCOOTERS; CURB: CYCLISTS) ===
   const roadMinX = startX + 1.8;
   const roadMaxX = endX - 1.8;
   const roadSpan = Math.max(12, roadMaxX - roadMinX);
 
   const lanes = {
-    innerPos: [], // z = 3.85, dir = +1 (buses + cars/taxis)
-    innerNeg: [], // z = 2.55, dir = -1 (buses + cars/taxis)
-    outerPos: [], // z = 5.15, dir = +1 (scooters + cyclists)
-    outerNeg: [], // z = 1.25, dir = -1 (scooters + cyclists)
+    innerPos: [],   // z = 3.82, dir = +1 (buses + cars/taxis)
+    innerNeg: [],   // z = 2.58, dir = -1 (buses + cars/taxis)
+    scooterPos: [], // z = 4.86, dir = +1 (scooters)
+    scooterNeg: [], // z = 1.54, dir = -1 (scooters)
+    cyclistPos: [], // z = 5.46, dir = +1 (cyclists, curb-most)
+    cyclistNeg: [], // z = 0.94, dir = -1 (cyclists, curb-most)
   };
 
-  // Helper to evenly distribute all actors in a lane so frame 0 has 0 bumper overlaps
+  // Helper to evenly distribute all actors in a track so frame 0 has 0 bumper overlaps
   const assignLanePositions = (list, z, dir) => {
     const n = list.length;
     if (n === 0) return;
@@ -478,7 +480,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     }
   };
 
-  // 5A. Inner Fast Lane — Cars & Taxis (z = 3.85 eastbound, z = 2.55 westbound)
+  // 5A. Inner Fast Lane — Cars & Taxis (z = 3.82 eastbound, z = 2.58 westbound)
   const carSpecs = [
     { kind: 'taxi', color: '#f2be22' },
     { kind: 'car', color: '#d87c62' },
@@ -500,7 +502,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       lane: 'inner',
       len: 2.15,
       x: 0,
-      z: dir > 0 ? 3.85 : 2.55,
+      z: dir > 0 ? 3.82 : 2.58,
       dir,
       speed: cruiseSpeed,
       currentSpeed: cruiseSpeed,
@@ -535,7 +537,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       lane: 'inner',
       len: 3.85,
       x: 0,
-      z: dir > 0 ? 3.85 : 2.55,
+      z: dir > 0 ? 3.82 : 2.58,
       dir,
       speed: cruiseSpeed,
       currentSpeed: cruiseSpeed,
@@ -550,7 +552,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   insertInterleaved(lanes.innerPos, busesPos);
   insertInterleaved(lanes.innerNeg, busesNeg);
 
-  // 5C. Outer Slow Lane — Taipei Scooters (z = 5.15 eastbound, z = 1.25 westbound)
+  // 5C. Dedicated Scooter Slow Lane (z = 4.86 eastbound, z = 1.54 westbound)
   const scooterColors = ['#4f867d', '#d99838', '#b5564d', '#5c7a94', '#7a8f63'];
   const scooterCount = Math.max(8, Math.min(26, Math.round(streetSpan / 21)));
   for (let s = 0; s < scooterCount; s++) {
@@ -561,10 +563,10 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const entry = {
       obj: scooter,
       actorType: 'scooter',
-      lane: 'outer',
+      lane: 'scooter',
       len: 1.05,
       x: 0,
-      z: dir > 0 ? 5.15 : 1.25,
+      z: dir > 0 ? 4.86 : 1.54,
       dir,
       speed: cruiseSpeed,
       currentSpeed: cruiseSpeed,
@@ -572,13 +574,11 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       maxX: roadMaxX,
     };
     scooters.push(entry);
-    (dir > 0 ? lanes.outerPos : lanes.outerNeg).push(entry);
+    (dir > 0 ? lanes.scooterPos : lanes.scooterNeg).push(entry);
   }
 
-  // 5D. Outer Slow Lane — Taipei Cyclists (YouBike & commuters) interleaved with scooters
+  // 5D. Dedicated Curb-Most Cyclist Track (z = 5.46 eastbound, z = 0.94 westbound — never blocks scooters!)
   const cyclistCount = Math.max(4, Math.min(12, Math.round(streetSpan / 50)));
-  const cycPos = [];
-  const cycNeg = [];
   for (let c = 0; c < cyclistCount; c++) {
     const cyc = createCyclist(c);
     const dir = c % 2 === 0 ? 1 : -1;
@@ -588,10 +588,10 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       obj: cyc,
       actorType: 'cyclist',
       isCyclist: true,
-      lane: 'outer',
+      lane: 'cyclist',
       len: 0.95,
       x: 0,
-      z: dir > 0 ? 5.15 : 1.25,
+      z: dir > 0 ? 5.46 : 0.94,
       dir,
       speed: cruiseSpeed,
       currentSpeed: cruiseSpeed,
@@ -600,16 +600,16 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       maxX: roadMaxX,
     };
     cyclists.push(entry);
-    (dir > 0 ? cycPos : cycNeg).push(entry);
+    (dir > 0 ? lanes.cyclistPos : lanes.cyclistNeg).push(entry);
   }
-  insertInterleaved(lanes.outerPos, cycPos);
-  insertInterleaved(lanes.outerNeg, cycNeg);
 
-  // Place all 4 lanes evenly with guaranteed 0 overlaps at frame 0
-  assignLanePositions(lanes.innerPos, 3.85, 1);
-  assignLanePositions(lanes.innerNeg, 2.55, -1);
-  assignLanePositions(lanes.outerPos, 5.15, 1);
-  assignLanePositions(lanes.outerNeg, 1.25, -1);
+  // Place all 6 independent tracks evenly with guaranteed 0 overlaps at frame 0
+  assignLanePositions(lanes.innerPos, 3.82, 1);
+  assignLanePositions(lanes.innerNeg, 2.58, -1);
+  assignLanePositions(lanes.scooterPos, 4.86, 1);
+  assignLanePositions(lanes.scooterNeg, 1.54, -1);
+  assignLanePositions(lanes.cyclistPos, 5.46, 1);
+  assignLanePositions(lanes.cyclistNeg, 0.94, -1);
 
   return {
     root,
