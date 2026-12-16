@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.16-1';
+} from '../core/toon.js?v=2026.12.16-2';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -467,6 +467,126 @@ export function createStreetLamp(facingSign = 1) {
   }
 
   return { group: g, setNight };
+}
+
+/**
+ * Crisp Taipei zebra crosswalk + dual approach stop bars (停止線) across the widened 4-lane road.
+ */
+export function createCrosswalk() {
+  const g = new THREE.Group();
+  const stripeMat = createToonMaterial('#f4f0e6');
+
+  // 7 crisp zebra stripes spanning road z = +0.92..+5.48
+  const stripeGeo = new THREE.BoxGeometry(2.35, 0.016, 0.34);
+  for (let i = 0; i < 7; i++) {
+    const z = 1.16 + i * 0.68;
+    const stripe = new THREE.Mesh(stripeGeo, stripeMat);
+    stripe.position.set(0, -0.048, z);
+    stripe.receiveShadow = true;
+    stripe.castShadow = false;
+    g.add(stripe);
+  }
+
+  // Eastbound (+1) stop bar on left approach (x = -2.15, z = 3.35..5.55)
+  const stopBarGeo = new THREE.BoxGeometry(0.18, 0.016, 2.2);
+  const stopPos = new THREE.Mesh(stopBarGeo, stripeMat);
+  stopPos.position.set(-2.15, -0.048, 4.45);
+  stopPos.receiveShadow = true;
+  stopPos.castShadow = false;
+  g.add(stopPos);
+
+  // Westbound (-1) stop bar on right approach (x = +2.15, z = 0.85..3.05)
+  const stopNeg = new THREE.Mesh(stopBarGeo, stripeMat);
+  stopNeg.position.set(2.15, -0.048, 1.95);
+  stopNeg.receiveShadow = true;
+  stopNeg.castShadow = false;
+  g.add(stopNeg);
+
+  return g;
+}
+
+/**
+ * Compact Japanese-editorial Taipei traffic signal pole with 3-lens vehicle head
+ * + mini pedestrian signal box (小綠人 / 小紅人).
+ */
+export function createTrafficLight(side = 1) {
+  const g = new THREE.Group();
+  const armDir = side >= 0 ? 1 : -1;
+
+  // Base plinth & slim dark steel pole
+  const plinth = createInkCylinder(0.08, 0.1, 0.14, 8, '#34393f', { castShadow: false });
+  plinth.position.y = 0.07;
+  g.add(plinth);
+
+  const pole = createInkCylinder(0.04, 0.046, 2.38, 8, '#34393f', { castShadow: false });
+  pole.position.y = 1.26;
+  g.add(pole);
+
+  // Short horizontal cantilever arm extending toward roadway
+  const arm = createInkBox(0.065, 0.065, 0.66, '#34393f', { castShadow: false });
+  arm.position.set(0, 2.38, armDir * 0.32);
+  g.add(arm);
+
+  // 3-lens vertical vehicle traffic light housing
+  const headZ = armDir * 0.62;
+  const housing = createInkBox(0.2, 0.62, 0.18, '#23272c', { castShadow: false });
+  housing.position.set(0, 2.24, headZ);
+  g.add(housing);
+
+  const redMat = new THREE.MeshBasicMaterial({ color: 0x4a201d });
+  const amberMat = new THREE.MeshBasicMaterial({ color: 0x4d3c18 });
+  const greenMat = new THREE.MeshBasicMaterial({ color: 0x2ee67a });
+
+  const lensGeo = new THREE.SphereGeometry(0.058, 8, 6);
+  const lensSpecs = [
+    [2.42, redMat],
+    [2.24, amberMat],
+    [2.06, greenMat],
+  ];
+  for (const [ly, mat] of lensSpecs) {
+    for (const sx of [-0.1, 0.1]) {
+      const lens = new THREE.Mesh(lensGeo, mat);
+      lens.position.set(sx, ly, headZ);
+      lens.castShadow = false;
+      g.add(lens);
+    }
+  }
+
+  // Mini pedestrian signal box (小紅人 / 小綠人) mounted lower on pole facing crosswalk
+  const pedBox = createInkBox(0.16, 0.28, 0.14, '#23272c', { castShadow: false });
+  pedBox.position.set(0, 1.52, armDir * 0.08);
+  g.add(pedBox);
+
+  const pedRedMat = new THREE.MeshBasicMaterial({ color: 0xff4d3d });
+  const pedGreenMat = new THREE.MeshBasicMaterial({ color: 0x164229 });
+  const pedDotGeo = new THREE.SphereGeometry(0.04, 6, 5);
+
+  const pedRed = new THREE.Mesh(pedDotGeo, pedRedMat);
+  pedRed.position.set(0, 1.58, armDir * 0.16);
+  pedRed.castShadow = false;
+  g.add(pedRed);
+
+  const pedGreen = new THREE.Mesh(pedDotGeo, pedGreenMat);
+  pedGreen.position.set(0, 1.46, armDir * 0.16);
+  pedGreen.castShadow = false;
+  g.add(pedGreen);
+
+  function setPhase(phase) {
+    const isRed = phase === 'red';
+    const isAmber = phase === 'amber';
+    const isGreen = !isRed && !isAmber;
+
+    redMat.color.setHex(isRed ? 0xff4738 : 0x4a201d);
+    amberMat.color.setHex(isAmber ? 0xffbe2e : 0x4d3c18);
+    greenMat.color.setHex(isGreen ? 0x2ee67a : 0x164229);
+
+    // Pedestrian signal: 小綠人 when vehicles have RED!
+    pedRedMat.color.setHex(isRed ? 0x4a201d : 0xff4d3d);
+    pedGreenMat.color.setHex(isRed ? 0x2ee67a : 0x164229);
+  }
+
+  setPhase('green');
+  return { group: g, setPhase };
 }
 
 /**
@@ -1010,6 +1130,7 @@ export function createVehicle(kind = 'car', color = '#f2be22') {
   return { group: g, setNight };
 }
 
+
 /**
  * Iconic Taipei low-floor city bus (236 / 251 / 606 / 0南 / 644) cruising Roosevelt Road.
  */
@@ -1241,3 +1362,4 @@ export function createMrtTrain(lineColor = '#008659') {
 
   return { group: g, setNight };
 }
+

@@ -5,11 +5,13 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.16-1';
+} from '../core/toon.js?v=2026.12.16-2';
 import {
   createStreetTree,
   createBusShelter,
   createStreetLamp,
+  createCrosswalk,
+  createTrafficLight,
   createBench,
   createPedestrian,
   createSidewalkPet,
@@ -17,10 +19,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.16-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.16-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.16-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.16-1';
+} from '../archetypes/parts.js?v=2026.12.16-2';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.16-2';
+import { createStall } from '../archetypes/stall.js?v=2026.12.16-2';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.16-2';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -187,6 +189,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const storeEntries = [];
   const pickables = [];
   const lamps = [];
+  const crosswalks = [];
   const pedestrians = [];
   const pets = [];
   const cyclists = [];
@@ -339,7 +342,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     shelter.position.set(bx, 0, 6.35);
     root.add(shelter);
     if (typeof shelter.userData?.setNight === 'function') {
-      lamps.push({ setNight: shelter.userData.setNight });
+      lamps.push({ setNight: shelter.userData.setNight, x: bx });
     }
   }
   const busStopXs = [...busXs].sort((a, b) => a - b);
@@ -374,7 +377,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const backLamp = createStreetLamp(1);
     backLamp.group.position.set(lx, 0, 0.46);
     root.add(backLamp.group);
-    lamps.push(backLamp);
+    lamps.push({ ...backLamp, x: lx });
   }
   const frontLampXs = [];
   for (let lx = startX + 7.5; lx < endX - 2.0; lx += 10.4) {
@@ -384,7 +387,74 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const frontLamp = createStreetLamp(-1);
     frontLamp.group.position.set(lx, 0, 6.02);
     root.add(frontLamp.group);
-    lamps.push(frontLamp);
+    lamps.push({ ...frontLamp, x: lx });
+  }
+
+  // === 3B. MINI TAIPEI TRAFFIC LIGHTS & ZEBRA CROSSWALKS (4 NATURAL CROSSINGS, >= 3.0u CLEAR OF ALL PROPS) ===
+  const preferredCwZones = ['guting', 'taipower', 'ntu', 'wanlong'];
+  let cwTargets = preferredCwZones
+    .map((zid) => zoneEntries.find((z) => z.id === zid))
+    .filter(Boolean);
+  if (cwTargets.length < 4 && zoneEntries.length >= 4) {
+    // Fallback for Phase 1 (6 MRT zones without ntu): add gongguan or evenly spaced zones
+    for (const z of zoneEntries) {
+      if (cwTargets.length >= 4) break;
+      if (!cwTargets.includes(z) && z.id !== 'cksm') cwTargets.push(z);
+    }
+  }
+  const allCurbObstacles = [...busXs, ...benchXs, ...frontTreeXs, ...frontLampXs, ...backLampXs];
+  const findClearCrosswalkX = (candidateX) => {
+    const ok = (x) =>
+      allCurbObstacles.every((ox) => Math.abs(x - ox) >= 2.8) &&
+      crosswalks.every((cw) => Math.abs(x - cw.x) >= 16);
+    if (ok(candidateX)) return candidateX;
+    for (let step = 0.5; step <= 14.0; step += 0.5) {
+      if (candidateX + step < endX - 8 && ok(candidateX + step)) return candidateX + step;
+      if (candidateX - step > startX + 8 && ok(candidateX - step)) return candidateX - step;
+    }
+    return candidateX;
+  };
+  const crosswalkXs = [];
+  for (let ci = 0; ci < cwTargets.length; ci++) {
+    const zEntry = cwTargets[ci];
+    const cwX = findClearCrosswalkX(zEntry.centerX - 3.8);
+    crosswalkXs.push(cwX);
+
+    const cwMesh = createCrosswalk();
+    cwMesh.position.set(cwX, 0, 0);
+    root.add(cwMesh);
+
+    const backLight = createTrafficLight(1);
+    backLight.group.position.set(cwX + 1.55, 0, 0.46);
+    root.add(backLight.group);
+
+    const frontLight = createTrafficLight(-1);
+    frontLight.group.position.set(cwX - 1.55, 0, 6.02);
+    root.add(frontLight.group);
+
+    // 2 crossing pedestrians per crosswalk waiting cleanly at back/front curb edges
+    const pedA = createPedestrian(700 + ci * 2);
+    pedA.group.position.set(cwX - 0.55, 0, 0.24);
+    pedA.group.rotation.y = 0; // facing +Z across road
+    root.add(pedA.group);
+
+    const pedB = createPedestrian(700 + ci * 2 + 1);
+    pedB.group.position.set(cwX + 0.55, 0, 6.12);
+    pedB.group.rotation.y = Math.PI; // facing -Z across road
+    root.add(pedB.group);
+
+    crosswalks.push({
+      x: cwX,
+      stopPosX: cwX - 2.15,
+      stopNegX: cwX + 2.15,
+      lights: [backLight, frontLight],
+      phaseOffset: ci * 4.0,
+      phase: 'green',
+      crossingPeds: [
+        { obj: pedA, x: cwX - 0.55, z: 0.24, startZ: 0.24, endZ: 6.12, dirZ: 1, crossing: false, phase: ci * 2.1 },
+        { obj: pedB, x: cwX + 0.55, z: 6.12, startZ: 6.12, endZ: 0.24, dirZ: -1, crossing: false, phase: ci * 2.1 + 1.4 },
+      ],
+    });
   }
 
   // === 4. ANIMATED STROLLING PEDESTRIANS (4 STRICT NON-OVERLAPPING DIRECTIONAL Z LANES) ===
@@ -471,11 +541,11 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       const isStaticPose = pet.isLounging || pet.isSitting;
       if (onFrontSidewalk) {
         if (isStaticPose) {
-          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, [...busXs, ...benchXs, ...frontTreeXs, ...frontLampXs], 1.25);
+          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, [...busXs, ...benchXs, ...frontTreeXs, ...frontLampXs, ...crosswalkXs], 1.8);
         }
       } else {
         if (isStaticPose) {
-          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, backLampXs, 1.25);
+          baseX = findClearPetX(baseX, startX + 2.5, endX - 2.5, [...backLampXs, ...crosswalkXs], 1.8);
         }
       }
 
@@ -682,6 +752,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     storeEntries,
     pickables,
     lamps,
+    crosswalks,
     pedestrians,
     pedLanes,
     pets,

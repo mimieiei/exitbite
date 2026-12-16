@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.16-1';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.16-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.16-1';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.16-1';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.16-2';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.16-2';
+import { buildStreetLayout } from './layout.js?v=2026.12.16-2';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.16-2';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -160,6 +160,27 @@ function actorSpreadRank(index) {
 function isRainCondition(condition) {
   const c = String(condition || '').toLowerCase();
   return c === 'rain' || c === 'drizzle' || c === 'showers' || c === 'storm' || c.includes('rain');
+}
+
+/**
+ * Staggered dusk (17:15–18:10) & reverse dawn (05:30–06:15) light-up curve
+ * so streetlamps & open shop signboards turn on/off one-by-one along Roosevelt Road.
+ */
+function computeStaggeredNightFactor(minutes, staggerNorm) {
+  const m = ((Number.isFinite(minutes) ? minutes : 780) % 1440 + 1440) % 1440;
+  const s = Math.max(0, Math.min(1, Number.isFinite(staggerNorm) ? staggerNorm : 0));
+  // Full daytime (06:20–17:10): 100% off
+  if (m >= 380 && m <= 1030) return 0;
+  // Full night (18:15–05:25): 100% on
+  if (m >= 1095 || m <= 325) return 1;
+  // Dusk wave (17:10–18:15): staggered start 17:15..17:47, 18-min smooth ramp
+  if (m > 1030 && m < 1095) {
+    const startM = 1035 + s * 32;
+    return Math.max(0, Math.min(1, (m - startM) / 18));
+  }
+  // Reverse dawn fade (05:25–06:20): staggered fade 05:30..05:58, 15-min smooth fade
+  const fadeStartM = 330 + (1 - s) * 28;
+  return Math.max(0, Math.min(1, 1 - (m - fadeStartM) / 15));
 }
 
 /**
@@ -379,6 +400,7 @@ export function createStreetWorld(canvas, options = {}) {
 
   let rafId = null;
   let lastFrameTime = performance.now();
+  let crosswalkClock = 0;
   let disposed = false;
   let needsCameraNotify = true;
 
@@ -488,8 +510,23 @@ export function createStreetWorld(canvas, options = {}) {
 
     if (!layout) return;
 
-    // 4. Streetlamps, Landmarks, Vehicles, MRT Trains & ambient time-of-day traffic density
-    for (const lamp of layout.lamps) lamp.setNight(nf);
+    // 4. Streetlamps (with staggered dusk/dawn wave), Landmarks, Vehicles, MRT Trains & ambient time-of-day traffic density
+    const boundsStart = layout.bounds?.startX ?? 0;
+    const boundsSpan = Math.max(1, (layout.bounds?.endX ?? 100) - boundsStart);
+    for (let li = 0; li < layout.lamps.length; li++) {
+      const lamp = layout.lamps[li];
+      const lx = Number.isFinite(lamp.x) ? lamp.x : boundsStart + (li / Math.max(1, layout.lamps.length)) * boundsSpan;
+      const xProg = Math.max(0, Math.min(1, (lx - boundsStart) / boundsSpan));
+      const stagger = (actorSpreadRank(li) * 0.65 + xProg * 0.35) % 1;
+      const lampNf = computeStaggeredNightFactor(currentMinutes, stagger);
+      lamp._litFactor = lampNf;
+      lamp.setNight(lampNf);
+    }
+    for (const cw of layout.crosswalks || []) {
+      for (const cp of cw.crossingPeds || []) {
+        if (cp.obj.umbrella) cp.obj.umbrella.visible = currentIsRaining;
+      }
+    }
     for (const zEntry of layout.zoneEntries) {
       zEntry.landmarkObj.setNight(nf);
     }
@@ -544,17 +581,22 @@ export function createStreetWorld(canvas, options = {}) {
     }
     for (const tr of layout.trains) tr.obj.setNight(nf);
 
-    // 5. Store open/closed, selection & 3D Ghost Mode states
-    for (const sEntry of layout.storeEntries) {
+    // 5. Store open/closed, staggered dusk signboard glow, selection & 3D Ghost Mode states
+    for (let si = 0; si < layout.storeEntries.length; si++) {
+      const sEntry = layout.storeEntries[si];
       const status = getStoreStatus(sEntry.store, currentDayIndex, currentMinutes);
       sEntry.isOpen = status.isOpen;
       const isSelected = selectedStoreId === sEntry.id;
       const shouldGhost = openOnlyMode && !status.isOpen && !isSelected;
 
+      const xProg = Math.max(0, Math.min(1, (sEntry.x - boundsStart) / boundsSpan));
+      const stagger = (actorSpreadRank(si + 17) * 0.65 + xProg * 0.35) % 1;
+      const storeNf = computeStaggeredNightFactor(currentMinutes, stagger);
+
       unghostStoreGroup(sEntry.shopObj.group);
       sEntry.shopObj.setState({
         isOpen: status.isOpen,
-        nightFactor: nf,
+        nightFactor: storeNf,
         selected: isSelected,
       });
       if (shouldGhost) {
@@ -885,7 +927,52 @@ export function createStreetWorld(canvas, options = {}) {
         }
       }
 
-      // 1D Car-Following across all 4 separated lanes (mathematical anti-clipping + bus shelter dwell)
+      // === CROSSWALK TRAFFIC LIGHTS (16s staggered cycle: 9.5s green -> 1.5s amber -> 5.0s red/ped-green) ===
+      crosswalkClock += dt;
+      const crosswalks = layout.crosswalks || [];
+      for (let ci = 0; ci < crosswalks.length; ci++) {
+        const cw = crosswalks[ci];
+        const cycleT = (crosswalkClock + cw.phaseOffset) % 16.0;
+        const nextPhase = cycleT < 9.5 ? 'green' : cycleT < 11.0 ? 'amber' : 'red';
+        if (nextPhase !== cw.phase) {
+          cw.phase = nextPhase;
+          for (const l of cw.lights) l.setPhase(nextPhase);
+        }
+
+        // Crossing pedestrians stride across zebra stripes during RED (pedestrian green)
+        for (const cp of cw.crossingPeds || []) {
+          if (cw.phase === 'red' && !cp.crossing && cycleT < 12.2) {
+            cp.crossing = true;
+          }
+          if (cp.crossing) {
+            cp.z += cp.dirZ * 1.55 * dt;
+            const reached = cp.dirZ > 0 ? cp.z >= cp.endZ : cp.z <= cp.endZ;
+            if (reached) {
+              cp.z = cp.endZ;
+              cp.crossing = false;
+              const prevStart = cp.startZ;
+              cp.startZ = cp.endZ;
+              cp.endZ = prevStart;
+              cp.dirZ = -cp.dirZ;
+              cp.obj.group.rotation.y = cp.dirZ > 0 ? 0 : Math.PI;
+              cp.obj.group.position.set(cp.x, 0, cp.z);
+              cp.obj.leftLeg.rotation.x = 0;
+              cp.obj.rightLeg.rotation.x = 0;
+            } else {
+              const stride = tSec * 8.2 + cp.phase;
+              cp.obj.group.position.set(cp.x, Math.abs(Math.sin(stride)) * 0.045, cp.z);
+              cp.obj.leftLeg.rotation.x = Math.sin(stride) * 0.34;
+              cp.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.34;
+              if (cp.obj.umbrella && cp.obj.umbrella.visible) {
+                cp.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
+                cp.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
+              }
+            }
+          }
+        }
+      }
+
+      // 1D Car-Following across all 6 separated lanes (mathematical anti-clipping + bus dwell + red-light stops)
       const vehSpeedMult = currentTrafficProfile.vehSpeedMult;
       const busStopXs = layout.busStopXs || [];
       const BUS_BRAKE_DIST = 3.6;
@@ -903,6 +990,7 @@ export function createStreetWorld(canvas, options = {}) {
         const safeGap = isInner ? 1.0 : 0.7;
         const stopGap = 0.35;
         const minHardGap = 0.25;
+        const redBrakeDist = isInner ? 4.2 : 2.8;
 
         vis.sort((a, b) => (a.x - b.x) * dir);
 
@@ -930,6 +1018,27 @@ export function createStreetWorld(canvas, options = {}) {
             ? a.speed * (0.78 + 0.22 * vehSpeedMult)
             : a.speed * vehSpeedMult;
           let targetSpeed = baseSpeed;
+
+          // Red/Amber traffic light stopping ahead of crosswalk stop bar (vehicles already inside clear out!)
+          let nearestRedDist = Infinity;
+          const frontBumperX = a.x + dir * (a.len * 0.5);
+          for (let ci = 0; ci < crosswalks.length; ci++) {
+            const cw = crosswalks[ci];
+            if (cw.phase !== 'red' && cw.phase !== 'amber') continue;
+            const stopLineX = dir > 0 ? cw.stopPosX : cw.stopNegX;
+            const rDist = (stopLineX - frontBumperX) * dir;
+            if (rDist >= -0.05 && rDist < nearestRedDist) {
+              nearestRedDist = Math.max(0, rDist);
+            }
+          }
+          if (nearestRedDist <= redBrakeDist) {
+            if (nearestRedDist <= 0.14) {
+              targetSpeed = 0;
+            } else {
+              const frac = Math.max(0, Math.min(1, nearestRedDist / redBrakeDist));
+              targetSpeed = Math.min(targetSpeed, Math.max(0.25, baseSpeed * Math.sqrt(frac)));
+            }
+          }
 
           // Bus approach braking for front-curb (+1) shelters
           let nextStop = null;
@@ -966,11 +1075,18 @@ export function createStreetWorld(canvas, options = {}) {
 
           const accelRate = targetSpeed < a.currentSpeed ? 6.5 : 3.0;
           a.currentSpeed += (targetSpeed - a.currentSpeed) * (1 - Math.exp(-accelRate * dt));
-          if (ahead && gap <= stopGap) {
+          if ((ahead && gap <= stopGap) || nearestRedDist <= 0.14) {
             a.currentSpeed = 0;
           }
 
           let step = a.currentSpeed * dt;
+          if (nearestRedDist <= redBrakeDist) {
+            const maxRedStep = Math.max(0, nearestRedDist - 0.04);
+            if (step > maxRedStep) {
+              step = maxRedStep;
+              a.currentSpeed = Math.min(a.currentSpeed, maxRedStep / Math.max(0.001, dt));
+            }
+          }
           if (ahead) {
             const maxAllowedStep = Math.max(0, gap - minHardGap);
             if (step > maxAllowedStep) {
@@ -1405,11 +1521,25 @@ export function createStreetWorld(canvas, options = {}) {
         cuisineThemes[theme] = (cuisineThemes[theme] || 0) + 1;
       }
     }
+    const crosswalkCount = (layout?.crosswalks || []).length;
+    let activeRedLights = 0;
+    for (const cw of layout?.crosswalks || []) {
+      if (cw.phase === 'red') activeRedLights++;
+    }
+    const totalLampCount = (layout?.lamps || []).length;
+    let litLampCount = 0;
+    for (const lamp of layout?.lamps || []) {
+      if ((lamp._litFactor || 0) > 0.25) litLampCount++;
+    }
     return {
       isRaining: currentIsRaining,
       openOnly: openOnlyMode,
       ghostedStores,
       cuisineThemes,
+      crosswalkCount,
+      activeRedLights,
+      litLampCount,
+      totalLampCount,
       umbrellaVisibleCount,
       totalPeds,
       visiblePedestrians,
