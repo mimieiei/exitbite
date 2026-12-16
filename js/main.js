@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.15-5';
+} from './core/clock.js?v=2026.12.16-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.15-5';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.15-5';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.15-5';
-import { createStreetWorld } from './street/world.js?v=2026.12.15-5';
-import { createHudController } from './ui/hud.js?v=2026.12.15-5';
-import { createLabelsController } from './ui/labels.js?v=2026.12.15-5';
-import { createPanelController } from './ui/panel.js?v=2026.12.15-5';
-import { createListController } from './ui/list.js?v=2026.12.15-5';
+} from './core/storage.js?v=2026.12.16-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.16-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.16-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.16-1';
+import { createHudController } from './ui/hud.js?v=2026.12.16-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.16-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.16-1';
+import { createListController } from './ui/list.js?v=2026.12.16-1';
 
 let userState = loadUserState();
 
@@ -186,15 +186,15 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.15-5'),
-      fetch('./data/stores.json?v=2026.12.15-5'),
+      fetch('./data/zones.json?v=2026.12.16-1'),
+      fetch('./data/stores.json?v=2026.12.16-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
     }
     [rawZones, rawStores] = await Promise.all([zonesRes.json(), storesRes.json()]);
   } catch (err) {
-    console.error('[roosevelt-food-street] Failed to load data:', err);
+    console.error('[exitbite] Failed to load data:', err);
     if (loadingEl) {
       loadingEl.innerHTML = `
         <div class="loading-card" style="flex-direction:column;border-radius:16px;padding:18px 22px;text-align:center;">

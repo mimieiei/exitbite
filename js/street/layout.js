@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.15-5';
+} from '../core/toon.js?v=2026.12.16-1';
 import {
   createStreetTree,
   createBusShelter,
@@ -17,10 +17,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.15-5';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.15-5';
-import { createStall } from '../archetypes/stall.js?v=2026.12.15-5';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.15-5';
+} from '../archetypes/parts.js?v=2026.12.16-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.16-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.16-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.16-1';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.

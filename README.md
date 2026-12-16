@@ -2,7 +2,7 @@
 
 沿著台北捷運松山新店線（綠線）與大學城文教廊帶展開的**日系編輯風 3D 等角即時散步美食地圖**，專為周邊上班族、師生與夜貓族打造，首發收錄**中正紀念堂站、古亭站、台電大樓站、公館站、萬隆站、景美站**以及**師範大學、台灣大學**周邊共 **8 區 × 18 店（12 午晚餐＋6 宵夜）＝ 144 家**正餐餐廳與深夜宵夜名店（可自由切換「捷運六站 108 家」或「全區含師大・台大 144 家」）。
 
-👉 **線上逛街**：https://mimieiei.github.io/roosevelt-food-street/
+👉 **線上逛街**：https://mimieiei.github.io/exitbite/
 
 ![出站覓食 ExitBite 3D 街景預覽](docs/preview.png)
 
@@ -43,7 +43,7 @@
 - 144 家餐廳資訊與 7 天營業時間集中在 `data/stores.json`，要增減口袋名單直接編輯這支檔案即可。
 
 ```text
-roosevelt-food-street/
+exitbite/
 ├── index.html          # 主頁面與 PWA 設定
 ├── manifest.json       # PWA 加入主畫面設定檔
 ├── icon.svg            # 應用程式圖示
@@ -60,8 +60,8 @@ roosevelt-food-street/
 ## 本地啟動方式
 
 ```bash
-git clone https://github.com/mimieiei/roosevelt-food-street.git
-cd roosevelt-food-street
+git clone https://github.com/mimieiei/exitbite.git
+cd exitbite
 python3 -m http.server 8000
 ```
 
