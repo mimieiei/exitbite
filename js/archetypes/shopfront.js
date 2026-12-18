@@ -9,8 +9,10 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.18-7';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.18-7';
+  BRAND_CONFIGS,
+  createBrandEmblemTexture,
+} from '../core/toon.js?v=2026.12.19-1';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-1';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -94,6 +96,9 @@ export function createShopfront(store, index = 0) {
 
   const archetype = store?.archetype || 'shopfront';
   const cuisineTheme = style;
+  const brandKey = typeof store?.brandKey === 'string' && BRAND_CONFIGS[store.brandKey] ? store.brandKey : null;
+  const brandCfg = brandKey ? BRAND_CONFIGS[brandKey] : null;
+  const isMcDonalds = brandKey === 'mcdonalds';
   const roofStyle = store?.roofStyle || 'cutaway';
   const wallColor =
     store?.wallTone ||
@@ -515,6 +520,18 @@ export function createShopfront(store, index = 0) {
     });
     glassTop.position.set(0, 0.095, 0);
     awningGroup.add(glassTop);
+  } else if (isMcDonalds) {
+    // Sleek flat dark-charcoal cantilevered fascia canopy with warm cedar wood-slat accent strip
+    awningGroup.position.set(0, H - 0.62, D / 2 + 0.3);
+    const canD = 0.62;
+    const canopy = createInkBox(awningW + 0.08, 0.14, canD, '#2b2e33', { castShadow: false });
+    awningGroup.add(canopy);
+    const cedarFront = createInkBox(awningW + 0.06, 0.045, 0.035, '#a87143', { edges: false, castShadow: false });
+    cedarFront.position.set(0, -0.02, canD / 2 + 0.01);
+    awningGroup.add(cedarFront);
+    const cedarSoffit = createInkBox(awningW - 0.04, 0.02, canD - 0.08, '#9c663b', { edges: false, castShadow: false });
+    cedarSoffit.position.set(0, -0.075, -0.02);
+    awningGroup.add(cedarSoffit);
   } else if (cuisineTheme === 'taipei-classic') {
     // Classic Taipei corrugated metal rain lip (鐵皮雨遮) over recessed qilou porch!
     awningGroup.position.set(0, H - 0.64, D / 2 + 0.28);
@@ -582,7 +599,7 @@ export function createShopfront(store, index = 0) {
   // === 5. STOREFRONT GLASS + DOORWAY + ROLLING SHUTTER (with Taipei Qilou recess for taipei-classic!) ===
   const openingW = W - pilasterW * 2 - 0.06;
   const openingH = pilasterH - 0.08;
-  const frontRecess = cuisineTheme === 'taipei-classic' ? 0.46 : 0;
+  const frontRecess = cuisineTheme === 'taipei-classic' && !isMcDonalds ? 0.46 : 0;
   const glassPlaneZ = D / 2 - wallT / 2 - frontRecess;
 
   const glassMat = new THREE.MeshToonMaterial({
@@ -1290,7 +1307,7 @@ export function createShopfront(store, index = 0) {
       bush.position.set(sx * (W / 2 - 0.34), 0.42, D / 2 + 0.36);
       g.add(bush);
     }
-  } else if (cuisineTheme === 'taipei-classic') {
+  } else if (cuisineTheme === 'taipei-classic' && !isMcDonalds) {
     // Clean, authentic Taipei neighborhood eatery: recessed stainless front prep counter + hanging acrylic mini-sign under qilou!
     const prepW = Math.min(1.1, openingW * 0.46);
     const prepCounter = createInkBox(prepW, 0.68, 0.44, '#cfd4d8', { castShadow: false, receiveShadow: false });
@@ -1316,10 +1333,131 @@ export function createShopfront(store, index = 0) {
     g.add(miniSign);
   }
 
-  // === 8. SIDEWALK POTTED PLANT & SELECTION PLINTH ===
-  const plant = createPottedPlant(seed);
-  plant.position.set(-W / 2 + 0.24, 0, D / 2 + 0.28);
-  g.add(plant);
+  // === 8. SIDEWALK POTTED PLANT, CHAIN BRAND LOGO MOUNTS & SELECTION PLINTH ===
+  if (!brandCfg?.totem) {
+    const plant = createPottedPlant(seed);
+    plant.position.set(-W / 2 + 0.24, 0, D / 2 + 0.28);
+    g.add(plant);
+  }
+
+  const brandGlowMats = [];
+  if (brandCfg) {
+    const emblemTex = createBrandEmblemTexture(brandKey);
+    const ironMat = createToonMaterial('#25272b');
+    const emblemFaceMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: emblemTex || null,
+      gradientMap: floorMat.gradientMap,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: emblemTex || null,
+      emissiveIntensity: 0.18,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    brandGlowMats.push(emblemFaceMat);
+
+    // Mount A: Rooftop Crest Medallion (height & Z tailored to each style's coping/arch/crown)
+    const isCircle = brandCfg.shape === 'circle';
+    let mountBaseY = H + 0.12;
+    let mountZ = D / 2 - 0.09; // +1.56 (world -1.29)
+    if (cuisineTheme === 'chinese-banquet') {
+      mountBaseY = H + 0.2;
+    } else if (cuisineTheme === 'bistro-cafe') {
+      mountBaseY = H + 0.6; // clears curved archCrest peak (H + 0.646)
+      mountZ = D / 2 - 0.04; // +1.61 (aligned with archCrest)
+    } else if (cuisineTheme === 'hotpot-large') {
+      mountBaseY = H + 0.5; // sits on top of crownBox (H + 0.51)
+      mountZ = D / 2 - 0.16; // +1.49 (centered on crownBox)
+    }
+
+    const halfH = isCircle ? 0.36 : 0.34;
+    const strutH = 0.22;
+    for (const sx of [-0.18, 0.18]) {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.05, strutH, 0.05), ironMat);
+      strut.position.set(sx, mountBaseY + strutH / 2 - 0.02, mountZ);
+      strut.castShadow = false;
+      addInkEdges(strut, 25, INK_LINE_MAT);
+      g.add(strut);
+    }
+
+    const medY = mountBaseY + 0.14 + halfH;
+    if (isCircle) {
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.1, 20), ironMat);
+      rim.rotation.x = Math.PI / 2;
+      rim.position.set(0, medY, mountZ);
+      rim.castShadow = false;
+      addInkEdges(rim, 28, INK_LINE_MAT);
+      g.add(rim);
+
+      const discGeo = new THREE.CircleGeometry(0.31, 20);
+      const frontDisc = new THREE.Mesh(discGeo, emblemFaceMat);
+      frontDisc.position.set(0, medY, mountZ + 0.053);
+      frontDisc.castShadow = false;
+      g.add(frontDisc);
+
+      const backDisc = new THREE.Mesh(discGeo, emblemFaceMat);
+      backDisc.rotation.y = Math.PI;
+      backDisc.position.set(0, medY, mountZ - 0.053);
+      backDisc.castShadow = false;
+      g.add(backDisc);
+    } else {
+      const sqMed = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.68, 0.1),
+        [ironMat, ironMat, ironMat, ironMat, emblemFaceMat, emblemFaceMat]
+      );
+      sqMed.position.set(0, medY, mountZ);
+      sqMed.castShadow = false;
+      addInkEdges(sqMed, 22, INK_LINE_MAT);
+      g.add(sqMed);
+    }
+
+    // Mount B: Front-Left Standing Mini Totem Pylon (fast-service chains only, strictly behind world z = -0.75)
+    if (brandCfg.totem) {
+      const tx = -W / 2 + 0.3;
+      const tz = 1.96; // world z = -2.85 + 1.96 = -0.89 (plinth maxZ = -0.80 < -0.75)
+      const plinth = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.08, 0.18), ironMat);
+      plinth.position.set(tx, 0.04, tz);
+      plinth.castShadow = false;
+      addInkEdges(plinth, 22, INK_LINE_MAT);
+      g.add(plinth);
+
+      // Height 1.40 above 0.08 plinth = 1.48 total (clears jp-machiya tilted eave & mcdonalds flat canopy)
+      const pylon = new THREE.Mesh(new THREE.BoxGeometry(0.38, 1.4, 0.12), ironMat);
+      pylon.position.set(tx, 0.78, tz);
+      pylon.castShadow = false;
+      addInkEdges(pylon, 22, INK_LINE_MAT);
+      g.add(pylon);
+
+      const faceGeo = new THREE.PlaneGeometry(0.34, 0.34);
+      const tFront = new THREE.Mesh(faceGeo, emblemFaceMat);
+      tFront.position.set(tx, 1.24, tz + 0.063);
+      tFront.castShadow = false;
+      g.add(tFront);
+
+      const tBack = new THREE.Mesh(faceGeo, emblemFaceMat);
+      tBack.rotation.y = Math.PI;
+      tBack.position.set(tx, 1.24, tz - 0.063);
+      tBack.castShadow = false;
+      g.add(tBack);
+
+      const stripe = new THREE.Mesh(
+        new THREE.BoxGeometry(0.3, 0.06, 0.13),
+        createToonMaterial(brandCfg.fg)
+      );
+      stripe.position.set(tx, 0.96, tz);
+      stripe.castShadow = false;
+      g.add(stripe);
+
+      const lowerPanel = new THREE.Mesh(
+        new THREE.BoxGeometry(0.28, 0.66, 0.13),
+        createToonMaterial(brandCfg.bg)
+      );
+      lowerPanel.position.set(tx, 0.5, tz);
+      lowerPanel.castShadow = false;
+      g.add(lowerPanel);
+    }
+  }
 
   // Subtle selection highlight rim around shop footprint (shown when selected)
   const selectMat = new THREE.MeshBasicMaterial({
@@ -1356,6 +1494,12 @@ export function createShopfront(store, index = 0) {
     // Signboard subtle evening backlight
     signMat.emissiveIntensity = isOpen ? 0.05 + nf * 0.62 : 0.0;
     signMat.color.setHex(isOpen ? 0xffffff : 0xc6c1b7);
+
+    // Chain brand emblem lightboxes (rooftop medallion + standing totem)
+    for (const bm of brandGlowMats) {
+      bm.emissiveIntensity = isOpen ? 0.18 + nf * 0.65 : 0.02;
+      bm.color.setHex(isOpen ? 0xffffff : 0xc6c1b7);
+    }
 
     // Pendant lamps
     for (const lm of lampBulbMats) {

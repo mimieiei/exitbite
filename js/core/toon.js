@@ -310,6 +310,335 @@ export function createGlowPoolTexture(innerColor = 'rgba(255, 224, 150, 0.85)', 
 }
 
 /**
+ * Approved muted Japanese-editorial chain brand storefront emblem definitions.
+ */
+export const BRAND_CONFIGS = {
+  mcdonalds: { shape: 'square', totem: true, bg: '#9e2420', fg: '#f5c43d', accent: '#2b2e33' },
+  sukiya: { shape: 'square', totem: true, bg: '#f5e27a', fg: '#b8322a', accent: '#2b2926' },
+  yoshinoya: { shape: 'circle', totem: true, bg: '#d97228', fg: '#24211e', accent: '#faf4e6' },
+  chientu: { shape: 'circle', totem: false, bg: '#9c2d24', fg: '#f7e8c6', accent: '#d99b38' },
+  rododo: { shape: 'square', totem: false, bg: '#bd3c34', fg: '#faf2e1', accent: '#f2c249' },
+  wagyushabu: { shape: 'circle', totem: false, bg: '#22262e', fg: '#e8c474', accent: '#9e302b' },
+  secondfloor: { shape: 'circle', totem: false, bg: '#2c3d34', fg: '#f5efe0', accent: '#c9a86a' },
+  mala: { shape: 'circle', totem: false, bg: '#8f2420', fg: '#f5d79c', accent: '#24262b' },
+  wuhuama: { shape: 'circle', totem: false, bg: '#2e4a62', fg: '#faf4e6', accent: '#c99846' },
+  longxianju: { shape: 'circle', totem: false, bg: '#2c382f', fg: '#e8cb88', accent: '#8f382e' },
+  caramelmaple: { shape: 'circle', totem: false, bg: '#9e442c', fg: '#f7e8c8', accent: '#d98a36' },
+  jilaoban: { shape: 'circle', totem: false, bg: '#b83f2e', fg: '#f5d26b', accent: '#2b2420' },
+  miankuang: { shape: 'square', totem: false, bg: '#2b313a', fg: '#f5eee0', accent: '#d47835' },
+  kouxuanpin: { shape: 'square', totem: false, bg: '#a33326', fg: '#f5e29e', accent: '#2b2420' },
+  xindian: { shape: 'square', totem: false, bg: '#2d2b28', fg: '#e6d8be', accent: '#9e3a32' },
+};
+
+/**
+ * Create a crisp 160x160 procedural CanvasTexture brand emblem for a curated chain store.
+ * Returns a fresh texture per call (100% safe with disposeObject3D), or null if unknown / headless.
+ */
+export function createBrandEmblemTexture(brandKey) {
+  const cfg = BRAND_CONFIGS[brandKey];
+  if (!cfg || typeof document === 'undefined') return null;
+
+  const S = 160;
+  const cx = S / 2;
+  const cy = S / 2;
+  const canvas = document.createElement('canvas');
+  canvas.width = S;
+  canvas.height = S;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const tcFont = '"Noto Sans TC", "PingFang TC", "Hiragino Sans CNS", "Microsoft JhengHei", sans-serif';
+  const serifFont = 'Georgia, "Noto Serif TC", "Times New Roman", serif';
+  const ink = '#1d1b18';
+
+  // Background fill & editorial ink border
+  ctx.fillStyle = cfg.bg;
+  ctx.fillRect(0, 0, S, S);
+  if (cfg.shape === 'circle') {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 10;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 73, 0, Math.PI * 2);
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, S - 10, S - 10);
+  }
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  switch (brandKey) {
+    case 'mcdonalds': {
+      // Twin golden parabolic arches 'M'
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 16;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(30, 124);
+      ctx.quadraticCurveTo(46, 20, 80, 96);
+      ctx.quadraticCurveTo(114, 20, 130, 124);
+      ctx.stroke();
+      break;
+    }
+    case 'sukiya': {
+      // Red rising-sun bowl arc + bold すき家
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.arc(cx, 74, 46, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.bg;
+      ctx.beginPath();
+      ctx.arc(cx, 74, 24, Math.PI, 0);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.fillRect(26, 72, 108, 7);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 34px ${tcFont}`;
+      ctx.fillText('すき家', cx, 108);
+      break;
+    }
+    case 'yoshinoya': {
+      // Circular bull-horn ring framing bold 吉
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.arc(cx, cy + 4, 44, Math.PI * 1.18, Math.PI * 1.82, true);
+      ctx.stroke();
+      // Horns
+      ctx.beginPath();
+      ctx.moveTo(43, 62);
+      ctx.quadraticCurveTo(30, 38, 52, 34);
+      ctx.moveTo(117, 62);
+      ctx.quadraticCurveTo(130, 38, 108, 34);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 62px ${tcFont}`;
+      ctx.fillText('吉', cx, cy + 8);
+      break;
+    }
+    case 'chientu': {
+      // Coin-ring frame (古錢紋) with bold 錢
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 3;
+      ctx.strokeRect(42, 42, 76, 76);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 62px ${tcFont}`;
+      ctx.fillText('錢', cx, cy + 3);
+      break;
+    }
+    case 'rododo': {
+      // Bold 肉 with playful starburst & 多多 subtitle
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      for (let i = 0; i < 16; i++) {
+        const ang = (i / 16) * Math.PI * 2;
+        const r = i % 2 === 0 ? 60 : 48;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.bg;
+      ctx.font = `900 56px ${tcFont}`;
+      ctx.fillText('肉', cx, 70);
+      ctx.fillStyle = ink;
+      ctx.font = `900 26px ${tcFont}`;
+      ctx.fillText('多多', cx, 114);
+      break;
+    }
+    case 'wagyushabu': {
+      // Minimal Japanese kamon crest + red diamond + 牛涮
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.moveTo(cx, 30);
+      ctx.lineTo(130, cy);
+      ctx.lineTo(cx, 130);
+      ctx.lineTo(30, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 44px ${tcFont}`;
+      ctx.fillText('牛涮', cx, cy + 2);
+      break;
+    }
+    case 'secondfloor': {
+      // Elegant double-ring seal with serif 2F
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 57, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 48, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `700 62px ${serifFont}`;
+      ctx.fillText('2F', cx, cy + 4);
+      break;
+    }
+    case 'mala': {
+      // Ornate red-gold stamp seal with 馬辣 + tiny chili accent
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 46px ${tcFont}`;
+      ctx.fillText('馬辣', cx, cy - 4);
+      // Tiny stylized chili curve below
+      ctx.strokeStyle = '#e86a42';
+      ctx.lineWidth = 7;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(58, 114);
+      ctx.quadraticCurveTo(80, 128, 102, 110);
+      ctx.stroke();
+      break;
+    }
+    case 'wuhuama': {
+      // 5-petal stylized plum blossom ring + 馬
+      ctx.fillStyle = cfg.accent;
+      for (let i = 0; i < 5; i++) {
+        const ang = (i / 5) * Math.PI * 2 - Math.PI / 2;
+        ctx.beginPath();
+        ctx.arc(cx + Math.cos(ang) * 34, cy + Math.sin(ang) * 34, 24, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = cfg.bg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 38, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 54px ${tcFont}`;
+      ctx.fillText('馬', cx, cy + 3);
+      break;
+    }
+    case 'longxianju': {
+      // Zen brush-circle (ensō) with 龍 seal
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx, cy, 54, 0.25, Math.PI * 1.85);
+      ctx.stroke();
+      ctx.fillStyle = cfg.accent;
+      ctx.fillRect(48, 48, 64, 64);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 48px ${tcFont}`;
+      ctx.fillText('龍', cx, cy + 3);
+      break;
+    }
+    case 'caramelmaple': {
+      // Stylized 5-point maple leaf silhouette
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.moveTo(cx, 24);
+      ctx.lineTo(94, 62);
+      ctx.lineTo(130, 52);
+      ctx.lineTo(110, 88);
+      ctx.lineTo(132, 108);
+      ctx.lineTo(92, 108);
+      ctx.lineTo(84, 134);
+      ctx.lineTo(76, 134);
+      ctx.lineTo(68, 108);
+      ctx.lineTo(28, 108);
+      ctx.lineTo(50, 88);
+      ctx.lineTo(30, 52);
+      ctx.lineTo(66, 62);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 4;
+      ctx.stroke();
+      break;
+    }
+    case 'jilaoban': {
+      // Retro emblem with stylized rooster comb + 雞
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 58, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cfg.bg;
+      ctx.beginPath();
+      ctx.arc(62, 46, 10, 0, Math.PI * 2);
+      ctx.arc(80, 40, 12, 0, Math.PI * 2);
+      ctx.arc(98, 46, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 58px ${tcFont}`;
+      ctx.fillText('雞', cx, cy + 12);
+      break;
+    }
+    case 'miankuang': {
+      // Clean geometric square frame with stylized 匡
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 8;
+      ctx.strokeRect(26, 26, 108, 108);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 66px ${tcFont}`;
+      ctx.fillText('匡', cx, cy + 4);
+      break;
+    }
+    case 'kouxuanpin': {
+      // Bold yellow-bordered seal with 口吅品
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(20, 28, 120, 104);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 38px ${tcFont}`;
+      ctx.fillText('口吅品', cx, cy + 3);
+      break;
+    }
+    case 'xindian': {
+      // Minimalist architectural gold border + 辛殿
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 4;
+      ctx.strokeRect(22, 22, 116, 116);
+      ctx.fillStyle = cfg.accent;
+      ctx.fillRect(22, 22, 116, 14);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 46px ${tcFont}`;
+      ctx.fillText('辛殿', cx, cy + 6);
+      break;
+    }
+    default:
+      return null;
+  }
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
  * Recursively dispose geometries, materials, and non-shared textures inside an Object3D.
  */
 export function disposeObject3D(root) {

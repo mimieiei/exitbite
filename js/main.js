@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.18-7';
+} from './core/clock.js?v=2026.12.19-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.18-7';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.18-7';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.18-7';
-import { createStreetWorld } from './street/world.js?v=2026.12.18-7';
-import { createHudController } from './ui/hud.js?v=2026.12.18-7';
-import { createLabelsController } from './ui/labels.js?v=2026.12.18-7';
-import { createPanelController } from './ui/panel.js?v=2026.12.18-7';
-import { createListController } from './ui/list.js?v=2026.12.18-7';
+} from './core/storage.js?v=2026.12.19-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.19-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.19-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.19-1';
+import { createHudController } from './ui/hud.js?v=2026.12.19-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.19-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.19-1';
+import { createListController } from './ui/list.js?v=2026.12.19-1';
 
 let userState = loadUserState();
 
@@ -186,8 +186,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.18-7'),
-      fetch('./data/stores.json?v=2026.12.18-7'),
+      fetch('./data/zones.json?v=2026.12.19-1'),
+      fetch('./data/stores.json?v=2026.12.19-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);

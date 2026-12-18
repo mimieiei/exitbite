@@ -2437,7 +2437,7 @@
       "reviewCount": "4,800+",
       "accentColor": "#c93b2b",
       "archetype": "shopfront",
-      "awningColor": "#cc4d3f",
+      "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "すき家24H",
@@ -2508,9 +2508,10 @@
         "tip": "24 小時營業、出餐極快，趕時間或加班隨時有位"
       },
       "storefrontStyle": "jp-machiya",
-      "signBg": "#b8362a",
-      "signText": "#f7e3a1",
-      "wallTone": "#efe6d8"
+      "signBg": "#f5e27a",
+      "signText": "#9e2420",
+      "wallTone": "#f5efe0",
+      "brandKey": "sukiya"
     },
     {
       "id": "gt-10",
@@ -2934,7 +2935,7 @@
       "reviewCount": "4,500+",
       "accentColor": "#9e332c",
       "archetype": "bistro",
-      "awningColor": "#a83d35",
+      "awningColor": "#2f3540",
       "roofStyle": "gable",
       "widthScale": 1.42,
       "signShort": "和牛涮鍋物",
@@ -3005,9 +3006,10 @@
         "tip": "週末 21:30 後的宵夜場也常客滿，建議提前透過 inline 訂位"
       },
       "storefrontStyle": "hotpot-large",
-      "signBg": "#2a2423",
-      "signText": "#f4d78e",
-      "wallTone": "#e7ded2"
+      "signBg": "#22262e",
+      "signText": "#f0d28c",
+      "wallTone": "#ebe4d6",
+      "brandKey": "wagyushabu"
     },
     {
       "id": "gt-15",
@@ -6066,7 +6068,7 @@
       "reviewCount": "1,200+",
       "accentColor": "#8f5b34",
       "archetype": "shopfront",
-      "awningColor": "#8c5c3b",
+      "awningColor": "#3b4a3e",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
       "signShort": "龍涎居雞湯",
@@ -6132,9 +6134,10 @@
       ],
       "googleMapsQuery": "龍涎居雞膳食坊 師大總店 台北市大安區師大路105巷3號",
       "storefrontStyle": "chinese-banquet",
-      "signBg": "#302722",
-      "signText": "#f0d494",
-      "wallTone": "#e5ddd0"
+      "signBg": "#2c382f",
+      "signText": "#f0d9a3",
+      "wallTone": "#efe5d4",
+      "brandKey": "longxianju"
     },
     {
       "id": "tp-11",
@@ -6151,7 +6154,7 @@
       "reviewCount": "4,500+",
       "accentColor": "#c95b3c",
       "archetype": "bistro",
-      "awningColor": "#cc4b3d",
+      "awningColor": "#b84434",
       "roofStyle": "cutaway",
       "widthScale": 1.36,
       "signShort": "錢都涮涮鍋",
@@ -6222,9 +6225,10 @@
         "tip": "店面寬敞且開到凌晨兩點，下午與深夜幾乎免排隊"
       },
       "storefrontStyle": "hotpot-large",
-      "signBg": "#bd3328",
-      "signText": "#faf4ea",
-      "wallTone": "#efe6da"
+      "signBg": "#8c2820",
+      "signText": "#faf2df",
+      "wallTone": "#f2eadc",
+      "brandKey": "chientu"
     },
     {
       "id": "tp-12",
@@ -6241,7 +6245,7 @@
       "reviewCount": "2,000+",
       "accentColor": "#5c7a67",
       "archetype": "bistro",
-      "awningColor": "#6a8775",
+      "awningColor": "#466152",
       "roofStyle": "cutaway",
       "widthScale": 1.32,
       "signShort": "貳樓師大店",
@@ -6307,9 +6311,10 @@
       ],
       "googleMapsQuery": "貳樓餐廳 師大店 台北市大安區師大路24號",
       "storefrontStyle": "bistro-cafe",
-      "signBg": "#2f473b",
-      "signText": "#f3ece0",
-      "wallTone": "#e6ebe4"
+      "signBg": "#2c3d34",
+      "signText": "#f5efe0",
+      "wallTone": "#f0eadc",
+      "brandKey": "secondfloor"
     },
     {
       "id": "tp-13",
@@ -9840,7 +9845,7 @@
       "reviewCount": "5,200+",
       "accentColor": "#a82824",
       "archetype": "bistro",
-      "awningColor": "#9e302c",
+      "awningColor": "#9e2c28",
       "roofStyle": "gable",
       "widthScale": 1.4,
       "signShort": "馬辣麻辣鍋",
@@ -9913,7 +9918,8 @@
       "storefrontStyle": "hotpot-large",
       "signBg": "#24262b",
       "signText": "#f5d79c",
-      "wallTone": "#e8dfd2"
+      "wallTone": "#e8dfd2",
+      "brandKey": "mala"
     },
     {
       "id": "gg-14",
@@ -9930,7 +9936,7 @@
       "reviewCount": "3,100+",
       "accentColor": "#7a2c2c",
       "archetype": "bistro",
-      "awningColor": "#5c5750",
+      "awningColor": "#4d4a45",
       "roofStyle": "gable",
       "widthScale": 1.36,
       "signShort": "辛殿麻辣鍋",
@@ -10001,9 +10007,10 @@
         "tip": "最後入場時間為 23:30，平日宵夜較容易訂到座位"
       },
       "storefrontStyle": "hotpot-large",
-      "signBg": "#383531",
+      "signBg": "#2d2b28",
       "signText": "#efe5d3",
-      "wallTone": "#dfd9ce"
+      "wallTone": "#dfd9ce",
+      "brandKey": "xindian"
     },
     {
       "id": "gg-15",
@@ -12888,8 +12895,8 @@
       "reviewCount": "250+",
       "accentColor": "#2d3b4e",
       "archetype": "shopfront",
-      "awningColor": "#6e4e3a",
-      "roofStyle": "canopy",
+      "awningColor": "#c46c32",
+      "roofStyle": "cutaway",
       "widthScale": 1.02,
       "signShort": "麵匡匡拉麵",
       "signatureDishes": [
@@ -12987,9 +12994,10 @@
         "tip": "吧檯與雙人席翻桌快，平日午晚餐多免久候"
       },
       "storefrontStyle": "jp-machiya",
-      "signBg": "#2f353d",
+      "signBg": "#2b313a",
       "signText": "#f5eee0",
-      "wallTone": "#ede4d3"
+      "wallTone": "#ede4d3",
+      "brandKey": "miankuang"
     },
     {
       "id": "wl-09",
@@ -13469,7 +13477,7 @@
       "reviewCount": "1,500+",
       "accentColor": "#8f2c24",
       "archetype": "bistro",
-      "awningColor": "#ad4236",
+      "awningColor": "#b84a36",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "雞老闆烤雞",
@@ -13537,7 +13545,8 @@
       "storefrontStyle": "chinese-banquet",
       "signBg": "#5e221d",
       "signText": "#f5db9e",
-      "wallTone": "#efe5d4"
+      "wallTone": "#efe5d4",
+      "brandKey": "jilaoban"
     },
     {
       "id": "wl-14",
@@ -13633,7 +13642,7 @@
       "rating": 4.0,
       "reviewCount": "2,600+",
       "accentColor": "#d92b2b",
-      "awningColor": "#a82d28",
+      "awningColor": "#2b2e33",
       "archetype": "shopfront",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
@@ -13704,10 +13713,11 @@
         "label": "出餐快速",
         "tip": "24小時營業（凌晨約03:45–04:45清潔維護可能僅限部分品項），宵夜時段自助點餐機免久候。"
       },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#9e2622",
-      "signText": "#f5c84c",
-      "wallTone": "#f2ece0"
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#9e2420",
+      "signText": "#f5c43d",
+      "wallTone": "#f2ece0",
+      "brandKey": "mcdonalds"
     },
     {
       "id": "wl-16",
@@ -15121,7 +15131,7 @@
       "reviewCount": "280+",
       "accentColor": "#b54924",
       "archetype": "bistro",
-      "awningColor": "#c96236",
+      "awningColor": "#b84a36",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
       "signShort": "雞老闆桶仔雞",
@@ -15192,9 +15202,10 @@
         "tip": "桶仔雞現烤約需 40 分鐘，建議訂位時提前預訂烤雞"
       },
       "storefrontStyle": "chinese-banquet",
-      "signBg": "#6b281f",
-      "signText": "#f5dfa6",
-      "wallTone": "#efe5d5"
+      "signBg": "#5e221d",
+      "signText": "#f5db9e",
+      "wallTone": "#efe5d4",
+      "brandKey": "jilaoban"
     },
     {
       "id": "jm-14",
@@ -15211,7 +15222,7 @@
       "reviewCount": "2,700+",
       "accentColor": "#a82d2d",
       "archetype": "bistro",
-      "awningColor": "#bd3e36",
+      "awningColor": "#bd3c34",
       "roofStyle": "cutaway",
       "widthScale": 1.38,
       "signShort": "肉多多火鍋",
@@ -15302,9 +15313,10 @@
         "tip": "最後點餐至凌晨 01:00，週末晚間建議線上先訂位"
       },
       "storefrontStyle": "hotpot-large",
-      "signBg": "#9c2822",
-      "signText": "#faf2df",
-      "wallTone": "#f2eadc"
+      "signBg": "#262424",
+      "signText": "#f7d86a",
+      "wallTone": "#f2eadc",
+      "brandKey": "rododo"
     },
     {
       "id": "jm-15",
@@ -15479,7 +15491,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#a33326",
       "signText": "#faf3e3",
-      "wallTone": "#f3ebdc"
+      "wallTone": "#f3ebdc",
+      "brandKey": "kouxuanpin"
     },
     {
       "id": "jm-17",
@@ -15496,7 +15509,7 @@
       "reviewCount": "800+",
       "accentColor": "#d46422",
       "archetype": "shopfront",
-      "awningColor": "#cf7634",
+      "awningColor": "#cf6e28",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "吉野家牛丼",
@@ -15562,9 +15575,10 @@
       ],
       "googleMapsQuery": "吉野家（景美店） 台北市文山區景文街99號",
       "storefrontStyle": "jp-machiya",
-      "signBg": "#2b2926",
-      "signText": "#f5c26b",
-      "wallTone": "#f4ede0"
+      "signBg": "#262422",
+      "signText": "#f5b855",
+      "wallTone": "#f4ede0",
+      "brandKey": "yoshinoya"
     },
     {
       "id": "jm-18",
@@ -16223,7 +16237,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#faf6ec",
       "signText": "#263f54",
-      "wallTone": "#efe7d6"
+      "wallTone": "#efe7d6",
+      "brandKey": "wuhuama"
     },
     {
       "id": "sh-07",
@@ -17143,7 +17158,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#bd4a38",
       "archetype": "bistro",
-      "awningColor": "#bd4a38",
+      "awningColor": "#b84434",
       "roofStyle": "cutaway",
       "widthScale": 1.38,
       "signShort": "錢都涮涮鍋",
@@ -17215,9 +17230,10 @@
         "tip": "平日最後收客 00:00、週末 01:00，宵夜時段多可直接入座"
       },
       "storefrontStyle": "hotpot-large",
-      "signBg": "#8f2c22",
+      "signBg": "#8c2820",
       "signText": "#faf2df",
-      "wallTone": "#f2eadc"
+      "wallTone": "#f2eadc",
+      "brandKey": "chientu"
     },
     {
       "id": "sh-17",
@@ -17308,7 +17324,8 @@
       "storefrontStyle": "jp-machiya",
       "signBg": "#302622",
       "signText": "#f5e1bc",
-      "wallTone": "#efe6d6"
+      "wallTone": "#efe6d6",
+      "brandKey": "caramelmaple"
     },
     {
       "id": "sh-18",
