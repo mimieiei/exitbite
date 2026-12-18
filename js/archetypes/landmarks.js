@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.18-5';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-5';
+} from '../core/toon.js?v=2026.12.18-6';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-6';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -67,20 +67,22 @@ function buildMrtStation(zone, variant) {
     }
   }
 
-  // Concourse deck platform (elevated at y = 2.6)
-  const deck = createInkBox(W - 0.4, 0.42, 4.4, '#ede6d8');
-  deck.position.set(0, 2.72, -4.6);
+  // Concourse deck platform (elevated at y = 2.6; kept strictly in front of MRT viaduct girder at z = -4.925)
+  const deck = createInkBox(W - 0.4, 0.42, 2.52, '#ede6d8');
+  deck.position.set(0, 2.72, -3.66);
   g.add(deck);
 
   // Subtle turquoise-tinted underside soffit accent strip matching reference screenshot
-  const soffit = createInkBox(W - 0.6, 0.16, 4.1, '#c3d3cf', { edges: false });
-  soffit.position.set(0, 2.45, -4.5);
+  const soffit = createInkBox(W - 0.6, 0.16, 2.35, '#c3d3cf', { edges: false });
+  soffit.position.set(0, 2.45, -3.725);
   g.add(soffit);
 
-  // Main upper station hall volume
+  // Main upper station hall volume (z ∈ [-4.90, -2.85], leaving the dual-track viaduct z ∈ [-7.475, -4.925] completely open!)
   const hallH = variant === 'gongguan' ? 2.1 : 1.9;
-  const hall = createInkBox(W - 0.9, hallH, 3.6, '#f4efe3');
-  hall.position.set(0, 2.93 + hallH / 2, -4.65);
+  const hallD = 2.05;
+  const hallZ = -3.875;
+  const hall = createInkBox(W - 0.9, hallH, hallD, '#f4efe3');
+  hall.position.set(0, 2.93 + hallH / 2, hallZ);
   g.add(hall);
 
   // Glazed concourse windows (glow warmly at night!)
@@ -99,22 +101,22 @@ function buildMrtStation(zone, variant) {
     g.add(win);
   }
 
-  // Back side windows (visible slightly from elevated angle)
-  const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.92, 2.4), winMat);
-  sideWin.position.set((W - 0.9) / 2 + 0.01, 3.92, -4.65);
+  // Side concourse window (centered on front concourse wall, clear of MRT viaduct & trains)
+  const sideWin = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.92, 1.25), winMat);
+  sideWin.position.set((W - 0.9) / 2 + 0.01, 3.92, hallZ);
   addInkEdges(sideWin, 25, INK_LINE_MAT);
   g.add(sideWin);
 
-  // Taipei MRT line-colored signature horizontal fascia band!
-  const greenBand = createInkBox(W - 0.8, 0.24, 3.7, lineColor, { edges: true, threshold: 30 });
-  greenBand.position.set(0, 2.93 + hallH - 0.26, -4.65);
+  // Taipei MRT line-colored signature horizontal fascia band wrapping the concourse hall!
+  const greenBand = createInkBox(W - 0.8, 0.24, hallD + 0.1, lineColor, { edges: true, threshold: 30 });
+  greenBand.position.set(0, 2.93 + hallH - 0.26, hallZ);
   g.add(greenBand);
 
   // Distinct station architectural flavor!
   if (variant === 'cksm') {
     // 中正紀念堂站 (G10 / R08 Interchange): Red Line thin accent stripe + white marble columns + Nanmen Market signpost!
-    const redBand = createInkBox(W - 0.8, 0.1, 3.72, MRT_RED, { edges: false });
-    redBand.position.set(0, 2.93 + hallH - 0.44, -4.65);
+    const redBand = createInkBox(W - 0.8, 0.1, hallD + 0.12, MRT_RED, { edges: false });
+    redBand.position.set(0, 2.93 + hallH - 0.44, hallZ);
     g.add(redBand);
 
     // White marble-toned classical column wraps & capitals on front support piers
@@ -181,8 +183,8 @@ function buildMrtStation(zone, variant) {
     g.add(nmBoard);
   } else if (variant === 'guting') {
     // 古亭站 (G09 / O05 Interchange): secondary Orange Line thin accent stripe!
-    const orangeBand = createInkBox(W - 0.8, 0.1, 3.72, MRT_ORANGE, { edges: false });
-    orangeBand.position.set(0, 2.93 + hallH - 0.44, -4.65);
+    const orangeBand = createInkBox(W - 0.8, 0.1, hallD + 0.12, MRT_ORANGE, { edges: false });
+    orangeBand.position.set(0, 2.93 + hallH - 0.44, hallZ);
     g.add(orangeBand);
   } else if (variant === 'taipower') {
     // 台電大樓站 (G08): modernist warm terracotta brick accent plinths!
@@ -363,8 +365,8 @@ function buildMrtStation(zone, variant) {
     g.add(archGroup);
   } else if (variant === 'dapinglin') {
     // 大坪林站 (G04 / Y07 Interchange): Green Line × Circular Yellow Line dual fascia + Y07 badge + warm timber entrance!
-    const yellowBand = createInkBox(W - 0.8, 0.14, 3.74, MRT_YELLOW, { edges: false });
-    yellowBand.position.set(0, 2.93 + hallH - 0.46, -4.65);
+    const yellowBand = createInkBox(W - 0.8, 0.14, hallD + 0.14, MRT_YELLOW, { edges: false });
+    yellowBand.position.set(0, 2.93 + hallH - 0.46, hallZ);
     g.add(yellowBand);
 
     // Dual-line transfer badge plaque (G04 | Y07 環狀線轉乘) on left front concourse
@@ -493,6 +495,20 @@ function buildMrtStation(zone, variant) {
     }
   }
   g.add(roofGroup);
+
+  // Open-air rear platform canopy columns resting on the rear viaduct parapet (z = -7.35, clear of westbound train z ∈ [-7.0, -6.0])
+  const rearColZ = -7.35;
+  const rearColBot = 3.2;
+  const rearColTop = variant === 'gongguan' ? 5.18 : 5.28;
+  const rearColH = rearColTop - rearColBot;
+  for (const cx of [-4.4, 0, 4.4]) {
+    const col = createInkBox(0.18, rearColH, 0.18, '#d4ccc0');
+    col.position.set(cx, rearColBot + rearColH / 2, rearColZ);
+    g.add(col);
+  }
+  const rearEaveBeam = createInkBox(W - 0.9, 0.16, 0.18, '#e6dfd1');
+  rearEaveBeam.position.set(0, rearColTop - 0.06, rearColZ);
+  g.add(rearEaveBeam);
 
   // High-DPI 1:1 aspect Station Signboard on front concourse facade (matches [捷運 西湖站] in reference!)
   const stationCode = zone.code || 'G08';
