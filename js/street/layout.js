@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.18-6';
+} from '../core/toon.js?v=2026.12.18-7';
 import {
   createStreetTree,
   createTreeBird,
@@ -20,10 +20,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.18-6';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.18-6';
-import { createStall } from '../archetypes/stall.js?v=2026.12.18-6';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.18-6';
+} from '../archetypes/parts.js?v=2026.12.18-7';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.18-7';
+import { createStall } from '../archetypes/stall.js?v=2026.12.18-7';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.18-7';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -383,11 +383,14 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     }
   }
 
-  // Wooden benches aligned cleanly into front facility strip (z = 6.86, in line with trees 6.82 & shelters 6.35)
+  // Wooden benches aligned cleanly into front facility strip (z = 6.86),
+  // locked to the exact midpoint between tree bays (startX + 2.4 + 6.2k -> mid startX + 5.5, step 12.4)
+  // plus explicit clearance guards against both bus shelters and street trees.
   const benchXs = [];
-  for (let bx = startX + 5.6; bx < endX - 3.0; bx += 12.8) {
+  for (let bx = startX + 5.5; bx < endX - 3.0; bx += 12.4) {
     const nearShelter = busXs.some((sx) => Math.abs(bx - sx) < 3.0);
-    if (nearShelter) continue;
+    const nearTree = frontTreeXs.some((tx) => Math.abs(bx - tx) < 1.9);
+    if (nearShelter || nearTree) continue;
     benchXs.push(bx);
     const bench = createBench();
     bench.position.set(bx, 0, 6.86);
