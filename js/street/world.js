@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.19-1';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.19-1';
-import { buildStreetLayout } from './layout.js?v=2026.12.19-1';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.19-1';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.19-2';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.19-2';
+import { buildStreetLayout } from './layout.js?v=2026.12.19-2';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.19-2';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -967,34 +967,110 @@ export function createStreetWorld(canvas, options = {}) {
           for (const l of cw.lights) l.setPhase(nextPhase);
         }
 
-        // Crossing pedestrians stride across zebra stripes during RED (pedestrian green)
-        for (const cp of cw.crossingPeds || []) {
-          if (cw.phase === 'red' && !cp.crossing && cycleT < 12.2) {
-            cp.crossing = true;
+        // Crossing pedestrians walk down the sidewalk, wait at red light, cross once, then stroll away (no ping-pong!)
+        const minPedX = (layout.bounds?.startX ?? 0) + 1.8;
+        const maxPedX = (layout.bounds?.endX ?? 100) - 1.8;
+        const laneZFor = (onFront, dirX) => (onFront ? (dirX > 0 ? 7.36 : 7.68) : (dirX > 0 ? -0.52 : -0.18));
+        const applyStride = (cp, speedScale = 1) => {
+          const stride = tSec * 7.8 * speedScale + cp.phase;
+          cp.obj.group.position.set(cp.x, Math.abs(Math.sin(stride)) * 0.04, cp.z);
+          cp.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32;
+          cp.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32;
+          if (cp.obj.umbrella && cp.obj.umbrella.visible) {
+            cp.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.07;
+            cp.obj.umbrella.rotation.x = 0.1 + Math.cos(stride) * 0.03;
           }
-          if (cp.crossing) {
+        };
+
+        for (let cpi = 0; cpi < (cw.crossingPeds || []).length; cpi++) {
+          const cp = cw.crossingPeds[cpi];
+          if (!cp.state) {
+            cp.crossX = cp.x;
+            cp.crossCount = 0;
+            cp.walkDirX = cpi % 2 === 0 ? 1 : -1;
+            cp.departDist = 24 + ((ci * 7 + cpi * 5) % 14);
+            if (cpi === 0) {
+              cp.state = 'waiting';
+            } else {
+              // Stagger second pedestrian so they stroll in from down the block
+              const onFront = cp.startZ > 3.0;
+              cp.state = 'approaching';
+              cp.z = laneZFor(onFront, cp.walkDirX);
+              cp.x = Math.max(minPedX, Math.min(maxPedX, cp.crossX - cp.walkDirX * (10 + (ci % 3) * 4)));
+              cp.obj.group.rotation.y = cp.walkDirX > 0 ? Math.PI / 2 : -Math.PI / 2;
+              cp.obj.group.position.set(cp.x, 0, cp.z);
+            }
+          }
+
+          if (cp.state === 'waiting') {
+            if (cw.phase === 'red' && cycleT < 12.2) {
+              cp.state = 'crossing';
+              cp.crossing = true;
+            }
+          } else if (cp.state === 'crossing') {
             cp.z += cp.dirZ * 1.55 * dt;
             const reached = cp.dirZ > 0 ? cp.z >= cp.endZ : cp.z <= cp.endZ;
             if (reached) {
               cp.z = cp.endZ;
               cp.crossing = false;
+              cp.crossCount = (cp.crossCount || 0) + 1;
+              cp.walkDirX = (cp.crossCount + ci + cpi) % 2 === 0 ? 1 : -1;
+              cp.state = 'stepping_out';
+              cp.targetLaneZ = laneZFor(cp.endZ > 3.0, cp.walkDirX);
+            }
+            applyStride(cp, 1.05);
+          } else if (cp.state === 'stepping_out') {
+            const dz = cp.targetLaneZ - cp.z;
+            const step = Math.sign(dz) * 1.35 * dt;
+            if (Math.abs(dz) <= Math.abs(step)) {
+              cp.z = cp.targetLaneZ;
+              cp.state = 'leaving';
+              cp.obj.group.rotation.y = cp.walkDirX > 0 ? Math.PI / 2 : -Math.PI / 2;
+            } else {
+              cp.z += step;
+            }
+            applyStride(cp, 0.9);
+          } else if (cp.state === 'leaving') {
+            cp.x += cp.walkDirX * 1.25 * dt;
+            const farEnough = Math.abs(cp.x - cp.crossX) >= cp.departDist || cp.x <= minPedX || cp.x >= maxPedX;
+            if (farEnough) {
+              // Flip side & enter fresh from down the block toward the crosswalk
               const prevStart = cp.startZ;
               cp.startZ = cp.endZ;
               cp.endZ = prevStart;
               cp.dirZ = -cp.dirZ;
+              cp.walkDirX = -cp.walkDirX;
+              const onFront = cp.startZ > 3.0;
+              cp.z = laneZFor(onFront, cp.walkDirX);
+              cp.x = Math.max(minPedX, Math.min(maxPedX, cp.crossX - cp.walkDirX * cp.departDist));
+              cp.obj.group.rotation.y = cp.walkDirX > 0 ? Math.PI / 2 : -Math.PI / 2;
+              cp.state = 'approaching';
+            }
+            applyStride(cp, 0.85);
+          } else if (cp.state === 'approaching') {
+            const dx = cp.crossX - cp.x;
+            const step = Math.sign(dx) * 1.25 * dt;
+            if (Math.abs(dx) <= Math.abs(step)) {
+              cp.x = cp.crossX;
+              cp.state = 'stepping_in';
+              cp.obj.group.rotation.y = cp.dirZ > 0 ? 0 : Math.PI;
+            } else {
+              cp.x += step;
+            }
+            applyStride(cp, 0.85);
+          } else if (cp.state === 'stepping_in') {
+            const dz = cp.startZ - cp.z;
+            const step = Math.sign(dz) * 1.35 * dt;
+            if (Math.abs(dz) <= Math.abs(step)) {
+              cp.z = cp.startZ;
+              cp.state = 'waiting';
               cp.obj.group.rotation.y = cp.dirZ > 0 ? 0 : Math.PI;
               cp.obj.group.position.set(cp.x, 0, cp.z);
               cp.obj.leftLeg.rotation.x = 0;
               cp.obj.rightLeg.rotation.x = 0;
             } else {
-              const stride = tSec * 8.2 + cp.phase;
-              cp.obj.group.position.set(cp.x, Math.abs(Math.sin(stride)) * 0.045, cp.z);
-              cp.obj.leftLeg.rotation.x = Math.sin(stride) * 0.34;
-              cp.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.34;
-              if (cp.obj.umbrella && cp.obj.umbrella.visible) {
-                cp.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
-                cp.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
-              }
+              cp.z += step;
+              applyStride(cp, 0.9);
             }
           }
         }

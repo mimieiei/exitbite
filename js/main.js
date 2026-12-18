@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.19-1';
+} from './core/clock.js?v=2026.12.19-2';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.19-1';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.19-1';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.19-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.19-1';
-import { createHudController } from './ui/hud.js?v=2026.12.19-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.19-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.19-1';
-import { createListController } from './ui/list.js?v=2026.12.19-1';
+} from './core/storage.js?v=2026.12.19-2';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.19-2';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.19-2';
+import { createStreetWorld } from './street/world.js?v=2026.12.19-2';
+import { createHudController } from './ui/hud.js?v=2026.12.19-2';
+import { createLabelsController } from './ui/labels.js?v=2026.12.19-2';
+import { createPanelController } from './ui/panel.js?v=2026.12.19-2';
+import { createListController } from './ui/list.js?v=2026.12.19-2';
 
 let userState = loadUserState();
 
@@ -119,7 +119,7 @@ function normalizeStore(s, idx, zoneMap) {
     archetype: String(s?.archetype || 'shopfront'),
     roofStyle: String(s?.roofStyle || 'cutaway'),
     widthScale: Number.isFinite(Number(s?.widthScale)) ? Number(s.widthScale) : 1,
-    signShort: String(s?.signShort || s?.name || '美食').slice(0, 6),
+    signShort: String(s?.signShort || s?.name || '美食').slice(0, 12),
     signatureDishes: Array.isArray(s?.signatureDishes)
       ? s.signatureDishes.map((d) => String(d || '').trim()).filter(Boolean)
       : [],
@@ -186,8 +186,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.19-1'),
-      fetch('./data/stores.json?v=2026.12.19-1'),
+      fetch('./data/zones.json?v=2026.12.19-2'),
+      fetch('./data/stores.json?v=2026.12.19-2'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);

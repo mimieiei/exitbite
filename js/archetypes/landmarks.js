@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.19-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.19-1';
+} from '../core/toon.js?v=2026.12.19-2';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.19-2';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';

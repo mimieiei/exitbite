@@ -639,6 +639,100 @@ export function createBrandEmblemTexture(brandKey) {
 }
 
 /**
+ * Create a crisp 160x160 muted Japanese-editorial Korean Taegeuk (太極) emblem texture
+ * for Korean restaurant rooflines (warm white base, crimson/cobalt swirl, subtle trigrams).
+ */
+export function createTaegeukTexture() {
+  if (typeof document === 'undefined') return null;
+  const size = 160;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const cx = size / 2;
+  const cy = size / 2;
+
+  // Warm white background + crisp ink ring
+  ctx.fillStyle = '#f7f4ec';
+  ctx.fillRect(0, 0, size, size);
+  ctx.beginPath();
+  ctx.arc(cx, cy, 74, 0, Math.PI * 2);
+  ctx.lineWidth = 8;
+  ctx.strokeStyle = '#1d1b18';
+  ctx.stroke();
+
+  // Classic muted Taegeuk swirl (crimson top #b8322a, cobalt bottom #234d8c)
+  const r = 40;
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(-0.32);
+
+  // Full blue circle base
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.fillStyle = '#234d8c';
+  ctx.fill();
+
+  // Upper red semicircle
+  ctx.beginPath();
+  ctx.arc(0, 0, r, Math.PI, 0, false);
+  ctx.fillStyle = '#b8322a';
+  ctx.fill();
+
+  // Left red half-lobe
+  ctx.beginPath();
+  ctx.arc(-r / 2, 0, r / 2, 0, Math.PI * 2);
+  ctx.fillStyle = '#b8322a';
+  ctx.fill();
+
+  // Right blue half-lobe
+  ctx.beginPath();
+  ctx.arc(r / 2, 0, r / 2, 0, Math.PI * 2);
+  ctx.fillStyle = '#234d8c';
+  ctx.fill();
+
+  // Crisp outer ink outline on Taegeuk disc
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  ctx.lineWidth = 2.5;
+  ctx.strokeStyle = '#1d1b18';
+  ctx.stroke();
+  ctx.restore();
+
+  // 4 subtle minimalist corner trigram bar accents (乾坤坎離)
+  const drawTrigram = (angle, brokenMask) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angle);
+    ctx.fillStyle = '#1d1b18';
+    for (let i = 0; i < 3; i++) {
+      const y = -50 - i * 5.2;
+      if (brokenMask[i]) {
+        ctx.fillRect(-10, y, 8.2, 2.8);
+        ctx.fillRect(1.8, y, 8.2, 2.8);
+      } else {
+        ctx.fillRect(-10, y, 20, 2.8);
+      }
+    }
+    ctx.restore();
+  };
+  drawTrigram(-Math.PI * 0.25, [0, 0, 0]);
+  drawTrigram(Math.PI * 0.25, [1, 0, 1]);
+  drawTrigram(-Math.PI * 0.75, [0, 1, 0]);
+  drawTrigram(Math.PI * 0.75, [1, 1, 1]);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
+  tex.anisotropy = 4;
+  tex.needsUpdate = true;
+  return tex;
+}
+
+/**
  * Recursively dispose geometries, materials, and non-shared textures inside an Object3D.
  */
 export function disposeObject3D(root) {

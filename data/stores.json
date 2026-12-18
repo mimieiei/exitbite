@@ -2440,7 +2440,7 @@
       "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
-      "signShort": "すき家24H",
+      "signShort": "すき家",
       "signatureDishes": [
         "蔥溫玉牛丼",
         "三種起司牛丼",
@@ -2628,7 +2628,7 @@
       "reviewCount": "600+",
       "accentColor": "#b84b3e",
       "archetype": "shopfront",
-      "awningColor": "#c45a4d",
+      "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 0.96,
       "signShort": "金家飯捲",
@@ -2713,8 +2713,8 @@
       ],
       "googleMapsQuery": "金家飯捲 台北市中正區金門街2-3號",
       "storefrontStyle": "korean-bbq",
-      "signBg": "#f5efe6",
-      "signText": "#2c3547",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#ede8e0"
     },
     {
@@ -3204,7 +3204,7 @@
       "awningColor": "#7c5b43",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
-      "signShort": "SugarMan深夜",
+      "signShort": "Sugar Man",
       "signatureDishes": [
         "手工高麗菜豬肉水餃佐靈魂辣醬",
         "深夜熱炒日式炒麵",
@@ -3670,7 +3670,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#b8443b",
       "archetype": "bistro",
-      "awningColor": "#c2554b",
+      "awningColor": "#234d8c",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "飯館兒韓式",
@@ -3736,8 +3736,8 @@
       ],
       "googleMapsQuery": "飯館兒 台北市大安區龍泉街55號",
       "storefrontStyle": "korean-bbq",
-      "signBg": "#3a2d3d",
-      "signText": "#f5e6d0",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#e8dfd6"
     },
     {
@@ -4249,7 +4249,7 @@
       "awningColor": "#c48840",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
-      "signShort": "Salt&Spice",
+      "signShort": "Salt & Spice",
       "signatureDishes": [
         "印度香料雞肉咖哩烤餅套餐",
         "阿拉伯雞肉口袋餅與鷹嘴豆泥",
@@ -4948,7 +4948,7 @@
       "awningColor": "#6d5d78",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
-      "signShort": "BistroO避世所",
+      "signShort": "Bistro O",
       "signatureDishes": [
         "黑松露奶油野菇燉飯",
         "明太子鮮蝦義大利麵",
@@ -5028,7 +5028,7 @@
       "awningColor": "#9c5648",
       "roofStyle": "gable",
       "widthScale": 1.12,
-      "signShort": "VinoVino深夜",
+      "signShort": "Vino Vino",
       "signatureDishes": [
         "奶油煙燻鮭魚義大利麵",
         "起司焗烤雞肉燉飯",
@@ -6334,7 +6334,7 @@
       "awningColor": "#cc9147",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
-      "signShort": "永和豆漿24H",
+      "signShort": "永和豆漿",
       "signatureDishes": [
         "酥脆燒餅油條配溫熱濃豆漿",
         "現蒸手工小籠湯包",
@@ -6424,7 +6424,7 @@
       "awningColor": "#5c708a",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
-      "signShort": "深夜未歸24H",
+      "signShort": "深夜未歸",
       "signatureDishes": [
         "邪惡起司豬排炒泡麵",
         "酥脆蔥抓餅與薯餅起司蛋餅",
@@ -6604,7 +6604,7 @@
       "awningColor": "#6b5849",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
-      "signShort": "Rebirth食堂",
+      "signShort": "Rebirth Cafe",
       "signatureDishes": [
         "每日黑板限定私廚手路主餐",
         "慢燉香料牛肉飯與紅酒燉肉",
@@ -7297,7 +7297,7 @@
       "reviewCount": "1,700+",
       "accentColor": "#b5493a",
       "archetype": "shopfront",
-      "awningColor": "#8f3c38",
+      "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "韓庭州韓食",
@@ -7391,8 +7391,8 @@
       ],
       "googleMapsQuery": "韓庭州 台北市大安區溫州街87號",
       "storefrontStyle": "korean-bbq",
-      "signBg": "#2e3545",
-      "signText": "#f7f1e3",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#ebe4d6"
     },
     {
@@ -8326,7 +8326,7 @@
       "awningColor": "#bd6340",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
-      "signShort": "二師兄肉羹24H",
+      "signShort": "二師兄肉羹",
       "signatureDishes": [
         "招牌手作札實赤肉羹湯／麵",
         "膠質滿滿古早味魯肉飯",
@@ -8416,7 +8416,7 @@
       "awningColor": "#c48f3d",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
-      "signShort": "瑞安豆漿24H",
+      "signShort": "瑞安豆漿",
       "signatureDishes": [
         "焦香炭烤厚燒餅夾油條蛋",
         "現煎飽滿韭菜盒與蘿蔔絲餅",
@@ -9623,7 +9623,7 @@
       "reviewCount": "1,700+",
       "accentColor": "#b84438",
       "archetype": "shopfront",
-      "awningColor": "#ad483e",
+      "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "韓天閣",
@@ -9717,8 +9717,8 @@
       ],
       "googleMapsQuery": "韓天閣 台北市中正區羅斯福路四段78巷1弄11號",
       "storefrontStyle": "korean-bbq",
-      "signBg": "#33282b",
-      "signText": "#f7efe0",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#efe7d8"
     },
     {
@@ -9736,7 +9736,7 @@
       "reviewCount": "4,000+",
       "accentColor": "#a85432",
       "archetype": "bistro",
-      "awningColor": "#415b75",
+      "awningColor": "#234d8c",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "小飯館兒",
@@ -9826,8 +9826,8 @@
         "tip": "店內空間寬敞座位多，尖峰也較容易有位免久候"
       },
       "storefrontStyle": "korean-bbq",
-      "signBg": "#f5efe0",
-      "signText": "#2a3e54",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#f4eee0"
     },
     {
@@ -10210,7 +10210,7 @@
       "awningColor": "#355c80",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
-      "signShort": "89LOOP凌晨4點",
+      "signShort": "89 LOOP",
       "signatureDishes": [
         "美式水牛城辣雞翅與炸物大拼盤",
         "厚切牛肉起司漢堡佐脆薯",
@@ -11018,7 +11018,7 @@
       "reviewCount": "1,400+",
       "accentColor": "#ba5248",
       "archetype": "shopfront",
-      "awningColor": "#ba5248",
+      "awningColor": "#2f3847",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
       "signShort": "曹氏司機",
@@ -11118,8 +11118,8 @@
         "tip": "用餐尖峰偶需現場候位，翻桌節奏順暢"
       },
       "storefrontStyle": "korean-bbq",
-      "signBg": "#f4efe6",
-      "signText": "#2c3648",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#ece7de"
     },
     {
@@ -15986,7 +15986,7 @@
       "reviewCount": "220+",
       "accentColor": "#a6463c",
       "archetype": "shopfront",
-      "awningColor": "#a6463c",
+      "awningColor": "#234d8c",
       "roofStyle": "cutaway",
       "widthScale": 1.0,
       "signShort": "韓餐台居小館",
@@ -16058,8 +16058,8 @@
         "tip": "下午不休息，避開正午 12:00 尖峰即可輕鬆入座"
       },
       "storefrontStyle": "korean-bbq",
-      "signBg": "#2f3545",
-      "signText": "#f7f1e3",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#f2eadb"
     },
     {
@@ -16776,7 +16776,7 @@
       "reviewCount": "460+",
       "accentColor": "#3f5670",
       "archetype": "bistro",
-      "awningColor": "#3f5670",
+      "awningColor": "#b8322a",
       "roofStyle": "cutaway",
       "widthScale": 1.1,
       "signShort": "弘大1號出口",
@@ -16876,8 +16876,8 @@
         "tip": "週末晚餐容易客滿，建議 18:00 前到店候位"
       },
       "storefrontStyle": "korean-bbq",
-      "signBg": "#f5efe0",
-      "signText": "#283c52",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#f3ede0"
     },
     {
@@ -17727,7 +17727,7 @@
       "reviewCount": "1,600+",
       "accentColor": "#9e3330",
       "archetype": "bistro",
-      "awningColor": "#7a2c29",
+      "awningColor": "#2f3847",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
       "signShort": "安妞韓烤",
@@ -17808,8 +17808,8 @@
         "tip": "連平日午間都容易客滿，務必透過電話或線上系統提前預約"
       },
       "storefrontStyle": "korean-bbq",
-      "signBg": "#2f2422",
-      "signText": "#f4d7a1",
+      "signBg": "#f7f4ec",
+      "signText": "#1d1b18",
       "wallTone": "#ddd4c7"
     },
     {

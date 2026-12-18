@@ -11,8 +11,9 @@ import {
   createSignTexture,
   BRAND_CONFIGS,
   createBrandEmblemTexture,
-} from '../core/toon.js?v=2026.12.19-1';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-1';
+  createTaegeukTexture,
+} from '../core/toon.js?v=2026.12.19-2';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-2';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -400,10 +401,10 @@ export function createShopfront(store, index = 0) {
     signBorder = '#1a1a1a';
     signAccent = awningHex;
   } else if (cuisineTheme === 'korean-bbq') {
-    signBg = seed % 2 === 0 ? '#8e333a' : '#2d425c';
-    signFg = '#faf6ec';
-    signBorder = '#1a1a1a';
-    signAccent = seed % 2 === 0 ? '#2e5a88' : '#b53838';
+    signBg = '#f7f4ec';
+    signFg = '#1d1b18';
+    signBorder = '#1d1b18';
+    signAccent = '#b8322a';
   } else if (cuisineTheme === 'jp-machiya') {
     signBg = '#c99c66';
     signFg = '#231a12';
@@ -422,6 +423,7 @@ export function createShopfront(store, index = 0) {
 
   const signTex = createSignTexture({
     text: signLabel,
+    subtext: cuisineTheme === 'korean-bbq' ? '한식 · KOREAN' : '',
     bgColor: signBg,
     textColor: signFg,
     borderColor: signBorder,
@@ -449,6 +451,18 @@ export function createShopfront(store, index = 0) {
   signBoard.position.set(0, H - (cuisineTheme === 'hotpot-large' ? 0.36 : 0.32), D / 2 + 0.06);
   addInkEdges(signBoard, 22, INK_LINE_MAT);
   g.add(signBoard);
+
+  // Subtle Taegeuk red/blue twin stripe framing bottom of Korean restaurant signboards
+  if (cuisineTheme === 'korean-bbq') {
+    const stripeY = signBoard.position.y - signH / 2 - 0.03;
+    const stripeZ = D / 2 + 0.08;
+    const redHalf = createInkBox(signW / 2, 0.055, 0.06, '#b8322a', { edges: false, castShadow: false });
+    redHalf.position.set(-signW / 4, stripeY, stripeZ);
+    g.add(redHalf);
+    const blueHalf = createInkBox(signW / 2, 0.055, 0.06, '#234d8c', { edges: false, castShadow: false });
+    blueHalf.position.set(signW / 4, stripeY, stripeZ);
+    g.add(blueHalf);
+  }
 
   // === 4. STYLE-SPECIFIC CANOPY / EAVE / CURVED AWNING / TIMBER PERGOLA / QILOU RAIN LIP ===
   const awningW = W - 0.12;
@@ -1341,6 +1355,84 @@ export function createShopfront(store, index = 0) {
   }
 
   const brandGlowMats = [];
+  if (cuisineTheme === 'korean-bbq' && !brandCfg) {
+    // Crisp rooftop Korean Taegeuk (太極) circular crest medallion above Hanok eaves
+    const tgTex = createTaegeukTexture();
+    const tgIronMat = createToonMaterial('#25272b');
+    const tgFaceMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: tgTex || null,
+      gradientMap: floorMat.gradientMap,
+      emissive: new THREE.Color(0xffffff),
+      emissiveMap: tgTex || null,
+      emissiveIntensity: 0.14,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    brandGlowMats.push(tgFaceMat);
+
+    const tgBaseY = H + 0.18;
+    const tgZ = D / 2 - 0.04;
+    const tgMedY = tgBaseY + 0.38;
+    for (const sx of [-0.12, 0.12]) {
+      const strut = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.2, 0.045), tgIronMat);
+      strut.position.set(sx, tgBaseY + 0.1, tgZ);
+      strut.castShadow = false;
+      addInkEdges(strut, 25, INK_LINE_MAT);
+      g.add(strut);
+    }
+    const tgRim = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.08, 20), tgIronMat);
+    tgRim.rotation.x = Math.PI / 2;
+    tgRim.position.set(0, tgMedY, tgZ);
+    tgRim.castShadow = false;
+    addInkEdges(tgRim, 28, INK_LINE_MAT);
+    g.add(tgRim);
+    const tgDiscGeo = new THREE.CircleGeometry(0.24, 20);
+    const tgFront = new THREE.Mesh(tgDiscGeo, tgFaceMat);
+    tgFront.position.set(0, tgMedY, tgZ + 0.042);
+    tgFront.castShadow = false;
+    g.add(tgFront);
+    const tgBack = new THREE.Mesh(tgDiscGeo, tgFaceMat);
+    tgBack.rotation.y = Math.PI;
+    tgBack.position.set(0, tgMedY, tgZ - 0.042);
+    tgBack.castShadow = false;
+    g.add(tgBack);
+
+    // Traditional Korean 청사초롱 (Cheongsachorong — red-top & blue-bottom) twin lanterns under awning eaves
+    for (const sx of [-1, 1]) {
+      const lx = sx * (W / 2 - 0.34);
+      const lz = D / 2 + 0.44;
+      const ly = 1.5;
+      const cord = createInkBox(0.025, 0.16, 0.025, '#25272b', { edges: false, castShadow: false });
+      cord.position.set(lx, ly + 0.19, lz);
+      g.add(cord);
+
+      const topCap = createInkCylinder(0.095, 0.11, 0.035, 10, '#25272b', { castShadow: false });
+      topCap.position.set(lx, ly + 0.11, lz);
+      g.add(topCap);
+
+      const redMat = createToonMaterial('#c23b32', { emissive: new THREE.Color('#ff7a66'), emissiveIntensity: 0.12 });
+      const redBody = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.1, 10), redMat);
+      redBody.position.set(lx, ly + 0.05, lz);
+      redBody.castShadow = false;
+      addInkEdges(redBody, 35, SOFT_INK_LINE_MAT);
+      g.add(redBody);
+      warmGlowProps.push({ mat: redMat, baseEmissive: 0.12, nightEmissive: 0.9, openHex: 0xc23b32, closedHex: 0x6e3b38 });
+
+      const blueMat = createToonMaterial('#28579e', { emissive: new THREE.Color('#6ea4f5'), emissiveIntensity: 0.12 });
+      const blueBody = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.1, 10), blueMat);
+      blueBody.position.set(lx, ly - 0.05, lz);
+      blueBody.castShadow = false;
+      addInkEdges(blueBody, 35, SOFT_INK_LINE_MAT);
+      g.add(blueBody);
+      warmGlowProps.push({ mat: blueMat, baseEmissive: 0.12, nightEmissive: 0.9, openHex: 0x28579e, closedHex: 0x364761 });
+
+      const botCap = createInkCylinder(0.11, 0.09, 0.035, 10, '#25272b', { castShadow: false });
+      botCap.position.set(lx, ly - 0.11, lz);
+      g.add(botCap);
+    }
+  }
   if (brandCfg) {
     const emblemTex = createBrandEmblemTexture(brandKey);
     const ironMat = createToonMaterial('#25272b');
