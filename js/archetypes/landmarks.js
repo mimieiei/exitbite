@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.18-3';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-3';
+} from '../core/toon.js?v=2026.12.18-4';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-4';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -664,27 +664,27 @@ function buildNtnuCampus(zone) {
   const STONE_CREAM = '#efe7d6';
   const SLATE_ROOF = '#4f5a65';
 
-  // Campus courtyard stone terrace & green lawn pockets
-  const terrace = createInkBox(W + 0.4, 0.14, 8.2, '#e4dccb', { castShadow: false });
-  terrace.position.set(0, 0.07, -3.8);
+  // Campus courtyard stone terrace & green lawn pockets (strictly clear of MRT viaduct at z = -4.925!)
+  const terrace = createInkBox(W + 0.4, 0.14, 4.0, '#e4dccb', { castShadow: false });
+  terrace.position.set(0, 0.07, -2.65);
   g.add(terrace);
 
   for (const lx of [-3.6, 3.6]) {
-    const lawn = createInkBox(3.4, 0.06, 3.8, '#87ab66', { edges: false, castShadow: false });
-    lawn.position.set(lx, 0.15, -4.4);
+    const lawn = createInkBox(3.4, 0.06, 2.2, '#87ab66', { edges: false, castShadow: false });
+    lawn.position.set(lx, 0.15, -2.85);
     g.add(lawn);
   }
 
   // Central stone walkway leading from gate to historic administration building
-  const walk = createInkBox(2.6, 0.07, 5.2, '#d5c9b4', { castShadow: false });
-  walk.position.set(0, 0.15, -3.6);
+  const walk = createInkBox(2.6, 0.07, 2.9, '#d5c9b4', { castShadow: false });
+  walk.position.set(0, 0.15, -2.45);
   g.add(walk);
 
-  // === HISTORIC RED-BRICK ADMINISTRATION FACADE (NTNU Heritage Building) ===
+  // === HISTORIC RED-BRICK ADMINISTRATION FACADE (NTNU Heritage Building, strictly z >= -4.68!) ===
   const hallW = 8.4;
-  const hallH = 3.2;
-  const hallD = 2.6;
-  const hallZ = -6.2;
+  const hallH = 3.1;
+  const hallD = 1.32;
+  const hallZ = -3.82;
 
   const mainHall = createInkBox(hallW, hallH, hallD, BRICK_RED);
   mainHall.position.set(0, 0.14 + hallH / 2, hallZ);
@@ -699,29 +699,29 @@ function buildNtnuCampus(zone) {
   beltCourse.position.set(0, 0.14 + hallH * 0.54, hallZ);
   g.add(beltCourse);
 
-  const cornice = createInkBox(hallW + 0.24, 0.22, hallD + 0.24, STONE_CREAM);
+  const cornice = createInkBox(hallW + 0.24, 0.22, hallD + 0.22, STONE_CREAM);
   cornice.position.set(0, 0.14 + hallH, hallZ);
   g.add(cornice);
 
   // Projecting central gothic-revival entrance portico with triple cream arches!
-  const portico = createInkBox(3.1, hallH + 0.55, 0.72, BRICK_RED);
-  portico.position.set(0, 0.14 + (hallH + 0.55) / 2, hallZ + hallD / 2 + 0.25);
+  const portico = createInkBox(3.1, hallH + 0.55, 0.62, BRICK_RED);
+  portico.position.set(0, 0.14 + (hallH + 0.55) / 2, hallZ + hallD / 2 + 0.22);
   g.add(portico);
 
-  // Pitched slate roof on main hall (two clean slopes)
-  const roofH = 1.15;
-  const slopeF = createInkBox(hallW + 0.45, 0.16, 1.85, SLATE_ROOF);
-  slopeF.position.set(0, 0.14 + hallH + 0.56, hallZ + 0.74);
+  // Pitched slate roof on main hall (two clean slopes, back eave strictly >= -4.68!)
+  const roofH = 0.85;
+  const slopeF = createInkBox(hallW + 0.36, 0.14, 1.02, SLATE_ROOF);
+  slopeF.position.set(0, 0.14 + hallH + 0.42, hallZ + 0.38);
   slopeF.rotation.x = 0.52;
   g.add(slopeF);
 
-  const slopeB = createInkBox(hallW + 0.45, 0.16, 1.85, SLATE_ROOF);
-  slopeB.position.set(0, 0.14 + hallH + 0.56, hallZ - 0.74);
+  const slopeB = createInkBox(hallW + 0.36, 0.14, 1.02, SLATE_ROOF);
+  slopeB.position.set(0, 0.14 + hallH + 0.42, hallZ - 0.38);
   slopeB.rotation.x = -0.52;
   g.add(slopeB);
 
-  const ridge = createInkBox(hallW + 0.5, 0.16, 0.22, STONE_CREAM);
-  ridge.position.set(0, 0.14 + hallH + roofH - 0.08, hallZ);
+  const ridge = createInkBox(hallW + 0.42, 0.14, 0.2, STONE_CREAM);
+  ridge.position.set(0, 0.14 + hallH + roofH - 0.1, hallZ);
   g.add(ridge);
 
   // Central heritage triangular gable & round clockface!
@@ -863,15 +863,16 @@ function buildNtnuCampus(zone) {
   addInkEdges(plaque, 20, INK_LINE_MAT);
   g.add(plaque);
 
-  // Lush leafy campus trees inside the courtyard!
+  // Lush leafy campus trees inside the courtyard (strictly clear of viaduct!)
   const treeCoords = [
-    [-4.3, -3.5, 2],
-    [-2.5, -3.9, 1],
-    [2.7, -3.8, 2],
-    [4.4, -3.3, 0],
+    [-4.65, -2.55, 2],
+    [-2.55, -2.45, 1],
+    [2.65, -2.45, 2],
+    [4.65, -2.55, 0],
   ];
   for (const [tx, tz, v] of treeCoords) {
     const t = createStreetTree(v);
+    t.scale.setScalar(0.78);
     t.position.set(tx, 0.14, tz);
     g.add(t);
   }
@@ -926,27 +927,27 @@ function buildNtuCampus(zone) {
   const STONE_LIGHT = '#efe7d6';
   const NTU_BLUE = '#2b5b84';
 
-  // Campus ground plaza & lush grass lawns
-  const plaza = createInkBox(W + 0.4, 0.14, 8.6, '#e7dfd0', { castShadow: false });
-  plaza.position.set(0, 0.07, -4.0);
+  // Campus ground plaza & lush grass lawns (strictly clear of MRT viaduct at z = -4.925!)
+  const plaza = createInkBox(W + 0.4, 0.14, 4.0, '#e7dfd0', { castShadow: false });
+  plaza.position.set(0, 0.07, -2.65);
   g.add(plaza);
 
   // Green lawns flanking Royal Palm Boulevard
-  const leftLawn = createInkBox(3.7, 0.06, 5.2, '#7ea65d', { edges: false, castShadow: false });
-  leftLawn.position.set(-4.1, 0.15, -5.5);
+  const leftLawn = createInkBox(3.7, 0.06, 2.4, '#7ea65d', { edges: false, castShadow: false });
+  leftLawn.position.set(-4.1, 0.15, -3.25);
   g.add(leftLawn);
 
-  const rightLawn = createInkBox(3.7, 0.06, 5.2, '#7ea65d', { edges: false, castShadow: false });
-  rightLawn.position.set(4.1, 0.15, -5.5);
+  const rightLawn = createInkBox(3.7, 0.06, 2.4, '#7ea65d', { edges: false, castShadow: false });
+  rightLawn.position.set(4.1, 0.15, -3.25);
   g.add(rightLawn);
 
   // Brick Royal Palm Boulevard (椰林大道) stretching from gate into campus
-  const boulevard = createInkBox(3.9, 0.08, 7.6, '#c7a48a', { castShadow: false });
-  boulevard.position.set(0, 0.15, -4.2);
+  const boulevard = createInkBox(3.9, 0.08, 3.6, '#c7a48a', { castShadow: false });
+  boulevard.position.set(0, 0.15, -2.75);
   g.add(boulevard);
 
   // === 1. ICONIC 1931 NTU MAIN GATE (臺大校門口) ===
-  const gateZ = -2.25;
+  const gateZ = -1.75;
 
   // Symmetrical flanking square guardhouse pavilions (left & right)
   const winMat = createToonMaterial('#53687a', {
@@ -1075,22 +1076,23 @@ function buildNtuCampus(zone) {
     g.add(globe);
   }
 
-  // === 2. MINIATURE ROYAL PALM BOULEVARD (椰林大道) ===
+  // === 2. MINIATURE ROYAL PALM BOULEVARD (椰林大道, fronds strictly z >= -4.65!) ===
   const palmCoords = [
-    [-2.25, -4.5, 3.65],
-    [2.25, -4.5, 3.75],
-    [-2.25, -6.95, 3.85],
-    [2.25, -6.95, 3.7],
+    [-2.05, -3.35, 3.45],
+    [2.05, -3.35, 3.55],
+    [-4.35, -3.25, 3.6],
   ];
   for (const [px, pz, ph] of palmCoords) {
     const palm = createRoyalPalm(ph);
+    palm.scale.setScalar(0.76);
     palm.position.set(px, 0.14, pz);
     g.add(palm);
   }
 
-  // === 3. ICONIC FU BELL PAVILION (傅鐘) on right lawn! ===
+  // === 3. ICONIC FU BELL PAVILION (傅鐘) on right lawn (strictly clear of viaduct!) ===
   const fuGroup = new THREE.Group();
-  fuGroup.position.set(4.35, 0.14, -5.65);
+  fuGroup.scale.setScalar(0.76);
+  fuGroup.position.set(4.35, 0.14, -3.55);
 
   // Stepped circular/octagonal terrace base
   const fuStep1 = createInkCylinder(1.25, 1.35, 0.16, 12, '#dfd7c5');
@@ -1142,13 +1144,15 @@ function buildNtuCampus(zone) {
 
   g.add(fuGroup);
 
-  // Cozy leafy trees on left campus lawn balancing Fu Bell
+  // Cozy leafy trees on left campus lawn balancing Fu Bell (strictly clear of viaduct!)
   const leftTree1 = createStreetTree(2);
-  leftTree1.position.set(-4.35, 0.14, -5.2);
+  leftTree1.scale.setScalar(0.72);
+  leftTree1.position.set(-4.85, 0.14, -2.55);
   g.add(leftTree1);
 
   const leftTree2 = createStreetTree(0);
-  leftTree2.position.set(-4.65, 0.14, -6.95);
+  leftTree2.scale.setScalar(0.72);
+  leftTree2.position.set(-3.15, 0.14, -3.95);
   g.add(leftTree2);
 
   // Campus YouBike rack outside the left perimeter!
