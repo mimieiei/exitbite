@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.18-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-1';
+} from '../core/toon.js?v=2026.12.18-3';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-3';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -1200,13 +1200,13 @@ function buildNtustCampus(zone) {
   const CONCRETE = '#eceae4';
   const CONCRETE_DARK = '#d4d1c9';
 
-  // Clean modern pale-gray architectural concrete plaza
-  const plaza = createInkBox(W + 0.4, 0.14, 8.4, '#e5e4e0', { castShadow: false });
-  plaza.position.set(0, 0.07, -3.9);
+  // Clean modern pale-gray architectural concrete plaza (kept strictly in front of MRT viaduct at z = -4.925!)
+  const plaza = createInkBox(W + 0.4, 0.14, 4.0, '#e5e4e0', { castShadow: false });
+  plaza.position.set(0, 0.07, -2.65);
   g.add(plaza);
 
-  const walk = createInkBox(3.4, 0.06, 6.6, '#d6d8db', { castShadow: false });
-  walk.position.set(0, 0.15, -3.8);
+  const walk = createInkBox(3.4, 0.06, 3.2, '#d6d8db', { castShadow: false });
+  walk.position.set(0, 0.15, -2.6);
   g.add(walk);
 
   // Shared night-glowing glass curtain-wall material
@@ -1216,40 +1216,41 @@ function buildNtustCampus(zone) {
   });
   winMats.push(winMat);
 
-  // === 1. STEPPED MODERN INTERNATIONAL BUILDING (國際大樓) ===
+  // === 1. STEPPED MODERN INTERNATIONAL BUILDING (國際大樓, strictly z >= -4.65!) ===
+  const bldgZ = -3.85;
   const towerH = 4.4;
-  const tower = createInkBox(4.8, towerH, 2.6, CONCRETE);
-  tower.position.set(-1.6, 0.14 + towerH / 2, -6.1);
+  const tower = createInkBox(4.8, towerH, 1.5, CONCRETE);
+  tower.position.set(-1.6, 0.14 + towerH / 2, bldgZ);
   g.add(tower);
 
   const wingH = 3.2;
-  const wing = createInkBox(3.8, wingH, 2.3, CONCRETE_DARK);
-  wing.position.set(2.5, 0.14 + wingH / 2, -6.2);
+  const wing = createInkBox(3.8, wingH, 1.35, CONCRETE_DARK);
+  wing.position.set(2.5, 0.14 + wingH / 2, bldgZ);
   g.add(wing);
 
   // Steel-blue horizontal spandrel bands & glass grid across tower
   for (const sy of [1.25, 2.35, 3.45, 4.35]) {
-    const band = createInkBox(4.92, 0.18, 2.7, STEEL_BLUE, { castShadow: false });
-    band.position.set(-1.6, sy, -6.1);
+    const band = createInkBox(4.92, 0.18, 1.58, STEEL_BLUE, { castShadow: false });
+    band.position.set(-1.6, sy, bldgZ);
     g.add(band);
   }
   for (let row = 0; row < 3; row++) {
     for (let col = 0; col < 4; col++) {
       const pane = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.1), winMat);
-      pane.position.set(-3.18 + col * 1.05, 1.8 + row * 1.1, -4.78);
+      pane.position.set(-3.18 + col * 1.05, 1.8 + row * 1.1, bldgZ + 0.76);
       pane.castShadow = false;
       addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
       g.add(pane);
     }
   }
   // Wing steel-blue roof trim & windows
-  const wingCap = createInkBox(3.92, 0.18, 2.4, STEEL_BLUE, { castShadow: false });
-  wingCap.position.set(2.5, 0.14 + wingH, -6.2);
+  const wingCap = createInkBox(3.92, 0.18, 1.44, STEEL_BLUE, { castShadow: false });
+  wingCap.position.set(2.5, 0.14 + wingH, bldgZ);
   g.add(wingCap);
   for (let col = 0; col < 3; col++) {
     for (let row = 0; row < 2; row++) {
       const pane = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.82, 0.1), winMat);
-      pane.position.set(1.45 + col * 1.05, 1.35 + row * 1.15, -5.03);
+      pane.position.set(1.45 + col * 1.05, 1.35 + row * 1.15, bldgZ + 0.69);
       pane.castShadow = false;
       addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
       g.add(pane);
@@ -1317,9 +1318,10 @@ function buildNtustCampus(zone) {
   addInkEdges(plaque, 20, INK_LINE_MAT);
   g.add(plaque);
 
-  // Modern plaza trees, bench & glowing bollard lamps
-  for (const [tx, tz, v] of [[-4.2, -3.4, 0], [4.2, -3.2, 2]]) {
+  // Modern plaza trees, bench & glowing bollard lamps (strictly in front of viaduct!)
+  for (const [tx, tz, v] of [[-4.4, -2.55, 0], [4.65, -2.55, 2]]) {
     const t = createStreetTree(v);
+    t.scale.setScalar(0.82);
     t.position.set(tx, 0.14, tz);
     g.add(t);
   }
@@ -1364,95 +1366,102 @@ function buildNtustCampus(zone) {
 }
 
 /**
- * Campus Landmark: 世新大學 (SHU) — Iconic「山洞口」Tunnel Gate nestled in a lush green hillside + media tower!
+ * Campus Landmark: 世新大學 (SHU) — Faithful iconic「山洞口」Tunnel Gate & sculpted terraced embankment!
+ * Strictly bounded within z ∈ [-4.65, -0.65] (NEVER clips elevated MRT viaduct at z = -4.925!).
  */
 function buildShuCampus(zone) {
   const g = new THREE.Group();
-  const W = 11.6;
+  const W = 10.6;
   const signMats = [];
   const lampMats = [];
-  const tunnelGlowMats = [];
+  const tunnelLightMats = [];
 
   const SHU_RED = zone?.lineColor || '#c43b31';
   const SHU_GOLD = '#e8b84b';
-  const ARCH_WHITE = '#f3efe6';
+  const STONE_WHITE = '#f2eee5';
+  const STONE_COPING = '#dfd8ca';
+  const RETAIN_WALL = '#d1c8b6';
 
-  // Plaza & warm brick-stone walkway leading straight into the iconic tunnel gate
-  const plaza = createInkBox(W + 0.4, 0.14, 8.6, '#e6dfd1', { castShadow: false });
-  plaza.position.set(0, 0.07, -4.0);
+  // Clean plaza pad & approach walkway (z = -4.65..-0.65, strictly clear of MRT viaduct!)
+  const plaza = createInkBox(W + 0.2, 0.14, 4.0, '#e6dfd1', { castShadow: false });
+  plaza.position.set(0, 0.07, -2.65);
   g.add(plaza);
 
-  const walk = createInkBox(3.2, 0.06, 5.4, '#c7a48a', { castShadow: false });
-  walk.position.set(0, 0.15, -2.5);
+  const walk = createInkBox(2.9, 0.06, 2.5, '#c7a48a', { castShadow: false });
+  walk.position.set(0, 0.15, -2.1);
   g.add(walk);
 
-  // === 1. LUSH GREEN TERRACED HILLSIDE MOUND (organic rounded spheres + silhouette hulls!) ===
-  const hillSpecs = [
-    [0, 1.35, -6.2, 4.6, 2.35, 2.5, '#5c8f4b'],
-    [-3.1, 1.1, -6.0, 2.6, 1.85, 2.2, '#6da158'],
-    [3.15, 1.15, -6.0, 2.65, 1.9, 2.2, '#4b7a3d'],
-    [0.2, 2.25, -6.7, 3.1, 1.75, 1.9, '#649852'],
-  ];
-  for (const [hx, hy, hz, sx, sy, sz, col] of hillSpecs) {
-    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), createToonMaterial(col));
-    hill.scale.set(sx, sy, sz);
-    hill.position.set(hx, hy, hz);
-    hill.receiveShadow = true;
-    hill.castShadow = true;
-    addSilhouetteHull(hill, 1.045);
-    g.add(hill);
+  // === 1. GRACEFUL WIDE WARM-WHITE CONCRETE「山洞口」TUNNEL GATE PORTAL ===
+  // W = 5.4, H = 2.55, D = 1.44 -> z = -4.17..-2.73
+  const gateZ = -3.45;
+  const portalW = 5.4;
+  const portalH = 2.55;
+  const portalD = 1.44;
+
+  // Flanking concrete portal piers with stepped stone plinths
+  for (const side of [-1, 1]) {
+    const pier = createInkBox(1.42, portalH, portalD, STONE_WHITE);
+    pier.position.set(side * 1.99, 0.14 + portalH / 2, gateZ);
+    g.add(pier);
+
+    const plinth = createInkBox(1.52, 0.26, portalD + 0.1, STONE_COPING, { castShadow: false });
+    plinth.position.set(side * 1.99, 0.14 + 0.13, gateZ);
+    g.add(plinth);
   }
 
-  // === 2. FAMOUS WHITE-CONCRETE SEMICIRCULAR「山洞口」TUNNEL GATE ARCH ===
-  const gateZ = -3.35;
-  // Portal surround wall cradling the tunnel mouth
-  const leftWall = createInkBox(1.55, 2.55, 0.85, ARCH_WHITE);
-  leftWall.position.set(-2.05, 0.14 + 1.275, gateZ);
-  g.add(leftWall);
+  // Upper arch spandrel header
+  const header = createInkBox(portalW, 0.86, portalD + 0.04, STONE_WHITE);
+  header.position.set(0, 0.14 + portalH - 0.43, gateZ);
+  g.add(header);
 
-  const rightWall = createInkBox(1.55, 2.55, 0.85, ARCH_WHITE);
-  rightWall.position.set(2.05, 0.14 + 1.275, gateZ);
-  g.add(rightWall);
+  // Refined stepped architectural stone coping (no clunky thick bright-red box lid!)
+  const coping1 = createInkBox(portalW + 0.18, 0.12, portalD + 0.2, STONE_COPING, { castShadow: false });
+  coping1.position.set(0, 0.14 + portalH + 0.06, gateZ);
+  g.add(coping1);
+  const coping2 = createInkBox(portalW + 0.28, 0.08, portalD + 0.3, '#cfc6b5', { castShadow: false });
+  coping2.position.set(0, 0.14 + portalH + 0.16, gateZ);
+  g.add(coping2);
 
-  const topHeader = createInkBox(5.65, 0.85, 0.92, ARCH_WHITE);
-  topHeader.position.set(0, 0.14 + 2.42, gateZ);
-  g.add(topHeader);
-
-  // Curved white-concrete semicircular arch crown rim
-  const archGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.94, 16, 1, false, 0, Math.PI);
-  archGeo.rotateZ(Math.PI / 2);
-  archGeo.rotateY(Math.PI / 2);
-  const archRim = new THREE.Mesh(archGeo, createToonMaterial(ARCH_WHITE));
-  archRim.position.set(0, 0.14 + 1.45, gateZ);
-  archRim.scale.set(1.0, 0.92, 1.0);
+  // True semicircular recessed arch frame + deep dark tunnel vault
+  const archRimGeo = new THREE.CylinderGeometry(1.32, 1.32, 0.2, 16, 1, false, 0, Math.PI);
+  archRimGeo.rotateZ(Math.PI / 2);
+  archRimGeo.rotateY(Math.PI / 2);
+  const archRim = new THREE.Mesh(archRimGeo, createToonMaterial(STONE_COPING));
+  archRim.position.set(0, 0.14 + 1.25, gateZ + portalD / 2 - 0.04);
+  archRim.scale.set(1.0, 0.9, 1.0);
   addInkEdges(archRim, 28, INK_LINE_MAT);
   g.add(archRim);
 
-  // Dark recessed semicircular tunnel interior vault + warm night interior glow strip!
-  const tunnelGeo = new THREE.CylinderGeometry(1.22, 1.22, 2.4, 16, 1, false, 0, Math.PI);
-  tunnelGeo.rotateZ(Math.PI / 2);
-  tunnelGeo.rotateY(Math.PI / 2);
-  const tunnelMat = createToonMaterial('#25272b', {
-    emissive: new THREE.Color('#ffcf75'),
-    emissiveIntensity: 0.04,
-  });
-  tunnelGlowMats.push(tunnelMat);
-  const tunnelVoid = new THREE.Mesh(tunnelGeo, tunnelMat);
-  tunnelVoid.position.set(0, 0.14 + 0.02, gateZ - 0.85);
-  tunnelVoid.scale.set(1.0, 1.65, 1.0);
-  g.add(tunnelVoid);
+  // Recessed dark tunnel interior (true 3D depth with subtle warm ceiling lights!)
+  const vaultGeo = new THREE.CylinderGeometry(1.18, 1.18, portalD - 0.16, 16, 1, false, 0, Math.PI);
+  vaultGeo.rotateZ(Math.PI / 2);
+  vaultGeo.rotateY(Math.PI / 2);
+  const vaultMat = createToonMaterial('#23262b');
+  const vault = new THREE.Mesh(vaultGeo, vaultMat);
+  vault.position.set(0, 0.14 + 0.02, gateZ - 0.06);
+  vault.scale.set(1.0, 1.62, 1.0);
+  g.add(vault);
 
-  // Crimson-gold fascia crown above the tunnel arch
-  const redCrown = createInkBox(5.82, 0.2, 1.0, SHU_RED, { castShadow: false });
-  redCrown.position.set(0, 0.14 + 2.92, gateZ);
-  g.add(redCrown);
+  // Inner tunnel rear shadow wall
+  const tunnelBack = createInkBox(2.45, 2.0, 0.14, '#1b1d21', { edges: false, castShadow: false });
+  tunnelBack.position.set(0, 0.14 + 1.0, gateZ - portalD / 2 + 0.08);
+  g.add(tunnelBack);
 
-  // Bold "世新大學 SHU" crimson-gold signage across top of arch
-  const sW = 3.6;
-  const sH = 0.72;
+  // 2 subtle warm glowing tunnel ceiling strip lights inside the arch!
+  for (const tz of [gateZ + 0.34, gateZ - 0.12]) {
+    const tMat = new THREE.MeshBasicMaterial({ color: 0xf7e6b5 });
+    tunnelLightMats.push(tMat);
+    const tBulb = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.06, 0.16), tMat);
+    tBulb.position.set(0, 0.14 + 1.72, tz);
+    g.add(tBulb);
+  }
+
+  // Classic crimson-and-gold "世新大學 SHIH HSIN UNIVERSITY（山洞口）" horizontal plaque above arch
+  const sW = 3.85;
+  const sH = 0.62;
   const plaqueTex = createSignTexture({
-    text: zone?.name || '世新大學',
-    subtext: 'SHU · 山洞口',
+    text: '世新大學',
+    subtext: 'SHIH HSIN UNIVERSITY · 山洞口',
     badgeText: zone?.badge || '世',
     badgeBg: SHU_GOLD,
     badgeColor: '#3d1512',
@@ -1477,45 +1486,78 @@ function buildShuCampus(zone) {
   signMats.push(signMat);
   const fMat = createToonMaterial(SHU_RED);
   const plaque = new THREE.Mesh(
-    new THREE.BoxGeometry(sW, sH, 0.12),
+    new THREE.BoxGeometry(sW, sH, 0.1),
     [fMat, fMat, fMat, fMat, signMat, fMat]
   );
-  plaque.position.set(0, 0.14 + 2.42, gateZ + 0.5);
+  plaque.position.set(0, 0.14 + portalH - 0.42, gateZ + portalD / 2 + 0.06);
   addInkEdges(plaque, 20, INK_LINE_MAT);
   g.add(plaque);
 
-  // Twin warm archway lamps flanking tunnel mouth
-  for (const lx of [-1.75, 1.75]) {
+  // Twin warm glowing archway lamps flanking tunnel mouth
+  for (const lx of [-1.62, 1.62]) {
     const lm = new THREE.MeshBasicMaterial({ color: 0xfff1cc });
     lampMats.push(lm);
-    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lm);
-    globe.position.set(lx, 0.14 + 2.1, gateZ + 0.52);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), lm);
+    globe.position.set(lx, 0.14 + 1.88, gateZ + portalD / 2 + 0.08);
     g.add(globe);
   }
 
-  // === 3. SUBTLE BROADCAST / MEDIA TOWER ANTENNA PEEKING BEHIND HILL ===
-  const mast = createInkCylinder(0.03, 0.14, 2.35, 6, '#cfd6db', { castShadow: false });
-  mast.position.set(1.85, 4.45, -6.45);
+  // === 2. SCULPTED LOW GREEN TERRACED EMBANKMENT (strictly z >= -4.60, y <= 2.35 — ZERO viaduct clipping!) ===
+  // Low rear retaining ridge tucked cleanly behind the portal
+  const rearRetain = createInkBox(5.5, 1.15, 0.36, RETAIN_WALL, { castShadow: false });
+  rearRetain.position.set(0, 0.14 + 0.575, -4.38);
+  g.add(rearRetain);
+  const rearTurf = createInkBox(5.6, 0.22, 0.42, '#5e914c', { castShadow: false });
+  rearTurf.position.set(0, 0.14 + 1.24, -4.38);
+  g.add(rearTurf);
+
+  // Symmetrical flanking terraced planter hills (x = ±3.45, z = -3.95, width 1.65, depth 1.2)
+  for (const side of [-1, 1]) {
+    const baseWall = createInkBox(1.65, 0.68, 1.2, RETAIN_WALL, { castShadow: false });
+    baseWall.position.set(side * 3.48, 0.14 + 0.34, -3.92);
+    g.add(baseWall);
+
+    const lowerTurf = createInkBox(1.74, 0.18, 1.28, '#6ea158', { castShadow: false });
+    lowerTurf.position.set(side * 3.48, 0.14 + 0.74, -3.92);
+    g.add(lowerTurf);
+
+    const upperTurf = createInkBox(1.18, 0.28, 0.88, '#588a46', { castShadow: false });
+    upperTurf.position.set(side * 3.25, 0.14 + 0.96, -4.02);
+    g.add(upperTurf);
+  }
+
+  // 4 charming small rounded editorial trees atop the terraced embankment (strictly x ∈ [-4.3, +4.3], z >= -4.55!)
+  const treeCoords = [
+    [-3.75, 0.92, -3.72, 0.62, 0],
+    [-3.05, 1.2, -4.02, 0.66, 2],
+    [3.05, 1.2, -4.02, 0.66, 1],
+    [3.75, 0.92, -3.72, 0.62, 0],
+  ];
+  for (const [tx, ty, tz, sc, v] of treeCoords) {
+    const t = createStreetTree(v);
+    t.scale.setScalar(sc);
+    t.position.set(tx, ty, tz);
+    g.add(t);
+  }
+
+  // === 3. SLIM BROADCAST ANTENNA SPIRE (front-right corner, z = -2.95, x = +3.95 — 100% clear of viaduct & neighbors!) ===
+  const mast = createInkCylinder(0.024, 0.09, 2.4, 6, '#cfd6db', { castShadow: false });
+  mast.position.set(3.95, 0.14 + 1.2, -2.95);
   g.add(mast);
-  for (const dy of [4.2, 4.85]) {
-    const dish = createInkCylinder(0.22, 0.08, 0.12, 8, '#e6e2d8', { castShadow: false });
-    dish.position.set(1.85, dy, -6.45);
+  for (const dy of [1.45, 1.98]) {
+    const dish = createInkCylinder(0.18, 0.06, 0.1, 8, '#e6e2d8', { castShadow: false });
+    dish.position.set(3.95, 0.14 + dy, -2.95);
     g.add(dish);
   }
   const beaconMat = new THREE.MeshBasicMaterial({ color: 0xc94238 });
   lampMats.push(beaconMat);
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), beaconMat);
-  beacon.position.set(1.85, 5.68, -6.45);
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), beaconMat);
+  beacon.position.set(3.95, 0.14 + 2.46, -2.95);
   g.add(beacon);
 
-  // Flanking trees & YouBike rack
-  for (const [tx, tz, v] of [[-4.35, -2.5, 2], [4.35, -2.4, 0]]) {
-    const t = createStreetTree(v);
-    t.position.set(tx, 0.14, tz);
-    g.add(t);
-  }
+  // 5-slot YouBike rack neatly parked on front-left plaza
   const bikes = createYouBikeRack(5);
-  bikes.position.set(-3.65, 0.14, -0.9);
+  bikes.position.set(-3.15, 0.14, -1.78);
   g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
@@ -1523,14 +1565,11 @@ function buildShuCampus(zone) {
   return {
     group: g,
     width: W,
-    anchorLocal: new THREE.Vector3(0, 3.85, gateZ - 0.1),
+    anchorLocal: new THREE.Vector3(0, 3.6, gateZ),
     setNight(factor) {
       const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
       for (const m of signMats) m.emissiveIntensity = 0.1 + f * 0.78;
-      for (const m of tunnelGlowMats) {
-        m.emissiveIntensity = 0.04 + f * 0.65;
-        m.color.setHex(f > 0.4 ? 0x6b5839 : 0x25272b);
-      }
+      for (const m of tunnelLightMats) m.color.setHex(f > 0.2 ? 0xffe494 : 0xf5e8c2);
       for (let i = 0; i < lampMats.length; i++) {
         if (lampMats[i] === beaconMat) {
           beaconMat.color.setHex(f > 0.2 ? 0xff4738 : 0xb84a42);
