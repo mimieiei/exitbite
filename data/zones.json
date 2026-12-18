@@ -115,6 +115,22 @@
       "youbikeStationNo": "500101022"
     },
     {
+      "id": "ntust",
+      "name": "台灣科技大學",
+      "enName": "NTUST",
+      "shortEnName": "NTUST",
+      "code": "台科",
+      "badge": "科",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#1c4e80",
+      "lineColor": "#1c4e80",
+      "subtitle": "基隆路四段・公館南側・台科大周邊拉麵、異國料理與宵夜",
+      "landmarkType": "campus-ntust",
+      "busStopLabel": "臺灣科技大學",
+      "youbikeStationNo": "500101024"
+    },
+    {
       "id": "wanlong",
       "name": "萬隆站",
       "enName": "WANLONG",
@@ -151,6 +167,37 @@
       "landmarkType": "mrt-jingmei",
       "busStopLabel": "捷運景美站",
       "youbikeStationNo": "500105007"
+    },
+    {
+      "id": "shu",
+      "name": "世新大學",
+      "enName": "SHU",
+      "shortEnName": "SHU",
+      "code": "世新",
+      "badge": "世",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#c43b31",
+      "lineColor": "#c43b31",
+      "subtitle": "山洞口・木柵路一段・試院路高CP值學區美食與宵夜",
+      "landmarkType": "campus-shu",
+      "busStopLabel": "世新大學",
+      "youbikeStationNo": "500105028"
+    },
+    {
+      "id": "dapinglin",
+      "name": "大坪林站",
+      "enName": "DAPINGLIN",
+      "shortEnName": "DAPINGLIN",
+      "code": "G04",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "北新路三段・大豐路美食街・建國路與環狀線 Y07 轉乘商圈",
+      "landmarkType": "mrt-dapinglin",
+      "busStopLabel": "捷運大坪林站"
     }
   ]
 }

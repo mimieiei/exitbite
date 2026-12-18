@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.16-2';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.16-2';
-import { buildStreetLayout } from './layout.js?v=2026.12.16-2';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.16-2';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.18-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.18-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.18-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.18-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -552,6 +552,10 @@ export function createStreetWorld(canvas, options = {}) {
     for (let i = 0; i < (layout.pets || []).length; i++) {
       layout.pets[i].obj.group.visible = petRatio >= 0.999 || actorSpreadRank(i) < petRatio;
     }
+    const birdsAwake = !currentIsRaining && nf < 0.35;
+    for (const b of layout.birds || []) {
+      b.obj.group.visible = birdsAwake;
+    }
     for (let i = 0; i < (layout.cyclists || []).length; i++) {
       layout.cyclists[i].obj.group.visible = cyclistRatio >= 0.999 || actorSpreadRank(i) < cyclistRatio;
     }
@@ -924,6 +928,30 @@ export function createStreetWorld(canvas, options = {}) {
           for (let li = 0; li < pet.obj.legs.length; li++) {
             pet.obj.legs[li].rotation.z = Math.sin(trot + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
           }
+        }
+      }
+
+      // Charming treetop perched birds (subtle head tilt / tiny hop) & high gliding skyline birds
+      for (const b of layout.birds || []) {
+        if (!b.obj.group.visible) continue;
+        if (b.isGliding) {
+          b.x += b.dir * b.speed * dt;
+          if (b.dir > 0 && b.x > b.maxX) b.x = b.minX;
+          if (b.dir < 0 && b.x < b.minX) b.x = b.maxX;
+          const yOff = Math.sin(tSec * 0.9 + b.phase) * 0.45;
+          const zOff = Math.cos(tSec * 0.6 + b.phase) * 1.1;
+          b.obj.group.position.set(b.x, b.baseY + yOff, b.baseZ + zOff);
+          const flap = Math.sin(tSec * 7.5 + b.phase) * 0.48;
+          if (b.obj.leftWing) b.obj.leftWing.rotation.x = flap;
+          if (b.obj.rightWing) b.obj.rightWing.rotation.x = -flap;
+        } else {
+          if (b.obj.headGroup) {
+            b.obj.headGroup.rotation.y = Math.sin(tSec * 1.4 + b.phase) * 0.42;
+            b.obj.headGroup.rotation.z = Math.sin(tSec * 0.9 + b.phase * 1.3) * 0.14;
+          }
+          const hopWave = Math.sin(tSec * 2.1 + b.phase);
+          const hopY = hopWave > 0.88 ? (hopWave - 0.88) * 0.55 : 0;
+          b.obj.group.position.y = b.baseY + hopY;
         }
       }
 
@@ -1531,6 +1559,11 @@ export function createStreetWorld(canvas, options = {}) {
     for (const lamp of layout?.lamps || []) {
       if ((lamp._litFactor || 0) > 0.25) litLampCount++;
     }
+    const totalBirds = (layout?.birds || []).length;
+    let visibleBirds = 0;
+    for (const b of layout?.birds || []) {
+      if (b.obj.group.visible) visibleBirds++;
+    }
     return {
       isRaining: currentIsRaining,
       openOnly: openOnlyMode,
@@ -1540,6 +1573,8 @@ export function createStreetWorld(canvas, options = {}) {
       activeRedLights,
       litLampCount,
       totalLampCount,
+      totalBirds,
+      visibleBirds,
       umbrellaVisibleCount,
       totalPeds,
       visiblePedestrians,

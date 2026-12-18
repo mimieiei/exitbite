@@ -5,9 +5,10 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.16-2';
+} from '../core/toon.js?v=2026.12.18-1';
 import {
   createStreetTree,
+  createTreeBird,
   createBusShelter,
   createStreetLamp,
   createCrosswalk,
@@ -19,10 +20,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.16-2';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.16-2';
-import { createStall } from '../archetypes/stall.js?v=2026.12.16-2';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.16-2';
+} from '../archetypes/parts.js?v=2026.12.18-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.18-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.18-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.18-1';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -192,6 +193,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const crosswalks = [];
   const pedestrians = [];
   const pets = [];
+  const birds = [];
   const cyclists = [];
   const scooters = [];
   const vehicles = [];
@@ -305,8 +307,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   if (mrtZoneEntries.length > 0 && viaductLen > 10) {
     root.add(buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries, mrtLineColor));
 
-    // Spawn 1–4 animated Taipei MRT trains on dual opposing tracks (z=-5.9 for +1, z=-6.5 for -1)
-    const trainCount = viaductLen > 320 ? 4 : viaductLen > 150 ? 3 : viaductLen > 70 ? 2 : 1;
+    // Spawn 1–5 animated Taipei MRT trains on dual opposing tracks (z=-5.9 for +1, z=-6.5 for -1)
+    const trainCount = viaductLen > 480 ? 5 : viaductLen > 320 ? 4 : viaductLen > 150 ? 3 : viaductLen > 70 ? 2 : 1;
     const patrolMinX = viaductMinX + 5.8;
     const patrolMaxX = viaductMaxX - 5.8;
     const patrolSpan = Math.max(2, patrolMaxX - patrolMinX);
@@ -348,15 +350,37 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const busStopXs = [...busXs].sort((a, b) => a - b);
 
   // Front sidewalk street trees (skipping bus shelter footprints, shifted +1.4 to z = 6.82)
+  // Place 1–2 restrained perched birds on ~38% of street trees!
   const frontTreeXs = [];
   let treeIdx = 0;
+  let birdIdx = 0;
   for (let tx = startX + 2.4; tx < endX - 2.0; tx += 6.2) {
     const nearShelter = busXs.some((bx) => Math.abs(tx - bx) < 2.4);
     if (nearShelter) continue;
     frontTreeXs.push(tx);
-    const tree = createStreetTree(treeIdx++);
+    const curTreeIdx = treeIdx++;
+    const tree = createStreetTree(curTreeIdx);
     tree.position.set(tx, 0, 6.82);
     root.add(tree);
+
+    if ((curTreeIdx * 37 + 11) % 100 < 38) {
+      const count = curTreeIdx % 3 === 0 ? 2 : 1;
+      const baseY = (tree.userData.crownTopY || 1.95) - 0.02;
+      for (let k = 0; k < count; k++) {
+        const bird = createTreeBird(birdIdx++, false);
+        const ox = count === 2 ? (k === 0 ? -0.14 : 0.14) : 0;
+        const oz = count === 2 ? (k === 0 ? 0.08 : -0.08) : 0;
+        bird.group.position.set(tx + ox, baseY, 6.82 + oz);
+        bird.group.rotation.y = (birdIdx % 2 === 0 ? 0.4 : Math.PI - 0.4);
+        root.add(bird.group);
+        birds.push({
+          obj: bird,
+          isGliding: false,
+          baseY,
+          phase: birdIdx * 1.73,
+        });
+      }
+    }
   }
 
   // Wooden benches aligned cleanly into front facility strip (z = 6.86, in line with trees 6.82 & shelters 6.35)
@@ -390,15 +414,15 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     lamps.push({ ...frontLamp, x: lx });
   }
 
-  // === 3B. MINI TAIPEI TRAFFIC LIGHTS & ZEBRA CROSSWALKS (4 NATURAL CROSSINGS, >= 3.0u CLEAR OF ALL PROPS) ===
-  const preferredCwZones = ['guting', 'taipower', 'ntu', 'wanlong'];
+  // === 3B. MINI TAIPEI TRAFFIC LIGHTS & ZEBRA CROSSWALKS (5 NATURAL CROSSINGS FOR 11 ZONES, >= 2.8u CLEAR OF ALL PROPS) ===
+  const preferredCwZones = ['guting', 'taipower', 'ntu', 'wanlong', 'dapinglin'];
   let cwTargets = preferredCwZones
     .map((zid) => zoneEntries.find((z) => z.id === zid))
     .filter(Boolean);
-  if (cwTargets.length < 4 && zoneEntries.length >= 4) {
-    // Fallback for Phase 1 (6 MRT zones without ntu): add gongguan or evenly spaced zones
+  const desiredCwCount = Math.min(5, Math.max(2, Math.round(zoneEntries.length / 2.2)));
+  if (cwTargets.length < desiredCwCount && zoneEntries.length >= desiredCwCount) {
     for (const z of zoneEntries) {
-      if (cwTargets.length >= 4) break;
+      if (cwTargets.length >= desiredCwCount) break;
       if (!cwTargets.includes(z) && z.id !== 'cksm') cwTargets.push(z);
     }
   }
@@ -457,9 +481,9 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     });
   }
 
-  // === 4. ANIMATED STROLLING PEDESTRIANS (4 STRICT NON-OVERLAPPING DIRECTIONAL Z LANES) ===
+  // === 4. ANIMATED STROLLING PEDESTRIANS (4 STRICT NON-OVERLAPPING DIRECTIONAL Z LANES, 11-ZONE SCALED) ===
   const streetSpan = Math.max(20, endX - startX - 4);
-  const pedCount = Math.max(24, Math.min(120, Math.round(streetSpan / 4.6)));
+  const pedCount = Math.max(24, Math.min(156, Math.round(streetSpan / 4.8)));
   const pedMinX = startX + 1.5;
   const pedMaxX = endX - 1.5;
   const pedSpan = Math.max(10, pedMaxX - pedMinX);
@@ -618,7 +642,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     { kind: 'car', color: '#6f8f72' },
     { kind: 'car', color: '#b8765c' },
   ];
-  const carCount = Math.max(8, Math.min(28, Math.round(streetSpan / 20)));
+  const carCount = Math.max(8, Math.min(36, Math.round(streetSpan / 21)));
   for (let v = 0; v < carCount; v++) {
     const spec = carSpecs[v % carSpecs.length];
     const dir = v % 2 === 0 ? 1 : -1;
@@ -643,7 +667,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   }
 
   // 5B. Inner Fast Lane — Taipei City Buses (236 / 251 / 606 / 0南 / 644) interleaved with cars
-  const busCount = Math.max(3, Math.min(8, Math.round(streetSpan / 75)));
+  const busCount = Math.max(3, Math.min(10, Math.round(streetSpan / 76)));
   const insertInterleaved = (laneList, items) => {
     if (items.length === 0) return;
     const stride = Math.max(1, Math.floor(laneList.length / items.length));
@@ -683,7 +707,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
 
   // 5C. Dedicated Scooter Slow Lane (z = 4.86 eastbound, z = 1.54 westbound)
   const scooterColors = ['#4f867d', '#d99838', '#b5564d', '#5c7a94', '#7a8f63'];
-  const scooterCount = Math.max(8, Math.min(26, Math.round(streetSpan / 21)));
+  const scooterCount = Math.max(8, Math.min(34, Math.round(streetSpan / 22)));
   for (let s = 0; s < scooterCount; s++) {
     const dir = s % 2 === 0 ? 1 : -1;
     const scooter = createVehicle('scooter', scooterColors[s % scooterColors.length]);
@@ -707,7 +731,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   }
 
   // 5D. Dedicated Curb-Most Cyclist Track (z = 5.46 eastbound, z = 0.94 westbound — never blocks scooters!)
-  const cyclistCount = Math.max(4, Math.min(12, Math.round(streetSpan / 50)));
+  const cyclistCount = Math.max(4, Math.min(16, Math.round(streetSpan / 48)));
   for (let c = 0; c < cyclistCount; c++) {
     const cyc = createCyclist(c);
     const dir = c % 2 === 0 ? 1 : -1;
@@ -740,6 +764,30 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   assignLanePositions(lanes.cyclistPos, 5.46, 1);
   assignLanePositions(lanes.cyclistNeg, 0.94, -1);
 
+  // === 5E. TINY GLIDING SKYLINE BIRDS (3 HIGH ABOVE SKYLINE DURING DAYTIME) ===
+  for (let gIdx = 0; gIdx < 3; gIdx++) {
+    const gBird = createTreeBird(gIdx + 10, true);
+    const dir = gIdx % 2 === 0 ? 1 : -1;
+    const gx = startX + 20 + ((gIdx + 0.5) / 3) * (endX - startX - 40);
+    const gy = 7.4 + gIdx * 0.9;
+    const gz = -4.5 + gIdx * 3.2;
+    gBird.group.position.set(gx, gy, gz);
+    gBird.group.rotation.y = dir > 0 ? 0 : Math.PI;
+    root.add(gBird.group);
+    birds.push({
+      obj: gBird,
+      isGliding: true,
+      x: gx,
+      baseY: gy,
+      baseZ: gz,
+      dir,
+      speed: 2.2 + gIdx * 0.35,
+      phase: gIdx * 2.4,
+      minX: startX + 5,
+      maxX: endX - 5,
+    });
+  }
+
   return {
     root,
     bounds: {
@@ -756,6 +804,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     pedestrians,
     pedLanes,
     pets,
+    birds,
     cyclists,
     scooters,
     vehicles,

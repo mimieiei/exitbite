@@ -2,8 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.16-2';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.16-2';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.18-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.18-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -186,7 +186,7 @@ export function createHudController({
     }
 
     if (phaseFilter === 1) {
-      subtitleEl.textContent = '捷運綠線六站 · 中正紀念堂 — 景美 3D 散步地圖';
+      subtitleEl.textContent = '捷運綠線七站 · 中正紀念堂 — 大坪林 3D 散步地圖';
     } else {
       subtitleEl.textContent = '台北捷運・大學城 3D 即時散步美食地圖';
     }
@@ -309,7 +309,7 @@ export function createHudController({
           </ul>
         </div>
         <div class="modal-foot-note">
-          <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>中正紀念堂（G10）・古亭（G09）・台電大樓（G08）・公館（G07）・萬隆（G06）・景美（G05）</strong> 六大捷運站周邊，並延伸至 <strong>台灣師範大學（師大商圈）</strong> 與 <strong>台灣大學（溫州街・新生南路・118 巷）</strong> 校園生活圈，全區 8 區 144 家涵蓋午晚餐正餐與凌晨深夜宵夜。<br/>
+          <strong>涵蓋範圍：</strong>串聯松山新店線 <strong>中正紀念堂（G10）・古亭（G09）・台電大樓（G08）・公館（G07）・萬隆（G06）・景美（G05）・大坪林（G04）</strong> 七大捷運站周邊，並延伸至 <strong>台灣師範大學、台灣大學、台灣科技大學、世新大學</strong> 四大校園生活圈，全區 11 區 198 家涵蓋午晚餐正餐與凌晨深夜宵夜。<br/>
           <strong>操作提示：</strong>拖曳畫面或按鍵盤 <code>←</code> / <code>→</code> 漫步街區、滾輪縮放、拖動下方時間軸觀察日夜光影與營業狀態變化。
         </div>
       </div>

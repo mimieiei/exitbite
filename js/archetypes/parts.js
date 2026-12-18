@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.16-2';
+} from '../core/toon.js?v=2026.12.18-1';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -74,7 +74,99 @@ export function createStreetTree(variant = 0) {
     g.add(puff);
   }
 
+  g.userData.crownTopY = 0.08 + trunkH + r * 0.72 + r * 0.94;
   return g;
+}
+
+/**
+ * Tiny, adorable rounded chibi Taipei birds: 麻雀 (sparrow) & 白頭翁 (light-vented bulbul).
+ * Smooth SphereGeometry/ConeGeometry wrapped in addSilhouetteHull (castShadow = false, edges = false).
+ */
+export function createTreeBird(seed = 0, isGliding = false) {
+  const g = new THREE.Group();
+  const isSparrow = Math.abs(seed) % 2 === 0;
+  const bodyColor = isSparrow ? '#9e6b43' : '#7e8c69';
+  const bellyColor = isSparrow ? '#f2e8d4' : '#f0ece0';
+  const capColor = isSparrow ? '#6e4426' : '#24262a';
+
+  const makeRound = (geo, col, hull = 1.16) => {
+    const m = new THREE.Mesh(geo, createToonMaterial(col));
+    m.castShadow = false;
+    m.receiveShadow = false;
+    if (hull > 1) addSilhouetteHull(m, hull);
+    return m;
+  };
+
+  if (isGliding) {
+    // Tiny soaring skyline bird (+X forward)
+    const body = makeRound(new THREE.SphereGeometry(0.055, 8, 6), bodyColor, 1.15);
+    body.scale.set(1.65, 0.75, 0.85);
+    g.add(body);
+
+    const wingGeo = new THREE.BoxGeometry(0.11, 0.018, 0.22);
+    const leftWing = makeRound(wingGeo, capColor, 1.12);
+    leftWing.position.set(0, 0.02, -0.14);
+    g.add(leftWing);
+
+    const rightWing = makeRound(wingGeo, capColor, 1.12);
+    rightWing.position.set(0, 0.02, 0.14);
+    g.add(rightWing);
+
+    return { group: g, headGroup: null, leftWing, rightWing, isGliding: true, species: isSparrow ? 'sparrow' : 'bulbul' };
+  }
+
+  // Perched chibi bird (+X forward)
+  const body = makeRound(new THREE.SphereGeometry(0.072, 10, 8), bodyColor, 1.15);
+  body.scale.set(1.22, 0.92, 0.95);
+  body.position.set(0, 0.068, 0);
+  g.add(body);
+
+  const belly = new THREE.Mesh(new THREE.SphereGeometry(0.058, 8, 6), createToonMaterial(bellyColor));
+  belly.scale.set(1.05, 0.82, 0.88);
+  belly.position.set(0.018, 0.055, 0);
+  belly.castShadow = false;
+  g.add(belly);
+
+  const headGroup = new THREE.Group();
+  headGroup.position.set(0.072, 0.135, 0);
+  const head = makeRound(new THREE.SphereGeometry(0.055, 10, 8), bodyColor, 1.15);
+  headGroup.add(head);
+
+  if (isSparrow) {
+    const cap = new THREE.Mesh(new THREE.SphereGeometry(0.052, 8, 6), createToonMaterial(capColor));
+    cap.scale.set(1.0, 0.55, 1.0);
+    cap.position.set(-0.004, 0.028, 0);
+    cap.castShadow = false;
+    headGroup.add(cap);
+  } else {
+    // Iconic 白頭翁 black cap + crisp white crown patch!
+    const blackCap = new THREE.Mesh(new THREE.SphereGeometry(0.053, 8, 6), createToonMaterial(capColor));
+    blackCap.scale.set(1.02, 0.65, 1.02);
+    blackCap.position.set(0.004, 0.024, 0);
+    blackCap.castShadow = false;
+    headGroup.add(blackCap);
+
+    const whiteCrown = new THREE.Mesh(new THREE.SphereGeometry(0.044, 8, 6), createToonMaterial('#faf8f2'));
+    whiteCrown.scale.set(0.95, 0.52, 0.92);
+    whiteCrown.position.set(-0.018, 0.036, 0);
+    whiteCrown.castShadow = false;
+    headGroup.add(whiteCrown);
+  }
+
+  const beak = new THREE.Mesh(new THREE.ConeGeometry(0.018, 0.045, 5), createToonMaterial('#2b2824'));
+  beak.rotation.z = -Math.PI / 2;
+  beak.position.set(0.068, -0.004, 0);
+  beak.castShadow = false;
+  headGroup.add(beak);
+
+  g.add(headGroup);
+
+  const tail = makeRound(new THREE.ConeGeometry(0.022, 0.1, 6), capColor, 1.15);
+  tail.rotation.z = 0.85;
+  tail.position.set(-0.105, 0.088, 0);
+  g.add(tail);
+
+  return { group: g, headGroup, leftWing: null, rightWing: null, isGliding: false, species: isSparrow ? 'sparrow' : 'bulbul' };
 }
 
 /**

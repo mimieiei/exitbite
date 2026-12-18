@@ -7,13 +7,15 @@ import {
   createInkCylinder,
   createInkSphere,
   addInkEdges,
+  addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.16-2';
-import { createStreetTree, createRoyalPalm, createYouBikeRack } from './parts.js?v=2026.12.16-2';
+} from '../core/toon.js?v=2026.12.18-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.18-1';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
 const MRT_RED = '#e3002c';
+const MRT_YELLOW = '#f5b800';
 const LIBERTY_BLUE = '#1e4e8c';
 const LIBERTY_BLUE_LIGHT = '#2761ad';
 const MARBLE_WHITE = '#f6f3eb';
@@ -359,6 +361,60 @@ function buildMrtStation(zone, variant) {
     }
 
     g.add(archGroup);
+  } else if (variant === 'dapinglin') {
+    // 大坪林站 (G04 / Y07 Interchange): Green Line × Circular Yellow Line dual fascia + Y07 badge + warm timber entrance!
+    const yellowBand = createInkBox(W - 0.8, 0.14, 3.74, MRT_YELLOW, { edges: false });
+    yellowBand.position.set(0, 2.93 + hallH - 0.46, -4.65);
+    g.add(yellowBand);
+
+    // Dual-line transfer badge plaque (G04 | Y07 環狀線轉乘) on left front concourse
+    const ySignW = 2.15;
+    const ySignH = 0.62;
+    const yTex = createSignTexture({
+      text: '環狀線轉乘',
+      subtext: 'G04 × Y07 TRANSFER',
+      badgeText: 'Y07',
+      badgeBg: MRT_YELLOW,
+      badgeColor: '#1a1a1a',
+      bgColor: '#fbf8f0',
+      textColor: '#1a1a1a',
+      borderColor: '#1a1a1a',
+      accentColor: MRT_YELLOW,
+      width: Math.round(160 * (ySignW / ySignH)),
+      height: 160,
+      align: 'left',
+    });
+    const ySignMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: yTex || null,
+      gradientMap: winMat.gradientMap,
+      emissive: new THREE.Color('#fff0c0'),
+      emissiveMap: yTex || null,
+      emissiveIntensity: 0.08,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    signMats.push(ySignMat);
+    const yFrameMat = createToonMaterial('#fbf8f0');
+    const yBadge = new THREE.Mesh(
+      new THREE.BoxGeometry(ySignW, ySignH, 0.1),
+      [yFrameMat, yFrameMat, yFrameMat, yFrameMat, ySignMat, yFrameMat]
+    );
+    yBadge.position.set(-1.35, 3.82, -2.76);
+    addInkEdges(yBadge, 20, INK_LINE_MAT);
+    g.add(yBadge);
+
+    // Modern Xindian glass-and-warm-timber transfer concourse entrance + yellow highlight column on right plaza
+    const timberBeam = createInkBox(2.35, 0.2, 0.34, '#b5834e');
+    timberBeam.position.set(3.25, 2.24, -2.55);
+    g.add(timberBeam);
+    const yellowCol = createInkBox(0.28, 2.18, 0.3, MRT_YELLOW);
+    yellowCol.position.set(2.18, 1.15, -2.55);
+    g.add(yellowCol);
+    const timberCol = createInkBox(0.26, 2.18, 0.28, '#b5834e');
+    timberCol.position.set(4.32, 1.15, -2.55);
+    g.add(timberCol);
   }
 
   // Iconic cantilevered corrugated station roof (cream decking + crisp parallel rib lines!)
@@ -1130,7 +1186,367 @@ function buildNtuCampus(zone) {
 }
 
 /**
- * Landmark factory for all 8 Taipei zones (Phase 1 MRT 6 stations + Phase 2 Campuses).
+ * Campus Landmark: 國立臺灣科技大學 (NTUST) — Modern Tech Gate & Stepped International Building (國際大樓)!
+ */
+function buildNtustCampus(zone) {
+  const g = new THREE.Group();
+  const W = 11.4;
+  const winMats = [];
+  const signMats = [];
+  const lampMats = [];
+
+  const STEEL_BLUE = zone?.lineColor || '#1c4e80';
+  const AMBER_GOLD = '#e8a825';
+  const CONCRETE = '#eceae4';
+  const CONCRETE_DARK = '#d4d1c9';
+
+  // Clean modern pale-gray architectural concrete plaza
+  const plaza = createInkBox(W + 0.4, 0.14, 8.4, '#e5e4e0', { castShadow: false });
+  plaza.position.set(0, 0.07, -3.9);
+  g.add(plaza);
+
+  const walk = createInkBox(3.4, 0.06, 6.6, '#d6d8db', { castShadow: false });
+  walk.position.set(0, 0.15, -3.8);
+  g.add(walk);
+
+  // Shared night-glowing glass curtain-wall material
+  const winMat = createToonMaterial('#5c7894', {
+    emissive: new THREE.Color('#ffd98c'),
+    emissiveIntensity: 0.06,
+  });
+  winMats.push(winMat);
+
+  // === 1. STEPPED MODERN INTERNATIONAL BUILDING (國際大樓) ===
+  const towerH = 4.4;
+  const tower = createInkBox(4.8, towerH, 2.6, CONCRETE);
+  tower.position.set(-1.6, 0.14 + towerH / 2, -6.1);
+  g.add(tower);
+
+  const wingH = 3.2;
+  const wing = createInkBox(3.8, wingH, 2.3, CONCRETE_DARK);
+  wing.position.set(2.5, 0.14 + wingH / 2, -6.2);
+  g.add(wing);
+
+  // Steel-blue horizontal spandrel bands & glass grid across tower
+  for (const sy of [1.25, 2.35, 3.45, 4.35]) {
+    const band = createInkBox(4.92, 0.18, 2.7, STEEL_BLUE, { castShadow: false });
+    band.position.set(-1.6, sy, -6.1);
+    g.add(band);
+  }
+  for (let row = 0; row < 3; row++) {
+    for (let col = 0; col < 4; col++) {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.72, 0.1), winMat);
+      pane.position.set(-3.18 + col * 1.05, 1.8 + row * 1.1, -4.78);
+      pane.castShadow = false;
+      addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
+      g.add(pane);
+    }
+  }
+  // Wing steel-blue roof trim & windows
+  const wingCap = createInkBox(3.92, 0.18, 2.4, STEEL_BLUE, { castShadow: false });
+  wingCap.position.set(2.5, 0.14 + wingH, -6.2);
+  g.add(wingCap);
+  for (let col = 0; col < 3; col++) {
+    for (let row = 0; row < 2; row++) {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.82, 0.1), winMat);
+      pane.position.set(1.45 + col * 1.05, 1.35 + row * 1.15, -5.03);
+      pane.castShadow = false;
+      addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
+      g.add(pane);
+    }
+  }
+
+  // === 2. SLEEK MODERN GEOMETRIC MAIN GATE ARCHWAY ===
+  const gateZ = -2.05;
+  for (const side of [-1, 1]) {
+    const pylon = createInkBox(0.72, 2.75, 0.72, CONCRETE);
+    pylon.position.set(side * 2.15, 0.14 + 1.375, gateZ);
+    g.add(pylon);
+    const steelFin = createInkBox(0.18, 2.85, 0.86, '#36414d', { castShadow: false });
+    steelFin.position.set(side * 1.82, 0.14 + 1.42, gateZ);
+    g.add(steelFin);
+  }
+  const beam = createInkBox(5.6, 0.56, 0.82, CONCRETE);
+  beam.position.set(0, 0.14 + 2.85, gateZ);
+  g.add(beam);
+  const blueTrim = createInkBox(5.72, 0.18, 0.88, STEEL_BLUE, { castShadow: false });
+  blueTrim.position.set(0, 0.14 + 3.18, gateZ);
+  g.add(blueTrim);
+
+  // Warm amber-gold sculptural crest accent on top-right of gate beam
+  const crest = createInkCylinder(0.28, 0.28, 0.1, 12, AMBER_GOLD, { castShadow: false });
+  crest.rotation.x = Math.PI / 2;
+  crest.position.set(-2.15, 0.14 + 2.85, gateZ + 0.44);
+  g.add(crest);
+
+  // High-DPI NTUST plaque
+  const sW = 3.1;
+  const sH = 0.72;
+  const plaqueTex = createSignTexture({
+    text: zone?.name || '台灣科技大學',
+    subtext: 'NTUST · 國際大樓',
+    badgeText: zone?.badge || '科',
+    badgeBg: STEEL_BLUE,
+    badgeColor: '#ffffff',
+    bgColor: '#faf8f2',
+    textColor: '#1a1a1a',
+    borderColor: '#1a1a1a',
+    accentColor: AMBER_GOLD,
+    width: Math.round(192 * (sW / sH)),
+    height: 192,
+    align: 'left',
+  });
+  const signMat = new THREE.MeshToonMaterial({
+    color: 0xffffff,
+    map: plaqueTex || null,
+    gradientMap: winMat.gradientMap,
+    emissive: new THREE.Color('#fff0c4'),
+    emissiveMap: plaqueTex || null,
+    emissiveIntensity: 0.08,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  });
+  signMats.push(signMat);
+  const fMat = createToonMaterial('#faf8f2');
+  const plaque = new THREE.Mesh(
+    new THREE.BoxGeometry(sW, sH, 0.12),
+    [fMat, fMat, fMat, fMat, signMat, fMat]
+  );
+  plaque.position.set(0.25, 0.14 + 2.85, gateZ + 0.46);
+  addInkEdges(plaque, 20, INK_LINE_MAT);
+  g.add(plaque);
+
+  // Modern plaza trees, bench & glowing bollard lamps
+  for (const [tx, tz, v] of [[-4.2, -3.4, 0], [4.2, -3.2, 2]]) {
+    const t = createStreetTree(v);
+    t.position.set(tx, 0.14, tz);
+    g.add(t);
+  }
+  const bench = createBench();
+  bench.position.set(3.85, 0.14, -1.25);
+  g.add(bench);
+
+  for (const lx of [-2.8, 2.8]) {
+    const lm = new THREE.MeshBasicMaterial({ color: 0xf9f2dc });
+    lampMats.push(lm);
+    const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.22), lm);
+    bulb.position.set(lx, 0.14 + 0.56, -1.35);
+    g.add(bulb);
+    const post = createInkBox(0.2, 0.45, 0.2, '#3a424a', { castShadow: false });
+    post.position.set(lx, 0.14 + 0.22, -1.35);
+    g.add(post);
+  }
+
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-3.65, 0.14, -0.95);
+  g.add(bikes);
+
+  tagLandmarkMeshes(g, zone);
+
+  return {
+    group: g,
+    width: W,
+    anchorLocal: new THREE.Vector3(0, 3.9, gateZ - 0.1),
+    setNight(factor) {
+      const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+      for (const m of winMats) {
+        m.emissiveIntensity = 0.06 + f * 0.9;
+        m.color.setHex(f > 0.45 ? 0xf2d79c : 0x5c7894);
+      }
+      for (const m of signMats) m.emissiveIntensity = 0.08 + f * 0.72;
+      for (const m of lampMats) m.color.setHex(f > 0.2 ? 0xffe494 : 0xf9f2dc);
+    },
+    setYouBikeCount(available) {
+      bikes.userData?.setBikeCount?.(available);
+    },
+  };
+}
+
+/**
+ * Campus Landmark: 世新大學 (SHU) — Iconic「山洞口」Tunnel Gate nestled in a lush green hillside + media tower!
+ */
+function buildShuCampus(zone) {
+  const g = new THREE.Group();
+  const W = 11.6;
+  const signMats = [];
+  const lampMats = [];
+  const tunnelGlowMats = [];
+
+  const SHU_RED = zone?.lineColor || '#c43b31';
+  const SHU_GOLD = '#e8b84b';
+  const ARCH_WHITE = '#f3efe6';
+
+  // Plaza & warm brick-stone walkway leading straight into the iconic tunnel gate
+  const plaza = createInkBox(W + 0.4, 0.14, 8.6, '#e6dfd1', { castShadow: false });
+  plaza.position.set(0, 0.07, -4.0);
+  g.add(plaza);
+
+  const walk = createInkBox(3.2, 0.06, 5.4, '#c7a48a', { castShadow: false });
+  walk.position.set(0, 0.15, -2.5);
+  g.add(walk);
+
+  // === 1. LUSH GREEN TERRACED HILLSIDE MOUND (organic rounded spheres + silhouette hulls!) ===
+  const hillSpecs = [
+    [0, 1.35, -6.2, 4.6, 2.35, 2.5, '#5c8f4b'],
+    [-3.1, 1.1, -6.0, 2.6, 1.85, 2.2, '#6da158'],
+    [3.15, 1.15, -6.0, 2.65, 1.9, 2.2, '#4b7a3d'],
+    [0.2, 2.25, -6.7, 3.1, 1.75, 1.9, '#649852'],
+  ];
+  for (const [hx, hy, hz, sx, sy, sz, col] of hillSpecs) {
+    const hill = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), createToonMaterial(col));
+    hill.scale.set(sx, sy, sz);
+    hill.position.set(hx, hy, hz);
+    hill.receiveShadow = true;
+    hill.castShadow = true;
+    addSilhouetteHull(hill, 1.045);
+    g.add(hill);
+  }
+
+  // === 2. FAMOUS WHITE-CONCRETE SEMICIRCULAR「山洞口」TUNNEL GATE ARCH ===
+  const gateZ = -3.35;
+  // Portal surround wall cradling the tunnel mouth
+  const leftWall = createInkBox(1.55, 2.55, 0.85, ARCH_WHITE);
+  leftWall.position.set(-2.05, 0.14 + 1.275, gateZ);
+  g.add(leftWall);
+
+  const rightWall = createInkBox(1.55, 2.55, 0.85, ARCH_WHITE);
+  rightWall.position.set(2.05, 0.14 + 1.275, gateZ);
+  g.add(rightWall);
+
+  const topHeader = createInkBox(5.65, 0.85, 0.92, ARCH_WHITE);
+  topHeader.position.set(0, 0.14 + 2.42, gateZ);
+  g.add(topHeader);
+
+  // Curved white-concrete semicircular arch crown rim
+  const archGeo = new THREE.CylinderGeometry(1.42, 1.42, 0.94, 16, 1, false, 0, Math.PI);
+  archGeo.rotateZ(Math.PI / 2);
+  archGeo.rotateY(Math.PI / 2);
+  const archRim = new THREE.Mesh(archGeo, createToonMaterial(ARCH_WHITE));
+  archRim.position.set(0, 0.14 + 1.45, gateZ);
+  archRim.scale.set(1.0, 0.92, 1.0);
+  addInkEdges(archRim, 28, INK_LINE_MAT);
+  g.add(archRim);
+
+  // Dark recessed semicircular tunnel interior vault + warm night interior glow strip!
+  const tunnelGeo = new THREE.CylinderGeometry(1.22, 1.22, 2.4, 16, 1, false, 0, Math.PI);
+  tunnelGeo.rotateZ(Math.PI / 2);
+  tunnelGeo.rotateY(Math.PI / 2);
+  const tunnelMat = createToonMaterial('#25272b', {
+    emissive: new THREE.Color('#ffcf75'),
+    emissiveIntensity: 0.04,
+  });
+  tunnelGlowMats.push(tunnelMat);
+  const tunnelVoid = new THREE.Mesh(tunnelGeo, tunnelMat);
+  tunnelVoid.position.set(0, 0.14 + 0.02, gateZ - 0.85);
+  tunnelVoid.scale.set(1.0, 1.65, 1.0);
+  g.add(tunnelVoid);
+
+  // Crimson-gold fascia crown above the tunnel arch
+  const redCrown = createInkBox(5.82, 0.2, 1.0, SHU_RED, { castShadow: false });
+  redCrown.position.set(0, 0.14 + 2.92, gateZ);
+  g.add(redCrown);
+
+  // Bold "世新大學 SHU" crimson-gold signage across top of arch
+  const sW = 3.6;
+  const sH = 0.72;
+  const plaqueTex = createSignTexture({
+    text: zone?.name || '世新大學',
+    subtext: 'SHU · 山洞口',
+    badgeText: zone?.badge || '世',
+    badgeBg: SHU_GOLD,
+    badgeColor: '#3d1512',
+    bgColor: SHU_RED,
+    textColor: '#fff6e0',
+    borderColor: SHU_GOLD,
+    accentColor: SHU_GOLD,
+    width: Math.round(192 * (sW / sH)),
+    height: 192,
+    align: 'left',
+  });
+  const signMat = new THREE.MeshToonMaterial({
+    color: 0xffffff,
+    map: plaqueTex || null,
+    emissive: new THREE.Color('#ffd88a'),
+    emissiveMap: plaqueTex || null,
+    emissiveIntensity: 0.1,
+    polygonOffset: true,
+    polygonOffsetFactor: 1,
+    polygonOffsetUnits: 1,
+  });
+  signMats.push(signMat);
+  const fMat = createToonMaterial(SHU_RED);
+  const plaque = new THREE.Mesh(
+    new THREE.BoxGeometry(sW, sH, 0.12),
+    [fMat, fMat, fMat, fMat, signMat, fMat]
+  );
+  plaque.position.set(0, 0.14 + 2.42, gateZ + 0.5);
+  addInkEdges(plaque, 20, INK_LINE_MAT);
+  g.add(plaque);
+
+  // Twin warm archway lamps flanking tunnel mouth
+  for (const lx of [-1.75, 1.75]) {
+    const lm = new THREE.MeshBasicMaterial({ color: 0xfff1cc });
+    lampMats.push(lm);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), lm);
+    globe.position.set(lx, 0.14 + 2.1, gateZ + 0.52);
+    g.add(globe);
+  }
+
+  // === 3. SUBTLE BROADCAST / MEDIA TOWER ANTENNA PEEKING BEHIND HILL ===
+  const mast = createInkCylinder(0.03, 0.14, 2.35, 6, '#cfd6db', { castShadow: false });
+  mast.position.set(1.85, 4.45, -6.45);
+  g.add(mast);
+  for (const dy of [4.2, 4.85]) {
+    const dish = createInkCylinder(0.22, 0.08, 0.12, 8, '#e6e2d8', { castShadow: false });
+    dish.position.set(1.85, dy, -6.45);
+    g.add(dish);
+  }
+  const beaconMat = new THREE.MeshBasicMaterial({ color: 0xc94238 });
+  lampMats.push(beaconMat);
+  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), beaconMat);
+  beacon.position.set(1.85, 5.68, -6.45);
+  g.add(beacon);
+
+  // Flanking trees & YouBike rack
+  for (const [tx, tz, v] of [[-4.35, -2.5, 2], [4.35, -2.4, 0]]) {
+    const t = createStreetTree(v);
+    t.position.set(tx, 0.14, tz);
+    g.add(t);
+  }
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-3.65, 0.14, -0.9);
+  g.add(bikes);
+
+  tagLandmarkMeshes(g, zone);
+
+  return {
+    group: g,
+    width: W,
+    anchorLocal: new THREE.Vector3(0, 3.85, gateZ - 0.1),
+    setNight(factor) {
+      const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+      for (const m of signMats) m.emissiveIntensity = 0.1 + f * 0.78;
+      for (const m of tunnelGlowMats) {
+        m.emissiveIntensity = 0.04 + f * 0.65;
+        m.color.setHex(f > 0.4 ? 0x6b5839 : 0x25272b);
+      }
+      for (let i = 0; i < lampMats.length; i++) {
+        if (lampMats[i] === beaconMat) {
+          beaconMat.color.setHex(f > 0.2 ? 0xff4738 : 0xb84a42);
+        } else {
+          lampMats[i].color.setHex(f > 0.2 ? 0xffe494 : 0xfff1cc);
+        }
+      }
+    },
+    setYouBikeCount(available) {
+      bikes.userData?.setBikeCount?.(available);
+    },
+  };
+}
+
+/**
+ * Landmark factory for all 11 Taipei/New Taipei zones (Phase 1 MRT 7 stations + Phase 2 4 Campuses).
  */
 export function createLandmark(zone) {
   const type = zone?.landmarkType || '';
@@ -1147,10 +1563,16 @@ export function createLandmark(zone) {
       return buildMrtStation(zone, 'wanlong');
     case 'mrt-jingmei':
       return buildMrtStation(zone, 'jingmei');
+    case 'mrt-dapinglin':
+      return buildMrtStation(zone, 'dapinglin');
     case 'campus-ntnu':
       return buildNtnuCampus(zone);
     case 'campus-ntu':
       return buildNtuCampus(zone);
+    case 'campus-ntust':
+      return buildNtustCampus(zone);
+    case 'campus-shu':
+      return buildShuCampus(zone);
     default:
       if (zone?.kind === 'campus') return buildNtnuCampus(zone);
       return buildMrtStation(zone, 'taipower');

@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.16-2';
+} from './core/clock.js?v=2026.12.18-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.16-2';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.16-2';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.16-2';
-import { createStreetWorld } from './street/world.js?v=2026.12.16-2';
-import { createHudController } from './ui/hud.js?v=2026.12.16-2';
-import { createLabelsController } from './ui/labels.js?v=2026.12.16-2';
-import { createPanelController } from './ui/panel.js?v=2026.12.16-2';
-import { createListController } from './ui/list.js?v=2026.12.16-2';
+} from './core/storage.js?v=2026.12.18-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.18-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.18-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.18-1';
+import { createHudController } from './ui/hud.js?v=2026.12.18-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.18-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.18-1';
+import { createListController } from './ui/list.js?v=2026.12.18-1';
 
 let userState = loadUserState();
 
@@ -186,8 +186,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.16-2'),
-      fetch('./data/stores.json?v=2026.12.16-2'),
+      fetch('./data/zones.json?v=2026.12.18-1'),
+      fetch('./data/stores.json?v=2026.12.18-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -306,8 +306,8 @@ async function init() {
       rebuildPhase({ preserveZone: true });
       showToast(
         nextPhase === 1
-          ? '已切換至：捷運綠線六站（中正紀念堂–景美）'
-          : '已切換至全區：含師大・台大校園周邊'
+          ? '已切換至：捷運綠線七站（中正紀念堂–大坪林）'
+          : '已切換至全區：含師大・台大・台科大・世新'
       );
     },
     onZoneJump: (zoneId) => {
@@ -675,7 +675,7 @@ async function init() {
 
     const pickedZone = zoneMap.get(picked.zoneId);
     const pickedZoneName = pickedZone?.name || picked.zoneId;
-    const scopeLabel = state.phaseFilter === 1 ? '捷運六站' : '全區';
+    const scopeLabel = state.phaseFilter === 1 ? '捷運七站' : '全區';
     const mealLabel = getMealLabelForMinutes(state.minutes);
 
     selectAndOpenStore(picked.id, {

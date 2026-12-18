@@ -629,11 +629,19 @@ body.drawer-open .hud-top-right {
 .zone-pills {
   display: flex;
   align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
+  justify-content: safe center;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
   gap: 8px;
   max-width: 100%;
+  padding: 2px 4px 4px;
   pointer-events: auto;
+}
+
+.zone-pills::-webkit-scrollbar {
+  display: none;
 }
 
 .zone-pill {
@@ -1154,6 +1162,10 @@ body.drawer-open .hud-top-right {
   font-weight: 700;
   line-height: 1.15;
   white-space: nowrap;
+}
+
+.landmark-youbike[hidden] {
+  display: none;
 }
 
 .landmark-youbike.is-low {
