@@ -9,8 +9,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.18-4';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.18-4';
+} from '../core/toon.js?v=2026.12.18-5';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.18-5';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -298,13 +298,13 @@ export function createShopfront(store, index = 0) {
     g.add(jpFascia);
   } else if (cuisineTheme === 'korean-bbq') {
     // 6B) Hanok dark blue-gray curved hip-roof eaves + shiny silver BBQ exhaust stack rising above roofline!
-    const hanokRoof = createInkBox(W + 0.18, 0.16, 0.48, '#3c4756');
+    const hanokRoof = createInkBox(W + 0.08, 0.16, 0.48, '#3c4756');
     hanokRoof.position.set(0, H + 0.12, D / 2 + 0.04);
     hanokRoof.rotation.x = 0.25;
     g.add(hanokRoof);
     for (const sx of [-1, 1]) {
-      const tip = createInkBox(0.32, 0.1, 0.46, '#3c4756', { castShadow: false });
-      tip.position.set(sx * (W / 2 + 0.16), H + 0.17, D / 2 + 0.04);
+      const tip = createInkBox(0.24, 0.1, 0.46, '#3c4756', { castShadow: false });
+      tip.position.set(sx * (W / 2 - 0.02), H + 0.17, D / 2 + 0.04);
       tip.rotation.z = sx * 0.28;
       g.add(tip);
     }
