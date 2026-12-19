@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.19-2';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.19-2';
+} from '../core/toon.js?v=2026.12.19-3';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.19-3';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -52,9 +52,9 @@ function buildMrtStation(zone, variant) {
   const lampMats = [];
   const lanternMats = [];
 
-  // Station plaza concrete deck pad
-  const plaza = createInkBox(W + 0.4, 0.14, 7.6, '#e7dfd0', { castShadow: false });
-  plaza.position.set(0, 0.07, -3.5);
+  // Station plaza concrete deck pad (front edge strictly at z = -0.66, clear of back sidewalk pedestrians at z = -0.52 / -0.18!)
+  const plaza = createInkBox(W + 0.4, 0.14, 6.64, '#e7dfd0', { castShadow: false });
+  plaza.position.set(0, 0.07, -3.98);
   g.add(plaza);
 
   // Support piers holding elevated concourse & viaduct
@@ -234,9 +234,9 @@ function buildMrtStation(zone, variant) {
       }
     };
 
-    // Front plaza neighborhood planters (left & right of YouBike rack)
-    addPlanterBox(-3.65, 0.14, -0.92, 1.85, 0.72, 0);
-    addPlanterBox(3.15, 0.14, -1.02, 1.65, 0.72, 2);
+    // Front plaza neighborhood planters (left & right of YouBike rack, strictly inside plaza z <= -0.66)
+    addPlanterBox(-3.65, 0.14, -1.16, 1.85, 0.72, 0);
+    addPlanterBox(3.15, 0.14, -1.16, 1.65, 0.72, 2);
 
     // Concourse balcony greenery troughs overlooking Roosevelt Rd Sec. 5
     addPlanterBox(-1.65, 2.93, -2.56, 2.05, 0.46, 1);
@@ -622,14 +622,14 @@ function buildMrtStation(zone, variant) {
     g.add(bulb);
   }
 
-  // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza!
+  // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza (clear of sidewalk pedestrians!)
   const bikes = createYouBikeRack(6);
-  bikes.position.set(variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.05);
+  bikes.position.set(variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
   g.add(bikes);
 
-  // Flanking plaza tree (positioned to leave Jingmei Night Market archway unobstructed)
+  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians & Jingmei archway)
   const tree = createStreetTree(variant === 'guting' || variant === 'wanlong' ? 2 : 0);
-  tree.position.set(variant === 'jingmei' ? -4.55 : 4.55, 0.14, variant === 'jingmei' ? -0.95 : -1.1);
+  tree.position.set(variant === 'jingmei' ? -3.85 : 4.55, 0.14, variant === 'jingmei' ? -1.25 : -1.3);
   g.add(tree);
 
   tagLandmarkMeshes(g, zone);
@@ -893,9 +893,9 @@ function buildNtnuCampus(zone) {
     g.add(t);
   }
 
-  // Campus YouBike 2.0 rack outside campus plaza
+  // Campus YouBike 2.0 rack tucked cleanly inside campus plaza (z <= -0.65)
   const bikes = createYouBikeRack(5);
-  bikes.position.set(-3.4, 0.14, -0.85);
+  bikes.position.set(-3.4, 0.14, -1.08);
   g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
@@ -1171,9 +1171,9 @@ function buildNtuCampus(zone) {
   leftTree2.position.set(-3.15, 0.14, -3.95);
   g.add(leftTree2);
 
-  // Campus YouBike rack outside the left perimeter!
+  // Campus YouBike rack tucked cleanly inside left plaza (z <= -0.65)
   const bikes = createYouBikeRack(5);
-  bikes.position.set(-4.6, 0.14, -0.75);
+  bikes.position.set(-4.6, 0.14, -1.08);
   g.add(bikes);
 
   tagLandmarkMeshes(g, zone);
