@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.19-3';
+} from '../core/toon.js?v=2026.12.19-4';
 
 export function hashString(str) {
   let h = 2166136261;
@@ -752,16 +752,16 @@ export function createPedestrian(seed = 0) {
 
   // Rainy-day editorial umbrella (initially hidden, shown automatically on rainy weather)
   const umbrella = new THREE.Group();
-  umbrella.position.set(0.04, 0.56, 0.05);
-  umbrella.rotation.x = 0.12;
+  umbrella.position.set(0, 0.56, 0.04);
+  umbrella.rotation.x = 0.1;
   umbrella.visible = false;
 
-  const handle = createInkCylinder(0.014, 0.014, 0.44, 6, '#2b2d30', { edges: false, castShadow: false });
-  handle.position.y = 0.22;
+  const handle = createInkCylinder(0.014, 0.014, 0.42, 6, '#2b2d30', { edges: false, castShadow: false });
+  handle.position.y = 0.21;
   umbrella.add(handle);
 
   const umbrellaColor = UMBRELLA_PALETTE[Math.abs(seed * 3 + 1) % UMBRELLA_PALETTE.length];
-  const canopyGeo = new THREE.SphereGeometry(0.32, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.54);
+  const canopyGeo = new THREE.SphereGeometry(0.26, 8, 5, 0, Math.PI * 2, 0, Math.PI * 0.54);
   const canopyMat = createToonMaterial(umbrellaColor, { side: THREE.DoubleSide });
   const canopy = new THREE.Mesh(canopyGeo, canopyMat);
   canopy.position.y = 0.28;
@@ -770,8 +770,8 @@ export function createPedestrian(seed = 0) {
   addInkEdges(canopy, 22, INK_LINE_MAT);
   umbrella.add(canopy);
 
-  const finial = createInkCylinder(0.011, 0.018, 0.06, 6, '#2b2d30', { edges: false, castShadow: false });
-  finial.position.y = 0.61;
+  const finial = createInkCylinder(0.011, 0.016, 0.055, 6, '#2b2d30', { edges: false, castShadow: false });
+  finial.position.y = 0.55;
   umbrella.add(finial);
 
   g.add(umbrella);

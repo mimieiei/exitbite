@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.19-3';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.19-3';
-import { buildStreetLayout } from './layout.js?v=2026.12.19-3';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.19-3';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.19-4';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.19-4';
+import { buildStreetLayout } from './layout.js?v=2026.12.19-4';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.19-4';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -970,7 +970,7 @@ export function createStreetWorld(canvas, options = {}) {
         // Crossing pedestrians walk down the sidewalk, wait at red light, cross once, then stroll away (no ping-pong!)
         const minPedX = (layout.bounds?.startX ?? 0) + 1.8;
         const maxPedX = (layout.bounds?.endX ?? 100) - 1.8;
-        const laneZFor = (onFront, dirX) => (onFront ? (dirX > 0 ? 7.36 : 7.68) : (dirX > 0 ? -0.52 : -0.18));
+        const laneZFor = (onFront, dirX) => (onFront ? (dirX > 0 ? 7.42 : 7.96) : (dirX > 0 ? -0.52 : 0.02));
         const applyStride = (cp, speedScale = 1) => {
           const stride = tSec * 7.8 * speedScale + cp.phase;
           cp.obj.group.position.set(cp.x, Math.abs(Math.sin(stride)) * 0.04, cp.z);

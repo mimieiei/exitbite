@@ -5,7 +5,7 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
-import { escapeHtml, sanitizeHexColor, getStatusDisplay } from './shared.js?v=2026.12.19-3';
+import { escapeHtml, sanitizeHexColor, getStatusDisplay } from './shared.js?v=2026.12.19-4';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 

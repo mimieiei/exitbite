@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.19-3';
+} from '../core/toon.js?v=2026.12.19-4';
 import {
   createStreetTree,
   createTreeBird,
@@ -20,10 +20,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.19-3';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.19-3';
-import { createStall } from '../archetypes/stall.js?v=2026.12.19-3';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.19-3';
+} from '../archetypes/parts.js?v=2026.12.19-4';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.19-4';
+import { createStall } from '../archetypes/stall.js?v=2026.12.19-4';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.19-4';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -90,8 +90,8 @@ function buildRoadAndDioramaBase(startX, endX) {
   const cx = (startX + endX) / 2;
 
   // 1. Cutaway earth/wood architectural diorama base slab (warm tan rim at bottom!)
-  const totalZ = 17.6; // z from -9.2 to +8.4
-  const baseZ = -0.4;
+  const totalZ = 18.1; // z from -9.2 to +8.9
+  const baseZ = -0.15;
   const baseSlab = createInkBox(len, 0.82, totalZ, '#c8a77e', { castShadow: false });
   baseSlab.position.set(cx, -0.46, baseZ);
   g.add(baseSlab);
@@ -101,9 +101,9 @@ function buildRoadAndDioramaBase(startX, endX) {
   backDeck.position.set(cx, -0.05, -4.3);
   g.add(backDeck);
 
-  // 3. Front sidewalk deck (widened +0.4 to z = +5.8 to +8.4, width 2.6, center 7.1)
-  const frontDeck = createInkBox(len, 0.1, 2.6, '#ece4d4', { castShadow: false });
-  frontDeck.position.set(cx, -0.05, 7.1);
+  // 3. Front sidewalk deck (widened to z = +5.8 to +8.9, width 3.1, center 7.35 — umbrella-safe!)
+  const frontDeck = createInkBox(len, 0.1, 3.1, '#ece4d4', { castShadow: false });
+  frontDeck.position.set(cx, -0.05, 7.35);
   g.add(frontDeck);
 
   // 4. Widened 4-lane roadway asphalt (z = +0.6 to +5.8, width 5.2, slightly recessed)
@@ -146,8 +146,8 @@ function buildRoadAndDioramaBase(startX, endX) {
   // 7. Subtle sidewalk concrete expansion joint lines (matches architectural drawing look!)
   const jointVerts = [];
   for (let jx = startX + 2.0; jx < endX - 1.5; jx += 2.6) {
-    // Front sidewalk joints (z = 5.84..8.36)
-    jointVerts.push(jx, 0.006, 5.84, jx, 0.006, 8.36);
+    // Front sidewalk joints (z = 5.84..8.86)
+    jointVerts.push(jx, 0.006, 5.84, jx, 0.006, 8.86);
     // Back promenade joints
     jointVerts.push(jx, 0.006, -1.2, jx, 0.006, 0.56);
   }
@@ -360,7 +360,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     frontTreeXs.push(tx);
     const curTreeIdx = treeIdx++;
     const tree = createStreetTree(curTreeIdx);
-    tree.position.set(tx, 0, 6.82);
+    tree.position.set(tx, 0, 6.46);
     root.add(tree);
 
     if ((curTreeIdx * 37 + 11) % 100 < 38) {
@@ -370,7 +370,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
         const bird = createTreeBird(birdIdx++, false);
         const ox = count === 2 ? (k === 0 ? -0.14 : 0.14) : 0;
         const oz = count === 2 ? (k === 0 ? 0.08 : -0.08) : 0;
-        bird.group.position.set(tx + ox, baseY, 6.82 + oz);
+        bird.group.position.set(tx + ox, baseY, 6.46 + oz);
         bird.group.rotation.y = (birdIdx % 2 === 0 ? 0.4 : Math.PI - 0.4);
         root.add(bird.group);
         birds.push({
@@ -393,7 +393,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     if (nearShelter || nearTree) continue;
     benchXs.push(bx);
     const bench = createBench();
-    bench.position.set(bx, 0, 6.86);
+    bench.position.set(bx, 0, 6.56);
     root.add(bench);
   }
 
@@ -491,16 +491,16 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const pedMaxX = endX - 1.5;
   const pedSpan = Math.max(10, pedMaxX - pedMinX);
   const pedLanes = {
-    backPos: [],  // z = -0.52, dir = +1
-    backNeg: [],  // z = -0.18, dir = -1
-    frontPos: [], // z = +7.36, dir = +1
-    frontNeg: [], // z = +7.68, dir = -1
+    backPos: [],  // z = -0.52, dir = +1 (0.54u clear of backNeg for umbrellas!)
+    backNeg: [],  // z = +0.02, dir = -1
+    frontPos: [], // z = +7.42, dir = +1 (clear of front tree crown maxZ = 7.13!)
+    frontNeg: [], // z = +7.96, dir = -1 (0.54u clear of frontPos for umbrellas!)
   };
   for (let p = 0; p < pedCount; p++) {
     const ped = createPedestrian(p);
     const onFrontSidewalk = p % 3 === 0;
     const dir = p % 2 === 0 ? 1 : -1;
-    const z = onFrontSidewalk ? (dir > 0 ? 7.36 : 7.68) : (dir > 0 ? -0.52 : -0.18);
+    const z = onFrontSidewalk ? (dir > 0 ? 7.42 : 7.96) : (dir > 0 ? -0.52 : 0.02);
     const cruiseSpeed = 0.72 + (p % 5) * 0.14;
     ped.group.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
     root.add(ped.group);
@@ -576,11 +576,11 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
         }
       }
 
-      // Back sidewalk: strolling z = +0.16 (0.34u clear of ped-1 at -0.18), sitting/lounging z = +0.34
-      // Front sidewalk: strolling z = +8.02 (0.34u clear of ped-1 at 7.68), sitting/lounging z = +8.16
+      // Back sidewalk: strolling z = +0.28 (clear of backNeg +0.02 & back lamps +0.46), sitting/lounging z = +0.34
+      // Front sidewalk: strolling z = +8.42 (clear of frontNeg 7.96), sitting/lounging z = +8.62
       const z = onFrontSidewalk
-        ? (isStaticPose ? 8.16 : 8.02)
-        : (isStaticPose ? 0.34 : 0.16);
+        ? (isStaticPose ? 8.62 : 8.42)
+        : (isStaticPose ? 0.34 : 0.28);
       const dir = (zi + pi) % 2 === 0 ? 1 : -1;
       pet.group.position.set(baseX, 0, z);
       pet.group.rotation.y = dir > 0 ? 0 : Math.PI;
