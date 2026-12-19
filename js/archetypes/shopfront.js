@@ -12,8 +12,8 @@ import {
   BRAND_CONFIGS,
   createBrandEmblemTexture,
   createTaegeukTexture,
-} from '../core/toon.js?v=2026.12.19-4';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-4';
+} from '../core/toon.js?v=2026.12.19-5';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-5';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -322,22 +322,22 @@ export function createShopfront(store, index = 0) {
     stackCap.position.set(-W * 0.26, H + 0.8, -D / 2 + 0.36);
     g.add(stackCap);
   } else if (cuisineTheme === 'bistro-cafe') {
-    // 3) Stepped European Curved Parapet Gable (H = 2.76 center arch crest + side finials!)
-    const parapet = createInkBox(W + 0.12, 0.22, 0.24, '#e7e2d5');
-    parapet.position.set(0, H + 0.13, D / 2 - 0.04);
+    // 3) Stepped European Curved Parapet Gable (raised fascia hosts signboard cleanly above curved awning)
+    const parapet = createInkBox(W + 0.12, 0.58, 0.24, '#e7e2d5');
+    parapet.position.set(0, H + 0.29, D / 2 - 0.04);
     g.add(parapet);
     const archGeo = new THREE.CylinderGeometry(0.62, 0.62, 0.22, 12, 1, false, 0, Math.PI);
     archGeo.rotateZ(Math.PI / 2);
     archGeo.rotateY(Math.PI / 2);
     const archCrest = new THREE.Mesh(archGeo, createToonMaterial('#e7e2d5'));
-    archCrest.position.set(0, H + 0.2, D / 2 - 0.04);
-    archCrest.scale.set(1.15, 0.72, 1.0);
+    archCrest.position.set(0, H + 0.56, D / 2 - 0.04);
+    archCrest.scale.set(1.15, 0.68, 1.0);
     archCrest.castShadow = false;
     addInkEdges(archCrest, 28, INK_LINE_MAT);
     g.add(archCrest);
     for (const sx of [-1, 1]) {
       const finial = createInkSphere(0.085, 8, 6, '#cfc8b8', { silhouette: true, silhouetteScale: 1.12, castShadow: false });
-      finial.position.set(sx * (W / 2 - 0.04), H + 0.32, D / 2 - 0.04);
+      finial.position.set(sx * (W / 2 - 0.04), H + 0.66, D / 2 - 0.04);
       g.add(finial);
     }
   } else if (cuisineTheme === 'hotpot-large') {
@@ -448,7 +448,12 @@ export function createShopfront(store, index = 0) {
     new THREE.BoxGeometry(signW, signH, 0.08),
     [signFrameMat, signFrameMat, signFrameMat, signFrameMat, signMat, signFrameMat]
   );
-  signBoard.position.set(0, H - (cuisineTheme === 'hotpot-large' ? 0.36 : 0.32), D / 2 + 0.06);
+  const signY =
+    cuisineTheme === 'bistro-cafe'
+      ? H + 0.29
+      : H - (cuisineTheme === 'hotpot-large' ? 0.36 : 0.32);
+  const signZ = cuisineTheme === 'bistro-cafe' ? D / 2 + 0.11 : D / 2 + 0.06;
+  signBoard.position.set(0, signY, signZ);
   addInkEdges(signBoard, 22, INK_LINE_MAT);
   g.add(signBoard);
 
@@ -493,9 +498,9 @@ export function createShopfront(store, index = 0) {
     tileRibs.raycast = () => {};
     awningGroup.add(tileRibs);
   } else if (cuisineTheme === 'bistro-cafe') {
-    // Quarter-round curved striped European café awning!
+    // Quarter-round curved striped European café awning tucked cleanly below parapet signboard!
     awningGroup.position.set(0, H - 0.68, D / 2);
-    const arcR = 0.74;
+    const arcR = 0.64;
     const stripeTotal = 7;
     const segW = awningW / stripeTotal;
     const arcGeo = new THREE.CylinderGeometry(arcR, arcR, segW * 0.99, 8, 1, false, 0, Math.PI * 0.5);
@@ -503,7 +508,7 @@ export function createShopfront(store, index = 0) {
     for (let s = 0; s < stripeTotal; s++) {
       const segColor = s % 2 === 0 ? awningHex : '#f6efe0';
       const seg = new THREE.Mesh(arcGeo, createToonMaterial(segColor, { side: THREE.DoubleSide }));
-      seg.position.set(-awningW / 2 + (s + 0.5) * segW, -0.26, 0);
+      seg.position.set(-awningW / 2 + (s + 0.5) * segW, -0.18, 0);
       seg.castShadow = false;
       addInkEdges(seg, 35, SOFT_INK_LINE_MAT);
       awningGroup.add(seg);
@@ -1253,8 +1258,8 @@ export function createShopfront(store, index = 0) {
 
     // 3) Subtle warm fairy-bulb strip tucked under front awning valance
     const stripW = awningW - 0.34;
-    const stripY = H - 0.9;
-    const stripZ = D / 2 + 0.8;
+    const stripY = H - 0.87;
+    const stripZ = D / 2 + 0.67;
 
     const wire = createInkBox(stripW, 0.02, 0.02, '#2f3237', {
       edges: false,
@@ -1456,7 +1461,7 @@ export function createShopfront(store, index = 0) {
     if (cuisineTheme === 'chinese-banquet') {
       mountBaseY = H + 0.2;
     } else if (cuisineTheme === 'bistro-cafe') {
-      mountBaseY = H + 0.6; // clears curved archCrest peak (H + 0.646)
+      mountBaseY = H + 0.92; // clears raised parapet archCrest peak (H + 0.98)
       mountZ = D / 2 - 0.04; // +1.61 (aligned with archCrest)
     } else if (cuisineTheme === 'hotpot-large') {
       mountBaseY = H + 0.5; // sits on top of crownBox (H + 0.51)

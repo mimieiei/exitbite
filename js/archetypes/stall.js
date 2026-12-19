@@ -8,8 +8,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.19-4';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-4';
+} from '../core/toon.js?v=2026.12.19-5';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.19-5';
 
 /**
  * Build an editorial Taiwanese street food stall / night-market kiosk (`archetype: 'stall'`).
