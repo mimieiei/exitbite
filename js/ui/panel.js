@@ -5,16 +5,37 @@
  * - LocalStorage bookmarks & personal tasting memo
  */
 
-import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.19-5';
+import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.20-1';
 import {
   escapeHtml,
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.19-5';
+} from './shared.js?v=2026.12.20-1';
 
 // 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
 const REPORT_FORM_URL = 'https://github.com/mimieiei/exitbite/issues/new';
+
+function buildShareInvite(store, zone) {
+  const storeName = store?.name || '未命名店家';
+  const zoneName = zone?.name || store?.zoneId || '台北';
+  const walkMatch = String(store?.nearestExit || '').match(/(\d+)\s*分/);
+  const walkMin = Number.isFinite(Number(store?.walkMinutes))
+    ? Number(store.walkMinutes)
+    : walkMatch
+      ? Number(walkMatch[1])
+      : null;
+  const locPart = walkMin !== null ? `${zoneName} 步行約 ${walkMin} 分鐘` : zoneName;
+  const rawDish =
+    (Array.isArray(store?.signatureDishes) && store.signatureDishes[0]) ||
+    store?.signatureDish ||
+    '';
+  const dishText = typeof rawDish === 'string' ? rawDish.trim() : String(rawDish?.name || '').trim();
+  const dishPart = dishText ? `招牌：${dishText} ` : '';
+  const shareUrl = `${window.location.origin}${window.location.pathname}#/s/${encodeURIComponent(store?.slug || store?.id || '')}`;
+  const text = `🍜 出站覓食推薦｜${storeName}（${locPart}）${dishPart}👉 ${shareUrl}`;
+  return { title: `${storeName}｜出站覓食 ExitBite`, text, url: shareUrl };
+}
 
 function buildReportStoreUrl(store, zoneName) {
   const title = `[回報異動] ${store?.name || '未命名店家'} (${store?.id || 'unknown'})`;
@@ -288,9 +309,10 @@ export function createPanelController({
               <div class="random-filter-group">
                 ${[
                   ['all', '全部類型'],
-                  ['麵飯', '麵飯'],
-                  ['異國料理', '異國'],
-                  ['小吃', '小吃'],
+                  ...(Array.isArray(randomMeta.categories) && randomMeta.categories.length > 0
+                    ? randomMeta.categories
+                    : ['麵飯', '小吃', '宵夜滷味', '異國料理', '早午餐', '甜品點心']
+                  ).map((cat) => [cat, cat === '異國料理' ? '異國' : cat]),
                 ]
                   .map(
                     ([val, label]) =>
@@ -370,7 +392,8 @@ export function createPanelController({
             <span>看實拍</span>
           </a>
           <button type="button" class="action-link" data-panel-copy-link style="flex:0 1 auto">
-            <span>複製連結</span>
+            <span aria-hidden="true">📤</span>
+            <span>分享約飯</span>
           </button>
         </section>
 
@@ -494,8 +517,22 @@ export function createPanelController({
       syncVisitedUI(Boolean(nextVisited));
     });
 
-    el.querySelector('[data-panel-copy-link]')?.addEventListener('click', () => {
-      if (currentStore) onCopyLink?.(currentStore);
+    el.querySelector('[data-panel-copy-link]')?.addEventListener('click', async () => {
+      if (!currentStore) return;
+      const invite = buildShareInvite(currentStore, currentZone);
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        try {
+          await navigator.share({
+            title: invite.title,
+            text: invite.text,
+            url: invite.url,
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      onCopyLink?.(currentStore, invite.text);
     });
 
     el.querySelector('[data-panel-random-reroll]')?.addEventListener('click', () => {

@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.19-5';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.19-5';
+} from '../core/toon.js?v=2026.12.20-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.20-1';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -417,6 +417,232 @@ function buildMrtStation(zone, variant) {
     const timberCol = createInkBox(0.26, 2.18, 0.28, '#b5834e');
     timberCol.position.set(4.32, 1.15, -2.55);
     g.add(timberCol);
+  } else if (variant === 'qizhang') {
+    // 七張站 (G03): modern Yulon/urban-living cedar wood-slat entrance frame & lush neighborhood planter!
+    const cedarBeam = createInkBox(2.45, 0.22, 0.36, '#b88450');
+    cedarBeam.position.set(3.25, 2.26, -2.55);
+    g.add(cedarBeam);
+    const steelTrim = createInkBox(2.5, 0.06, 0.38, '#343a40', { edges: false });
+    steelTrim.position.set(3.25, 2.12, -2.55);
+    g.add(steelTrim);
+    for (const sx of [2.15, 2.38, 4.12, 4.35]) {
+      const slat = createInkBox(0.09, 2.12, 0.18, '#c4925e');
+      slat.position.set(sx, 1.14, -2.55);
+      g.add(slat);
+    }
+
+    // Warm limestone + cedar front-left plaza planter (strictly inside plaza z <= -0.66)
+    const qBox = createInkBox(1.85, 0.42, 0.68, '#ded3c0');
+    qBox.position.set(-3.65, 0.35, -1.16);
+    g.add(qBox);
+    const qTrim = createInkBox(1.91, 0.08, 0.74, '#b88450');
+    qTrim.position.set(-3.65, 0.57, -1.16);
+    g.add(qTrim);
+    const qGreens = ['#5b8f48', '#72a659', '#4c7c3d'];
+    for (let k = 0; k < 3; k++) {
+      const puff = createInkSphere(0.24 + (k % 2) * 0.04, 10, 8, qGreens[k]);
+      puff.scale.set(1.12, 0.86, 1.0);
+      puff.position.set(-4.22 + k * 0.57, 0.76 + (k % 2) * 0.06, -1.16);
+      g.add(puff);
+    }
+  } else if (variant === 'xindian-office') {
+    // 新店區公所站 (G02): civic terracotta/stone pier plinths, fascia trim, community bulletin board & planter!
+    const civicTrim = createInkBox(W - 0.8, 0.1, hallD + 0.12, '#c27154', { edges: false });
+    civicTrim.position.set(0, 2.93 + hallH - 0.44, hallZ);
+    g.add(civicTrim);
+
+    for (const px of [-3.9, 1.5, 4.1]) {
+      const plinth = createInkBox(0.68, 0.96, 0.68, '#b86448');
+      plinth.position.set(px, 0.62, -3.4);
+      g.add(plinth);
+      const stoneCap = createInkBox(0.74, 0.12, 0.74, '#e3dbcc');
+      stoneCap.position.set(px, 1.14, -3.4);
+      g.add(stoneCap);
+    }
+
+    // Tidy community civic bulletin board on front-right plaza (z = -1.48, clear of YouBike & tree)
+    const bbX = 3.15;
+    const bbZ = -1.48;
+    for (const dx of [-0.52, 0.52]) {
+      const post = createInkCylinder(0.038, 0.042, 1.56, 8, '#3f3b38');
+      post.position.set(bbX + dx, 0.92, bbZ);
+      g.add(post);
+    }
+    const bbFrame = createInkBox(1.32, 0.94, 0.11, '#3f3b38');
+    bbFrame.position.set(bbX, 1.38, bbZ);
+    g.add(bbFrame);
+    const bbHeader = createInkBox(1.24, 0.16, 0.13, '#b86448', { edges: false });
+    bbHeader.position.set(bbX, 1.74, bbZ);
+    g.add(bbHeader);
+    const bbCork = createInkBox(1.2, 0.66, 0.12, '#9c7a56', { edges: false });
+    bbCork.position.set(bbX, 1.3, bbZ);
+    g.add(bbCork);
+    const noteSpecs = [
+      [-0.36, 1.36, 0.28, 0.34, '#faf6ec'],
+      [0.0, 1.32, 0.32, 0.4, '#f5e2a8'],
+      [0.36, 1.38, 0.26, 0.3, '#d9e6df'],
+    ];
+    for (const [nx, ny, nw, nh, col] of noteSpecs) {
+      const note = createInkBox(nw, nh, 0.025, col, { edges: false, castShadow: false });
+      note.position.set(bbX + nx, ny, bbZ + 0.068);
+      g.add(note);
+    }
+
+    // Low civic stone planter on front-left plaza
+    const cBox = createInkBox(1.75, 0.4, 0.66, '#dcd4c4');
+    cBox.position.set(-3.65, 0.34, -1.16);
+    g.add(cBox);
+    const cTrim = createInkBox(1.81, 0.07, 0.72, '#b86448');
+    cTrim.position.set(-3.65, 0.55, -1.16);
+    g.add(cTrim);
+    for (let k = 0; k < 3; k++) {
+      const shrub = createInkSphere(0.23 + (k === 1 ? 0.05 : 0), 10, 8, k === 1 ? '#649650' : '#538246');
+      shrub.scale.set(1.1, 0.85, 1.0);
+      shrub.position.set(-4.18 + k * 0.53, 0.74, -1.16);
+      g.add(shrub);
+    }
+  } else if (variant === 'xindian') {
+    // 新店站 (G01 · 碧潭): Terminal centerpiece — Bitan Suspension Bridge & Xindian River waterfront + Guangming St lanterns!
+    const bitanGroup = new THREE.Group();
+    bitanGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.0, 5.1], z ∈ [-2.40, -0.84] — 100% clear of viaduct & plaza front (-0.66)!
+
+    // Low stylized Xindian River waterfront stone basin + muted teal-blue water strip
+    const basinRim = createInkBox(3.04, 0.12, 1.52, '#dcd4c4', { castShadow: false });
+    basinRim.position.set(0, 0.06, 0);
+    bitanGroup.add(basinRim);
+
+    const riverWater = createInkBox(2.84, 0.07, 1.32, '#4f95a6', { edges: false, castShadow: false });
+    riverWater.position.set(0, 0.1, 0);
+    bitanGroup.add(riverWater);
+
+    for (const [wx, wz, wl] of [[-0.65, -0.28, 0.78], [0.42, 0.18, 0.92], [-0.2, 0.38, 0.64]]) {
+      const ripple = createInkBox(wl, 0.015, 0.045, '#c9e4eb', { edges: false, castShadow: false });
+      ripple.position.set(wx, 0.142, wz);
+      bitanGroup.add(ripple);
+    }
+
+    // Miniature Bitan Suspension Bridge (碧潭吊橋): twin arched towers, suspended timber deck & catenary cables
+    const towerXs = [-1.05, 1.05];
+    const towerH = 1.48;
+    const deckY = 0.58;
+    for (const tx of towerXs) {
+      for (const tz of [-0.24, 0.24]) {
+        const leg = createInkBox(0.13, towerH, 0.13, '#efe8d8');
+        leg.position.set(tx, 0.12 + towerH / 2, tz);
+        bitanGroup.add(leg);
+      }
+      const portalBeam = createInkBox(0.14, 0.14, 0.64, '#efe8d8');
+      portalBeam.position.set(tx, 0.12 + towerH - 0.14, 0);
+      bitanGroup.add(portalBeam);
+      const towerCap = createInkBox(0.18, 0.08, 0.7, '#3d7a6e');
+      towerCap.position.set(tx, 0.12 + towerH + 0.04, 0);
+      bitanGroup.add(towerCap);
+    }
+
+    // Suspended pedestrian bridge deck + light side railings
+    const bridgeDeck = createInkBox(2.54, 0.08, 0.44, '#c49a6c');
+    bridgeDeck.position.set(0, deckY, 0);
+    bitanGroup.add(bridgeDeck);
+    for (const rz of [-0.2, 0.2]) {
+      const rail = createInkBox(2.5, 0.04, 0.035, '#f2ebdc', { edges: false, castShadow: false });
+      rail.position.set(0, deckY + 0.18, rz);
+      bitanGroup.add(rail);
+    }
+
+    // Graceful catenary suspension cables & vertical suspender rods
+    const cablePts = [];
+    const cableSegs = 12;
+    const topY = 0.12 + towerH - 0.04;
+    const sagY = deckY + 0.28;
+    for (const cz of [-0.22, 0.22]) {
+      for (let i = 0; i < cableSegs; i++) {
+        const t0 = i / cableSegs;
+        const t1 = (i + 1) / cableSegs;
+        const u0 = t0 * 2 - 1;
+        const u1 = t1 * 2 - 1;
+        const x0 = u0 * 1.05;
+        const x1 = u1 * 1.05;
+        const y0 = sagY + (topY - sagY) * (u0 * u0);
+        const y1 = sagY + (topY - sagY) * (u1 * u1);
+        cablePts.push(x0, y0, cz, x1, y1, cz);
+      }
+      // Vertical suspenders
+      for (const sx of [-0.72, -0.36, 0, 0.36, 0.72]) {
+        const u = sx / 1.05;
+        const cy = sagY + (topY - sagY) * (u * u);
+        cablePts.push(sx, deckY + 0.04, cz, sx, cy, cz);
+      }
+    }
+    const cableGeo = new THREE.BufferGeometry();
+    cableGeo.setAttribute('position', new THREE.Float32BufferAttribute(cablePts, 3));
+    const cables = new THREE.LineSegments(cableGeo, INK_LINE_MAT);
+    cables.raycast = () => {};
+    bitanGroup.add(cables);
+
+    // Compact "碧潭 BITAN" editorial waterfront plaque on front rim (z = +0.72 -> world z = -0.90)
+    const btSignW = 1.04;
+    const btSignH = 0.34;
+    const btTex = createSignTexture({
+      text: '碧潭風景區',
+      subtext: 'BITAN WATERFRONT',
+      badgeText: '碧潭',
+      badgeBg: '#2e6f7d',
+      badgeColor: '#ffffff',
+      bgColor: '#fbf7ee',
+      textColor: '#1a1a1a',
+      borderColor: '#1a1a1a',
+      accentColor: '#2e6f7d',
+      width: Math.round(128 * (btSignW / btSignH)),
+      height: 128,
+      align: 'left',
+    });
+    const btSignMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: btTex || null,
+      gradientMap: winMat.gradientMap,
+      emissive: new THREE.Color('#fff0c8'),
+      emissiveMap: btTex || null,
+      emissiveIntensity: 0.08,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    signMats.push(btSignMat);
+    const btFrameMat = createToonMaterial('#fbf7ee');
+    const btPlaque = new THREE.Mesh(
+      new THREE.BoxGeometry(btSignW, btSignH, 0.07),
+      [btFrameMat, btFrameMat, btFrameMat, btFrameMat, btSignMat, btFrameMat]
+    );
+    btPlaque.position.set(0, 0.3, 0.72);
+    btPlaque.castShadow = false;
+    addInkEdges(btPlaque, 22, INK_LINE_MAT);
+    bitanGroup.add(btPlaque);
+
+    g.add(bitanGroup);
+
+    // Warm Guangming St (光明街) hanging lanterns under front-right concourse soffit (glow warmly at night!)
+    const gmLanternMat = createToonMaterial('#df5536', {
+      emissive: new THREE.Color('#ffaa44'),
+      emissiveIntensity: 0.16,
+    });
+    lanternMats.push(gmLanternMat);
+    const gmRail = createInkBox(1.8, 0.05, 0.05, '#3b332d', { edges: false, castShadow: false });
+    gmRail.position.set(3.55, 2.46, -2.56);
+    g.add(gmRail);
+    for (const lx of [2.95, 3.55, 4.15]) {
+      const cord = createInkBox(0.025, 0.16, 0.025, '#2b2420', { edges: false, castShadow: false });
+      cord.position.set(lx, 2.38, -2.56);
+      g.add(cord);
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.125, 10, 8), gmLanternMat);
+      orb.scale.set(0.95, 1.2, 0.95);
+      orb.position.set(lx, 2.18, -2.56);
+      orb.castShadow = false;
+      addInkEdges(orb, 35, SOFT_INK_LINE_MAT);
+      g.add(orb);
+      const cap = createInkCylinder(0.055, 0.065, 0.04, 8, '#eab949', { castShadow: false });
+      cap.position.set(lx, 2.32, -2.56);
+      g.add(cap);
+    }
   }
 
   // Iconic cantilevered corrugated station roof (cream decking + crisp parallel rib lines!)
@@ -492,6 +718,19 @@ function buildMrtStation(zone, variant) {
       const skylight = createInkBox(roofW * 0.52, 0.38, 1.5, '#eae2d0');
       skylight.position.set(0, 0.28, -0.2);
       roofGroup.add(skylight);
+    } else if (variant === 'qizhang') {
+      // Modern cedar-accented urban clerestory monitor
+      const qMonitor = createInkBox(roofW * 0.46, 0.26, 1.0, '#b88450');
+      qMonitor.position.set(0, 0.24, -0.15);
+      roofGroup.add(qMonitor);
+    } else if (variant === 'xindian') {
+      // Dignified Green Line terminal station roof crest (G01)
+      const termCrest = createInkBox(roofW * 0.44, 0.28, 0.86, lineColor);
+      termCrest.position.set(0, 0.25, -0.1);
+      roofGroup.add(termCrest);
+      const termCap = createInkBox(roofW * 0.48, 0.09, 0.96, '#f4efe3');
+      termCap.position.set(0, 0.42, -0.1);
+      roofGroup.add(termCap);
     }
   }
   g.add(roofGroup);
@@ -624,12 +863,13 @@ function buildMrtStation(zone, variant) {
 
   // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza (clear of sidewalk pedestrians!)
   const bikes = createYouBikeRack(6);
-  bikes.position.set(variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
+  bikes.position.set(variant === 'xindian' ? 0.35 : variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
   g.add(bikes);
 
-  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians & Jingmei archway)
-  const tree = createStreetTree(variant === 'guting' || variant === 'wanlong' ? 2 : 0);
-  tree.position.set(variant === 'jingmei' ? -3.85 : 4.55, 0.14, variant === 'jingmei' ? -1.25 : -1.3);
+  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians, Jingmei archway & Bitan centerpiece)
+  const tree = createStreetTree(variant === 'guting' || variant === 'wanlong' || variant === 'xindian' ? 2 : 0);
+  const treeOnLeft = variant === 'jingmei' || variant === 'xindian';
+  tree.position.set(treeOnLeft ? -3.85 : 4.55, 0.14, treeOnLeft ? -1.25 : -1.3);
   g.add(tree);
 
   tagLandmarkMeshes(g, zone);
@@ -1605,10 +1845,10 @@ function buildShuCampus(zone) {
 }
 
 /**
- * Landmark factory for all 11 Taipei/New Taipei zones (Phase 1 MRT 7 stations + Phase 2 4 Campuses).
+ * Landmark factory for all 14 Taipei/New Taipei zones (Phase 1 MRT 10 stations G10–G01 + Phase 2 4 Campuses).
  */
 export function createLandmark(zone) {
-  const type = zone?.landmarkType || '';
+  const type = zone?.landmarkType || zone?.landmark || '';
   switch (type) {
     case 'mrt-cksm':
       return buildMrtStation(zone, 'cksm');
@@ -1624,6 +1864,15 @@ export function createLandmark(zone) {
       return buildMrtStation(zone, 'jingmei');
     case 'mrt-dapinglin':
       return buildMrtStation(zone, 'dapinglin');
+    case 'mrt-qizhang':
+    case 'qizhang':
+      return buildMrtStation(zone, 'qizhang');
+    case 'mrt-xindian-office':
+    case 'xindian-office':
+      return buildMrtStation(zone, 'xindian-office');
+    case 'mrt-xindian':
+    case 'xindian':
+      return buildMrtStation(zone, 'xindian');
     case 'campus-ntnu':
       return buildNtnuCampus(zone);
     case 'campus-ntu':
@@ -1633,6 +1882,9 @@ export function createLandmark(zone) {
     case 'campus-shu':
       return buildShuCampus(zone);
     default:
+      if (zone?.id === 'qizhang') return buildMrtStation(zone, 'qizhang');
+      if (zone?.id === 'xindian-office') return buildMrtStation(zone, 'xindian-office');
+      if (zone?.id === 'xindian') return buildMrtStation(zone, 'xindian');
       if (zone?.kind === 'campus') return buildNtnuCampus(zone);
       return buildMrtStation(zone, 'taipower');
   }

@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.19-5';
+} from './shared.js?v=2026.12.20-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -476,7 +476,6 @@ export function createListController({
       <section class="tier1-backup-card" aria-label="本機資料備份與還原">
         <div class="tier1-backup-head">
           <span class="tier1-backup-title">本機資料備份與還原</span>
-          <span class="tier1-backup-badge mono">v2</span>
         </div>
         <div class="tier1-backup-actions">
           <button type="button" class="backup-btn" data-backup-copy>📋 複製備份碼</button>

@@ -197,7 +197,56 @@
       "lineColor": "#008659",
       "subtitle": "北新路三段・大豐路美食街・建國路與環狀線 Y07 轉乘商圈",
       "landmarkType": "mrt-dapinglin",
-      "busStopLabel": "捷運大坪林站"
+      "busStopLabel": "捷運大坪林站",
+      "youbikeStationNo": "500227054"
+    },
+    {
+      "id": "qizhang",
+      "name": "七張站",
+      "enName": "QIZHANG",
+      "shortEnName": "QIZHANG",
+      "code": "G03",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "裕隆城・北新路二段・民族路在地小吃、異國餐酒與深夜食堂",
+      "landmarkType": "mrt-qizhang",
+      "busStopLabel": "捷運七張站",
+      "youbikeStationNo": "500227053"
+    },
+    {
+      "id": "xindian-office",
+      "name": "新店區公所站",
+      "enName": "XINDIAN DISTRICT OFFICE",
+      "shortEnName": "XINDIAN OFFICE",
+      "code": "G02",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "中華路・北新路一段老店聚落、人氣麵食、鍋物與宵夜",
+      "landmarkType": "mrt-xindian-office",
+      "busStopLabel": "捷運新店區公所站",
+      "youbikeStationNo": "500227034"
+    },
+    {
+      "id": "xindian",
+      "name": "新店站",
+      "enName": "XINDIAN",
+      "shortEnName": "XINDIAN · BITAN",
+      "code": "G01",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "碧潭水岸・光明街美食老街・北宜路老字號與深夜小吃",
+      "landmarkType": "mrt-xindian",
+      "busStopLabel": "捷運新店站",
+      "youbikeStationNo": "500227021"
     }
   ]
 }

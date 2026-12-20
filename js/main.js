@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.19-5';
+} from './core/clock.js?v=2026.12.20-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.19-5';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.19-5';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.19-5';
-import { createStreetWorld } from './street/world.js?v=2026.12.19-5';
-import { createHudController } from './ui/hud.js?v=2026.12.19-5';
-import { createLabelsController } from './ui/labels.js?v=2026.12.19-5';
-import { createPanelController } from './ui/panel.js?v=2026.12.19-5';
-import { createListController } from './ui/list.js?v=2026.12.19-5';
+} from './core/storage.js?v=2026.12.20-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.20-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.20-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.20-1';
+import { createHudController } from './ui/hud.js?v=2026.12.20-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.20-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.20-1';
+import { createListController } from './ui/list.js?v=2026.12.20-1';
 
 let userState = loadUserState();
 
@@ -147,6 +147,17 @@ function parseSlugFromHash() {
   }
 }
 
+function parseZoneFromHash() {
+  const hash = window.location.hash || '';
+  const match = hash.match(/^#\/z\/(.+)$/);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
 function setStoreHash(slug) {
   const target = `#/s/${encodeURIComponent(slug)}`;
   if (window.location.hash !== target) {
@@ -186,8 +197,8 @@ async function init() {
   let rawStores;
   try {
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.19-5'),
-      fetch('./data/stores.json?v=2026.12.19-5'),
+      fetch('./data/zones.json?v=2026.12.20-1'),
+      fetch('./data/stores.json?v=2026.12.20-1'),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
@@ -334,7 +345,8 @@ async function init() {
     onRandomPick: () => {
       randomSkippedIds.clear();
       pickRandomOpenStore({
-        zoneOnly: false,
+        zoneOnly: true,
+        targetZoneId: state.activeZoneId || null,
         priceTier: randomPrefs.priceTier,
         category: randomPrefs.category,
         skipCurrent: false,
@@ -474,17 +486,39 @@ async function init() {
       listDrawer.open({ query: tag });
       syncDrawerState();
     },
-    onCopyLink: async (store) => {
+    onCopyLink: async (store, shareText) => {
       const shareUrl = `${window.location.origin}${window.location.pathname}#/s/${encodeURIComponent(store.slug)}`;
+      const payload = shareText || shareUrl;
       try {
         if (navigator.clipboard?.writeText) {
-          await navigator.clipboard.writeText(shareUrl);
+          await navigator.clipboard.writeText(payload);
+          showToast('已複製約飯推薦，可直接貼到 LINE ✓');
+          return;
         }
-        showToast('已複製店家專屬連結 ✓');
       } catch {
-        setStoreHash(store.slug);
-        showToast('已更新網址列連結 ✓');
+        // Fallback below
       }
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = payload;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        ta.style.pointerEvents = 'none';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, payload.length);
+        const copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (copied) {
+          showToast('已複製約飯推薦，可直接貼到 LINE ✓');
+          return;
+        }
+      } catch {
+        // Fallback below
+      }
+      setStoreHash(store.slug);
+      window.prompt('請複製以下約飯推薦文案：', payload);
     },
     onRerollRandom: ({ zoneOnly, targetZoneId, priceTier, category, skipCurrent } = {}) => {
       pickRandomOpenStore({ zoneOnly, targetZoneId, priceTier, category, skipCurrent });
@@ -600,8 +634,17 @@ async function init() {
     return '宵夜';
   }
 
+  const PREFERRED_RANDOM_CATEGORY_ORDER = [
+    '麵飯',
+    '小吃',
+    '宵夜滷味',
+    '異國料理',
+    '早午餐',
+    '甜品點心',
+  ];
+
   function pickRandomOpenStore({
-    zoneOnly = false,
+    zoneOnly = true,
     targetZoneId = null,
     priceTier = 'all',
     category = 'all',
@@ -637,6 +680,7 @@ async function init() {
       pool = pool.filter((s) => s.zoneId === effectiveZoneId);
     }
 
+    let fallbackToast = null;
     if (pool.length === 0) {
       if (allOpenStores.length === 0) {
         showToast('這個時段目前沒有營業中的店家，試試拖動時間軸！');
@@ -645,10 +689,10 @@ async function init() {
       // Graceful fallback: relax filters if strict combination yields 0 open stores
       if (zoneOnly) {
         const zName = zoneMap.get(effectiveZoneId)?.name || '此區';
-        showToast(`「${zName}」目前沒有符合條件的營業中店家，已放寬條件抽出！`);
+        fallbackToast = `「${zName}」目前沒有符合條件的營業中店家，已改從全區抽出！`;
         zoneOnly = false;
       } else {
-        showToast('目前沒有符合該篩選條件的營業中店家，已改從全部營業中抽出！');
+        fallbackToast = '目前沒有符合該篩選條件的營業中店家，已改從全部營業中抽出！';
       }
       priceTier = 'all';
       category = 'all';
@@ -673,9 +717,23 @@ async function init() {
     const picked = freshCandidates[Math.floor(Math.random() * freshCandidates.length)];
     if (!picked) return;
 
+    const scopeOpenPool =
+      zoneOnly && effectiveZoneId
+        ? allOpenStores.filter((s) => s.zoneId === effectiveZoneId)
+        : allOpenStores;
+    const presentCats = new Set(
+      (scopeOpenPool.length > 0 ? scopeOpenPool : allOpenStores)
+        .map((s) => s.category)
+        .filter(Boolean)
+    );
+    const availableCategories = [
+      ...PREFERRED_RANDOM_CATEGORY_ORDER.filter((cat) => presentCats.has(cat)),
+      ...Array.from(presentCats).filter((cat) => !PREFERRED_RANDOM_CATEGORY_ORDER.includes(cat)),
+    ];
+
     const pickedZone = zoneMap.get(picked.zoneId);
     const pickedZoneName = pickedZone?.name || picked.zoneId;
-    const scopeLabel = state.phaseFilter === 1 ? '捷運七站' : '全區';
+    const scopeLabel = state.phaseFilter === 1 ? '捷運十站' : '全區';
     const mealLabel = getMealLabelForMinutes(state.minutes);
 
     selectAndOpenStore(picked.id, {
@@ -690,10 +748,13 @@ async function init() {
         zoneName: pickedZoneName,
         priceTier,
         category,
+        categories: availableCategories,
       },
     });
 
-    showToast(`🎲 ${mealLabel}抽中「${picked.name}」（${pickedZoneName} · 營業中）`);
+    showToast(
+      fallbackToast || `🎲 ${mealLabel}抽中「${picked.name}」（${pickedZoneName} · 營業中）`
+    );
   }
 
   function selectAndOpenStore(
@@ -899,17 +960,39 @@ async function init() {
     }
   });
 
-  // Hash routing (#/s/<slug>)
+  function focusDeepLinkedZone(zone, { instant = false } = {}) {
+    if (!zone) return;
+    if (panel.isOpen()) closeStorePanel({ keepHash: true });
+    if (zone.phase > state.phaseFilter) {
+      state.phaseFilter = Math.max(state.phaseFilter, zone.phase);
+      rebuildPhase({ preserveZone: false, skipFocus: true, instant });
+    }
+    state.activeZoneId = zone.id;
+    if (isBooted) persistLastZone(zone.id);
+    hud.setActiveZone(zone.id);
+    world.focusZone(zone.id, { instant });
+    labelsDirty = true;
+  }
+
+  // Hash routing (#/s/<slug> and #/z/<zoneId>)
   window.addEventListener('hashchange', () => {
     const slug = parseSlugFromHash();
-    if (!slug) {
-      if (panel.isOpen()) closeStorePanel({ keepHash: true });
+    if (slug) {
+      const target = storeBySlug.get(slug) || storeById.get(slug);
+      if (target && target.id !== state.selectedStoreId) {
+        selectAndOpenStore(target.id, { focusCamera: true, updateHash: false });
+      }
       return;
     }
-    const target = storeBySlug.get(slug) || storeById.get(slug);
-    if (target && target.id !== state.selectedStoreId) {
-      selectAndOpenStore(target.id, { focusCamera: true, updateHash: false });
+    const zoneId = parseZoneFromHash();
+    if (zoneId) {
+      const targetZone = zoneMap.get(zoneId);
+      if (targetZone) {
+        focusDeepLinkedZone(targetZone, { instant: false });
+      }
+      return;
     }
+    if (panel.isOpen()) closeStorePanel({ keepHash: true });
   });
 
   // Resize handler
@@ -926,8 +1009,21 @@ async function init() {
   const deepLinkedStore = initialSlug
     ? storeBySlug.get(initialSlug) || storeById.get(initialSlug)
     : null;
+  const initialHashZoneId = !deepLinkedStore ? parseZoneFromHash() : null;
+  const deepLinkedZone = initialHashZoneId ? zoneMap.get(initialHashZoneId) || null : null;
 
-  rebuildPhase({ preserveZone: true, skipFocus: Boolean(deepLinkedStore), instant: true });
+  if (deepLinkedZone) {
+    if (deepLinkedZone.phase > state.phaseFilter) {
+      state.phaseFilter = Math.max(state.phaseFilter, deepLinkedZone.phase);
+    }
+    state.activeZoneId = deepLinkedZone.id;
+  }
+
+  rebuildPhase({
+    preserveZone: true,
+    skipFocus: Boolean(deepLinkedStore || deepLinkedZone),
+    instant: true,
+  });
   isBooted = true;
 
   // Non-blocking Live Neighborhood feeds: Open-Meteo real Taipei weather + YouBike 2.0
@@ -973,6 +1069,8 @@ async function init() {
 
   if (deepLinkedStore) {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });
+  } else if (deepLinkedZone) {
+    focusDeepLinkedZone(deepLinkedZone, { instant: true });
   }
 
   // Smooth 60fps label & SVG leader line synchronization loop

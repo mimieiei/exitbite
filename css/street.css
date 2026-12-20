@@ -1,5 +1,5 @@
 /* ==========================================================================
-   羅斯福路美食街 — 日系編輯風 3D 等角街景 × Soft Neo-Brutalism Design System
+   出站覓食 ExitBite — 日系編輯風 3D 等角街景 × Soft Neo-Brutalism Design System
    ========================================================================== */
 
 :root {
@@ -2634,6 +2634,32 @@ body.drawer-open .hud-top-right {
     opacity: 0.55;
     margin: 8px auto 2px;
     flex-shrink: 0;
+  }
+
+  .drawer-header {
+    padding: 8px 12px 8px;
+  }
+
+  .drawer-header-top {
+    margin-bottom: 5px;
+  }
+
+  .filter-groups {
+    gap: 5px;
+    margin-top: 6px;
+  }
+
+  .filter-row {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 4px;
+    padding-bottom: 1px;
+  }
+
+  .filter-row::-webkit-scrollbar {
+    display: none;
   }
 
   .landmark-label {
