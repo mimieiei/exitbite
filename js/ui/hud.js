@@ -2,8 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.20-1';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.20-1';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.20-2';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.20-2';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -89,6 +89,8 @@ export function createHudController({
   const weatherLineEl = document.getElementById('weather-line');
 
   const zonePillsEl = document.getElementById('zone-pills');
+  const zoneScrollPrevEl = document.getElementById('zone-scroll-prev');
+  const zoneScrollNextEl = document.getElementById('zone-scroll-next');
   const daySelectEl = document.getElementById('day-select');
   const timeSliderEl = document.getElementById('time-slider');
   const clockReadoutEl = document.getElementById('clock-readout');
@@ -105,6 +107,42 @@ export function createHudController({
   daySelectEl.innerHTML = displayDayOrder
     .map((idx) => `<option value="${idx}">${escapeHtml(DAY_LABELS[idx] || DAYS[idx])}</option>`)
     .join('');
+
+  // Zone pills horizontal scroll buttons & desktop mouse-wheel support
+  function updateZoneScrollBtns() {
+    if (!zonePillsEl || !zoneScrollPrevEl || !zoneScrollNextEl) return;
+    const maxScroll = zonePillsEl.scrollWidth - zonePillsEl.clientWidth;
+    const hasOverflow = maxScroll > 4;
+    zoneScrollPrevEl.hidden = !hasOverflow || zonePillsEl.scrollLeft <= 4;
+    zoneScrollNextEl.hidden = !hasOverflow || zonePillsEl.scrollLeft >= maxScroll - 4;
+  }
+
+  if (zonePillsEl) {
+    zonePillsEl.addEventListener('scroll', updateZoneScrollBtns, { passive: true });
+    zonePillsEl.addEventListener(
+      'wheel',
+      (e) => {
+        if (zonePillsEl.scrollWidth <= zonePillsEl.clientWidth + 2) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          zonePillsEl.scrollLeft += e.deltaY;
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      },
+      { passive: false }
+    );
+    window.addEventListener('resize', updateZoneScrollBtns, { passive: true });
+  }
+
+  zoneScrollPrevEl?.addEventListener('click', () => {
+    const step = Math.max(240, Math.round(zonePillsEl.clientWidth * 0.55));
+    zonePillsEl.scrollBy({ left: -step, behavior: 'smooth' });
+  });
+
+  zoneScrollNextEl?.addEventListener('click', () => {
+    const step = Math.max(240, Math.round(zonePillsEl.clientWidth * 0.55));
+    zonePillsEl.scrollBy({ left: step, behavior: 'smooth' });
+  });
 
   // Bind phase toggle buttons
   for (const btn of phaseBtns) {
@@ -186,7 +224,7 @@ export function createHudController({
     }
 
     if (phaseFilter === 1) {
-      subtitleEl.textContent = '捷運綠線七站 · 中正紀念堂 — 大坪林 3D 散步地圖';
+      subtitleEl.textContent = '捷運綠線十站 · 中正紀念堂 — 新店 3D 散步地圖';
     } else {
       subtitleEl.textContent = '台北捷運・大學城 3D 即時散步美食地圖';
     }
@@ -215,16 +253,23 @@ export function createHudController({
     if (currentActiveZoneId) {
       setActiveZone(currentActiveZoneId);
     }
+    requestAnimationFrame(updateZoneScrollBtns);
   }
 
   function setActiveZone(zoneId) {
     currentActiveZoneId = zoneId;
     const pills = zonePillsEl.querySelectorAll('.zone-pill');
+    let activePill = null;
     for (const pill of pills) {
       const active = pill.dataset.zoneId === zoneId;
       pill.classList.toggle('active', active);
       pill.setAttribute('aria-current', active ? 'true' : 'false');
+      if (active) activePill = pill;
     }
+    if (activePill && typeof activePill.scrollIntoView === 'function') {
+      activePill.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+    }
+    requestAnimationFrame(updateZoneScrollBtns);
   }
 
   function updateClockAndStatus({ dayIndex, minutes, period, weather, openCount, totalCount }) {

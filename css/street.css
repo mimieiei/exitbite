@@ -626,11 +626,56 @@ body.drawer-open .hud-top-right {
 }
 
 /* Upper Row: Zone Quick-Jump Pills */
+.zone-pills-shell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  pointer-events: auto;
+}
+
+.zone-scroll-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: var(--border-width) solid var(--border-ink);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  box-shadow: var(--shadow-hard-sm);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0 0 2px;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
+}
+
+.zone-scroll-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-hard-md);
+  background: var(--accent-warm-soft);
+}
+
+.zone-scroll-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
+.zone-scroll-btn[hidden] {
+  display: none;
+}
+
 .zone-pills {
   display: flex;
   align-items: center;
   justify-content: safe center;
   flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -2542,6 +2587,17 @@ body.drawer-open .hud-top-right {
     right: 10px;
     bottom: max(10px, env(safe-area-inset-bottom));
     gap: 7px;
+  }
+
+  .zone-pills-shell {
+    width: 100%;
+    gap: 4px;
+  }
+
+  .zone-scroll-btn {
+    width: 26px;
+    height: 26px;
+    font-size: 16px;
   }
 
   .zone-pills {

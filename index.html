@@ -40,7 +40,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.20-1" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.20-2" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -104,7 +104,7 @@
             id="visited-progress"
             title="點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店"
           >
-            🍽 已吃過 0/198
+            🍽 已吃過 0/252
           </button>
         </div>
       </div>
@@ -120,7 +120,23 @@
     </header>
 
     <nav class="hud-bottom" aria-label="街區導覽與時間控制">
-      <div class="zone-pills" id="zone-pills" role="navigation" aria-label="快速跳轉捷運站與校園"></div>
+      <div class="zone-pills-shell" id="zone-pills-shell">
+        <button
+          type="button"
+          class="zone-scroll-btn zone-scroll-prev"
+          id="zone-scroll-prev"
+          aria-label="往左捲動站點"
+          hidden
+        >‹</button>
+        <div class="zone-pills" id="zone-pills" role="navigation" aria-label="快速跳轉捷運站與校園"></div>
+        <button
+          type="button"
+          class="zone-scroll-btn zone-scroll-next"
+          id="zone-scroll-next"
+          aria-label="往右捲動站點"
+          hidden
+        >›</button>
+      </div>
 
       <div class="control-dock" id="control-dock">
         <label class="day-select-wrap" aria-label="選擇星期">
@@ -218,6 +234,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.20-1"></script>
+    <script type="module" src="./js/main.js?v=2026.12.20-2"></script>
   </body>
 </html>
