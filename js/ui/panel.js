@@ -5,13 +5,13 @@
  * - LocalStorage bookmarks & personal tasting memo
  */
 
-import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.21-2';
+import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.21-3';
 import {
   escapeHtml,
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.21-2';
+} from './shared.js?v=2026.12.21-3';
 
 // 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
 const REPORT_FORM_URL = 'https://github.com/mimieiei/exitbite/issues/new';

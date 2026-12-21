@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.21-2';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.21-2';
+} from '../core/toon.js?v=2026.12.21-3';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.21-3';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -234,12 +234,12 @@ function buildMrtStation(zone, variant) {
       }
     };
 
-    // Front plaza neighborhood planters (left & right of YouBike rack, strictly inside plaza z <= -0.66)
-    addPlanterBox(-3.65, 0.14, -1.16, 1.85, 0.72, 0);
+    // Front plaza neighborhood planters (left & right of YouBike rack, strictly inside plaza z <= -0.66 and clear of stairZ)
+    addPlanterBox(-3.65, 0.14, -1.02, 1.85, 0.62, 0);
     addPlanterBox(3.15, 0.14, -1.16, 1.65, 0.72, 2);
 
-    // Concourse balcony greenery troughs overlooking Roosevelt Rd Sec. 5
-    addPlanterBox(-1.65, 2.93, -2.56, 2.05, 0.46, 1);
+    // Concourse balcony greenery troughs overlooking Roosevelt Rd Sec. 5 (clear of upper stair landing)
+    addPlanterBox(0.55, 2.93, -2.62, 2.05, 0.4, 1);
 
     // Secondary Wenshan hillside tree on right-side plaza
     const sideTree = createStreetTree(1);
@@ -431,18 +431,18 @@ function buildMrtStation(zone, variant) {
       g.add(slat);
     }
 
-    // Warm limestone + cedar front-left plaza planter (strictly inside plaza z <= -0.66)
-    const qBox = createInkBox(1.85, 0.42, 0.68, '#ded3c0');
-    qBox.position.set(-3.65, 0.35, -1.16);
+    // Warm limestone + cedar front-left plaza planter (strictly inside plaza z <= -0.66 and clear of stairZ)
+    const qBox = createInkBox(1.85, 0.42, 0.6, '#ded3c0');
+    qBox.position.set(-3.65, 0.35, -1.02);
     g.add(qBox);
-    const qTrim = createInkBox(1.91, 0.08, 0.74, '#b88450');
-    qTrim.position.set(-3.65, 0.57, -1.16);
+    const qTrim = createInkBox(1.91, 0.08, 0.66, '#b88450');
+    qTrim.position.set(-3.65, 0.57, -1.02);
     g.add(qTrim);
     const qGreens = ['#5b8f48', '#72a659', '#4c7c3d'];
     for (let k = 0; k < 3; k++) {
       const puff = createInkSphere(0.24 + (k % 2) * 0.04, 10, 8, qGreens[k]);
       puff.scale.set(1.12, 0.86, 1.0);
-      puff.position.set(-4.22 + k * 0.57, 0.76 + (k % 2) * 0.06, -1.16);
+      puff.position.set(-4.22 + k * 0.57, 0.76 + (k % 2) * 0.06, -1.02);
       g.add(puff);
     }
   } else if (variant === 'xindian-office') {
@@ -488,17 +488,17 @@ function buildMrtStation(zone, variant) {
       g.add(note);
     }
 
-    // Low civic stone planter on front-left plaza
-    const cBox = createInkBox(1.75, 0.4, 0.66, '#dcd4c4');
-    cBox.position.set(-3.65, 0.34, -1.16);
+    // Low civic stone planter on front-left plaza (clear of stairZ & sidewalk)
+    const cBox = createInkBox(1.75, 0.4, 0.6, '#dcd4c4');
+    cBox.position.set(-3.65, 0.34, -1.02);
     g.add(cBox);
-    const cTrim = createInkBox(1.81, 0.07, 0.72, '#b86448');
-    cTrim.position.set(-3.65, 0.55, -1.16);
+    const cTrim = createInkBox(1.81, 0.07, 0.66, '#b86448');
+    cTrim.position.set(-3.65, 0.55, -1.02);
     g.add(cTrim);
     for (let k = 0; k < 3; k++) {
       const shrub = createInkSphere(0.23 + (k === 1 ? 0.05 : 0), 10, 8, k === 1 ? '#649650' : '#538246');
       shrub.scale.set(1.1, 0.85, 1.0);
-      shrub.position.set(-4.18 + k * 0.53, 0.74, -1.16);
+      shrub.position.set(-4.18 + k * 0.53, 0.74, -1.02);
       g.add(shrub);
     }
   } else if (variant === 'xindian') {
@@ -913,14 +913,14 @@ function buildMrtStation(zone, variant) {
     }
     g.add(lotusGroup);
 
-    // Front-left botanical greenery planter
-    const xBox = createInkBox(1.8, 0.4, 0.66, '#dfd2bc');
-    xBox.position.set(-3.65, 0.34, -1.16);
+    // Front-left botanical greenery planter (clear of stairZ & sidewalk)
+    const xBox = createInkBox(1.8, 0.4, 0.6, '#dfd2bc');
+    xBox.position.set(-3.65, 0.34, -1.02);
     g.add(xBox);
     for (let k = 0; k < 3; k++) {
       const puff = createInkSphere(0.24 + (k === 1 ? 0.04 : 0), 10, 8, k === 1 ? '#6aa056' : '#4f8242');
       puff.scale.set(1.12, 0.86, 1.0);
-      puff.position.set(-4.2 + k * 0.55, 0.74, -1.16);
+      puff.position.set(-4.2 + k * 0.55, 0.74, -1.02);
       g.add(puff);
     }
   }
@@ -1070,59 +1070,79 @@ function buildMrtStation(zone, variant) {
   addInkEdges(stationSign, 20, INK_LINE_MAT);
   g.add(stationSign);
 
-  // Grounded covered escalator / stair access bridge descending cleanly from concourse deck (y=2.66) to plaza (y=0.14)
-  const stairZ = -2.18;
-  const stairXBot = -5.02;
-  const stairYBot = 0.24;
-  const stairXTop = -1.68;
-  const stairYTop = 2.66;
+  // Grounded covered escalator / stair access bridge descending cleanly from concourse deck (z=-2.40) to plaza (y=0.14)
+  // Kept strictly in front of deck (z >= -2.38) and hall (z = -2.85) with level upper landing & canopy hood (zero diagonal clipping!)
+  const stairZ = -1.9;
+  const stairXBot = -4.64;
+  const stairYBot = 0.36;
+  const stairXTop = -1.9;
+  const stairYTop = 2.68;
   const stairDx = stairXTop - stairXBot;
   const stairDy = stairYTop - stairYBot;
   const stairLen = Math.hypot(stairDx, stairDy);
   const stairAngle = Math.atan2(stairDy, stairDx);
 
-  // Concrete bottom entry landing pad resting firmly on plaza (y=0.14)
-  const bottomLanding = createInkBox(0.82, 0.2, 1.38, '#d9d2c4');
-  bottomLanding.position.set(stairXBot - 0.18, 0.22, stairZ);
+  // Concrete bottom entry landing pad resting firmly on plaza (y=0.14..0.38)
+  const bottomLanding = createInkBox(0.76, 0.24, 1.08, '#d9d2c4');
+  bottomLanding.position.set(stairXBot - 0.32, 0.26, stairZ);
   g.add(bottomLanding);
 
-  // Upper landing deck connector joining stairs seamlessly to elevated concourse
-  const upperLanding = createInkBox(0.86, 0.36, 1.44, '#e6dfd1');
-  upperLanding.position.set(stairXTop + 0.15, 2.68, stairZ - 0.16);
+  // Flush level upper landing deck butt-jointed cleanly to elevated concourse deck front edge (z = -2.40)
+  const upperLanding = createInkBox(1.14, 0.42, 1.04, '#ede6d8');
+  upperLanding.position.set(stairXTop + 0.51, 2.72, -1.88);
   g.add(upperLanding);
 
-  // Mid-span structural concrete support column grounded on plaza
-  const midStairPier = createInkBox(0.38, 1.24, 0.88, '#cdc5b6');
-  midStairPier.position.set(-3.12, 0.72, stairZ);
+  // Upper landing front & side safety glass/steel parapet rail + slim steel canopy posts + level hood
+  const upperRailF = createInkBox(1.1, 0.42, 0.08, '#a9b5ba');
+  upperRailF.position.set(stairXTop + 0.51, 3.14, -1.4);
+  g.add(upperRailF);
+  const upperRailR = createInkBox(0.08, 0.42, 0.96, '#a9b5ba');
+  upperRailR.position.set(stairXTop + 1.04, 3.14, -1.88);
+  g.add(upperRailR);
+
+  for (const ux of [stairXTop + 0.02, stairXTop + 1.02]) {
+    for (const uz of [-2.36, -1.4]) {
+      const uPost = createInkBox(0.065, 0.82, 0.065, '#3b4248');
+      uPost.position.set(ux, 3.34, uz);
+      g.add(uPost);
+    }
+  }
+  const upperCanopy = createInkBox(1.18, 0.09, 1.12, '#5a6e6a');
+  upperCanopy.position.set(stairXTop + 0.52, 3.76, -1.88);
+  g.add(upperCanopy);
+
+  // Mid-span structural concrete support column grounded on plaza, tucked strictly beneath sloped stairBody
+  const midStairPier = createInkBox(0.36, 1.24, 0.72, '#cdc5b6');
+  midStairPier.position.set(-3.26, 0.76, stairZ);
   g.add(midStairPier);
 
   const stairGroup = new THREE.Group();
   stairGroup.position.set((stairXBot + stairXTop) / 2, (stairYBot + stairYTop) / 2, stairZ);
   stairGroup.rotation.z = stairAngle;
 
-  const stairBody = createInkBox(stairLen, 0.32, 1.22, '#d9d2c4');
+  const stairBody = createInkBox(stairLen, 0.28, 0.96, '#d9d2c4');
   stairGroup.add(stairBody);
 
-  const stairRailF = createInkBox(stairLen, 0.42, 0.1, '#a9b5ba');
-  stairRailF.position.set(0, 0.34, 0.56);
+  const stairRailF = createInkBox(stairLen - 0.1, 0.38, 0.08, '#a9b5ba');
+  stairRailF.position.set(0, 0.31, 0.44);
   stairGroup.add(stairRailF);
 
-  const stairRailB = createInkBox(stairLen, 0.42, 0.1, '#a9b5ba');
-  stairRailB.position.set(0, 0.34, -0.56);
+  const stairRailB = createInkBox(stairLen - 0.1, 0.38, 0.08, '#a9b5ba');
+  stairRailB.position.set(0, 0.31, -0.44);
   stairGroup.add(stairRailB);
 
-  // Slim structural steel canopy posts connecting both rails cleanly up into stairCanopy
-  const postXs = [-stairLen * 0.43, -stairLen * 0.14, stairLen * 0.14, stairLen * 0.43];
+  // Slim structural steel canopy posts connecting both rails cleanly up into sloped stairCanopy
+  const postXs = [-stairLen * 0.42, -stairLen * 0.14, stairLen * 0.14, stairLen * 0.38];
   for (const px of postXs) {
-    for (const pz of [-0.56, 0.56]) {
-      const post = createInkBox(0.065, 0.68, 0.065, '#3b4248');
-      post.position.set(px, 0.72, pz);
+    for (const pz of [-0.44, 0.44]) {
+      const post = createInkBox(0.06, 0.64, 0.06, '#3b4248');
+      post.position.set(px, 0.68, pz);
       stairGroup.add(post);
     }
   }
 
-  const stairCanopy = createInkBox(stairLen - 0.08, 0.08, 1.4, '#5a6e6a');
-  stairCanopy.position.set(0, 1.06, 0);
+  const stairCanopy = createInkBox(stairLen - 0.24, 0.08, 1.08, '#5a6e6a');
+  stairCanopy.position.set(-0.08, 1.0, 0);
   stairGroup.add(stairCanopy);
   g.add(stairGroup);
 
@@ -1148,13 +1168,29 @@ function buildMrtStation(zone, variant) {
   bikes.position.set(rightCenterpiece ? 0.35 : variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
   g.add(bikes);
 
-  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians & right-plaza centerpieces)
-  const tree = createStreetTree(
-    variant === 'guting' || variant === 'wanlong' || variant === 'xindian' || variant === 'zhongshan' ? 2 : 0
-  );
+  // Flanking plaza tree (on right-plaza stations, use a low landscaped planter on the left so tall crowns never clip the staircase!)
   const treeOnLeft = variant === 'jingmei' || rightCenterpiece;
-  tree.position.set(treeOnLeft ? -3.85 : 4.55, 0.14, treeOnLeft ? -1.25 : -1.3);
-  g.add(tree);
+  if (treeOnLeft) {
+    const lBox = createInkBox(1.55, 0.38, 0.56, '#dfd6c5');
+    lBox.position.set(-2.55, 0.33, -1.0);
+    g.add(lBox);
+    const lRim = createInkBox(1.63, 0.07, 0.64, '#ebe2d1');
+    lRim.position.set(-2.55, 0.53, -1.0);
+    g.add(lRim);
+    const lGreens = ['#5a8f46', '#72a858', '#4a7a3b'];
+    for (let k = 0; k < 3; k++) {
+      const puff = createInkSphere(0.22 + (k === 1 ? 0.04 : 0), 10, 8, lGreens[k]);
+      puff.scale.set(1.1, 0.85, 1.0);
+      puff.position.set(-3.02 + k * 0.47, 0.72 + (k % 2) * 0.05, -1.0);
+      g.add(puff);
+    }
+  } else {
+    const tree = createStreetTree(
+      variant === 'guting' || variant === 'wanlong' || variant === 'xindian' || variant === 'zhongshan' ? 2 : 0
+    );
+    tree.position.set(4.55, 0.14, -1.3);
+    g.add(tree);
+  }
 
   tagLandmarkMeshes(g, zone);
 
