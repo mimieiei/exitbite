@@ -19410,103 +19410,83 @@
     {
       "id": "qz-03",
       "slug": "shiba-teppanyaki-qizhang",
-      "name": "拾捌創意鐵板料理",
-      "enName": "18 Creative Teppanyaki",
+      "name": "時時香 RICE BAR（誠品生活新店店）",
+      "enName": "SHANN RICE BAR (Yulon City)",
       "phase": 1,
       "zoneId": "qizhang",
-      "category": "異國料理",
-      "cuisine": "質感創意鐵板燒・日本生食干貝・脆皮雞腿排",
+      "category": "麵飯",
+      "cuisine": "中式合菜・下飯名菜",
       "priceTier": "$$$",
-      "priceRange": "NT$500–950",
-      "rating": 4.6,
-      "reviewCount": "900+",
+      "priceRange": "NT$500–800",
+      "rating": 4.5,
+      "reviewCount": "1,400+",
       "accentColor": "#665b52",
       "archetype": "bistro",
       "awningColor": "#665b52",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
-      "signShort": "拾捌鐵板",
+      "signShort": "時時香",
       "signatureDishes": [
-        "漁港直送煎日本大干貝",
-        "黃金脆皮無骨雞腿排",
-        "嫩煎美國翼板牛排"
+        "阿婆紅燒肉",
+        "霸王甘蔗蝦",
+        "超級麻婆豆腐"
       ],
-      "selectionReason": "七張北新路二段巷弄內的高評價質感鐵板燒，4.6 星口碑穩定，空間沉穩大器，是約會慶生與商務聚餐首選。",
-      "description": "擺脫傳統平價鐵板燒的油煙印象，以溫潤深色系裝潢打造精緻板前用餐體驗。主廚火候掌握精準，從干貝、鮮魚到外酥內嫩的無骨雞腿排皆保留食材原汁原味，適合想好好犒賞自己的夜晚。",
-      "address": "新北市新店區北新路二段139巷12號",
-      "nearestExit": "七張站 1 號出口步行 3 分鐘",
-      "walkMinutes": 3,
-      "phone": "02-2918-1818",
+      "selectionReason": "瓦城集團跨菜系中式名菜館，集結川台粵經典下飯菜與三款特色米飯，裕隆城聚餐首選。",
+      "description": "結合川、台、粵人氣下飯菜與精選米食，環境明亮寬敞，適合家庭與同事聚餐。",
+      "address": "新北市新店區中興路三段70號3樓",
+      "nearestExit": "七張站 1 號出口步行 7 分鐘（裕隆城 3F）",
+      "walkMinutes": 7,
+      "phone": "02-8914-7552",
       "hours": {
-        "sun": [
+        "mon": [
           [
-            690,
-            870
-          ],
-          [
-            1050,
+            660,
             1290
           ]
         ],
-        "mon": [],
         "tue": [
           [
-            690,
-            870
-          ],
-          [
-            1050,
+            660,
             1290
           ]
         ],
         "wed": [
           [
-            690,
-            870
-          ],
-          [
-            1050,
+            660,
             1290
           ]
         ],
         "thu": [
           [
-            690,
-            870
-          ],
-          [
-            1050,
+            660,
             1290
           ]
         ],
         "fri": [
           [
-            690,
-            870
-          ],
-          [
-            1050,
-            1290
+            660,
+            1320
           ]
         ],
         "sat": [
           [
-            690,
-            870
-          ],
+            660,
+            1320
+          ]
+        ],
+        "sun": [
           [
-            1050,
+            660,
             1290
           ]
         ]
       },
       "tags": [
-        "4.6星好評",
-        "質感鐵板燒",
-        "約會聚餐",
-        "近七張出口"
+        "中式合菜",
+        "裕隆城",
+        "聚餐"
       ],
-      "googleMapsQuery": "拾捌創意鐵板料理 新北市新店區北新路二段139巷12號",
+      "googleMapsQuery": "時時香 誠品生活新店店",
       "queueTip": {
         "level": "medium",
         "label": "建議訂位",
@@ -20157,40 +20137,34 @@
     {
       "id": "qz-11",
       "slug": "tok-bistro-yulon",
-      "name": "TOK盡興食光（裕隆城店）",
-      "enName": "TOK Asian Bistro (Yulon City)",
+      "name": "TOK 牛排屋（新店裕隆城店）",
+      "enName": "TOK Steakhouse (Yulon City)",
       "phase": 1,
       "zoneId": "qizhang",
       "category": "異國料理",
-      "cuisine": "新亞洲創意料理・炊飯・義大利麵・全日餐酒館",
+      "cuisine": "牛排排餐・舒活自助吧",
       "priceTier": "$$$",
-      "priceRange": "NT$420–720",
-      "rating": 4.4,
-      "reviewCount": "1,200+",
+      "priceRange": "NT$480–880",
+      "rating": 4.5,
+      "reviewCount": "600+",
       "accentColor": "#66826d",
       "archetype": "bistro",
       "awningColor": "#66826d",
       "roofStyle": "cutaway",
       "widthScale": 1.14,
-      "signShort": "TOK食光",
+      "signShort": "TOK牛排屋",
       "signatureDishes": [
-        "明太子干貝奶油義大利麵",
-        "炙烤牛小排炊飯",
-        "酥炸松露薯條與創意調飲"
+        "嫩煎板腱牛排",
+        "脆皮雞腿排",
+        "18種舒活自助吧"
       ],
-      "selectionReason": "裕隆城五樓採光絕佳的新亞洲餐酒館，將亞洲風味融入西式早午餐與排餐，空間時髦寬敞，是姊妹聚餐與約會熱點。",
-      "description": "大面積暖木色調與綠意點綴的當代歐亞餐酒館，餐點主打創意炊飯、義大利麵、早午餐盤與精緻開胃菜，口味融合台灣與亞洲香料巧思，從午餐、下午茶一路輕鬆吃到微醺晚餐。",
-      "address": "新北市新店區中興路三段70號5樓（裕隆城）",
-      "nearestExit": "七張站 1 號出口步行 9 分鐘",
-      "walkMinutes": 9,
+      "selectionReason": "原 TOK 盡興食光於 2026 年轉型升級為牛排屋，主打個人排餐搭配豐富蔬食自助吧。",
+      "description": "裕隆城 5 樓人氣排餐餐廳，提供多款現煎牛排與超過 18 種新鮮沙拉熟食自助吧。",
+      "address": "新北市新店區中興路三段70號5樓",
+      "nearestExit": "七張站 1 號出口步行 7 分鐘（裕隆城 5F）",
+      "walkMinutes": 7,
       "phone": "02-2911-6079",
       "hours": {
-        "sun": [
-          [
-            660,
-            1290
-          ]
-        ],
         "mon": [
           [
             660,
@@ -20218,10 +20192,16 @@
         "fri": [
           [
             660,
-            1290
+            1320
           ]
         ],
         "sat": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sun": [
           [
             660,
             1290
@@ -20229,12 +20209,11 @@
         ]
       },
       "tags": [
-        "新亞洲餐酒",
-        "裕隆城人氣",
-        "約會餐廳",
-        "全日供餐"
+        "牛排",
+        "自助吧",
+        "裕隆城"
       ],
-      "googleMapsQuery": "TOK盡興食光 新店裕隆城",
+      "googleMapsQuery": "TOK 牛排屋 新店裕隆城",
       "queueTip": {
         "level": "fast",
         "label": "座位寬敞",
@@ -20609,79 +20588,83 @@
     {
       "id": "qz-16",
       "slug": "xianyuan-izakaya-xindian",
-      "name": "鱻園居酒屋",
-      "enName": "Xian Yuan Izakaya",
+      "name": "初原麵場（新店北新店）",
+      "enName": "Chuyuan Ramen (Xindian Beixin)",
       "phase": 1,
       "zoneId": "qizhang",
       "category": "宵夜滷味",
-      "cuisine": "日式炭火串燒・台式熱炒下酒菜・深夜微醺聚餐",
+      "cuisine": "日式拉麵・雞白湯・深夜食堂",
       "priceTier": "$$",
-      "priceRange": "NT$350–650",
-      "rating": 4.5,
-      "reviewCount": "700+",
+      "priceRange": "NT$190–290",
+      "rating": 4.4,
+      "reviewCount": "950+",
       "accentColor": "#3f596b",
-      "archetype": "bistro",
+      "archetype": "shopfront",
       "awningColor": "#3f596b",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
-      "signShort": "鱻園居酒屋",
+      "signShort": "初原麵場",
       "signatureDishes": [
-        "明太子炙燒雞肉串",
-        "起司培根干貝串",
-        "大火快炒蒜香下酒菜"
+        "雞白湯拉麵",
+        "醬油豚骨拉麵",
+        "炙燒叉燒飯"
       ],
-      "selectionReason": "結合日式串燒細膩與台式熱炒鑊氣的人氣深夜居酒屋，4.5 星好評、營業至 23:30，是新店上班族下班小酌解壓的好去處。",
-      "description": "溫馨熱鬧的木質調街邊居酒屋，菜單從明太子串燒、鹽烤午仔魚到各式台式下酒熱炒一應俱全，搭配冰涼生啤酒讓人卸下一天疲憊，越夜氣氛越放鬆。",
-      "address": "新北市新店區建國路100號",
-      "nearestExit": "七張站 1 號出口步行 8 分鐘",
-      "walkMinutes": 8,
-      "phone": "02-2918-5518",
+      "selectionReason": "七張站旁北新路二段少數營業到深夜的日式拉麵屋台，雞白湯與炙燒叉燒宵夜超暖胃。",
+      "description": "主打平價濃郁雞白湯與豚骨拉麵，採自助點餐機出餐快速，一路開到凌晨 00:30。",
+      "address": "新北市新店區北新路二段78號",
+      "nearestExit": "七張站 1 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2918-8828",
       "hours": {
-        "sun": [
+        "mon": [
           [
-            1020,
-            1410
+            690,
+            1470
           ]
         ],
-        "mon": [],
         "tue": [
           [
-            1020,
-            1410
+            690,
+            1470
           ]
         ],
         "wed": [
           [
-            1020,
-            1410
+            690,
+            1470
           ]
         ],
         "thu": [
           [
-            1020,
-            1410
+            690,
+            1470
           ]
         ],
         "fri": [
           [
-            1020,
-            1410
+            690,
+            1470
           ]
         ],
         "sat": [
           [
-            1020,
-            1410
+            690,
+            1470
+          ]
+        ],
+        "sun": [
+          [
+            690,
+            1470
           ]
         ]
       },
       "tags": [
-        "日式串燒",
-        "營業至23:30",
-        "4.5星好評",
-        "下班小酌"
+        "宵夜",
+        "拉麵",
+        "七張站"
       ],
-      "googleMapsQuery": "鱻園居酒屋 新北市新店區建國路100號",
+      "googleMapsQuery": "初原麵場 新店北新店",
       "queueTip": {
         "level": "medium",
         "label": "週五建議訂位",
@@ -21608,79 +21591,83 @@
     {
       "id": "xo-08",
       "slug": "flora-slow-brunch-xindian",
-      "name": "花草慢食光",
-      "enName": "Flora Slow Food Cafe",
+      "name": "再來咖啡 Once Again Cafe",
+      "enName": "Once Again Cafe",
       "phase": 1,
       "zoneId": "xindian-office",
-      "category": "異國料理",
-      "cuisine": "植栽乾燥花早午餐・班尼迪克蛋・焗烤與法式吐司",
+      "category": "早午餐",
+      "cuisine": "早午餐・司康・手沖咖啡",
       "priceTier": "$$",
-      "priceRange": "NT$260–420",
-      "rating": 4.5,
-      "reviewCount": "950+",
+      "priceRange": "NT$200–380",
+      "rating": 4.4,
+      "reviewCount": "1,100+",
       "accentColor": "#7b8c6b",
       "archetype": "bistro",
       "awningColor": "#7b8c6b",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
-      "signShort": "花草慢食光",
+      "signShort": "再來咖啡",
       "signatureDishes": [
-        "煙燻鮭魚班尼迪克蛋早午餐",
-        "香酥秘製炸雞翅",
-        "奶油白醬海鮮焗烤飯"
+        "經典早午餐盤",
+        "手作英式司康",
+        "巴斯克乳酪蛋糕"
       ],
-      "selectionReason": "隱身中華路 54 巷的浪漫植栽早午餐小店，餐點現做擺盤用心、附餐豐富，4.5 星高評價深受姊妹淘與週末客喜愛。",
-      "description": "推門迎面而來滿滿綠意植栽與乾燥花布置，柔和自然光灑落木桌，氣氛自在療癒。早午餐盤份量澎湃，從班尼迪克蛋、酥脆炸雞翅到香濃焗烤都誠意滿滿，適合慢慢享受悠閒午後。",
-      "address": "新北市新店區中華路54巷26號",
-      "nearestExit": "新店區公所站 1 號出口步行 4 分鐘",
-      "walkMinutes": 4,
-      "phone": "02-2914-1126",
+      "selectionReason": "深耕新店多年的人氣自烘早午餐咖啡館，份量實在且餐點水準穩定，週末一位難求。",
+      "description": "溫馨木質調早午餐名店，供應全日豐盛早午餐盤、手作司康與單品咖啡。",
+      "address": "新北市新店區北新路三段105巷11-1號",
+      "nearestExit": "新店區公所站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2918-8722",
       "hours": {
-        "sun": [
-          [
-            570,
-            1080
-          ]
-        ],
         "mon": [
           [
-            570,
-            1080
+            510,
+            1050
           ]
         ],
-        "tue": [],
+        "tue": [
+          [
+            510,
+            1050
+          ]
+        ],
         "wed": [
           [
-            570,
-            1080
+            510,
+            1050
           ]
         ],
         "thu": [
           [
-            570,
-            1080
+            510,
+            1050
           ]
         ],
         "fri": [
           [
-            570,
-            1080
+            510,
+            1050
           ]
         ],
         "sat": [
           [
-            570,
-            1080
+            510,
+            1050
+          ]
+        ],
+        "sun": [
+          [
+            510,
+            1050
           ]
         ]
       },
       "tags": [
-        "植栽早午餐",
-        "4.5星好評",
-        "中華路巷弄",
-        "週二公休"
+        "早午餐",
+        "咖啡廳",
+        "在地人氣"
       ],
-      "googleMapsQuery": "花草慢食光 新北市新店區中華路54巷26號",
+      "googleMapsQuery": "再來咖啡 Once Again Cafe 新店",
       "queueTip": {
         "level": "medium",
         "label": "週末建議訂位",
@@ -21890,79 +21877,78 @@
     {
       "id": "xo-11",
       "slug": "yuan-jiangxin-izakaya",
-      "name": "原_匠心居酒屋",
-      "enName": "Yuan Jiangxin Izakaya",
+      "name": "夜奔 Yasou 台日炒物",
+      "enName": "Yasou Izakaya Bistro",
       "phase": 1,
       "zoneId": "xindian-office",
-      "category": "異國料理",
-      "cuisine": "中華路溫馨日式居酒屋・明太子山藥・烤牛小排",
-      "priceTier": "$$$",
-      "priceRange": "NT$450–780",
-      "rating": 4.6,
-      "reviewCount": "480+",
+      "category": "宵夜滷味",
+      "cuisine": "台日熱炒・深夜酒食",
+      "priceTier": "$$",
+      "priceRange": "NT$300–550",
+      "rating": 4.7,
+      "reviewCount": "450+",
       "accentColor": "#4c5c52",
       "archetype": "bistro",
       "awningColor": "#4c5c52",
       "roofStyle": "cutaway",
       "widthScale": 1.02,
-      "signShort": "原匠心",
+      "signShort": "夜奔台日炒物",
       "signatureDishes": [
-        "炙燒明太子日本山藥",
-        "紅酒醬烤無骨牛小排",
-        "鹽烤午仔魚一夜干"
+        "夜奔小炒",
+        "南煎豬肝",
+        "麻油炸蛋"
       ],
-      "selectionReason": "藏身中華路的精緻小巧日式居酒屋，4.6 星高口碑，料理細膩不油膩，適合不想吵雜、想細品烤物小酌的夜晚。",
-      "description": "昏黃溫暖的日式木作小酒館，由老闆用心掌烤每一串食材。從脆口甘甜的明太子山藥、軟嫩多汁的烤牛小排到焦香一夜干皆見火候功力，配上一杯清酒或生啤，讓新店的夜晚格外愜意。",
-      "address": "新北市新店區中華路95號",
-      "nearestExit": "新店區公所站 1 號出口步行 5 分鐘",
-      "walkMinutes": 5,
-      "phone": "02-2913-9595",
+      "selectionReason": "三民路質感深夜台日炒物酒食館，融合台式鑊氣熱炒與日式小酌氛圍，營業至深夜。",
+      "description": "以創意台日下酒菜聞名，南煎豬肝與臭豆腐皮蛋小炒人氣極高，適合下班聚餐續攤。",
+      "address": "新北市新店區三民路80號",
+      "nearestExit": "新店區公所站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-8914-7598",
       "hours": {
-        "sun": [
-          [
-            1050,
-            1380
-          ]
-        ],
         "mon": [],
         "tue": [
           [
             1050,
-            1380
+            1470
           ]
         ],
         "wed": [
           [
             1050,
-            1380
+            1470
           ]
         ],
         "thu": [
           [
             1050,
-            1380
+            1470
           ]
         ],
         "fri": [
           [
             1050,
-            1380
+            1470
           ]
         ],
         "sat": [
           [
             1050,
-            1380
+            1470
+          ]
+        ],
+        "sun": [
+          [
+            1050,
+            1470
           ]
         ]
       },
       "tags": [
-        "4.6星居酒屋",
-        "中華路小酌",
-        "精緻烤物",
-        "週一公休"
+        "宵夜",
+        "熱炒",
+        "居酒屋"
       ],
-      "googleMapsQuery": "原匠心居酒屋 新北市新店區中華路95號",
+      "googleMapsQuery": "夜奔 Yasou 台日炒物 新店",
       "queueTip": {
         "level": "medium",
         "label": "席次精巧",
@@ -22239,84 +22225,78 @@
     {
       "id": "xo-15",
       "slug": "yeye-izakaya-xindian",
-      "name": "夜葉食堂（新店三民店）",
-      "enName": "Ye Ye Izakaya (Xindian)",
+      "name": "大名串燒居酒屋",
+      "enName": "Daimyo Yakitori Izakaya",
       "phase": 1,
       "zoneId": "xindian-office",
       "category": "宵夜滷味",
-      "cuisine": "平價日式古風居酒屋・炒烏龍・明太子烤物・丼飯",
+      "cuisine": "日式串燒・炭烤居酒屋",
       "priceTier": "$$",
-      "priceRange": "NT$280–520",
-      "rating": 4.4,
-      "reviewCount": "880+",
+      "priceRange": "NT$300–550",
+      "rating": 4.5,
+      "reviewCount": "500+",
       "accentColor": "#3f5769",
       "archetype": "bistro",
       "awningColor": "#3f5769",
       "roofStyle": "cutaway",
       "widthScale": 1.06,
-      "signShort": "夜葉食堂",
+      "signShort": "大名串燒",
       "signatureDishes": [
-        "招牌明太子白醬炒烏龍麵",
-        "炙燒鮭魚親子丼",
-        "日式炭火串燒與唐揚炸雞"
+        "鹽烤松阪豬",
+        "醬燒雞心",
+        "伊比利豬肋條"
       ],
-      "selectionReason": "擁有濃濃日本街頭屋台氛圍的平價深夜居酒屋，營業至凌晨 01:00，不只有下酒串燒，炒烏龍與丼飯也能讓人吃得超飽足。",
-      "description": "木造拉門與暖黃燈籠在三民路夜色中格外醒目，室內滿滿日式懷舊海報。招牌白醬明太子烏龍麵濃郁滑順，搭配各式百元上下串燒與炸物，價格親民實惠，非常適合下班後輕鬆吃頓宵夜。",
-      "address": "新北市新店區三民路110號",
-      "nearestExit": "新店區公所站 1 號出口步行 8 分鐘",
-      "walkMinutes": 8,
-      "phone": "02-2913-9696",
+      "selectionReason": "三民路高人氣日式串燒居酒屋，炭火串燒火候到位且一路營業到凌晨 2 點。",
+      "description": "新店夜貓族口袋串燒店，提供各式炭烤肉串、酥炸雞軟骨與日式麻糬燒。",
+      "address": "新北市新店區三民路171號",
+      "nearestExit": "新店區公所站 1 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-2911-8852",
       "hours": {
-        "sun": [
-          [
-            1050,
-            1500
-          ]
-        ],
-        "mon": [
-          [
-            1050,
-            1500
-          ]
-        ],
+        "mon": [],
         "tue": [
           [
             1050,
-            1500
+            1560
           ]
         ],
         "wed": [
           [
             1050,
-            1500
+            1560
           ]
         ],
         "thu": [
           [
             1050,
-            1500
+            1560
           ]
         ],
         "fri": [
           [
             1050,
-            1500
+            1560
           ]
         ],
         "sat": [
           [
             1050,
-            1500
+            1560
+          ]
+        ],
+        "sun": [
+          [
+            1050,
+            1560
           ]
         ]
       },
       "tags": [
-        "營業至01:00",
-        "平價居酒屋",
-        "明太子烏龍",
-        "日式古風"
+        "宵夜",
+        "串燒",
+        "營業至凌晨"
       ],
-      "googleMapsQuery": "夜葉食堂 新北市新店區三民路110號",
+      "googleMapsQuery": "大名串燒居酒屋 新店三民路",
       "queueTip": {
         "level": "fast",
         "label": "不太需排隊",
@@ -23003,103 +22983,83 @@
     {
       "id": "xd-05",
       "slug": "attarot-thai-guangming",
-      "name": "Attarot 泰式料理",
-      "enName": "Attarot Thai Kitchen",
+      "name": "老孫涼麵",
+      "enName": "Lao Sun Cold Noodles",
       "phase": 1,
       "zoneId": "xindian",
-      "category": "異國料理",
-      "cuisine": "泰國老闆正宗打拋葉打拋豬・綠咖哩・泰式炒河粉",
-      "priceTier": "$$",
-      "priceRange": "NT$160–280",
-      "rating": 4.5,
-      "reviewCount": "750+",
+      "category": "麵飯",
+      "cuisine": "眷村涼麵・滷豬腳・味噌湯",
+      "priceTier": "$",
+      "priceRange": "NT$70–150",
+      "rating": 4.3,
+      "reviewCount": "1,800+",
       "accentColor": "#4c7c66",
       "archetype": "shopfront",
       "awningColor": "#4c7c66",
       "roofStyle": "cutaway",
       "widthScale": 1.04,
-      "signShort": "Attarot泰菜",
+      "signShort": "老孫涼麵",
       "signatureDishes": [
-        "正統打拋葉打拋豬肉飯",
-        "椰香濃郁綠咖哩雞",
-        "酸甜道地泰式炒河粉配泰奶"
+        "綜合涼麵",
+        "滷豬腳",
+        "三合一味噌湯"
       ],
-      "selectionReason": "光明街前端由泰國人掌杓的 4.5 星正宗泰國小館，堅持使用泰國打拋葉（聖羅勒）而非台式九層塔，道地程度連老饕都讚不絕口。",
-      "description": "溫馨雅緻的泰式小餐廳，辣度可依喜好客製調整。從香氣獨特的打拋豬、濃郁下飯的綠咖哩到鑊氣十足的泰式炒河粉皆還原泰國街頭風味，逛完碧潭想換換異國口味絕對首推這家。",
-      "address": "新北市新店區光明街19號",
-      "nearestExit": "新店站步行 4 分鐘",
-      "walkMinutes": 4,
-      "phone": "02-2912-1919",
+      "selectionReason": "新店開業逾 40 年的眷村涼麵老字號，麻醬搭炸醬再配自助辣菜脯與滷豬腳超滿足。",
+      "description": "招牌綜合涼麵香氣濃郁，內用自助區提供辣渣、蒜泥與辣菜脯，是新店人從小吃到大的滋味。",
+      "address": "新北市新店區中正路294號",
+      "nearestExit": "新店站／區公所步行約 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "02-2911-1456",
       "hours": {
-        "sun": [
-          [
-            690,
-            870
-          ],
-          [
-            1020,
-            1260
-          ]
-        ],
         "mon": [
           [
-            690,
-            870
-          ],
-          [
-            1020,
-            1260
+            510,
+            1200
           ]
         ],
-        "tue": [],
+        "tue": [
+          [
+            510,
+            1200
+          ]
+        ],
         "wed": [
           [
-            690,
-            870
-          ],
-          [
-            1020,
-            1260
+            510,
+            1200
           ]
         ],
         "thu": [
           [
-            690,
-            870
-          ],
-          [
-            1020,
-            1260
+            510,
+            1200
           ]
         ],
         "fri": [
           [
-            690,
-            870
-          ],
-          [
-            1020,
-            1260
+            510,
+            1200
           ]
         ],
         "sat": [
           [
-            690,
-            870
-          ],
+            510,
+            1200
+          ]
+        ],
+        "sun": [
           [
-            1020,
-            1260
+            510,
+            1200
           ]
         ]
       },
       "tags": [
-        "正宗泰國味",
-        "4.5星好評",
-        "打拋葉打拋豬",
-        "週二公休"
+        "涼麵",
+        "老字號",
+        "平價"
       ],
-      "googleMapsQuery": "Attarot 泰式料理 新北市新店區光明街19號",
+      "googleMapsQuery": "老孫涼麵 新店中正路",
       "queueTip": {
         "level": "fast",
         "label": "不太需排隊",
@@ -23400,84 +23360,102 @@
     {
       "id": "xd-09",
       "slug": "dongyue-lamb-soup-beiyi",
-      "name": "東悅一碗小肥羊",
-      "enName": "Dong Yue Lamb Soup",
+      "name": "嘉義雞肉飯（新店建國店）",
+      "enName": "Chiayi Chicken Rice (Xindian)",
       "phase": 1,
       "zoneId": "xindian",
       "category": "麵飯",
-      "cuisine": "北宜路一段溫補清燉・紅燒小鍋羊肉・麻油羊油麵線",
-      "priceTier": "$$",
-      "priceRange": "NT$160–260",
-      "rating": 4.3,
-      "reviewCount": "1,600+",
+      "cuisine": "雞肉飯・銀絲炸豆包・台式小吃",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.4,
+      "reviewCount": "1,300+",
       "accentColor": "#964034",
       "archetype": "shopfront",
       "awningColor": "#964034",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
-      "signShort": "東悅小肥羊",
+      "signShort": "嘉義雞肉飯",
       "signatureDishes": [
-        "中藥清燉帶皮小肥羊湯",
-        "香濃紅燒羊肉個人鍋",
-        "招牌麻油麵線配豆腐乳"
+        "招牌雞肉飯",
+        "銀絲炸豆包",
+        "滷白菜"
       ],
-      "selectionReason": "北宜路一段知名溫補羊肉老店（延續原一碗小羊肉風味），單人小碗就能喝到中藥清燉與紅燒羊肉湯，單車族與在地人最愛。",
-      "description": "距離捷運新店站不遠的北宜路溫補名店，每碗羊肉皆以多種中藥材慢火燉煮至軟嫩不柴、毫無羊羶味。點一碗清燉羊肉配彈牙麻油麵線，沾上微甜腐乳醬，秋冬進補暖到心坎裡。",
-      "address": "新北市新店區北宜路一段190之7號",
-      "nearestExit": "新店站步行 7 分鐘",
-      "walkMinutes": 7,
-      "phone": "02-8665-4938",
+      "selectionReason": "新店人氣爆棚的雞肉飯名店，肉塊大且油蔥香氣足，必點酥脆多汁的銀絲炸豆包。",
+      "description": "重新裝潢為溫潤木質空間，招牌雞肉飯淋上香濃雞油，搭配豆皮包豆芽的銀絲炸豆包超受歡迎。",
+      "address": "新北市新店區建國路238號",
+      "nearestExit": "新店區建國路人氣老店",
+      "walkMinutes": 9,
+      "phone": "02-2911-3480",
       "hours": {
-        "sun": [
-          [
-            660,
-            1320
-          ]
-        ],
         "mon": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "tue": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "wed": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "thu": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "fri": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
-        "sat": [
+        "sat": [],
+        "sun": [
           [
             660,
-            1320
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ]
       },
       "tags": [
-        "溫補羊肉湯",
-        "清燉紅燒",
-        "麻油麵線",
-        "北宜路名店"
+        "雞肉飯",
+        "台式小吃",
+        "人氣排隊"
       ],
-      "googleMapsQuery": "東悅一碗小肥羊 新北市新店區北宜路一段190之7號",
+      "googleMapsQuery": "嘉義雞肉飯 新店建國路238號",
       "queueTip": {
         "level": "fast",
         "label": "翻桌快",
@@ -23692,84 +23670,83 @@
     {
       "id": "xd-12",
       "slug": "yakiniku-boss-beiyi",
-      "name": "燒肉老大（新店北宜店）",
-      "enName": "Yakiniku Boss (Xindian Beiyi)",
+      "name": "天吉屋（誠品生活新店店）",
+      "enName": "Tenkichiya Tempura (Xindian)",
       "phase": 1,
       "zoneId": "xindian",
       "category": "異國料理",
-      "cuisine": "個人無煙燒肉定食・自助沙拉吧與飲品暢飲",
+      "cuisine": "日式天丼・現炸天婦羅",
       "priceTier": "$$",
-      "priceRange": "NT$320–560",
-      "rating": 4.5,
-      "reviewCount": "1,200+",
+      "priceRange": "NT$320–480",
+      "rating": 4.3,
+      "reviewCount": "800+",
       "accentColor": "#3b4856",
       "archetype": "bistro",
       "awningColor": "#3b4856",
       "roofStyle": "cutaway",
       "widthScale": 1.12,
-      "signShort": "燒肉老大",
+      "signShort": "天吉屋天丼",
       "signatureDishes": [
-        "個人伊比利豬＋牛五花雙拼",
-        "自助生菜沙拉與湯品暢享",
-        "明太子奶油起司地瓜"
+        "天吉雙品丼",
+        "All Star 天丼",
+        "高麗菜絲無限續"
       ],
-      "selectionReason": "捷運新店站對面北宜路一段的人氣個人無煙燒肉，4.5 星好評，附豐富沙拉吧與飲品暢飲，一人吃肉也零壓力。",
-      "description": "俐落現代的無煙燒肉空間，離捷運站出口僅兩分鐘步程。單人專屬烤爐火力穩定、不沾油煙味，肉品選擇多元且搭配新鮮自助沙拉吧與多款飲料，逛完碧潭隨時想大口吃肉都超方便。",
-      "address": "新北市新店區北宜路一段22號",
-      "nearestExit": "新店站步行 2 分鐘",
-      "walkMinutes": 2,
-      "phone": "02-2912-0022",
+      "selectionReason": "日本東京新宿金賞天丼名店，現炸大蝦與酥脆蔬菜淋上秘製醬汁，高麗菜絲與味噌湯免費續。",
+      "description": "主打金黃酥脆的日式天丼與烏龍麵雙拼套餐，餐點現點現炸、份量飽足。",
+      "address": "新北市新店區中興路三段70號6樓",
+      "nearestExit": "新店裕隆城商場內",
+      "walkMinutes": 8,
+      "phone": "02-8914-7768",
       "hours": {
-        "sun": [
-          [
-            690,
-            1320
-          ]
-        ],
         "mon": [
           [
-            690,
-            1320
+            660,
+            1290
           ]
         ],
         "tue": [
           [
-            690,
-            1320
+            660,
+            1290
           ]
         ],
         "wed": [
           [
-            690,
-            1320
+            660,
+            1290
           ]
         ],
         "thu": [
           [
-            690,
-            1320
+            660,
+            1290
           ]
         ],
         "fri": [
           [
-            690,
+            660,
             1320
           ]
         ],
         "sat": [
           [
-            690,
+            660,
             1320
+          ]
+        ],
+        "sun": [
+          [
+            660,
+            1290
           ]
         ]
       },
       "tags": [
-        "個人燒肉",
-        "4.5星好評",
-        "沙拉吧暢享",
-        "出站2分鐘"
+        "日式天丼",
+        "日本料理",
+        "聚餐"
       ],
-      "googleMapsQuery": "燒肉老大新店北宜店 新北市新店區北宜路一段22號",
+      "googleMapsQuery": "天吉屋 誠品生活新店店",
       "queueTip": {
         "level": "fast",
         "label": "翻桌順暢",
@@ -24056,84 +24033,83 @@
     {
       "id": "xd-16",
       "slug": "ironman-charcoal-bitan",
-      "name": "炭烤鐵人（碧潭東岸）",
-      "enName": "Ironman Charcoal Grill (Bitan)",
+      "name": "光明街老牌鹽酥雞",
+      "enName": "Guangming St. Old-School Fried Chicken",
       "phase": 1,
       "zoneId": "xindian",
       "category": "宵夜滷味",
-      "cuisine": "碧潭水岸露天炭烤・牛小排・烤大魷魚・下酒微醺",
-      "priceTier": "$$",
-      "priceRange": "NT$280–520",
+      "cuisine": "鹽酥雞・炸魷魚・台式宵夜",
+      "priceTier": "$",
+      "priceRange": "NT$80–180",
       "rating": 4.3,
-      "reviewCount": "620+",
+      "reviewCount": "600+",
       "accentColor": "#4a6b70",
       "archetype": "bistro",
       "awningColor": "#4a6b70",
       "roofStyle": "cutaway",
       "widthScale": 1.08,
-      "signShort": "炭烤鐵人",
+      "signShort": "光明街鹽酥雞",
       "signatureDishes": [
-        "炭烤椒鹽無骨牛小排",
-        "整尾醬烤深海大魷魚",
-        "現烤鹽燒秋刀魚配冰啤酒"
+        "無骨鹽酥雞",
+        "炸甜不辣",
+        "蒜香炸魷魚"
       ],
-      "selectionReason": "座落於碧潭東岸商店街的水岸露天炭烤店，營業至 23:30，吹著河風看碧潭吊橋夜景吃現烤海陸串燒超有氣氛。",
-      "description": "緊鄰碧潭溪畔的開闊露天炭烤吧，炭火香氣伴隨著夜晚水岸涼風格外迷人。主打直火炭烤牛小排、羊小排、大魷魚與各式海味烤物，是情侶散步或三五好友深夜賞景小酌的絕佳去處。",
-      "address": "新北市新店區碧潭風景區東岸商店街A01",
-      "nearestExit": "新店站步行 2 分鐘",
-      "walkMinutes": 2,
-      "phone": "0935-218-801",
+      "selectionReason": "新店光明街在地人從小吃到大的老字號鹽酥雞，蒜香九層塔超夠味，營業至凌晨 1 點。",
+      "description": "碧潭散步完必買的台式宵夜炸物攤，鹽酥雞、魷魚與炸雞皮酥香不油膩。",
+      "address": "新北市新店區光明街167號對面",
+      "nearestExit": "新店站步行 3 分鐘（光明街）",
+      "walkMinutes": 3,
+      "phone": "",
       "hours": {
-        "sun": [
-          [
-            960,
-            1410
-          ]
-        ],
         "mon": [
           [
-            960,
-            1410
+            1050,
+            1500
           ]
         ],
         "tue": [
           [
-            960,
-            1410
+            1050,
+            1500
           ]
         ],
         "wed": [
           [
-            960,
-            1410
+            1050,
+            1500
           ]
         ],
         "thu": [
           [
-            960,
-            1410
+            1050,
+            1500
           ]
         ],
         "fri": [
           [
-            960,
-            1410
+            1050,
+            1500
           ]
         ],
         "sat": [
           [
-            960,
-            1410
+            1050,
+            1500
+          ]
+        ],
+        "sun": [
+          [
+            1050,
+            1500
           ]
         ]
       },
       "tags": [
-        "碧潭水岸",
-        "露天炭烤",
-        "營業至23:30",
-        "賞景小酌"
+        "宵夜",
+        "鹽酥雞",
+        "光明街"
       ],
-      "googleMapsQuery": "炭烤鐵人 碧潭東岸商店街",
+      "googleMapsQuery": "光明街老牌鹽酥雞 新店",
       "queueTip": {
         "level": "fast",
         "label": "水岸席開闊",
