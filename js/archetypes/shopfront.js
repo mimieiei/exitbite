@@ -12,8 +12,8 @@ import {
   BRAND_CONFIGS,
   createBrandEmblemTexture,
   createTaegeukTexture,
-} from '../core/toon.js?v=2026.12.21-4';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.21-4';
+} from '../core/toon.js?v=2026.12.21-5';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.21-5';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -1038,18 +1038,41 @@ export function createShopfront(store, index = 0) {
     neonGoldTrim.position.set(0, neonY, neonZ);
     g.add(neonGoldTrim);
 
-    const hkFaceMat = createToonMaterial('#f9f1df', {
+    const hkHay = `${store?.name || ''} ${store?.cuisine || ''}`;
+    const isTeaHouse = /茶餐廳|飲茶|冰室|點心|港點|茶樓|酒樓/.test(hkHay);
+    const hkNeonTex = createSignTexture({
+      text: isTeaHouse ? '港式茶餐廳' : '正宗港式燒臘',
+      subtext: isTeaHouse ? 'HK CAFE · DIM SUM' : 'ROAST · CANTONESE',
+      bgColor: '#fbf3e0',
+      textColor: '#b82e24',
+      borderColor: '#1f6e50',
+      accentColor: '#d99b38',
+      width: 384,
+      height: 112,
+    });
+    const hkFaceMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: hkNeonTex || null,
+      gradientMap: floorMat.gradientMap,
       emissive: new THREE.Color('#ffdfa0'),
+      emissiveMap: hkNeonTex || null,
       emissiveIntensity: 0.14,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
     });
     warmGlowProps.push({
       mat: hkFaceMat,
-      openHex: 0xf9f1df,
-      closedHex: 0xb5afa3,
+      openHex: 0xffffff,
+      closedHex: 0xa8a296,
       baseEmissive: 0.12,
-      nightEmissive: 1.05,
+      nightEmissive: 0.95,
     });
-    const neonFace = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.44, 0.18), hkFaceMat);
+    const hkSideMat = createToonMaterial('#1f6e50');
+    const neonFace = new THREE.Mesh(
+      new THREE.BoxGeometry(1.62, 0.44, 0.18),
+      [hkSideMat, hkSideMat, hkSideMat, hkSideMat, hkFaceMat, hkSideMat]
+    );
     neonFace.position.set(0, neonY, neonZ);
     neonFace.castShadow = false;
     addInkEdges(neonFace, 25, INK_LINE_MAT);
