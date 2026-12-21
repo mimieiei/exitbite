@@ -1,0 +1,68 @@
+{
+  "zones": [
+    {
+      "id": "zhongshan",
+      "name": "中山站",
+      "enName": "ZHONGSHAN",
+      "shortEnName": "ZHONGSHAN",
+      "code": "G14",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "南西文青商圈・赤峰街・條通人氣拉麵、餐酒與深夜食堂",
+      "landmarkType": "mrt-zhongshan",
+      "busStopLabel": "捷運中山站",
+      "youbikeStationNo": "500107059"
+    },
+    {
+      "id": "beimen",
+      "name": "北門站",
+      "enName": "BEIMEN",
+      "shortEnName": "BEIMEN",
+      "code": "G13",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "承恩門・延平南路・大稻埕南側老字號豬腳、牛肉麵與宵夜",
+      "landmarkType": "mrt-beimen",
+      "busStopLabel": "捷運北門站",
+      "youbikeStationNo": "500103028"
+    },
+    {
+      "id": "ximen",
+      "name": "西門站",
+      "enName": "XIMEN",
+      "shortEnName": "XIMEN",
+      "code": "G12",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "西門町・紅樓老字號排骨、石頭火鍋、阿宗麵線與通宵宵夜",
+      "landmarkType": "mrt-ximen",
+      "busStopLabel": "捷運西門站",
+      "youbikeStationNo": "500106052"
+    },
+    {
+      "id": "xiaonanmen",
+      "name": "小南門站",
+      "enName": "XIAONANMEN",
+      "shortEnName": "XIAONANMEN",
+      "code": "G11",
+      "badge": "G",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#008659",
+      "lineColor": "#008659",
+      "subtitle": "博愛特區・植物園・延平南路福州乾麵老店與廣州街深夜美食",
+      "landmarkType": "mrt-xiaonanmen",
+      "busStopLabel": "捷運小南門站",
+      "youbikeStationNo": "500106050"
+    }
+  ]
+}

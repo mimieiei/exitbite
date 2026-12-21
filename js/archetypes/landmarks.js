@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.20-2';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.20-2';
+} from '../core/toon.js?v=2026.12.21-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.21-1';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -643,6 +643,286 @@ function buildMrtStation(zone, variant) {
       cap.position.set(lx, 2.32, -2.56);
       g.add(cap);
     }
+  } else if (variant === 'zhongshan') {
+    // 中山站 (G14 / R11 Interchange): Red Line thin accent stripe + Linear Park (心中山線形公園) sculptural wood pergola & boutique glass!
+    const redBand = createInkBox(W - 0.8, 0.1, hallD + 0.12, MRT_RED, { edges: false });
+    redBand.position.set(0, 2.93 + hallH - 0.44, hallZ);
+    g.add(redBand);
+
+    const pergGroup = new THREE.Group();
+    pergGroup.position.set(3.55, 0.14, -1.66); // x ∈ [2.20, 4.90], z ∈ [-2.38, -0.82] — 100% clear of viaduct & plaza front (-0.66)
+
+    // 4 sculptural steel-and-cedar pergola portal ribs
+    for (const rx of [-1.15, -0.38, 0.38, 1.15]) {
+      for (const rz of [-0.56, 0.48]) {
+        const post = createInkBox(0.085, 2.02, 0.085, '#363a40');
+        post.position.set(rx, 1.01, rz);
+        pergGroup.add(post);
+      }
+      const archBeam = createInkBox(0.11, 0.14, 1.24, '#b88450');
+      archBeam.position.set(rx, 2.06, -0.04);
+      archBeam.rotation.x = 0.08;
+      pergGroup.add(archBeam);
+    }
+    // Longitudinal warm-cedar louver slats across pergola roof
+    for (const lz of [-0.46, -0.18, 0.1, 0.38]) {
+      const slat = createInkBox(2.58, 0.065, 0.08, '#c99863', { castShadow: false });
+      slat.position.set(0, 2.15 + (-lz * 0.07), lz);
+      pergGroup.add(slat);
+    }
+    // Sleek boutique glass showcase panel along pergola rear
+    const glassFrame = createInkBox(2.24, 1.48, 0.08, '#2f343a', { castShadow: false });
+    glassFrame.position.set(0, 0.84, -0.58);
+    pergGroup.add(glassFrame);
+    const glassPane = createInkBox(2.08, 1.32, 0.095, '#d5e6eb', {
+      edges: false,
+      castShadow: false,
+      matOpts: { transparent: true, opacity: 0.48 },
+    });
+    glassPane.position.set(0, 0.84, -0.58);
+    pergGroup.add(glassPane);
+    const glowBarMat = new THREE.MeshBasicMaterial({ color: 0xf7eed6 });
+    lampMats.push(glowBarMat);
+    const glowBar = new THREE.Mesh(new THREE.BoxGeometry(2.04, 0.055, 0.1), glowBarMat);
+    glowBar.position.set(0, 1.48, -0.56);
+    pergGroup.add(glowBar);
+
+    // Lush Linear Park front planter box tucked cleanly along pergola front edge (z = +0.58 -> world -1.08, maxZ -0.86)
+    const lpBox = createInkBox(2.16, 0.36, 0.44, '#e2dcd0');
+    lpBox.position.set(0, 0.18, 0.58);
+    pergGroup.add(lpBox);
+    const lpTrim = createInkBox(2.22, 0.065, 0.48, '#b88450');
+    lpTrim.position.set(0, 0.37, 0.58);
+    pergGroup.add(lpTrim);
+    const lpGreens = ['#588c48', '#72a659', '#4a7a3b', '#669b52'];
+    for (let k = 0; k < 4; k++) {
+      const puff = createInkSphere(0.19 + (k % 2) * 0.035, 10, 8, lpGreens[k]);
+      puff.scale.set(1.12, 0.84, 0.96);
+      puff.position.set(-0.78 + k * 0.52, 0.52 + (k % 2) * 0.05, 0.58);
+      pergGroup.add(puff);
+    }
+    g.add(pergGroup);
+  } else if (variant === 'beimen') {
+    // 北門站 (G13): Heritage Taipei North Gate (承恩門) miniature red-brick arched fortress + hip tile roof + warm lanterns!
+    const gateGroup = new THREE.Group();
+    gateGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.21, 4.89], z ∈ [-2.43, -0.81] — 100% clear of viaduct & plaza front (-0.66)
+
+    // Dressed stone fortress base
+    const stoneBase = createInkBox(2.46, 0.9, 1.38, '#c9c0b0');
+    stoneBase.position.set(0, 0.45, 0);
+    gateGroup.add(stoneBase);
+
+    // Recessed dark arched gateway portal on front (+Z) face
+    const archVoid = createInkBox(0.66, 0.54, 0.12, '#332c28', { castShadow: false });
+    archVoid.position.set(0, 0.27, 0.66);
+    gateGroup.add(archVoid);
+    const archTopGeo = new THREE.CylinderGeometry(0.33, 0.33, 0.12, 12, 1, false, 0, Math.PI);
+    archTopGeo.rotateZ(Math.PI / 2);
+    archTopGeo.rotateY(Math.PI / 2);
+    const archTop = new THREE.Mesh(archTopGeo, createToonMaterial('#332c28'));
+    archTop.position.set(0, 0.54, 0.66);
+    archTop.castShadow = false;
+    gateGroup.add(archTop);
+
+    // Carved stone header plaque "承恩門" above the arch
+    const bmTex = createSignTexture({
+      text: '承恩門',
+      bgColor: '#efe7d8',
+      textColor: '#2a221d',
+      borderColor: '#5c4c3e',
+      width: 224,
+      height: 88,
+    });
+    const bmSignMat = new THREE.MeshToonMaterial({
+      color: 0xffffff,
+      map: bmTex || null,
+      gradientMap: winMat.gradientMap,
+      emissive: new THREE.Color('#ffefc7'),
+      emissiveMap: bmTex || null,
+      emissiveIntensity: 0.08,
+      polygonOffset: true,
+      polygonOffsetFactor: 1,
+      polygonOffsetUnits: 1,
+    });
+    signMats.push(bmSignMat);
+    const bmFrameMat = createToonMaterial('#efe7d8');
+    const bmPlaque = new THREE.Mesh(
+      new THREE.BoxGeometry(0.64, 0.24, 0.06),
+      [bmFrameMat, bmFrameMat, bmFrameMat, bmFrameMat, bmSignMat, bmFrameMat]
+    );
+    bmPlaque.position.set(0, 0.82, 0.71);
+    bmPlaque.castShadow = false;
+    addInkEdges(bmPlaque, 22, INK_LINE_MAT);
+    gateGroup.add(bmPlaque);
+
+    // Heritage red-brick upper watchtower fortress + defensive embrasure windows
+    const brickFort = createInkBox(2.24, 0.84, 1.2, '#a84434');
+    brickFort.position.set(0, 1.32, 0);
+    gateGroup.add(brickFort);
+    const cornice = createInkBox(2.38, 0.1, 1.32, '#e8dfd0');
+    cornice.position.set(0, 0.93, 0);
+    gateGroup.add(cornice);
+    for (const wx of [-0.66, 0, 0.66]) {
+      const wTrim = createInkBox(0.3, 0.36, 0.06, '#efe7d8', { castShadow: false });
+      wTrim.position.set(wx, 1.34, 0.61);
+      gateGroup.add(wTrim);
+      const wDark = createInkBox(0.2, 0.26, 0.08, '#2e2825', { edges: false, castShadow: false });
+      wDark.position.set(wx, 1.34, 0.62);
+      gateGroup.add(wDark);
+    }
+
+    // Traditional dark-gray hip tile roof (廡殿頂)
+    const roofEave = createInkBox(2.64, 0.16, 1.56, '#3d434a');
+    roofEave.position.set(0, 1.82, 0);
+    gateGroup.add(roofEave);
+    const roofMid = createInkBox(2.14, 0.26, 1.12, '#474e56');
+    roofMid.position.set(0, 2.02, 0);
+    gateGroup.add(roofMid);
+    const roofTop = createInkBox(1.44, 0.22, 0.6, '#3d434a');
+    roofTop.position.set(0, 2.24, 0);
+    gateGroup.add(roofTop);
+    const ridge = createInkBox(1.56, 0.1, 0.16, '#e6dfd0');
+    ridge.position.set(0, 2.38, 0);
+    gateGroup.add(ridge);
+
+    // Twin warm heritage lanterns flanking the arched portal
+    const bmLanternMat = createToonMaterial('#e04b34', {
+      emissive: new THREE.Color('#ffaa44'),
+      emissiveIntensity: 0.16,
+    });
+    lanternMats.push(bmLanternMat);
+    for (const lx of [-0.56, 0.56]) {
+      const orb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), bmLanternMat);
+      orb.scale.set(0.95, 1.2, 0.95);
+      orb.position.set(lx, 0.72, 0.74);
+      orb.castShadow = false;
+      addInkEdges(orb, 35, SOFT_INK_LINE_MAT);
+      gateGroup.add(orb);
+    }
+    g.add(gateGroup);
+  } else if (variant === 'ximen') {
+    // 西門站 (G12 / BL11 Interchange): Blue Line thin accent stripe + iconic Red House (西門紅樓) + 6-color rainbow plaza tile!
+    const blueBand = createInkBox(W - 0.8, 0.1, hallD + 0.12, '#0070bd', { edges: false });
+    blueBand.position.set(0, 2.93 + hallH - 0.44, hallZ);
+    g.add(blueBand);
+
+    const rhGroup = new THREE.Group();
+    rhGroup.position.set(3.55, 0.14, -1.86); // x ∈ [2.35, 4.75], z ∈ [-3.06, -0.78] — strictly clear of viaduct & plaza front (-0.66)
+
+    // Octagonal red-brick drum + cream heritage cornice bands
+    const octDrum = createInkCylinder(0.92, 0.96, 1.52, 8, '#a63d2f');
+    octDrum.position.set(0, 0.76, -0.06);
+    rhGroup.add(octDrum);
+    for (const cy of [0.74, 1.52]) {
+      const band = createInkCylinder(0.99, 0.99, 0.09, 8, '#efe7d8');
+      band.position.set(0, cy, -0.06);
+      rhGroup.add(band);
+    }
+
+    // Front classical portico + triangular pediment (山牆) + arched doorway
+    const portico = createInkBox(1.12, 1.46, 0.44, '#a63d2f');
+    portico.position.set(0, 0.73, 0.56);
+    rhGroup.add(portico);
+    const doorVoid = createInkBox(0.42, 0.64, 0.08, '#332824', { castShadow: false });
+    doorVoid.position.set(0, 0.32, 0.76);
+    rhGroup.add(doorVoid);
+    // Stepped cream triangular pediment above portico
+    const ped1 = createInkBox(1.24, 0.12, 0.5, '#f2ead9');
+    ped1.position.set(0, 1.52, 0.56);
+    rhGroup.add(ped1);
+    const ped2 = createInkBox(0.86, 0.14, 0.44, '#f2ead9');
+    ped2.position.set(0, 1.65, 0.56);
+    rhGroup.add(ped2);
+    const ped3 = createInkBox(0.44, 0.14, 0.38, '#f2ead9');
+    ped3.position.set(0, 1.79, 0.56);
+    rhGroup.add(ped3);
+
+    // Warm glowing Red House entrance marquee light bar
+    const marqueeMat = createToonMaterial('#ffe299', {
+      emissive: new THREE.Color('#ffbe55'),
+      emissiveIntensity: 0.22,
+    });
+    lanternMats.push(marqueeMat);
+    const marquee = new THREE.Mesh(new THREE.BoxGeometry(0.94, 0.15, 0.1), marqueeMat);
+    marquee.position.set(0, 0.86, 0.78);
+    marquee.castShadow = false;
+    addInkEdges(marquee, 25, INK_LINE_MAT);
+    rhGroup.add(marquee);
+
+    // Octagonal hipped slate roof + finial
+    const octRoof = createInkCylinder(0.14, 1.14, 0.6, 8, '#4a4f56');
+    octRoof.position.set(0, 1.86, -0.06);
+    rhGroup.add(octRoof);
+    const cupola = createInkCylinder(0.16, 0.18, 0.16, 8, '#efe7d8');
+    cupola.position.set(0, 2.22, -0.06);
+    rhGroup.add(cupola);
+
+    g.add(rhGroup);
+
+    // Subtle 6-color Rainbow Plaza Tile Accent (彩虹地景) flush on plaza in front of Red House (z ∈ [-0.96, -0.72])
+    const rainbowCols = ['#c9524a', '#d9873e', '#dfc04d', '#58965d', '#497ea8', '#7c5e94'];
+    const stripW = 0.4;
+    for (let r = 0; r < rainbowCols.length; r++) {
+      const tile = createInkBox(stripW, 0.016, 0.24, rainbowCols[r], {
+        edges: false,
+        castShadow: false,
+        receiveShadow: true,
+      });
+      tile.position.set(2.55 + r * stripW, 0.148, -0.84);
+      g.add(tile);
+    }
+  } else if (variant === 'xiaonanmen') {
+    // 小南門站 (G11): Refined civic sandstone columns + Taipei Botanical Garden (台北植物園) lotus-planter greenery motif!
+    for (const px of pierXs) {
+      const colShaft = createInkBox(0.64, 2.34, 0.64, '#dfd2bc');
+      colShaft.position.set(px, 1.32, -3.4);
+      g.add(colShaft);
+      const colBase = createInkBox(0.76, 0.24, 0.76, '#d2c3aa');
+      colBase.position.set(px, 0.26, -3.4);
+      g.add(colBase);
+      const colCap = createInkBox(0.76, 0.2, 0.76, '#e8decb');
+      colCap.position.set(px, 2.42, -3.4);
+      g.add(colCap);
+    }
+
+    // Taipei Botanical Garden octagonal sandstone lotus pond planter on right-front plaza (z ∈ [-2.34, -0.78])
+    const lotusGroup = new THREE.Group();
+    lotusGroup.position.set(3.05, 0.14, -1.56);
+    const basin = createInkCylinder(0.76, 0.8, 0.32, 8, '#dfd2bc', { castShadow: false });
+    basin.position.set(0, 0.16, 0);
+    lotusGroup.add(basin);
+    const pond = createInkCylinder(0.66, 0.66, 0.05, 8, '#548c7e', { edges: false, castShadow: false });
+    pond.position.set(0, 0.31, 0);
+    lotusGroup.add(pond);
+    const padSpecs = [
+      [-0.28, -0.18, 0.19, '#5c944c'],
+      [0.24, -0.22, 0.18, '#6fa85b'],
+      [0.02, 0.04, 0.21, '#538a46'],
+      [-0.24, 0.26, 0.17, '#6fa85b'],
+      [0.3, 0.22, 0.18, '#5c944c'],
+    ];
+    for (const [px, pz, pr, col] of padSpecs) {
+      const pad = createInkCylinder(pr, pr, 0.025, 10, col, { edges: false, castShadow: false });
+      pad.position.set(px, 0.35, pz);
+      lotusGroup.add(pad);
+    }
+    for (const [fx, fz] of [[-0.26, -0.16], [0.06, 0.04], [0.28, 0.2]]) {
+      const flower = createInkSphere(0.085, 8, 6, '#e696a4', { silhouette: true, silhouetteScale: 1.12, castShadow: false });
+      flower.position.set(fx, 0.43, fz);
+      lotusGroup.add(flower);
+    }
+    g.add(lotusGroup);
+
+    // Front-left botanical greenery planter
+    const xBox = createInkBox(1.8, 0.4, 0.66, '#dfd2bc');
+    xBox.position.set(-3.65, 0.34, -1.16);
+    g.add(xBox);
+    for (let k = 0; k < 3; k++) {
+      const puff = createInkSphere(0.24 + (k === 1 ? 0.04 : 0), 10, 8, k === 1 ? '#6aa056' : '#4f8242');
+      puff.scale.set(1.12, 0.86, 1.0);
+      puff.position.set(-4.2 + k * 0.55, 0.74, -1.16);
+      g.add(puff);
+    }
   }
 
   // Iconic cantilevered corrugated station roof (cream decking + crisp parallel rib lines!)
@@ -862,13 +1142,17 @@ function buildMrtStation(zone, variant) {
   }
 
   // Iconic Taipei YouBike 2.0 rack neatly parked on the station front plaza (clear of sidewalk pedestrians!)
+  const rightCenterpiece =
+    variant === 'xindian' || variant === 'zhongshan' || variant === 'beimen' || variant === 'ximen';
   const bikes = createYouBikeRack(6);
-  bikes.position.set(variant === 'xindian' ? 0.35 : variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
+  bikes.position.set(rightCenterpiece ? 0.35 : variant === 'jingmei' ? 0.55 : 0.85, 0.14, -1.18);
   g.add(bikes);
 
-  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians, Jingmei archway & Bitan centerpiece)
-  const tree = createStreetTree(variant === 'guting' || variant === 'wanlong' || variant === 'xindian' ? 2 : 0);
-  const treeOnLeft = variant === 'jingmei' || variant === 'xindian';
+  // Flanking plaza tree (positioned inside plaza z <= -0.66, clear of sidewalk pedestrians & right-plaza centerpieces)
+  const tree = createStreetTree(
+    variant === 'guting' || variant === 'wanlong' || variant === 'xindian' || variant === 'zhongshan' ? 2 : 0
+  );
+  const treeOnLeft = variant === 'jingmei' || rightCenterpiece;
   tree.position.set(treeOnLeft ? -3.85 : 4.55, 0.14, treeOnLeft ? -1.25 : -1.3);
   g.add(tree);
 
@@ -1873,6 +2157,18 @@ export function createLandmark(zone) {
     case 'mrt-xindian':
     case 'xindian':
       return buildMrtStation(zone, 'xindian');
+    case 'mrt-zhongshan':
+    case 'zhongshan':
+      return buildMrtStation(zone, 'zhongshan');
+    case 'mrt-beimen':
+    case 'beimen':
+      return buildMrtStation(zone, 'beimen');
+    case 'mrt-ximen':
+    case 'ximen':
+      return buildMrtStation(zone, 'ximen');
+    case 'mrt-xiaonanmen':
+    case 'xiaonanmen':
+      return buildMrtStation(zone, 'xiaonanmen');
     case 'campus-ntnu':
       return buildNtnuCampus(zone);
     case 'campus-ntu':
@@ -1885,6 +2181,10 @@ export function createLandmark(zone) {
       if (zone?.id === 'qizhang') return buildMrtStation(zone, 'qizhang');
       if (zone?.id === 'xindian-office') return buildMrtStation(zone, 'xindian-office');
       if (zone?.id === 'xindian') return buildMrtStation(zone, 'xindian');
+      if (zone?.id === 'zhongshan') return buildMrtStation(zone, 'zhongshan');
+      if (zone?.id === 'beimen') return buildMrtStation(zone, 'beimen');
+      if (zone?.id === 'ximen') return buildMrtStation(zone, 'ximen');
+      if (zone?.id === 'xiaonanmen') return buildMrtStation(zone, 'xiaonanmen');
       if (zone?.kind === 'campus') return buildNtnuCampus(zone);
       return buildMrtStation(zone, 'taipower');
   }

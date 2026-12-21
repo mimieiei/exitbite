@@ -1,0 +1,69 @@
+{
+  "defaultSegment": "g-south",
+  "segments": [
+    {
+      "id": "g-south",
+      "lineCode": "G",
+      "lineColor": "#008659",
+      "label": "綠線南段",
+      "shortLabel": "中正紀念堂 — 新店",
+      "subtitle": "捷運綠線南段・大學城 3D 即時散步美食地圖",
+      "zonesFile": "./data/zones.json",
+      "storesFile": "./data/stores.json",
+      "zoneIds": [
+        "cksm",
+        "guting",
+        "ntnu",
+        "taipower",
+        "ntu",
+        "gongguan",
+        "ntust",
+        "wanlong",
+        "jingmei",
+        "shu",
+        "dapinglin",
+        "qizhang",
+        "xindian-office",
+        "xindian"
+      ],
+      "storePrefixes": [
+        "ck-",
+        "gt-",
+        "nu-",
+        "tp-",
+        "tu-",
+        "gg-",
+        "nt-",
+        "wl-",
+        "jm-",
+        "sh-",
+        "dp-",
+        "qz-",
+        "xo-",
+        "xd-"
+      ]
+    },
+    {
+      "id": "g-north",
+      "lineCode": "G",
+      "lineColor": "#008659",
+      "label": "綠線西門—中山",
+      "shortLabel": "中山 — 小南門",
+      "subtitle": "捷運綠線北段・中山—西門 3D 即時散步美食地圖",
+      "zonesFile": "./data/zones-g-north.json",
+      "storesFile": "./data/stores-g-north.json",
+      "zoneIds": [
+        "zhongshan",
+        "beimen",
+        "ximen",
+        "xiaonanmen"
+      ],
+      "storePrefixes": [
+        "zs-",
+        "bm-",
+        "xm-",
+        "xnm-"
+      ]
+    }
+  ]
+}

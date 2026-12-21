@@ -2,8 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.20-2';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.20-2';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.21-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.21-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -64,7 +64,7 @@ function getZonePillBadge(zone) {
 }
 
 export function createHudController({
-  onPhaseChange,
+  onSegmentChange,
   onZoneJump,
   onDayChange,
   onMinutesChange,
@@ -76,7 +76,10 @@ export function createHudController({
 }) {
   const titleEl = document.getElementById('site-title');
   const subtitleEl = document.getElementById('site-subtitle');
-  const phaseBtns = Array.from(document.querySelectorAll('.phase-btn'));
+  const segmentSwitcherEl = document.getElementById('segment-switcher');
+  const segmentBadgeEl = document.getElementById('segment-switcher-badge');
+  const segmentLabelEl = document.getElementById('segment-switcher-label');
+  const segmentMenuEl = document.getElementById('segment-menu');
   const openOnlyBtn = document.getElementById('btn-open-only');
   const visitedProgressEl = document.getElementById('visited-progress');
   const criteriaBtn = document.getElementById('btn-criteria');
@@ -101,6 +104,8 @@ export function createHudController({
   let currentMeta = null;
   let currentActiveZoneId = null;
   let currentZonesById = new Map();
+  let currentSegments = [];
+  let currentSegmentId = null;
 
   // Populate weekday selector (Mon..Sun for Taiwan familiarity, value = 0..6 matching DAYS)
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
@@ -144,15 +149,64 @@ export function createHudController({
     zonePillsEl.scrollBy({ left: step, behavior: 'smooth' });
   });
 
-  // Bind phase toggle buttons
-  for (const btn of phaseBtns) {
-    btn.addEventListener('click', () => {
-      const nextPhase = Number(btn.dataset.phase);
-      if (nextPhase === 1 || nextPhase === 2) {
-        onPhaseChange?.(nextPhase);
-      }
-    });
+  // Segment switcher dropdown popover
+  function closeSegmentMenu() {
+    if (!segmentMenuEl || !segmentSwitcherEl) return;
+    segmentMenuEl.hidden = true;
+    segmentSwitcherEl.setAttribute('aria-expanded', 'false');
   }
+
+  function positionSegmentMenu() {
+    if (!segmentMenuEl || !segmentSwitcherEl) return;
+    const rect = segmentSwitcherEl.getBoundingClientRect();
+    const menuWidth = Math.max(236, segmentMenuEl.offsetWidth || 236);
+    const maxLeft = Math.max(12, window.innerWidth - menuWidth - 12);
+    const left = Math.max(12, Math.min(rect.left, maxLeft));
+    segmentMenuEl.style.top = `${Math.round(rect.bottom + 6)}px`;
+    segmentMenuEl.style.left = `${Math.round(left)}px`;
+  }
+
+  function openSegmentMenu() {
+    if (!segmentMenuEl || !segmentSwitcherEl) return;
+    segmentMenuEl.hidden = false;
+    segmentSwitcherEl.setAttribute('aria-expanded', 'true');
+    positionSegmentMenu();
+  }
+
+  segmentSwitcherEl?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (segmentMenuEl?.hidden) {
+      openSegmentMenu();
+    } else {
+      closeSegmentMenu();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!segmentMenuEl || segmentMenuEl.hidden) return;
+    if (
+      !segmentMenuEl.contains(e.target) &&
+      !segmentSwitcherEl?.contains(e.target)
+    ) {
+      closeSegmentMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && segmentMenuEl && !segmentMenuEl.hidden) {
+      closeSegmentMenu();
+    }
+  });
+
+  window.addEventListener(
+    'resize',
+    () => {
+      if (segmentMenuEl && !segmentMenuEl.hidden) {
+        positionSegmentMenu();
+      }
+    },
+    { passive: true }
+  );
 
   // Bind weekday select & time slider
   daySelectEl.addEventListener('change', () => {
@@ -216,17 +270,75 @@ export function createHudController({
     }
   }
 
-  function setPhase(phaseFilter, zones = []) {
-    for (const btn of phaseBtns) {
-      const active = Number(btn.dataset.phase) === phaseFilter;
-      btn.classList.toggle('active', active);
-      btn.setAttribute('aria-selected', String(active));
+  function setSegments(segments = [], activeSegmentId = null) {
+    currentSegments = Array.isArray(segments) ? segments : [];
+    currentSegmentId = activeSegmentId || currentSegments[0]?.id || null;
+    const activeSeg =
+      currentSegments.find((s) => s.id === currentSegmentId) || currentSegments[0] || null;
+
+    if (activeSeg) {
+      const bg = sanitizeHexColor(activeSeg.lineColor, '#008659');
+      if (segmentBadgeEl) {
+        segmentBadgeEl.textContent = String(activeSeg.lineCode || 'G');
+        segmentBadgeEl.style.background = bg;
+      }
+      if (segmentLabelEl) {
+        segmentLabelEl.textContent = activeSeg.label || '綠線南段';
+      }
     }
 
-    if (phaseFilter === 1) {
-      subtitleEl.textContent = '捷運綠線十站 · 中正紀念堂 — 新店 3D 散步地圖';
-    } else {
+    if (segmentMenuEl) {
+      segmentMenuEl.innerHTML = currentSegments
+        .map((seg) => {
+          const isActive = seg.id === currentSegmentId;
+          const bg = sanitizeHexColor(seg.lineColor, '#008659');
+          const countLabel =
+            Array.isArray(seg.zoneIds) && seg.zoneIds.length > 0
+              ? `${seg.zoneIds.length} 區`
+              : '';
+          const subText = [seg.shortLabel, countLabel].filter(Boolean).join(' · ');
+          return `
+            <button
+              type="button"
+              class="segment-option ${isActive ? 'active' : ''}"
+              role="menuitemradio"
+              aria-checked="${isActive ? 'true' : 'false'}"
+              data-segment-id="${escapeHtml(seg.id)}"
+            >
+              <span class="segment-badge mono" style="background:${escapeHtml(bg)}">${escapeHtml(seg.lineCode || 'G')}</span>
+              <span class="segment-option-text">
+                <span class="segment-option-title">
+                  <span>${escapeHtml(seg.label || seg.id)}</span>
+                  ${isActive ? '<span class="segment-option-check" aria-hidden="true">✓</span>' : ''}
+                </span>
+                ${subText ? `<span class="segment-option-sub">${escapeHtml(subText)}</span>` : ''}
+              </span>
+            </button>
+          `;
+        })
+        .join('');
+
+      for (const opt of segmentMenuEl.querySelectorAll('[data-segment-id]')) {
+        opt.addEventListener('click', () => {
+          const nextId = opt.dataset.segmentId;
+          closeSegmentMenu();
+          if (nextId && nextId !== currentSegmentId) {
+            onSegmentChange?.(nextId);
+          }
+        });
+      }
+    }
+  }
+
+  function setZones(segment, zones = []) {
+    if (segment?.subtitle && subtitleEl) {
+      subtitleEl.textContent = segment.subtitle;
+    } else if (subtitleEl) {
       subtitleEl.textContent = '台北捷運・大學城 3D 即時散步美食地圖';
+    }
+
+    if (segment?.id && currentSegments.length > 0) {
+      setSegments(currentSegments, segment.id);
     }
 
     // Rebuild zone quick-jump pills
@@ -250,7 +362,7 @@ export function createHudController({
       zonePillsEl.appendChild(btn);
     }
 
-    if (currentActiveZoneId) {
+    if (currentActiveZoneId && currentZonesById.has(currentActiveZoneId)) {
       setActiveZone(currentActiveZoneId);
     }
     requestAnimationFrame(updateZoneScrollBtns);
@@ -463,7 +575,8 @@ export function createHudController({
 
   return {
     setMeta,
-    setPhase,
+    setSegments,
+    setZones,
     setActiveZone,
     setOpenOnly,
     updateVisitedProgress,

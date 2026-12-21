@@ -12,8 +12,8 @@ import {
   BRAND_CONFIGS,
   createBrandEmblemTexture,
   createTaegeukTexture,
-} from '../core/toon.js?v=2026.12.20-2';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.20-2';
+} from '../core/toon.js?v=2026.12.21-1';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.21-1';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 

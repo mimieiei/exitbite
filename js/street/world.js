@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.20-2';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.20-2';
-import { buildStreetLayout } from './layout.js?v=2026.12.20-2';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.20-2';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.21-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.21-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.21-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.21-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -1320,13 +1320,15 @@ export function createStreetWorld(canvas, options = {}) {
     needsCameraNotify = true;
   }
 
-  function buildStreet({ zones = [], stores = [], phaseFilter = 2 } = {}) {
+  function buildStreet({ zones = [], stores = [], phaseFilter = null, resetCamera = false } = {}) {
     if (layout) {
       scene.remove(layout.root);
       disposeObject3D(layout.root);
       layout = null;
     }
 
+    isDragging = false;
+    pointerId = null;
     layout = buildStreetLayout({ zones, stores, phaseFilter });
     scene.add(layout.root);
     layout.root.updateMatrixWorld(true);
@@ -1334,13 +1336,16 @@ export function createStreetWorld(canvas, options = {}) {
     minX = layout.bounds.minX;
     maxX = layout.bounds.maxX;
 
-    // Frame first zone nicely on initial build or clamp current position if still valid
+    // Detect segment change: if previous activeZoneId/selectedStoreId no longer exist, clear stale state & frame first zone
+    const hasPrevZone = activeZoneId && layout.zoneEntries.some((z) => z.id === activeZoneId);
+    const hasPrevStore = selectedStoreId && layout.storeEntries.some((s) => s.id === selectedStoreId);
+    if (!hasPrevZone) activeZoneId = null;
+    if (!hasPrevStore) selectedStoreId = null;
+
+    // Frame first zone nicely on initial build / segment switch, or clamp current position if still valid
     const firstZone = layout.zoneEntries[0];
     const defaultX = firstZone ? firstZone.centerX + 3.2 : minX + 4;
-    if (currentX < minX || currentX > maxX) {
-      currentX = clampTargetX(defaultX);
-      targetX = currentX;
-    } else if (options.autoFocusFirst !== false && !activeZoneId) {
+    if (resetCamera || !hasPrevZone || currentX < minX || currentX > maxX) {
       currentX = clampTargetX(defaultX);
       targetX = currentX;
     }
@@ -1683,6 +1688,7 @@ export function createStreetWorld(canvas, options = {}) {
 
   return {
     buildStreet,
+    rebuild: buildStreet,
     setTime,
     setWeather,
     setYouBikeData,

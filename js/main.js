@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.20-2';
+} from './core/clock.js?v=2026.12.21-1';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.20-2';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.20-2';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.20-2';
-import { createStreetWorld } from './street/world.js?v=2026.12.20-2';
-import { createHudController } from './ui/hud.js?v=2026.12.20-2';
-import { createLabelsController } from './ui/labels.js?v=2026.12.20-2';
-import { createPanelController } from './ui/panel.js?v=2026.12.20-2';
-import { createListController } from './ui/list.js?v=2026.12.20-2';
+} from './core/storage.js?v=2026.12.21-1';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.21-1';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.21-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.21-1';
+import { createHudController } from './ui/hud.js?v=2026.12.21-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.21-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.21-1';
+import { createListController } from './ui/list.js?v=2026.12.21-1';
 
 let userState = loadUserState();
 
@@ -171,6 +171,80 @@ function clearStoreHash() {
   }
 }
 
+const DATA_CACHE_BUST = '2026.12.20-2';
+const LAST_SEGMENT_KEY = 'exitbite_last_segment';
+const ONBOARDED_KEY = 'exitbite_onboarded_v1';
+
+const FALLBACK_SEGMENTS_MANIFEST = {
+  defaultSegment: 'g-south',
+  segments: [
+    {
+      id: 'g-south',
+      lineCode: 'G',
+      lineColor: '#008659',
+      label: '綠線南段',
+      shortLabel: '中正紀念堂 — 新店',
+      subtitle: '捷運綠線南段・大學城 3D 即時散步美食地圖',
+      zonesFile: './data/zones.json',
+      storesFile: './data/stores.json',
+      zoneIds: [
+        'cks-memorial',
+        'guting',
+        'ntnu',
+        'taipower',
+        'ntu',
+        'gongguan',
+        'ntust',
+        'wanlong',
+        'jingmei',
+        'shu',
+        'dapinglin',
+        'qizhang',
+        'xindian-office',
+        'xindian',
+      ],
+      storePrefixes: [
+        'cks-',
+        'gt-',
+        'ntnu-',
+        'tp-',
+        'ntu-',
+        'gg-',
+        'ntust-',
+        'wl-',
+        'jm-',
+        'shu-',
+        'dp-',
+        'qz-',
+        'xo-',
+        'xd-',
+      ],
+    },
+  ],
+};
+
+function withCacheBust(url) {
+  if (!url) return url;
+  return url.includes('?') ? url : `${url}?v=${DATA_CACHE_BUST}`;
+}
+
+function readSavedSegmentId() {
+  try {
+    return window.localStorage.getItem(LAST_SEGMENT_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+function persistLastSegment(segmentId) {
+  if (!segmentId) return;
+  try {
+    window.localStorage.setItem(LAST_SEGMENT_KEY, segmentId);
+  } catch {
+    // Ignore storage quota / private mode errors
+  }
+}
+
 async function init() {
   const canvas = document.getElementById('street-canvas');
   const svgLeaders = document.getElementById('leaders');
@@ -180,6 +254,7 @@ async function init() {
   const backdropEl = document.getElementById('drawer-backdrop');
   const loadingEl = document.getElementById('loading-overlay');
   const toastEl = document.getElementById('toast');
+  const onboardingHintEl = document.getElementById('onboarding-hint');
 
   let toastTimer = null;
   function showToast(msg) {
@@ -192,18 +267,104 @@ async function init() {
     }, 2100);
   }
 
-  // Load curated JSON data
-  let rawZones;
-  let rawStores;
+  // Load segments manifest (with graceful fallback to default g-south)
+  let segmentsManifest = FALLBACK_SEGMENTS_MANIFEST;
   try {
+    const segRes = await fetch(withCacheBust('./data/segments.json'));
+    if (segRes.ok) {
+      const parsed = await segRes.json();
+      if (Array.isArray(parsed?.segments) && parsed.segments.length > 0) {
+        segmentsManifest = parsed;
+      }
+    }
+  } catch {
+    // Use fallback manifest
+  }
+
+  const segmentsList = segmentsManifest.segments;
+  const segmentById = new Map(segmentsList.map((seg) => [seg.id, seg]));
+  const segmentCache = new Map();
+
+  function findSegmentByZoneId(zoneId) {
+    if (!zoneId) return null;
+    return segmentsList.find((seg) => Array.isArray(seg.zoneIds) && seg.zoneIds.includes(zoneId)) || null;
+  }
+
+  function findSegmentByStoreHint(slugOrId) {
+    if (!slugOrId) return null;
+    const lower = String(slugOrId).toLowerCase();
+    return (
+      segmentsList.find(
+        (seg) =>
+          Array.isArray(seg.storePrefixes) &&
+          seg.storePrefixes.some((prefix) => lower.startsWith(String(prefix).toLowerCase()))
+      ) || null
+    );
+  }
+
+  async function loadSegmentData(segmentId) {
+    if (segmentCache.has(segmentId)) {
+      return segmentCache.get(segmentId);
+    }
+    const seg = segmentById.get(segmentId) || segmentsList[0];
     const [zonesRes, storesRes] = await Promise.all([
-      fetch('./data/zones.json?v=2026.12.20-2'),
-      fetch('./data/stores.json?v=2026.12.20-2'),
+      fetch(withCacheBust(seg.zonesFile)),
+      fetch(withCacheBust(seg.storesFile)),
     ]);
     if (!zonesRes.ok || !storesRes.ok) {
       throw new Error(`HTTP ${zonesRes.status} / ${storesRes.status}`);
     }
-    [rawZones, rawStores] = await Promise.all([zonesRes.json(), storesRes.json()]);
+    const [rawZones, rawStores] = await Promise.all([zonesRes.json(), storesRes.json()]);
+    const zones = (Array.isArray(rawZones?.zones) ? rawZones.zones : []).map(normalizeZone);
+    const zMap = new Map(zones.map((z) => [z.id, z]));
+    const stores = (Array.isArray(rawStores?.stores) ? rawStores.stores : []).map((s, idx) =>
+      normalizeStore(s, idx, zMap)
+    );
+    const bundle = {
+      segment: seg,
+      allZones: zones,
+      zoneMap: zMap,
+      allStores: stores,
+      storeById: new Map(stores.map((s) => [s.id, s])),
+      storeBySlug: new Map(stores.map((s) => [s.slug, s])),
+      meta: rawStores?.meta || {},
+    };
+    segmentCache.set(seg.id, bundle);
+    return bundle;
+  }
+
+  // Determine initial segment from deep-link hash, saved segment, or manifest default
+  const initialSlug = parseSlugFromHash();
+  const initialHashZoneId = !initialSlug ? parseZoneFromHash() : null;
+  const deepLinkSeg =
+    (initialHashZoneId && findSegmentByZoneId(initialHashZoneId)) ||
+    (initialSlug && findSegmentByStoreHint(initialSlug)) ||
+    null;
+  const savedSegmentId = readSavedSegmentId();
+  const initialSegmentId =
+    deepLinkSeg?.id ||
+    (segmentById.has(savedSegmentId) ? savedSegmentId : null) ||
+    (segmentById.has(segmentsManifest.defaultSegment) ? segmentsManifest.defaultSegment : null) ||
+    segmentsList[0].id;
+
+  let activeBundle;
+  try {
+    activeBundle = await loadSegmentData(initialSegmentId);
+    // If a store slug didn't match a prefix and wasn't in initial segment, search other segments lazily
+    if (initialSlug && !activeBundle.storeBySlug.has(initialSlug) && !activeBundle.storeById.has(initialSlug)) {
+      for (const seg of segmentsList) {
+        if (seg.id === activeBundle.segment.id) continue;
+        try {
+          const candidate = await loadSegmentData(seg.id);
+          if (candidate.storeBySlug.has(initialSlug) || candidate.storeById.has(initialSlug)) {
+            activeBundle = candidate;
+            break;
+          }
+        } catch {
+          // Ignore secondary segment load errors
+        }
+      }
+    }
   } catch (err) {
     console.error('[exitbite] Failed to load data:', err);
     if (loadingEl) {
@@ -217,20 +378,19 @@ async function init() {
     return;
   }
 
-  const allZones = (Array.isArray(rawZones?.zones) ? rawZones.zones : []).map(normalizeZone);
-  const zoneMap = new Map(allZones.map((z) => [z.id, z]));
-  const allStores = (Array.isArray(rawStores?.stores) ? rawStores.stores : []).map((s, idx) =>
-    normalizeStore(s, idx, zoneMap)
-  );
-  const storeById = new Map(allStores.map((s) => [s.id, s]));
-  const storeBySlug = new Map(allStores.map((s) => [s.slug, s]));
-  const meta = rawStores?.meta || {};
+  let activeSegment = activeBundle.segment;
+  let allZones = activeBundle.allZones;
+  let zoneMap = activeBundle.zoneMap;
+  let allStores = activeBundle.allStores;
+  let storeById = activeBundle.storeById;
+  let storeBySlug = activeBundle.storeBySlug;
+  let meta = activeBundle.meta;
 
   const initialClock = getCurrentClock();
   const savedZone = userState.lastZone || '';
   const initialZoneId = zoneMap.has(savedZone) ? savedZone : allZones[0]?.id || 'guting';
   const state = {
-    phaseFilter: 2, // 1 = MRT 6 stations only; 2 = Full (MRT + NTNU + NTU)
+    segmentId: activeSegment.id,
     dayIndex: initialClock.dayIndex,
     minutes: initialClock.minutes,
     openOnly: false,
@@ -276,20 +436,21 @@ async function init() {
   };
 
   function getActiveZones() {
-    return allZones.filter((z) => z.phase <= state.phaseFilter);
+    return allZones;
   }
 
   function getActiveStores() {
-    return allStores.filter((s) => s.phase <= state.phaseFilter);
+    return allStores;
   }
 
   // Initialize 3D WebGL Street World
-  const world = createStreetWorld(canvas, { initialPhase: state.phaseFilter });
+  const world = createStreetWorld(canvas, {});
 
   let labelsDirty = true;
   let lastAnchorHash = '';
   let worldActiveZoneId = null;
   let isBooted = false;
+  let segmentSwitchToken = 0;
 
   function syncDrawerState() {
     const anyOpen = panel.isOpen() || listDrawer.isOpen();
@@ -311,15 +472,9 @@ async function init() {
 
   // Initialize UI Controllers
   const hud = createHudController({
-    onPhaseChange: (nextPhase) => {
-      if (nextPhase === state.phaseFilter) return;
-      state.phaseFilter = nextPhase;
-      rebuildPhase({ preserveZone: true });
-      showToast(
-        nextPhase === 1
-          ? '已切換至：捷運綠線七站（中正紀念堂–大坪林）'
-          : '已切換至全區：含師大・台大・台科大・世新'
-      );
+    onSegmentChange: (nextSegmentId) => {
+      if (!nextSegmentId || nextSegmentId === state.segmentId) return;
+      switchSegment(nextSegmentId, { instant: true, silent: false });
     },
     onZoneJump: (zoneId) => {
       state.activeZoneId = zoneId;
@@ -733,7 +888,7 @@ async function init() {
 
     const pickedZone = zoneMap.get(picked.zoneId);
     const pickedZoneName = pickedZone?.name || picked.zoneId;
-    const scopeLabel = state.phaseFilter === 1 ? '捷運十站' : '全區';
+    const scopeLabel = activeSegment?.label || '全區';
     const mealLabel = getMealLabelForMinutes(state.minutes);
 
     selectAndOpenStore(picked.id, {
@@ -763,12 +918,6 @@ async function init() {
   ) {
     const store = storeById.get(storeId);
     if (!store) return;
-
-    // Auto-expand to Phase 2 if a Phase 2 store is opened via hash or shortcut
-    if (store.phase > state.phaseFilter) {
-      state.phaseFilter = 2;
-      rebuildPhase({ preserveZone: false, skipFocus: true });
-    }
 
     if (listDrawer.isOpen()) {
       listDrawer.close();
@@ -862,46 +1011,124 @@ async function init() {
     labelsDirty = true;
   }
 
-  function rebuildPhase({ preserveZone = true, skipFocus = false, instant = false } = {}) {
+  function rebuildActiveSegment({
+    preserveZone = true,
+    targetZoneId = null,
+    skipFocus = false,
+    instant = false,
+    resetCamera = false,
+  } = {}) {
     const activeZones = getActiveZones();
     const activeStores = getActiveStores();
-    const stillHasZone = preserveZone && activeZones.some((z) => z.id === state.activeZoneId);
-    const desiredZoneId = stillHasZone ? state.activeZoneId : activeZones[0]?.id;
+    const preferredZoneId =
+      targetZoneId && zoneMap.has(targetZoneId)
+        ? targetZoneId
+        : preserveZone && activeZones.some((z) => z.id === state.activeZoneId)
+          ? state.activeZoneId
+          : activeZones[0]?.id;
     worldActiveZoneId = null;
 
-    // If selected store is filtered out by switching to Phase 1, close panel cleanly
-    if (state.selectedStoreId) {
-      const sel = storeById.get(state.selectedStoreId);
-      if (!sel || sel.phase > state.phaseFilter) {
-        closeStorePanel({ keepHash: false });
-      }
+    if (state.selectedStoreId && !storeById.has(state.selectedStoreId)) {
+      closeStorePanel({ keepHash: false });
     }
 
-    hud.setPhase(state.phaseFilter, activeZones);
+    hud.setMeta(meta);
+    hud.setSegments(segmentsList, activeSegment.id);
+    hud.setZones(activeSegment, activeZones);
     labels.setData({ zones: activeZones, stores: activeStores });
     listDrawer.setData({ zones: activeZones, stores: activeStores });
 
     world.buildStreet({
       zones: activeZones,
       stores: activeStores,
-      phaseFilter: state.phaseFilter,
+      resetCamera,
     });
 
     applyTimeUpdate();
     world.setOpenOnly(state.openOnly);
 
-    if (state.selectedStoreId) {
+    if (state.selectedStoreId && storeById.has(state.selectedStoreId)) {
       world.setSelectedStore(state.selectedStoreId);
       labels.setSelected(state.selectedStoreId);
     }
 
-    if (!skipFocus && desiredZoneId) {
-      state.activeZoneId = desiredZoneId;
-      hud.setActiveZone(desiredZoneId);
-      world.focusZone(desiredZoneId, { instant });
+    if (!skipFocus && preferredZoneId) {
+      state.activeZoneId = preferredZoneId;
+      hud.setActiveZone(preferredZoneId);
+      world.focusZone(preferredZoneId, { instant });
     }
 
     labelsDirty = true;
+  }
+
+  async function switchSegment(
+    nextSegmentId,
+    { targetZoneId = null, targetStoreSlug = null, instant = true, silent = false } = {}
+  ) {
+    if (!segmentById.has(nextSegmentId)) return;
+    const token = ++segmentSwitchToken;
+    const wasCached = segmentCache.has(nextSegmentId);
+    const nextSegMeta = segmentById.get(nextSegmentId);
+
+    if (!wasCached && !silent) {
+      showToast(`正在載入「${nextSegMeta.label}」街景…`);
+    }
+
+    let bundle;
+    try {
+      bundle = await loadSegmentData(nextSegmentId);
+    } catch (err) {
+      console.error('[exitbite] Failed to switch segment:', err);
+      showToast('切換區段失敗，請稍後再試');
+      return;
+    }
+
+    if (token !== segmentSwitchToken) return;
+
+    const keepHash = Boolean(targetZoneId || targetStoreSlug);
+    if (panel.isOpen()) closeStorePanel({ keepHash });
+    if (listDrawer.isOpen()) {
+      listDrawer.close();
+      syncDrawerState();
+    }
+
+    activeSegment = bundle.segment;
+    allZones = bundle.allZones;
+    zoneMap = bundle.zoneMap;
+    allStores = bundle.allStores;
+    storeById = bundle.storeById;
+    storeBySlug = bundle.storeBySlug;
+    meta = bundle.meta;
+    state.segmentId = activeSegment.id;
+    state.selectedStoreId = null;
+    randomSkippedIds.clear();
+    persistLastSegment(activeSegment.id);
+
+    const targetStore = targetStoreSlug
+      ? storeBySlug.get(targetStoreSlug) || storeById.get(targetStoreSlug) || null
+      : null;
+
+    rebuildActiveSegment({
+      preserveZone: false,
+      targetZoneId: targetZoneId || null,
+      skipFocus: Boolean(targetStore),
+      instant,
+      resetCamera: true,
+    });
+
+    if (targetStore) {
+      selectAndOpenStore(targetStore.id, { focusCamera: true, updateHash: false, instant });
+    } else if (state.activeZoneId) {
+      persistLastZone(state.activeZoneId);
+    }
+
+    refreshLiveYouBike({ force: true });
+
+    if (!silent) {
+      showToast(
+        `已切換至：${activeSegment.label}${activeSegment.shortLabel ? `（${activeSegment.shortLabel}）` : ''}`
+      );
+    }
   }
 
   // Bind 3D World click & camera events
@@ -963,10 +1190,6 @@ async function init() {
   function focusDeepLinkedZone(zone, { instant = false } = {}) {
     if (!zone) return;
     if (panel.isOpen()) closeStorePanel({ keepHash: true });
-    if (zone.phase > state.phaseFilter) {
-      state.phaseFilter = Math.max(state.phaseFilter, zone.phase);
-      rebuildPhase({ preserveZone: false, skipFocus: true, instant });
-    }
     state.activeZoneId = zone.id;
     if (isBooted) persistLastZone(zone.id);
     hud.setActiveZone(zone.id);
@@ -974,13 +1197,33 @@ async function init() {
     labelsDirty = true;
   }
 
-  // Hash routing (#/s/<slug> and #/z/<zoneId>)
-  window.addEventListener('hashchange', () => {
+  // Hash routing (#/s/<slug> and #/z/<zoneId>, with cross-segment auto-switch)
+  window.addEventListener('hashchange', async () => {
     const slug = parseSlugFromHash();
     if (slug) {
       const target = storeBySlug.get(slug) || storeById.get(slug);
-      if (target && target.id !== state.selectedStoreId) {
-        selectAndOpenStore(target.id, { focusCamera: true, updateHash: false });
+      if (target) {
+        if (target.id !== state.selectedStoreId) {
+          selectAndOpenStore(target.id, { focusCamera: true, updateHash: false });
+        }
+        return;
+      }
+      const hintedSeg = findSegmentByStoreHint(slug);
+      if (hintedSeg && hintedSeg.id !== state.segmentId) {
+        await switchSegment(hintedSeg.id, { targetStoreSlug: slug, instant: false, silent: true });
+        return;
+      }
+      for (const seg of segmentsList) {
+        if (seg.id === state.segmentId) continue;
+        try {
+          const candidate = await loadSegmentData(seg.id);
+          if (candidate.storeBySlug.has(slug) || candidate.storeById.has(slug)) {
+            await switchSegment(seg.id, { targetStoreSlug: slug, instant: false, silent: true });
+            return;
+          }
+        } catch {
+          // Ignore
+        }
       }
       return;
     }
@@ -989,6 +1232,11 @@ async function init() {
       const targetZone = zoneMap.get(zoneId);
       if (targetZone) {
         focusDeepLinkedZone(targetZone, { instant: false });
+        return;
+      }
+      const targetSeg = findSegmentByZoneId(zoneId);
+      if (targetSeg && targetSeg.id !== state.segmentId) {
+        await switchSegment(targetSeg.id, { targetZoneId: zoneId, instant: false, silent: true });
       }
       return;
     }
@@ -1003,26 +1251,21 @@ async function init() {
   });
 
   // Initial setup
-  hud.setMeta(meta);
-
-  const initialSlug = parseSlugFromHash();
   const deepLinkedStore = initialSlug
     ? storeBySlug.get(initialSlug) || storeById.get(initialSlug)
     : null;
-  const initialHashZoneId = !deepLinkedStore ? parseZoneFromHash() : null;
   const deepLinkedZone = initialHashZoneId ? zoneMap.get(initialHashZoneId) || null : null;
 
   if (deepLinkedZone) {
-    if (deepLinkedZone.phase > state.phaseFilter) {
-      state.phaseFilter = Math.max(state.phaseFilter, deepLinkedZone.phase);
-    }
     state.activeZoneId = deepLinkedZone.id;
   }
 
-  rebuildPhase({
+  rebuildActiveSegment({
     preserveZone: true,
+    targetZoneId: deepLinkedZone?.id || null,
     skipFocus: Boolean(deepLinkedStore || deepLinkedZone),
     instant: true,
+    resetCamera: true,
   });
   isBooted = true;
 
@@ -1071,6 +1314,50 @@ async function init() {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });
   } else if (deepLinkedZone) {
     focusDeepLinkedZone(deepLinkedZone, { instant: true });
+  }
+
+  // First-visit onboarding micro-hint (auto-fades after 4.5s or first interaction)
+  if (onboardingHintEl) {
+    let alreadyOnboarded = false;
+    try {
+      alreadyOnboarded = Boolean(window.localStorage.getItem(ONBOARDED_KEY));
+    } catch {
+      alreadyOnboarded = false;
+    }
+    if (!alreadyOnboarded) {
+      try {
+        window.localStorage.setItem(ONBOARDED_KEY, '1');
+      } catch {
+        // Ignore storage errors
+      }
+      onboardingHintEl.hidden = false;
+      requestAnimationFrame(() => onboardingHintEl.classList.add('show'));
+
+      let dismissed = false;
+      let hintTimer = null;
+      const dismissHint = () => {
+        if (dismissed) return;
+        dismissed = true;
+        if (hintTimer) clearTimeout(hintTimer);
+        onboardingHintEl.classList.remove('show');
+        window.removeEventListener('pointerdown', dismissHint);
+        window.removeEventListener('keydown', dismissHint);
+        setTimeout(() => {
+          onboardingHintEl.hidden = true;
+        }, 320);
+      };
+      hintTimer = setTimeout(dismissHint, 4500);
+      window.addEventListener('pointerdown', dismissHint, { once: true, passive: true });
+      window.addEventListener('keydown', dismissHint, { once: true });
+    }
+  }
+
+  // Register lightweight offline Service Worker
+  if (
+    'serviceWorker' in navigator &&
+    (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+  ) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
   // Smooth 60fps label & SVG leader line synchronization loop

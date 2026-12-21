@@ -40,7 +40,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.20-2" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.21-1" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -59,25 +59,27 @@
         </div>
 
         <div class="phase-row">
-          <div class="phase-toggle" role="tablist" aria-label="探索範圍切換">
+          <div class="segment-picker" id="segment-picker">
             <button
               type="button"
-              class="phase-btn"
-              data-phase="1"
-              role="tab"
-              aria-selected="false"
+              class="segment-switcher-btn"
+              id="segment-switcher"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="segment-menu"
+              title="切換捷運路線區段"
             >
-              捷運十站
+              <span class="segment-badge mono" id="segment-switcher-badge" style="background:#008659">G</span>
+              <span class="segment-label" id="segment-switcher-label">綠線南段</span>
+              <span class="segment-caret" aria-hidden="true">▾</span>
             </button>
-            <button
-              type="button"
-              class="phase-btn active"
-              data-phase="2"
-              role="tab"
-              aria-selected="true"
-            >
-              全區：含四校
-            </button>
+            <div
+              class="segment-menu"
+              id="segment-menu"
+              role="menu"
+              aria-label="切換捷運路線區段"
+              hidden
+            ></div>
           </div>
           <button
             type="button"
@@ -232,8 +234,13 @@
       </div>
     </div>
 
+    <div id="onboarding-hint" class="onboarding-hint" role="status" aria-live="polite" hidden>
+      <span aria-hidden="true">✨</span>
+      <span>拖曳逛街・點建築看必點・按 🎲 抽這站吃什麼</span>
+    </div>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.20-2"></script>
+    <script type="module" src="./js/main.js?v=2026.12.21-1"></script>
   </body>
 </html>
