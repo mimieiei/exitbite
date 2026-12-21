@@ -9,7 +9,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.21-3';
+} from './core/clock.js?v=2026.12.21-4';
 import {
   loadUserState,
   saveUserState,
@@ -19,14 +19,14 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.21-3';
-import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.21-3';
-import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.21-3';
-import { createStreetWorld } from './street/world.js?v=2026.12.21-3';
-import { createHudController } from './ui/hud.js?v=2026.12.21-3';
-import { createLabelsController } from './ui/labels.js?v=2026.12.21-3';
-import { createPanelController } from './ui/panel.js?v=2026.12.21-3';
-import { createListController } from './ui/list.js?v=2026.12.21-3';
+} from './core/storage.js?v=2026.12.21-4';
+import { getWeatherForTime, fetchLiveTaipeiWeather } from './core/weather.js?v=2026.12.21-4';
+import { fetchLiveYouBike } from './core/youbike.js?v=2026.12.21-4';
+import { createStreetWorld } from './street/world.js?v=2026.12.21-4';
+import { createHudController } from './ui/hud.js?v=2026.12.21-4';
+import { createLabelsController } from './ui/labels.js?v=2026.12.21-4';
+import { createPanelController } from './ui/panel.js?v=2026.12.21-4';
+import { createListController } from './ui/list.js?v=2026.12.21-4';
 
 let userState = loadUserState();
 
@@ -171,7 +171,7 @@ function clearStoreHash() {
   }
 }
 
-const DATA_CACHE_BUST = '2026.12.21-3';
+const DATA_CACHE_BUST = '2026.12.21-4';
 const LAST_SEGMENT_KEY = 'exitbite_last_segment';
 const ONBOARDED_KEY = 'exitbite_onboarded_v1';
 

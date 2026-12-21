@@ -2,8 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.21-3';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.21-3';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.21-4';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.21-4';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';

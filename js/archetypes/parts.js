@@ -10,7 +10,7 @@ import {
   addSilhouetteHull,
   createGlowPoolTexture,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.21-3';
+} from '../core/toon.js?v=2026.12.21-4';
 
 export function hashString(str) {
   let h = 2166136261;

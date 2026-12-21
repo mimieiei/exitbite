@@ -9,8 +9,8 @@ import {
   addInkEdges,
   addSilhouetteHull,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.21-3';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.21-3';
+} from '../core/toon.js?v=2026.12.21-4';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from './parts.js?v=2026.12.21-4';
 
 const MRT_GREEN = '#008659';
 const MRT_ORANGE = '#f0a61a';
@@ -1907,6 +1907,7 @@ function buildNtustCampus(zone) {
   }
   const bench = createBench();
   bench.position.set(3.85, 0.14, -1.25);
+  bench.rotation.y = Math.PI; // face the street (+Z) instead of the campus wall
   g.add(bench);
 
   for (const lx of [-2.8, 2.8]) {
