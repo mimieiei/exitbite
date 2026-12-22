@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.21-5';
+} from './shared.js?v=2026.12.22-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -67,6 +67,7 @@ export function createListController({
   let visited = new Set();
   let selectedStoreId = null;
   let pasteRestoreOpen = false;
+  let lastFocusedEl = null;
 
   const filters = {
     query: '',
@@ -620,17 +621,25 @@ export function createListController({
         if (searchClearEl) searchClearEl.hidden = !filters.query;
       }
     }
+    if (!isOpen && document.activeElement instanceof HTMLElement && !el.contains(document.activeElement)) {
+      lastFocusedEl = document.activeElement;
+    }
     isOpen = true;
     renderFilters();
     renderItems();
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
+    el.querySelector('[data-list-close]')?.focus({ preventScroll: true });
   }
 
   function close() {
     isOpen = false;
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
+    if (lastFocusedEl?.isConnected) {
+      lastFocusedEl.focus({ preventScroll: true });
+    }
+    lastFocusedEl = null;
   }
 
   function setOpenOnly(flag) {

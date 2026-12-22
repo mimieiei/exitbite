@@ -2,8 +2,8 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.21-5';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.21-5';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.22-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.22-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -106,6 +106,7 @@ export function createHudController({
   let currentZonesById = new Map();
   let currentSegments = [];
   let currentSegmentId = null;
+  let lastFocusedBeforeModal = null;
 
   // Populate weekday selector (Mon..Sun for Taiwan familiarity, value = 0..6 matching DAYS)
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
@@ -150,10 +151,13 @@ export function createHudController({
   });
 
   // Segment switcher dropdown popover
-  function closeSegmentMenu() {
+  function closeSegmentMenu({ restoreFocus = false } = {}) {
     if (!segmentMenuEl || !segmentSwitcherEl) return;
     segmentMenuEl.hidden = true;
     segmentSwitcherEl.setAttribute('aria-expanded', 'false');
+    if (restoreFocus) {
+      segmentSwitcherEl.focus({ preventScroll: true });
+    }
   }
 
   function positionSegmentMenu() {
@@ -171,6 +175,10 @@ export function createHudController({
     segmentMenuEl.hidden = false;
     segmentSwitcherEl.setAttribute('aria-expanded', 'true');
     positionSegmentMenu();
+    const activeOpt =
+      segmentMenuEl.querySelector('.segment-option.active') ||
+      segmentMenuEl.querySelector('.segment-option');
+    activeOpt?.focus({ preventScroll: true });
   }
 
   segmentSwitcherEl?.addEventListener('click', (e) => {
@@ -180,6 +188,19 @@ export function createHudController({
     } else {
       closeSegmentMenu();
     }
+  });
+
+  segmentMenuEl?.addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const opts = Array.from(segmentMenuEl.querySelectorAll('.segment-option'));
+    if (opts.length === 0) return;
+    e.preventDefault();
+    const idx = opts.indexOf(document.activeElement);
+    const nextIdx =
+      e.key === 'ArrowDown'
+        ? (idx + 1) % opts.length
+        : (idx - 1 + opts.length) % opts.length;
+    opts[nextIdx]?.focus({ preventScroll: true });
   });
 
   document.addEventListener('click', (e) => {
@@ -194,7 +215,7 @@ export function createHudController({
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && segmentMenuEl && !segmentMenuEl.hidden) {
-      closeSegmentMenu();
+      closeSegmentMenu({ restoreFocus: true });
     }
   });
 
@@ -471,11 +492,18 @@ export function createHudController({
         </div>
       </div>
     `;
+    lastFocusedBeforeModal =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     criteriaModal.hidden = false;
+    criteriaModal.querySelector('[data-close-modal]')?.focus({ preventScroll: true });
   }
 
   function closeCriteriaModal() {
     criteriaModal.hidden = true;
+    if (lastFocusedBeforeModal?.isConnected) {
+      lastFocusedBeforeModal.focus({ preventScroll: true });
+    }
+    lastFocusedBeforeModal = null;
   }
 
   function isCriteriaModalOpen() {
@@ -510,6 +538,10 @@ export function createHudController({
       // Unmount iframe when closed so live HLS video stops consuming bandwidth
       cctvModal.innerHTML = '';
     }
+    if (lastFocusedBeforeModal?.isConnected) {
+      lastFocusedBeforeModal.focus({ preventScroll: true });
+    }
+    lastFocusedBeforeModal = null;
   }
 
   function isCctvModalOpen() {
@@ -562,7 +594,10 @@ export function createHudController({
       </div>
     `;
 
+    lastFocusedBeforeModal =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
     cctvModal.hidden = false;
+    cctvModal.querySelector('[data-cctv-close]')?.focus({ preventScroll: true });
 
     const refreshBtn = cctvModal.querySelector('[data-cctv-refresh]');
     refreshBtn?.addEventListener('click', () => {

@@ -4,7 +4,7 @@
  * - Network-Only for external APIs (Open-Meteo weather, YouBike, CCTV, fonts)
  */
 
-const CACHE_NAME = 'exitbite-v2026.12.21-5';
+const CACHE_NAME = 'exitbite-v2026.12.22-1';
 const CORE_SHELL = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {

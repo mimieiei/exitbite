@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.21-5';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.21-5';
-import { buildStreetLayout } from './layout.js?v=2026.12.21-5';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.21-5';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.22-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.22-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.22-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.22-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -325,13 +325,18 @@ export function createStreetWorld(canvas, options = {}) {
     throw new Error('createStreetWorld requires a canvas element');
   }
 
+  const isMobileViewport = () => Math.min(width, height) < 768;
+  const getTargetPixelRatio = () => Math.min(window.devicePixelRatio || 1, isMobileViewport() ? 1.5 : 2);
+  let width = Math.max(1, canvas.clientWidth || window.innerWidth || 1280);
+  let height = Math.max(1, canvas.clientHeight || window.innerHeight || 800);
+
   const renderer = new THREE.WebGLRenderer({
     canvas,
     antialias: true,
     alpha: true,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(getTargetPixelRatio());
   renderer.setClearColor(0x000000, 0); // Transparent canvas over CSS graph-paper backdrop
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.enabled = true;
@@ -351,8 +356,9 @@ export function createStreetWorld(canvas, options = {}) {
 
   const sunLight = new THREE.DirectionalLight(0xfff8e8, 1.32);
   sunLight.castShadow = true;
-  sunLight.shadow.mapSize.width = 1024;
-  sunLight.shadow.mapSize.height = 1024;
+  const initShadowSize = isMobileViewport() ? 512 : 1024;
+  sunLight.shadow.mapSize.width = initShadowSize;
+  sunLight.shadow.mapSize.height = initShadowSize;
   sunLight.shadow.camera.near = 2;
   sunLight.shadow.camera.far = 90;
   const shadowSpan = 22;
@@ -371,8 +377,9 @@ export function createStreetWorld(canvas, options = {}) {
   // === INTERNAL STATE ===
   let layout = null;
   let lastYouBikeMap = null;
-  let width = Math.max(1, canvas.clientWidth || window.innerWidth || 1280);
-  let height = Math.max(1, canvas.clientHeight || window.innerHeight || 800);
+  let anchorsDirty = true;
+  let cachedAnchors = { zones: [], stores: [] };
+  const visScratch = [];
 
   let currentX = 12;
   let targetX = 12;
@@ -440,6 +447,18 @@ export function createStreetWorld(canvas, options = {}) {
     sunLight.position.set(currentX + 18, 28, 16);
     sunLight.target.position.set(currentX, 0, -2);
     sunLight.target.updateMatrixWorld();
+
+    // Spatial X-chunk culling: skip offscreen street chunks during matrix update, shadow map, and render passes
+    if (layout && Array.isArray(layout.chunks)) {
+      const cullHalf = Math.max(38, 38 / Math.max(0.6, currentZoom));
+      const viewMin = currentX - cullHalf;
+      const viewMax = currentX + cullHalf;
+      for (let i = 0; i < layout.chunks.length; i++) {
+        const ch = layout.chunks[i];
+        ch.group.visible = ch.maxX >= viewMin && ch.minX <= viewMax;
+      }
+    }
+    anchorsDirty = true;
   }
 
   function computeActiveZoneId() {
@@ -607,6 +626,7 @@ export function createStreetWorld(canvas, options = {}) {
         ghostStoreGroup(sEntry.shopObj.group);
       }
     }
+    anchorsDirty = true;
   }
 
   // === POINTER DRAG, WHEEL PAN/ZOOM, CLICK RAYCASTING, KEYBOARD ===
@@ -792,9 +812,17 @@ export function createStreetWorld(canvas, options = {}) {
   window.addEventListener('keydown', onKeyDown);
 
   // === ANIMATION LOOP ===
+  function onVisibilityChange() {
+    if (!document.hidden) {
+      lastFrameTime = performance.now();
+    }
+  }
+  document.addEventListener('visibilitychange', onVisibilityChange);
+
   function animate(now) {
     if (disposed) return;
     rafId = requestAnimationFrame(animate);
+    if (document.hidden) return;
 
     const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
     lastFrameTime = now;
@@ -824,19 +852,24 @@ export function createStreetWorld(canvas, options = {}) {
     // Animate lively street actors
     if (layout) {
       const tSec = now * 0.001;
+      const animCullHalf = Math.max(36, 36 / Math.max(0.6, currentZoom));
 
-      // Pedestrians strolling in 4 strict non-overlapping directional Z lanes (wrap cleanly + 1D same-lane spacing)
+      // Pedestrians strolling in 4 strict non-overlapping directional Z lanes (reused scratch array, zero per-frame GC!)
       const stepPedLane = (laneList, dir) => {
-        const vis = (laneList || []).filter((p) => p.obj.group.visible);
-        if (vis.length === 0) return;
-        const pMinX = vis[0].minX;
-        const pMaxX = vis[0].maxX;
+        if (!laneList || laneList.length === 0) return;
+        visScratch.length = 0;
+        for (let i = 0; i < laneList.length; i++) {
+          if (laneList[i].obj.group.visible) visScratch.push(laneList[i]);
+        }
+        if (visScratch.length === 0) return;
+        const pMinX = visScratch[0].minX;
+        const pMaxX = visScratch[0].maxX;
         const pSpan = Math.max(1, pMaxX - pMinX);
-        vis.sort((a, b) => (a.x - b.x) * dir);
+        visScratch.sort((a, b) => (a.x - b.x) * dir);
 
-        for (let i = 0; i < vis.length; i++) {
-          const p = vis[i];
-          const ahead = vis.length > 1 ? vis[(i + 1) % vis.length] : null;
+        for (let i = 0; i < visScratch.length; i++) {
+          const p = visScratch[i];
+          const ahead = visScratch.length > 1 ? visScratch[(i + 1) % visScratch.length] : null;
           let gap = Infinity;
           if (ahead) {
             let dx = (ahead.x - p.x) * dir;
@@ -863,14 +896,16 @@ export function createStreetWorld(canvas, options = {}) {
           else if (dir < 0 && nextX < pMinX) nextX = pMaxX - (pMinX - nextX);
           p.x = nextX;
 
-          const stride = tSec * 7.5 + p.phase;
-          const speedFrac = Math.min(1, p.currentSpeed / Math.max(0.2, p.speed));
-          p.obj.group.position.set(p.x, Math.abs(Math.sin(stride)) * 0.045 * speedFrac, p.z);
-          p.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32 * speedFrac;
-          p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32 * speedFrac;
-          if (p.obj.umbrella && p.obj.umbrella.visible) {
-            p.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
-            p.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
+          if (Math.abs(p.x - currentX) <= animCullHalf) {
+            const stride = tSec * 7.5 + p.phase;
+            const speedFrac = Math.min(1, p.currentSpeed / Math.max(0.2, p.speed));
+            p.obj.group.position.set(p.x, Math.abs(Math.sin(stride)) * 0.045 * speedFrac, p.z);
+            p.obj.leftLeg.rotation.x = Math.sin(stride) * 0.32 * speedFrac;
+            p.obj.rightLeg.rotation.x = -Math.sin(stride) * 0.32 * speedFrac;
+            if (p.obj.umbrella && p.obj.umbrella.visible) {
+              p.obj.umbrella.rotation.z = Math.sin(stride * 0.5) * 0.075;
+              p.obj.umbrella.rotation.x = 0.12 + Math.cos(stride) * 0.035;
+            }
           }
         }
       };
@@ -887,20 +922,23 @@ export function createStreetWorld(canvas, options = {}) {
       for (let i = 0; i < allPets.length; i++) {
         const pet = allPets[i];
         if (!pet.obj.group.visible) continue;
+        const nearCam = Math.abs(pet.x - currentX) <= animCullHalf;
         if (pet.obj.isLounging) {
-          pet.obj.tail.rotation.y = Math.sin(tSec * 2.4 + pet.phase) * 0.25;
+          if (nearCam) pet.obj.tail.rotation.y = Math.sin(tSec * 2.4 + pet.phase) * 0.25;
         } else if (pet.obj.isSitting) {
-          if (pet.obj.headGroup) {
-            pet.obj.headGroup.rotation.y = Math.sin(tSec * 1.15 + pet.phase) * 0.35;
+          if (nearCam) {
+            if (pet.obj.headGroup) {
+              pet.obj.headGroup.rotation.y = Math.sin(tSec * 1.15 + pet.phase) * 0.35;
+            }
+            pet.obj.tail.rotation.y = Math.sin(tSec * 2.8 + pet.phase) * 0.22;
           }
-          pet.obj.tail.rotation.y = Math.sin(tSec * 2.8 + pet.phase) * 0.22;
         } else {
           // Reverse smoothly if approaching ANY other visible pet on the same sidewalk within 0.85u
           let blockedAhead = false;
           for (let j = 0; j < allPets.length; j++) {
             if (i === j) continue;
             const other = allPets[j];
-            if (!other.obj.group.visible || Math.abs(other.z - pet.z) >= 0.25) continue;
+            if (!other.obj.group.visible || Math.abs(other.x - pet.x) > 1.0 || Math.abs(other.z - pet.z) >= 0.25) continue;
             const signedDx = (other.x - pet.x) * pet.dir;
             if (signedDx > -0.1 && signedDx < 0.85) {
               blockedAhead = true;
@@ -922,11 +960,13 @@ export function createStreetWorld(canvas, options = {}) {
               pet.obj.group.rotation.y = 0;
             }
           }
-          const trot = tSec * 9.5 + pet.phase;
-          pet.obj.group.position.set(pet.x, Math.abs(Math.sin(trot)) * 0.025, pet.z);
-          pet.obj.tail.rotation.x = Math.sin(tSec * 8 + pet.phase) * 0.28;
-          for (let li = 0; li < pet.obj.legs.length; li++) {
-            pet.obj.legs[li].rotation.z = Math.sin(trot + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
+          if (nearCam) {
+            const trot = tSec * 9.5 + pet.phase;
+            pet.obj.group.position.set(pet.x, Math.abs(Math.sin(trot)) * 0.025, pet.z);
+            pet.obj.tail.rotation.x = Math.sin(tSec * 8 + pet.phase) * 0.28;
+            for (let li = 0; li < pet.obj.legs.length; li++) {
+              pet.obj.legs[li].rotation.z = Math.sin(trot + (li % 2 === 0 ? 0 : Math.PI)) * 0.35;
+            }
           }
         }
       }
@@ -938,13 +978,15 @@ export function createStreetWorld(canvas, options = {}) {
           b.x += b.dir * b.speed * dt;
           if (b.dir > 0 && b.x > b.maxX) b.x = b.minX;
           if (b.dir < 0 && b.x < b.minX) b.x = b.maxX;
-          const yOff = Math.sin(tSec * 0.9 + b.phase) * 0.45;
-          const zOff = Math.cos(tSec * 0.6 + b.phase) * 1.1;
-          b.obj.group.position.set(b.x, b.baseY + yOff, b.baseZ + zOff);
-          const flap = Math.sin(tSec * 7.5 + b.phase) * 0.48;
-          if (b.obj.leftWing) b.obj.leftWing.rotation.x = flap;
-          if (b.obj.rightWing) b.obj.rightWing.rotation.x = -flap;
-        } else {
+          if (Math.abs(b.x - currentX) <= animCullHalf) {
+            const yOff = Math.sin(tSec * 0.9 + b.phase) * 0.45;
+            const zOff = Math.cos(tSec * 0.6 + b.phase) * 1.1;
+            b.obj.group.position.set(b.x, b.baseY + yOff, b.baseZ + zOff);
+            const flap = Math.sin(tSec * 7.5 + b.phase) * 0.48;
+            if (b.obj.leftWing) b.obj.leftWing.rotation.x = flap;
+            if (b.obj.rightWing) b.obj.rightWing.rotation.x = -flap;
+          }
+        } else if (Math.abs(b.obj.group.position.x - currentX) <= animCullHalf) {
           if (b.obj.headGroup) {
             b.obj.headGroup.rotation.y = Math.sin(tSec * 1.4 + b.phase) * 0.42;
             b.obj.headGroup.rotation.z = Math.sin(tSec * 0.9 + b.phase * 1.3) * 0.14;
@@ -1085,10 +1127,14 @@ export function createStreetWorld(canvas, options = {}) {
       const BUS_CLEAR_DIST = 2.4;
 
       const stepLane = (laneList, dir, isInner) => {
-        const vis = (laneList || []).filter((a) => a.obj.group.visible);
-        if (vis.length === 0) return;
-        const minX = vis[0].minX;
-        const maxX = vis[0].maxX;
+        if (!laneList || laneList.length === 0) return;
+        visScratch.length = 0;
+        for (let i = 0; i < laneList.length; i++) {
+          if (laneList[i].obj.group.visible) visScratch.push(laneList[i]);
+        }
+        if (visScratch.length === 0) return;
+        const minX = visScratch[0].minX;
+        const maxX = visScratch[0].maxX;
         const span = Math.max(1, maxX - minX);
         const brakeGap = isInner ? 2.6 : 1.8;
         const safeGap = isInner ? 1.0 : 0.7;
@@ -1096,11 +1142,11 @@ export function createStreetWorld(canvas, options = {}) {
         const minHardGap = 0.25;
         const redBrakeDist = isInner ? 4.2 : 2.8;
 
-        vis.sort((a, b) => (a.x - b.x) * dir);
+        visScratch.sort((a, b) => (a.x - b.x) * dir);
 
-        for (let i = 0; i < vis.length; i++) {
-          const a = vis[i];
-          const ahead = vis.length > 1 ? vis[(i + 1) % vis.length] : null;
+        for (let i = 0; i < visScratch.length; i++) {
+          const a = visScratch[i];
+          const ahead = visScratch.length > 1 ? visScratch[(i + 1) % visScratch.length] : null;
           let gap = Infinity;
           if (ahead) {
             let dx = (ahead.x - a.x) * dir;
@@ -1219,7 +1265,7 @@ export function createStreetWorld(canvas, options = {}) {
 
           a.obj.group.position.x = a.x;
 
-          if (a.isCyclist) {
+          if (a.isCyclist && Math.abs(a.x - currentX) <= animCullHalf) {
             const spin = step / 0.18;
             a.obj.frontWheel.rotation.z -= spin;
             a.obj.rearWheel.rotation.z -= spin;
@@ -1314,8 +1360,16 @@ export function createStreetWorld(canvas, options = {}) {
     const nextH = Math.max(1, Math.round(rect.height || window.innerHeight || 800));
     width = nextW;
     height = nextH;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(getTargetPixelRatio());
     renderer.setSize(width, height, false);
+    const desiredShadow = isMobileViewport() ? 512 : 1024;
+    if (sunLight.shadow.mapSize.width !== desiredShadow) {
+      sunLight.shadow.mapSize.set(desiredShadow, desiredShadow);
+      if (sunLight.shadow.map) {
+        sunLight.shadow.map.dispose();
+        sunLight.shadow.map = null;
+      }
+    }
     updateCameraMatrices();
     needsCameraNotify = true;
   }
@@ -1324,6 +1378,7 @@ export function createStreetWorld(canvas, options = {}) {
     if (layout) {
       scene.remove(layout.root);
       disposeObject3D(layout.root);
+      renderer.renderLists.dispose();
       layout = null;
     }
 
@@ -1437,6 +1492,7 @@ export function createStreetWorld(canvas, options = {}) {
         ghostStoreGroup(sEntry.shopObj.group);
       }
     }
+    anchorsDirty = true;
   }
 
   function setOpenOnly(enabled) {
@@ -1448,9 +1504,11 @@ export function createStreetWorld(canvas, options = {}) {
 
   function getProjectedAnchors() {
     if (!layout) return { zones: [], stores: [] };
+    if (!anchorsDirty) return cachedAnchors;
     camera.updateMatrixWorld();
 
     const margin = 120;
+    const cullHalf = Math.max(40, 40 / Math.max(0.55, currentZoom));
     const projectPoint = (worldVec) => {
       tmpVec.copy(worldVec).project(camera);
       const sx = (tmpVec.x * 0.5 + 0.5) * width;
@@ -1468,6 +1526,9 @@ export function createStreetWorld(canvas, options = {}) {
     };
 
     const zones = layout.zoneEntries.map((z) => {
+      if (Math.abs(z.centerX - currentX) > cullHalf + 10) {
+        return { id: z.id, zone: z.zone, x: -9999, y: -9999, anchorX: -9999, anchorY: -9999, visible: false };
+      }
       const { sx, sy, visible } = projectPoint(z.anchorWorld);
       return {
         id: z.id,
@@ -1481,6 +1542,9 @@ export function createStreetWorld(canvas, options = {}) {
     });
 
     const stores = layout.storeEntries.map((s) => {
+      if (Math.abs(s.x - currentX) > cullHalf) {
+        return { id: s.id, store: s.store, x: -9999, y: -9999, anchorX: -9999, anchorY: -9999, visible: false, isOpen: Boolean(s.isOpen) };
+      }
       const { sx, sy, visible } = projectPoint(s.anchorWorld);
       return {
         id: s.id,
@@ -1494,7 +1558,9 @@ export function createStreetWorld(canvas, options = {}) {
       };
     });
 
-    return { zones, stores };
+    cachedAnchors = { zones, stores };
+    anchorsDirty = false;
+    return cachedAnchors;
   }
 
   function onStoreClick(fn) {
@@ -1521,9 +1587,11 @@ export function createStreetWorld(canvas, options = {}) {
     canvas.removeEventListener('pointercancel', onPointerUp);
     canvas.removeEventListener('wheel', onWheel);
     window.removeEventListener('keydown', onKeyDown);
+    document.removeEventListener('visibilitychange', onVisibilityChange);
     if (layout) {
       scene.remove(layout.root);
       disposeObject3D(layout.root);
+      renderer.renderLists.dispose();
       layout = null;
     }
     weatherFX.dispose();
@@ -1682,6 +1750,24 @@ export function createStreetWorld(canvas, options = {}) {
     };
   }
 
+  function getRenderStats() {
+    return {
+      memory: {
+        geometries: renderer.info.memory.geometries,
+        textures: renderer.info.memory.textures,
+      },
+      render: {
+        calls: renderer.info.render.calls,
+        triangles: renderer.info.render.triangles,
+        lines: renderer.info.render.lines,
+        points: renderer.info.render.points,
+      },
+      pixelRatio: renderer.getPixelRatio(),
+      shadowMapSize: sunLight.shadow.mapSize.width,
+      sceneChildren: scene.children.length,
+    };
+  }
+
   // Initial sizing & start loop
   resize();
   rafId = requestAnimationFrame(animate);
@@ -1699,6 +1785,7 @@ export function createStreetWorld(canvas, options = {}) {
     getProjectedAnchors,
     getTrafficStats,
     getAmbianceStats,
+    getRenderStats,
     onStoreClick,
     onZoneClick,
     onCameraMove,

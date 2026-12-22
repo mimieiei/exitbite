@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.21-5';
+} from '../core/toon.js?v=2026.12.22-1';
 import {
   createStreetTree,
   createTreeBird,
@@ -20,10 +20,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.21-5';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.21-5';
-import { createStall } from '../archetypes/stall.js?v=2026.12.21-5';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.21-5';
+} from '../archetypes/parts.js?v=2026.12.22-1';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.22-1';
+import { createStall } from '../archetypes/stall.js?v=2026.12.22-1';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.22-1';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -131,16 +131,27 @@ function buildRoadAndDioramaBase(startX, endX) {
     g.add(sepLine);
   }
 
-  // 6. Dashed white center lane markings down Roosevelt Road (z = 3.2)
+  // 6. Dashed white center lane markings down Roosevelt Road (z = 3.2) — single InstancedMesh (1 draw call!)
   const dashLen = 1.65;
   const dashStep = 3.2;
   const dashGeo = new THREE.BoxGeometry(dashLen, 0.016, 0.11);
   const dashMat = createToonMaterial('#f4f0e6');
-  for (let dx = startX + 1.8; dx < endX - 1.8; dx += dashStep) {
-    const dash = new THREE.Mesh(dashGeo, dashMat);
-    dash.receiveShadow = true;
-    dash.position.set(dx, -0.05, 3.2);
-    g.add(dash);
+  const dashCount = Math.max(0, Math.floor((endX - 1.8 - (startX + 1.8)) / dashStep) + 1);
+  if (dashCount > 0) {
+    const dashInst = new THREE.InstancedMesh(dashGeo, dashMat, dashCount);
+    dashInst.receiveShadow = true;
+    dashInst.castShadow = false;
+    const dummy = new THREE.Object3D();
+    let idx = 0;
+    for (let dx = startX + 1.8; dx < endX - 1.8 && idx < dashCount; dx += dashStep) {
+      dummy.position.set(dx, -0.05, 3.2);
+      dummy.updateMatrix();
+      dashInst.setMatrixAt(idx++, dummy.matrix);
+    }
+    dashInst.count = idx;
+    dashInst.instanceMatrix.needsUpdate = true;
+    dashInst.frustumCulled = false;
+    g.add(dashInst);
   }
 
   // 7. Subtle sidewalk concrete expansion joint lines (matches architectural drawing look!)
@@ -200,6 +211,30 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const buses = [];
   const trains = [];
 
+  // Spatial X-chunk buckets (~48u wide) so world.js can frustum-cull entire offscreen street sections in O(chunks)
+  const CHUNK_SIZE = 48;
+  const chunkMap = new Map();
+  const addToChunk = (x, obj, halfWidth = 3.5) => {
+    const key = Math.floor(x / CHUNK_SIZE);
+    let chunk = chunkMap.get(key);
+    if (!chunk) {
+      const group = new THREE.Group();
+      root.add(group);
+      chunk = { group, minX: x - halfWidth, maxX: x + halfWidth };
+      chunkMap.set(key, chunk);
+    } else {
+      if (x - halfWidth < chunk.minX) chunk.minX = x - halfWidth;
+      if (x + halfWidth > chunk.maxX) chunk.maxX = x + halfWidth;
+    }
+    chunk.group.add(obj);
+  };
+  const freezeStaticMatrices = (obj) => {
+    obj.updateMatrixWorld(true);
+    obj.traverse((child) => {
+      child.matrixAutoUpdate = false;
+    });
+  };
+
   let cursorX = 3.2;
   const startX = -3.5;
   let lastMrtEndX = null;
@@ -210,7 +245,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const lmCenterX = cursorX + landmarkObj.width / 2;
 
     landmarkObj.group.position.set(lmCenterX, 0, 0);
-    root.add(landmarkObj.group);
+    addToChunk(lmCenterX, landmarkObj.group, landmarkObj.width * 0.5 + 1.2);
     pickables.push({ x: lmCenterX, group: landmarkObj.group });
 
     const anchorWorld = landmarkObj.anchorLocal.clone().add(new THREE.Vector3(lmCenterX, 0, 0));
@@ -228,7 +263,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       const cx = cursorX + shopObj.width / 2;
       const cz = isStall ? -2.68 : -2.85;
       shopObj.group.position.set(cx, 0, cz);
-      root.add(shopObj.group);
+      addToChunk(cx, shopObj.group, shopObj.width * 0.5 + 0.5);
       pickables.push({ x: cx, group: shopObj.group });
 
       const storeAnchorWorld = shopObj.anchorLocal.clone().add(new THREE.Vector3(cx, 0, cz));
@@ -254,7 +289,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
       if (isPocketTreeSlot) {
         const pocketTree = createStreetTree(zi * 3 + si);
         pocketTree.position.set(cursorX + 0.55, 0, -2.0);
-        root.add(pocketTree);
+        freezeStaticMatrices(pocketTree);
+        addToChunk(cursorX + 0.55, pocketTree, 1.4);
         cursorX += 1.35;
       }
     }
@@ -279,7 +315,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     if (zi < activeZones.length - 1) {
       const dividerTree = createStreetTree(zi * 2 + 1);
       dividerTree.position.set(cursorX + 1.2, 0, -2.2);
-      root.add(dividerTree);
+      freezeStaticMatrices(dividerTree);
+      addToChunk(cursorX + 1.2, dividerTree, 1.4);
       cursorX += 2.8;
     }
   }
@@ -287,7 +324,9 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
   const endX = Math.max(30, cursorX + 5.5);
 
   // === 1. CONTINUOUS GROUND SLAB & ROOSEVELT ROAD ===
-  root.add(buildRoadAndDioramaBase(startX, endX));
+  const roadBase = buildRoadAndDioramaBase(startX, endX);
+  freezeStaticMatrices(roadBase);
+  root.add(roadBase);
 
   // === 2. ELEVATED MRT GREEN LINE VIADUCT (Phase 1 MRT Corridor) ===
   const mrtZoneEntries = zoneEntries.filter(
@@ -305,7 +344,9 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     mrtZoneEntries[0]?.zone?.lineColor || mrtZoneEntries[0]?.zone?.accentColor || '#008659';
 
   if (mrtZoneEntries.length > 0 && viaductLen > 10) {
-    root.add(buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries, mrtLineColor));
+    const viaduct = buildElevatedViaduct(viaductMinX, viaductMaxX, mrtZoneEntries, mrtLineColor);
+    freezeStaticMatrices(viaduct);
+    root.add(viaduct);
 
     // Spawn 1–7 animated Taipei MRT trains on dual opposing tracks (z=-5.9 for +1, z=-6.5 for -1)
     const trainCount =
@@ -343,7 +384,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     busXs.push(bx);
     const shelter = createBusShelter(zEntry.zone.busStopLabel || zEntry.zone.name || '公車站');
     shelter.position.set(bx, 0, 6.35);
-    root.add(shelter);
+    freezeStaticMatrices(shelter);
+    addToChunk(bx, shelter, 2.2);
     if (typeof shelter.userData?.setNight === 'function') {
       lamps.push({ setNight: shelter.userData.setNight, x: bx });
     }
@@ -362,7 +404,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const curTreeIdx = treeIdx++;
     const tree = createStreetTree(curTreeIdx);
     tree.position.set(tx, 0, 6.46);
-    root.add(tree);
+    freezeStaticMatrices(tree);
+    addToChunk(tx, tree, 1.4);
 
     if ((curTreeIdx * 37 + 11) % 100 < 38) {
       const count = curTreeIdx % 3 === 0 ? 2 : 1;
@@ -395,7 +438,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     benchXs.push(bx);
     const bench = createBench();
     bench.position.set(bx, 0, 6.56);
-    root.add(bench);
+    freezeStaticMatrices(bench);
+    addToChunk(bx, bench, 1.2);
   }
 
   // Editorial streetlamps along BOTH curbs (back lamps at curb edge z = +0.46 so poles/arms NEVER clip shop awnings!)
@@ -404,7 +448,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     backLampXs.push(lx);
     const backLamp = createStreetLamp(1);
     backLamp.group.position.set(lx, 0, 0.46);
-    root.add(backLamp.group);
+    freezeStaticMatrices(backLamp.group);
+    addToChunk(lx, backLamp.group, 1.2);
     lamps.push({ ...backLamp, x: lx });
   }
   const frontLampXs = [];
@@ -414,7 +459,8 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     frontLampXs.push(lx);
     const frontLamp = createStreetLamp(-1);
     frontLamp.group.position.set(lx, 0, 6.02);
-    root.add(frontLamp.group);
+    freezeStaticMatrices(frontLamp.group);
+    addToChunk(lx, frontLamp.group, 1.2);
     lamps.push({ ...frontLamp, x: lx });
   }
 
@@ -450,15 +496,18 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
 
     const cwMesh = createCrosswalk();
     cwMesh.position.set(cwX, 0, 0);
-    root.add(cwMesh);
+    freezeStaticMatrices(cwMesh);
+    addToChunk(cwX, cwMesh, 2.2);
 
     const backLight = createTrafficLight(1);
     backLight.group.position.set(cwX + 1.55, 0, 0.46);
-    root.add(backLight.group);
+    freezeStaticMatrices(backLight.group);
+    addToChunk(cwX + 1.55, backLight.group, 1.0);
 
     const frontLight = createTrafficLight(-1);
     frontLight.group.position.set(cwX - 1.55, 0, 6.02);
-    root.add(frontLight.group);
+    freezeStaticMatrices(frontLight.group);
+    addToChunk(cwX - 1.55, frontLight.group, 1.0);
 
     // 2 crossing pedestrians per crosswalk waiting cleanly at back/front curb edges
     const pedA = createPedestrian(700 + ci * 2);
@@ -795,6 +844,7 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
 
   return {
     root,
+    chunks: Array.from(chunkMap.values()),
     bounds: {
       minX: startX + 6.5,
       maxX: endX - 6.0,

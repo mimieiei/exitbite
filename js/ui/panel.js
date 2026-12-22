@@ -5,13 +5,13 @@
  * - LocalStorage bookmarks & personal tasting memo
  */
 
-import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.21-5';
+import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.22-1';
 import {
   escapeHtml,
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.21-5';
+} from './shared.js?v=2026.12.22-1';
 
 // 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
 const REPORT_FORM_URL = 'https://github.com/mimieiei/exitbite/issues/new';
@@ -130,6 +130,7 @@ export function createPanelController({
   let isOpen = false;
   let saveTimer = null;
   let pendingSave = null;
+  let lastFocusedEl = null;
 
   const displayDayOrder = [1, 2, 3, 4, 5, 6, 0];
 
@@ -158,6 +159,10 @@ export function createPanelController({
   }) {
     if (!store) return;
     flushPendingNoteSave();
+    const wasOpen = isOpen;
+    if (!wasOpen && document.activeElement instanceof HTMLElement && !el.contains(document.activeElement)) {
+      lastFocusedEl = document.activeElement;
+    }
     currentStore = store;
     currentZone = zone || null;
     isOpen = true;
@@ -615,6 +620,9 @@ export function createPanelController({
     el.setAttribute('aria-hidden', 'false');
     const bodyEl = el.querySelector('.drawer-body');
     if (bodyEl) bodyEl.scrollTop = 0;
+    if (!wasOpen) {
+      el.querySelector('[data-panel-close]')?.focus({ preventScroll: true });
+    }
   }
 
   function syncVisitedUI(isVis) {
@@ -692,6 +700,10 @@ export function createPanelController({
     currentZone = null;
     el.classList.remove('open');
     el.setAttribute('aria-hidden', 'true');
+    if (lastFocusedEl?.isConnected) {
+      lastFocusedEl.focus({ preventScroll: true });
+    }
+    lastFocusedEl = null;
   }
 
   function getOpenStoreId() {
