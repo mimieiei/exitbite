@@ -6,9 +6,9 @@ import {
   createInkBox,
   createInkCylinder,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.22-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.22-1';
-import { tagLandmarkMeshes, createSignPlaque } from './shared.js?v=2026.12.22-1';
+} from '../../core/toon.js?v=2026.12.26-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.26-1';
+import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.26-1';
 
 /**
  * Campus Landmark: 國立臺灣師範大學 (NTNU) — Historic Red-Brick Arched Campus Gate & Heritage Hall!
@@ -851,9 +851,213 @@ export function buildShuCampus(zone) {
   };
 }
 
+/**
+ * Campus Landmark: 國立臺北大學 臺北校區 (NTPU Taipei Campus) —
+ * Dignified red-brick & stone archway gate, deep-blue academic signboard, courtyard planters,
+ * evening lamp posts, YouBike rack, and street-facing plaza bench!
+ */
+export function buildNtpuCampus(zone) {
+  const g = new THREE.Group();
+  const W = 11.4;
+  const winMats = [];
+  const signMats = [];
+  const globeMats = [];
+
+  const BRICK_RED = '#a64438';
+  const STONE_CREAM = '#eee6d4';
+  const NTPU_BLUE = '#1d4e89';
+  const TRIM_GOLD = '#d9b566';
+
+  // Courtyard stone terrace (z ∈ [-4.64, -0.66] — strictly clear of viaduct parapet -4.925 & back-sidewalk peds!)
+  const terrace = createInkBox(W + 0.4, 0.14, 3.98, '#e5ddcc', { castShadow: false });
+  terrace.position.set(0, 0.07, -2.65);
+  g.add(terrace);
+
+  for (const lx of [-3.65, 3.65]) {
+    const lawn = createInkBox(3.3, 0.06, 2.2, '#7fa65e', { edges: false, castShadow: false });
+    lawn.position.set(lx, 0.15, -2.85);
+    g.add(lawn);
+  }
+
+  const walk = createInkBox(2.8, 0.07, 3.1, '#c99c80', { castShadow: false });
+  walk.position.set(0, 0.15, -2.35);
+  g.add(walk);
+
+  // Compact red-brick & cream-stone academic hall backdrop (z ∈ [-4.47, -3.23] — well clear of viaduct!)
+  const hallW = 7.6;
+  const hallH = 2.85;
+  const hallD = 1.24;
+  const hallZ = -3.85;
+
+  const hallBody = createInkBox(hallW, hallH, hallD, STONE_CREAM);
+  hallBody.position.set(0, 0.14 + hallH / 2, hallZ);
+  g.add(hallBody);
+
+  const hallBase = createInkBox(hallW + 0.16, 0.56, hallD + 0.12, BRICK_RED);
+  hallBase.position.set(0, 0.42, hallZ);
+  g.add(hallBase);
+
+  const hallCornice = createInkBox(hallW + 0.24, 0.2, hallD + 0.2, BRICK_RED);
+  hallCornice.position.set(0, 0.14 + hallH, hallZ);
+  g.add(hallCornice);
+
+  const hallRoofCap = createInkBox(hallW * 0.52, 0.34, hallD * 0.72, NTPU_BLUE);
+  hallRoofCap.position.set(0, 0.14 + hallH + 0.24, hallZ);
+  g.add(hallRoofCap);
+
+  const winMat = createToonMaterial('#53697c', {
+    emissive: new THREE.Color('#ffd88a'),
+    emissiveIntensity: 0.06,
+  });
+  winMats.push(winMat);
+  for (const wx of [-2.85, -1.75, -0.65, 0.65, 1.75, 2.85]) {
+    for (const wy of [1.22, 2.26]) {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.62, 0.12), winMat);
+      pane.position.set(wx, wy, hallZ + hallD / 2 + 0.02);
+      addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
+      g.add(pane);
+    }
+  }
+
+  // Dignified red-brick & stone archway gate (gateZ = -2.02)
+  const gateZ = -2.02;
+  const pierSpecs = [
+    [-2.55, 0.52, 2.25],
+    [-1.28, 0.62, 2.68],
+    [1.28, 0.62, 2.68],
+    [2.55, 0.52, 2.25],
+  ];
+  for (const [px, pw, ph] of pierSpecs) {
+    const shaft = createInkBox(pw, ph, 0.56, BRICK_RED);
+    shaft.position.set(px, 0.14 + ph / 2, gateZ);
+    g.add(shaft);
+    const base = createInkBox(pw + 0.14, 0.34, 0.68, STONE_CREAM);
+    base.position.set(px, 0.31, gateZ);
+    g.add(base);
+    const cap = createInkBox(pw + 0.16, 0.18, 0.7, STONE_CREAM);
+    cap.position.set(px, 0.14 + ph + 0.08, gateZ);
+    g.add(cap);
+  }
+
+  // Main arched stone lintel + flanking portal beams
+  const mainLintel = createInkBox(3.46, 0.44, 0.66, STONE_CREAM);
+  mainLintel.position.set(0, 0.14 + 2.74, gateZ);
+  g.add(mainLintel);
+  const mainCap = createInkBox(3.68, 0.16, 0.76, BRICK_RED);
+  mainCap.position.set(0, 0.14 + 3.04, gateZ);
+  g.add(mainCap);
+  for (const sx of [-1.92, 1.92]) {
+    const sideLintel = createInkBox(0.92, 0.24, 0.52, STONE_CREAM);
+    sideLintel.position.set(sx, 0.14 + 2.2, gateZ);
+    g.add(sideLintel);
+  }
+
+  // Deep-blue academic signboard ("國立臺北大學 · 臺北校區")
+  const signW = 3.24;
+  const signH = 0.68;
+  const { mesh: signBoard, signMat } = createSignPlaque({
+    width: signW,
+    height: signH,
+    depth: 0.1,
+    frameColor: NTPU_BLUE,
+    emissiveColor: '#e8f1ff',
+    emissiveIntensity: 0.1,
+    gradientMap: winMat.gradientMap,
+    edgeThreshold: 20,
+    textureOptions: {
+      text: '國立臺北大學・臺北校區',
+      subtext: 'NATIONAL TAIPEI UNIVERSITY · TAIPEI CAMPUS',
+      badgeText: '北大',
+      badgeBg: TRIM_GOLD,
+      badgeColor: '#1a2c47',
+      bgColor: NTPU_BLUE,
+      textColor: '#faf6ec',
+      borderColor: TRIM_GOLD,
+      accentColor: TRIM_GOLD,
+      width: Math.round(160 * (signW / signH)),
+      height: 160,
+      align: 'left',
+    },
+  });
+  signMats.push(signMat);
+  signBoard.position.set(0, 0.14 + 2.76, gateZ + 0.36);
+  g.add(signBoard);
+
+  // Evening campus lamp posts flanking the main archway
+  const globeMat = new THREE.MeshBasicMaterial({ color: 0xf7eed6 });
+  globeMats.push(globeMat);
+  for (const lx of [-1.28, 1.28]) {
+    const lampStem = createInkCylinder(0.04, 0.055, 0.42, 8, '#343a40', { castShadow: false });
+    lampStem.position.set(lx, 0.14 + 3.02, gateZ);
+    g.add(lampStem);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), globeMat);
+    globe.position.set(lx, 0.14 + 3.28, gateZ);
+    g.add(globe);
+  }
+
+  // Landscaped courtyard planters & trees
+  for (const [px, seed] of [[-4.15, 0], [4.15, 2]]) {
+    createPlanterBox(g, {
+      x: px,
+      y: 0.14,
+      z: -1.16,
+      width: 1.72,
+      height: 0.38,
+      depth: 0.56,
+      boxColor: STONE_CREAM,
+      rimColor: BRICK_RED,
+      rimHeight: 0.07,
+      puffCount: 4,
+      foliageSeed: seed,
+    });
+  }
+  for (const [tx, tz, v] of [[-4.45, -2.65, 0], [4.45, -2.65, 2]]) {
+    const t = createStreetTree(v);
+    t.scale.setScalar(0.76);
+    t.position.set(tx, 0.14, tz);
+    g.add(t);
+  }
+
+  // Plaza bench facing the street (+Z -> rotation.y = Math.PI!)
+  const bench = createBench();
+  bench.position.set(2.35, 0.14, -1.16);
+  bench.rotation.y = Math.PI;
+  g.add(bench);
+
+  // 5-slot YouBike rack neatly parked on front-left plaza
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-2.35, 0.14, -1.18);
+  g.add(bikes);
+
+  tagLandmarkMeshes(g, zone);
+
+  return {
+    group: g,
+    width: W,
+    anchorLocal: new THREE.Vector3(0, 3.65, gateZ),
+    setNight(factor) {
+      const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+      for (const m of winMats) {
+        m.emissiveIntensity = 0.06 + f * 0.85;
+        m.color.setHex(f > 0.4 ? 0xf2d99b : 0x53697c);
+      }
+      for (const m of signMats) {
+        m.emissiveIntensity = 0.1 + f * 0.75;
+      }
+      for (const m of globeMats) {
+        m.color.setHex(f > 0.2 ? 0xffe494 : 0xf7eed6);
+      }
+    },
+    setYouBikeCount(available) {
+      bikes.userData?.setBikeCount?.(available);
+    },
+  };
+}
+
 export const CAMPUS_BUILDERS = {
   'campus-ntnu': buildNtnuCampus,
   'campus-ntu': buildNtuCampus,
   'campus-ntust': buildNtustCampus,
   'campus-shu': buildShuCampus,
+  'campus-ntpu': buildNtpuCampus,
 };

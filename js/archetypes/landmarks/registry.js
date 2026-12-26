@@ -1,7 +1,7 @@
-import { buildMrtStation } from './mrt-shell.js?v=2026.12.22-1';
-import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.22-1';
-import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.22-1';
-import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.22-1';
+import { buildMrtStation } from './mrt-shell.js?v=2026.12.26-1';
+import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.26-1';
+import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.26-1';
+import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.26-1';
 
 /**
  * Registry of all MRT station architectural variants keyed by canonical station slug.
@@ -39,6 +39,9 @@ export function createLandmark(zone) {
 
   if (type && CAMPUS_BUILDERS[type]) {
     return CAMPUS_BUILDERS[type](zone);
+  }
+  if (zone?.id && CAMPUS_BUILDERS[`campus-${zone.id}`]) {
+    return CAMPUS_BUILDERS[`campus-${zone.id}`](zone);
   }
 
   const mrtKey = resolveMrtVariantKey(type, zone?.id);

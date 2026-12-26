@@ -1,6 +1,6 @@
-import { DAYS } from '../core/clock.js?v=2026.12.22-1';
+import { DAYS } from '../core/clock.js?v=2026.12.26-1';
 
-export const DATA_CACHE_BUST = '2026.12.22-1';
+export const DATA_CACHE_BUST = '2026.12.26-1';
 const LAST_SEGMENT_KEY = 'exitbite_last_segment';
 
 export const FALLBACK_SEGMENTS_MANIFEST = {
