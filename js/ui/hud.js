@@ -2,8 +2,13 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.26-2';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.26-2';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.27-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.27-1';
+import {
+  renderPassportCanvas,
+  downloadPassportPng,
+  sharePassportCard,
+} from '../app/passport.js?v=2026.12.27-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -65,6 +70,7 @@ function getZonePillBadge(zone) {
 
 export function createHudController({
   onSegmentChange,
+  onTransfer,
   onZoneJump,
   onDayChange,
   onMinutesChange,
@@ -72,6 +78,7 @@ export function createHudController({
   onRandomPick,
   onToggleOpenOnly,
   onVisitedClick,
+  onPassportClick,
   onToggleList,
 }) {
   const titleEl = document.getElementById('site-title');
@@ -82,9 +89,11 @@ export function createHudController({
   const segmentMenuEl = document.getElementById('segment-menu');
   const openOnlyBtn = document.getElementById('btn-open-only');
   const visitedProgressEl = document.getElementById('visited-progress');
+  const passportBtnEl = document.getElementById('btn-passport');
   const criteriaBtn = document.getElementById('btn-criteria');
   const criteriaModal = document.getElementById('criteria-modal');
   const cctvModal = document.getElementById('cctv-modal');
+  const passportModal = document.getElementById('passport-modal');
 
   const weatherIconEl = document.getElementById('weather-icon');
   const periodZhEl = document.getElementById('period-zh');
@@ -269,6 +278,10 @@ export function createHudController({
     onVisitedClick?.();
   });
 
+  passportBtnEl?.addEventListener('click', () => {
+    onPassportClick?.();
+  });
+
   criteriaBtn.addEventListener('click', () => {
     openCriteriaModal();
   });
@@ -366,6 +379,32 @@ export function createHudController({
     currentZonesById = new Map(zones.filter((z) => z?.id).map((z) => [z.id, z]));
     zonePillsEl.innerHTML = '';
 
+    const buildEdgeTransferBtn = (edgeTransfer) => {
+      if (!edgeTransfer?.targetSegment) return null;
+      const tColor = sanitizeHexColor(edgeTransfer.lineColor, '#008659');
+      const tCode = String(edgeTransfer.lineCode || 'G');
+      const tLabel = String(edgeTransfer.label || `轉乘 ${tCode}`);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'zone-pill zone-pill-transfer';
+      btn.style.setProperty('--transfer-color', tColor);
+      btn.title = tLabel;
+      btn.innerHTML = `
+        <span class="zone-pill-badge mono" style="background:${escapeHtml(tColor)}">${escapeHtml(tCode)}</span>
+        <span>${escapeHtml(tLabel)}</span>
+      `;
+      btn.addEventListener('click', () => {
+        onTransfer?.(edgeTransfer);
+      });
+      return btn;
+    };
+
+    const edgeTransfer = segment?.edgeTransfer;
+    if (edgeTransfer && edgeTransfer.position !== 'end') {
+      const tBtn = buildEdgeTransferBtn(edgeTransfer);
+      if (tBtn) zonePillsEl.appendChild(tBtn);
+    }
+
     for (const zone of zones) {
       const info = getZonePillBadge(zone);
       const btn = document.createElement('button');
@@ -381,6 +420,11 @@ export function createHudController({
         onZoneJump?.(zone.id);
       });
       zonePillsEl.appendChild(btn);
+    }
+
+    if (edgeTransfer && edgeTransfer.position === 'end') {
+      const tBtn = buildEdgeTransferBtn(edgeTransfer);
+      if (tBtn) zonePillsEl.appendChild(tBtn);
     }
 
     if (currentActiveZoneId && currentZonesById.has(currentActiveZoneId)) {
@@ -608,6 +652,80 @@ export function createHudController({
     });
   }
 
+  function closePassportModal() {
+    if (passportModal) {
+      passportModal.hidden = true;
+      passportModal.innerHTML = '';
+    }
+    if (lastFocusedBeforeModal?.isConnected) {
+      lastFocusedBeforeModal.focus({ preventScroll: true });
+    }
+    lastFocusedBeforeModal = null;
+  }
+
+  function isPassportModalOpen() {
+    return Boolean(passportModal && !passportModal.hidden);
+  }
+
+  passportModal?.addEventListener('click', (e) => {
+    if (e.target === passportModal || e.target.closest('[data-passport-close]')) {
+      closePassportModal();
+    }
+  });
+
+  function openPassportModal(summary, { onToast } = {}) {
+    if (!passportModal) return;
+    const rendered = renderPassportCanvas(summary);
+
+    passportModal.innerHTML = `
+      <div class="modal-card passport-card">
+        <div class="modal-head">
+          <h2 id="passport-modal-title" class="modal-title">🎫 出站覓食護照</h2>
+          <button type="button" class="icon-btn" data-passport-close aria-label="關閉護照預覽">✕</button>
+        </div>
+        <div class="passport-preview-frame">
+          <img
+            class="passport-preview-img"
+            src="${rendered.dataUrl}"
+            alt="出站覓食護照預覽圖卡"
+          />
+        </div>
+        <div class="passport-actions">
+          <button type="button" class="pill-btn" data-passport-download>
+            <span aria-hidden="true">📥</span>
+            <span>下載圖卡</span>
+          </button>
+          <button type="button" class="pill-btn passport-action-primary" data-passport-share>
+            <span aria-hidden="true">📤</span>
+            <span>分享護照</span>
+          </button>
+        </div>
+        <div class="modal-foot-note" style="margin-top:10px">
+          4:5 比例 PNG 圖卡（1080×1350），適合直接分享至 IG 限動或 LINE 群組。
+        </div>
+      </div>
+    `;
+
+    lastFocusedBeforeModal =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    passportModal.hidden = false;
+    passportModal.querySelector('[data-passport-close]')?.focus({ preventScroll: true });
+
+    passportModal.querySelector('[data-passport-download]')?.addEventListener('click', async () => {
+      await downloadPassportPng(rendered.canvas);
+      onToast?.('📥 已下載出站覓食護照圖卡 ✓');
+    });
+
+    passportModal.querySelector('[data-passport-share]')?.addEventListener('click', async () => {
+      const res = await sharePassportCard(rendered.canvas, summary);
+      if (res.method === 'share') {
+        onToast?.('📤 已分享出站覓食護照 ✓');
+      } else if (res.method === 'download') {
+        onToast?.('📥 瀏覽器不支援直接分享圖片，已自動下載圖卡 ✓');
+      }
+    });
+  }
+
   return {
     setMeta,
     setSegments,
@@ -623,5 +741,8 @@ export function createHudController({
     openCctvModal,
     closeCctvModal,
     isCctvModalOpen,
+    openPassportModal,
+    closePassportModal,
+    isPassportModalOpen,
   };
 }

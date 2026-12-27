@@ -62,7 +62,16 @@
       "subtitle": "慶城街・遼寧街夜市・兄弟飯店周邊經典餐館與深夜熱炒",
       "landmarkType": "mrt-nanjing-fuxing",
       "busStopLabel": "捷運南京復興站",
-      "youbikeStationNo": "500110043"
+      "youbikeStationNo": "500110043",
+      "transfers": [
+        {
+          "lineCode": "BR",
+          "lineColor": "#c48c31",
+          "targetSegment": "br-south",
+          "targetZoneId": "zhongxiao-fuxing",
+          "label": "轉乘 BR 文湖線 →"
+        }
+      ]
     },
     {
       "id": "ntpu",
@@ -145,6 +154,22 @@
       "youbikeStationNo": "500106052"
     },
     {
+      "id": "scu",
+      "name": "東吳大學",
+      "enName": "SOOCHOW DOWNTOWN",
+      "shortEnName": "SCU",
+      "code": "東",
+      "badge": "東",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#8b1e24",
+      "lineColor": "#8b1e24",
+      "subtitle": "貴陽街一段・城中市場・桃源街學生平價美食與西門南側宵夜",
+      "landmarkType": "campus-scu",
+      "busStopLabel": "東吳大學(城中)",
+      "youbikeStationNo": "500106132"
+    },
+    {
       "id": "xiaonanmen",
       "name": "小南門站",
       "enName": "XIAONANMEN",
@@ -159,6 +184,22 @@
       "landmarkType": "mrt-xiaonanmen",
       "busStopLabel": "捷運小南門站",
       "youbikeStationNo": "500106050"
+    },
+    {
+      "id": "utaipei",
+      "name": "臺北市立大學",
+      "enName": "UTAIPEI BOAI",
+      "shortEnName": "UTAIPEI",
+      "code": "市",
+      "badge": "市",
+      "kind": "campus",
+      "phase": 2,
+      "accentColor": "#2c5f8a",
+      "lineColor": "#2c5f8a",
+      "subtitle": "愛國西路・中華路二段・南機場夜市必比登小吃與深夜美食",
+      "landmarkType": "campus-utaipei",
+      "busStopLabel": "臺北市立大學(博愛)",
+      "youbikeStationNo": "500106055"
     }
   ]
 }

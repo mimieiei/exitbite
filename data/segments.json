@@ -62,7 +62,9 @@
         "zhongshan",
         "beimen",
         "ximen",
-        "xiaonanmen"
+        "scu",
+        "xiaonanmen",
+        "utaipei"
       ],
       "storePrefixes": [
         "ss-",
@@ -74,8 +76,46 @@
         "zs-",
         "bm-",
         "xm-",
-        "xnm-"
+        "sc-",
+        "xnm-",
+        "ut-"
       ]
+    },
+    {
+      "id": "br-south",
+      "lineCode": "BR",
+      "lineColor": "#c48c31",
+      "label": "文湖線南段",
+      "shortLabel": "忠孝復興 — 政大",
+      "subtitle": "捷運文湖線南段・東區—大安—國北教大—政大 3D 即時美食地圖",
+      "zonesFile": "./data/zones-br-south.json",
+      "storesFile": "./data/stores-br-south.json",
+      "zoneIds": [
+        "zhongxiao-fuxing",
+        "daan",
+        "tech-building",
+        "ntue",
+        "liuzhangli",
+        "wanfang-hospital",
+        "nccu"
+      ],
+      "storePrefixes": [
+        "zf-",
+        "da-",
+        "tb-",
+        "ne-",
+        "lz-",
+        "wf-",
+        "nc-"
+      ],
+      "edgeTransfer": {
+        "position": "start",
+        "lineCode": "G",
+        "lineColor": "#008659",
+        "targetSegment": "g-north",
+        "targetZoneId": "nanjing-fuxing",
+        "label": "← 轉乘 G16 南京復興"
+      }
     }
   ]
 }

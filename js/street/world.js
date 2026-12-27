@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.26-2';
-import { disposeObject3D } from '../core/toon.js?v=2026.12.26-2';
-import { buildStreetLayout } from './layout.js?v=2026.12.26-2';
-import { createWeatherFX } from './weatherfx.js?v=2026.12.26-2';
+import { getDayPeriod, getStoreStatus } from '../core/clock.js?v=2026.12.27-1';
+import { disposeObject3D } from '../core/toon.js?v=2026.12.27-1';
+import { buildStreetLayout } from './layout.js?v=2026.12.27-1';
+import { createWeatherFX } from './weatherfx.js?v=2026.12.27-1';
 
 // Mathematically tuned isometric offset matching nh-food.goquite.online's exact street slope (~22° along +X, ~32° along +Z)
 const CAM_OFFSET = new THREE.Vector3(24, 22, 30);
@@ -373,6 +373,63 @@ export function createStreetWorld(canvas, options = {}) {
   // Weather FX overlay (clouds, Taipei drizzle, night stars)
   const weatherFX = createWeatherFX();
   scene.add(weatherFX.group);
+
+  // Subtle warm-gold 3D selection highlight halo + corner brackets around the selected store
+  const selHighlightGroup = new THREE.Group();
+  selHighlightGroup.visible = false;
+  const selHighlightMat = new THREE.MeshBasicMaterial({
+    color: 0xf5c43d,
+    transparent: true,
+    opacity: 0.68,
+    depthWrite: false,
+  });
+  const selBorderGeos = [];
+  const selBars = [];
+  for (let i = 0; i < 4; i++) {
+    const geo = new THREE.BoxGeometry(1, 0.07, 1);
+    selBorderGeos.push(geo);
+    const bar = new THREE.Mesh(geo, selHighlightMat);
+    bar.raycast = () => {};
+    selHighlightGroup.add(bar);
+    selBars.push(bar);
+  }
+  const selCornerGeo = new THREE.BoxGeometry(0.14, 0.28, 0.14);
+  selBorderGeos.push(selCornerGeo);
+  const selCorners = [];
+  for (let i = 0; i < 4; i++) {
+    const c = new THREE.Mesh(selCornerGeo, selHighlightMat);
+    c.raycast = () => {};
+    selHighlightGroup.add(c);
+    selCorners.push(c);
+  }
+  scene.add(selHighlightGroup);
+
+  function updateSelectionHighlight(entry) {
+    if (!entry) {
+      selHighlightGroup.visible = false;
+      return;
+    }
+    const bw = (entry.shopObj?.width || 3.45) + 0.34;
+    const bd = (entry.shopObj?.depth || 3.3) + 0.34;
+    const thick = 0.12;
+    selHighlightGroup.position.set(entry.x, 0.055, entry.z);
+    // Front & back glowing border rails
+    selBars[0].scale.set(bw, 1, thick);
+    selBars[0].position.set(0, 0, bd / 2);
+    selBars[1].scale.set(bw, 1, thick);
+    selBars[1].position.set(0, 0, -bd / 2);
+    // Left & right glowing border rails
+    selBars[2].scale.set(thick, 1, bd);
+    selBars[2].position.set(-bw / 2, 0, 0);
+    selBars[3].scale.set(thick, 1, bd);
+    selBars[3].position.set(bw / 2, 0, 0);
+    // 4 subtle rising gold corner beacons
+    const signs = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+    for (let i = 0; i < 4; i++) {
+      selCorners[i].position.set(signs[i][0] * (bw / 2), 0.12, signs[i][1] * (bd / 2));
+    }
+    selHighlightGroup.visible = true;
+  }
 
   // === INTERNAL STATE ===
   let layout = null;
@@ -1350,6 +1407,9 @@ export function createStreetWorld(canvas, options = {}) {
     }
 
     weatherFX.update(dt, currentX);
+    if (selHighlightGroup.visible) {
+      selHighlightMat.opacity = 0.54 + 0.24 * Math.sin(now * 0.0042);
+    }
     renderer.render(scene, camera);
   }
 
@@ -1374,7 +1434,7 @@ export function createStreetWorld(canvas, options = {}) {
     needsCameraNotify = true;
   }
 
-  function buildStreet({ zones = [], stores = [], phaseFilter = null, resetCamera = false } = {}) {
+  function buildStreet({ zones = [], stores = [], phaseFilter = null, lineColor = null, resetCamera = false } = {}) {
     if (layout) {
       scene.remove(layout.root);
       disposeObject3D(layout.root);
@@ -1384,7 +1444,11 @@ export function createStreetWorld(canvas, options = {}) {
 
     isDragging = false;
     pointerId = null;
-    layout = buildStreetLayout({ zones, stores, phaseFilter });
+    const resolvedZones =
+      typeof lineColor === 'string' && lineColor.trim()
+        ? zones.map((z) => (z?.kind === 'mrt' ? { ...z, lineColor: lineColor.trim() } : z))
+        : zones;
+    layout = buildStreetLayout({ zones: resolvedZones, stores, phaseFilter });
     scene.add(layout.root);
     layout.root.updateMatrixWorld(true);
 
@@ -1395,7 +1459,10 @@ export function createStreetWorld(canvas, options = {}) {
     const hasPrevZone = activeZoneId && layout.zoneEntries.some((z) => z.id === activeZoneId);
     const hasPrevStore = selectedStoreId && layout.storeEntries.some((s) => s.id === selectedStoreId);
     if (!hasPrevZone) activeZoneId = null;
-    if (!hasPrevStore) selectedStoreId = null;
+    if (!hasPrevStore) {
+      selectedStoreId = null;
+      updateSelectionHighlight(null);
+    }
 
     // Frame first zone nicely on initial build / segment switch, or clamp current position if still valid
     const firstZone = layout.zoneEntries[0];
@@ -1467,8 +1534,14 @@ export function createStreetWorld(canvas, options = {}) {
     if (!entry) return;
     const dest = clampTargetX(entry.x);
     targetX = dest;
+    // Gently ease camera slightly closer if zoomed out (never fighting user manual closer zoom)
+    const focusZoom = isMobileViewport() ? 1.18 : 1.24;
+    if (targetZoom < focusZoom) {
+      targetZoom = Math.min(MAX_ZOOM, focusZoom);
+    }
     if (instant) {
       currentX = dest;
+      currentZoom = targetZoom;
       updateCameraMatrices();
       notifyCameraMove();
     }
@@ -1476,10 +1549,15 @@ export function createStreetWorld(canvas, options = {}) {
 
   function setSelectedStore(storeId) {
     selectedStoreId = storeId || null;
-    if (!layout) return;
+    if (!layout) {
+      updateSelectionHighlight(null);
+      return;
+    }
+    let matchedEntry = null;
     for (const sEntry of layout.storeEntries) {
       const isOpen = sEntry.isOpen !== undefined ? sEntry.isOpen : true;
       const isSelected = selectedStoreId === sEntry.id;
+      if (isSelected) matchedEntry = sEntry;
       const shouldGhost = openOnlyMode && !isOpen && !isSelected;
 
       unghostStoreGroup(sEntry.shopObj.group);
@@ -1492,6 +1570,7 @@ export function createStreetWorld(canvas, options = {}) {
         ghostStoreGroup(sEntry.shopObj.group);
       }
     }
+    updateSelectionHighlight(matchedEntry);
     anchorsDirty = true;
   }
 
@@ -1595,6 +1674,8 @@ export function createStreetWorld(canvas, options = {}) {
       layout = null;
     }
     weatherFX.dispose();
+    for (const geo of selBorderGeos) geo.dispose();
+    selHighlightMat.dispose();
     sunLight.dispose();
     renderer.dispose();
     storeClickListeners.clear();

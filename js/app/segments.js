@@ -1,6 +1,6 @@
-import { DAYS } from '../core/clock.js?v=2026.12.26-2';
+import { DAYS } from '../core/clock.js?v=2026.12.27-1';
 
-export const DATA_CACHE_BUST = '2026.12.26-2';
+export const DATA_CACHE_BUST = '2026.12.27-1';
 const LAST_SEGMENT_KEY = 'exitbite_last_segment';
 
 export const FALLBACK_SEGMENTS_MANIFEST = {
@@ -94,6 +94,17 @@ export function normalizeZone(z, idx) {
   if (z?.busStopLabel != null) normalized.busStopLabel = z.busStopLabel;
   if (z?.youbikeStationNo != null) normalized.youbikeStationNo = z.youbikeStationNo;
   if (z?.cctv && typeof z.cctv === 'object') normalized.cctv = z.cctv;
+  if (Array.isArray(z?.transfers) && z.transfers.length > 0) {
+    normalized.transfers = z.transfers
+      .filter((t) => t && typeof t === 'object' && t.targetSegment)
+      .map((t) => ({
+        lineCode: String(t.lineCode || '').trim(),
+        lineColor: String(t.lineColor || '#008659').trim(),
+        targetSegment: String(t.targetSegment).trim(),
+        targetZoneId: t.targetZoneId ? String(t.targetZoneId).trim() : '',
+        label: String(t.label || `轉乘 ${t.lineCode || ''} →`).trim(),
+      }));
+  }
   return normalized;
 }
 

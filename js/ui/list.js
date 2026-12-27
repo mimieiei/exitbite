@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.26-2';
+} from './shared.js?v=2026.12.27-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -57,6 +57,7 @@ export function createListController({
   onImportBackupCode,
   onExportBackupJson,
   onImportBackupJson,
+  onOpenPassport,
 }) {
   let isOpen = false;
   let zones = [];
@@ -98,7 +99,13 @@ export function createListController({
             <span class="list-title">店家總覽</span>
             <span class="list-count mono" data-list-count></span>
           </div>
-          <button type="button" class="icon-btn" data-list-close aria-label="關閉店家列表">✕</button>
+          <div class="list-header-actions">
+            <button type="button" class="list-passport-btn" data-list-passport title="產生並分享我的覓食護照">
+              <span aria-hidden="true">🎫</span>
+              <span>護照</span>
+            </button>
+            <button type="button" class="icon-btn" data-list-close aria-label="關閉店家列表">✕</button>
+          </div>
         </div>
 
         <div class="search-box">
@@ -178,6 +185,10 @@ export function createListController({
 
     el.querySelector('[data-list-close]')?.addEventListener('click', () => {
       onClose?.();
+    });
+
+    el.querySelector('[data-list-passport]')?.addEventListener('click', () => {
+      onOpenPassport?.();
     });
 
     searchInputEl.addEventListener('input', () => {

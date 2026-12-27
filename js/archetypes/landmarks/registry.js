@@ -1,15 +1,17 @@
-import { buildMrtStation } from './mrt-shell.js?v=2026.12.26-2';
-import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.26-2';
-import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.26-2';
-import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.26-2';
+import { buildMrtStation } from './mrt-shell.js?v=2026.12.27-1';
+import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.27-1';
+import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.27-1';
+import { WENHU_MRT_VARIANTS } from './mrt-wenhu.js?v=2026.12.27-1';
+import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.27-1';
 
 /**
  * Registry of all MRT station architectural variants keyed by canonical station slug.
- * Future stations (G15–G19, Red/Blue/Orange lines) register here or via registerMrtVariant().
+ * Future stations (Red/Blue/Orange lines) register here or via registerMrtVariant().
  */
 export const MRT_VARIANTS = {
   ...SOUTH_MRT_VARIANTS,
   ...NORTH_MRT_VARIANTS,
+  ...WENHU_MRT_VARIANTS,
 };
 
 export function registerMrtVariant(variantKey, spec) {

@@ -8,7 +8,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.26-2';
+} from './core/clock.js?v=2026.12.27-1';
 import {
   loadUserState,
   saveUserState,
@@ -18,24 +18,24 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.26-2';
-import { getWeatherForTime } from './core/weather.js?v=2026.12.26-2';
-import { createStreetWorld } from './street/world.js?v=2026.12.26-2';
-import { createHudController } from './ui/hud.js?v=2026.12.26-2';
-import { createLabelsController } from './ui/labels.js?v=2026.12.26-2';
-import { createPanelController } from './ui/panel.js?v=2026.12.26-2';
-import { createListController } from './ui/list.js?v=2026.12.26-2';
-import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.26-2';
+} from './core/storage.js?v=2026.12.27-1';
+import { getWeatherForTime } from './core/weather.js?v=2026.12.27-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.27-1';
+import { createHudController } from './ui/hud.js?v=2026.12.27-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.27-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.27-1';
+import { createListController } from './ui/list.js?v=2026.12.27-1';
+import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.27-1';
 import {
   parseSlugFromHash,
   parseZoneFromHash,
   setStoreHash,
   clearStoreHash,
   bindHashRouting,
-} from './app/router.js?v=2026.12.26-2';
-import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.26-2';
-import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.26-2';
-import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.26-2';
+} from './app/router.js?v=2026.12.27-1';
+import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.27-1';
+import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.27-1';
+import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.27-1';
 
 let userState = loadUserState();
 
@@ -238,12 +238,29 @@ async function init() {
     if (res.toast) showToast(res.toast);
   }
 
+  function handleTransfer(transfer) {
+    if (!transfer?.targetSegment) return;
+    if (!segmentManager.hasSegment(transfer.targetSegment)) return;
+    const targetSeg = segmentManager.getSegment(transfer.targetSegment);
+    const lineCode = transfer.lineCode || targetSeg?.lineCode || '';
+    switchSegment(transfer.targetSegment, {
+      targetZoneId: transfer.targetZoneId || null,
+      instant: true,
+      silent: true,
+    }).then(() => {
+      showToast(
+        `已轉乘至 ${targetSeg?.label || transfer.targetSegment}${lineCode ? `（${lineCode}）` : ''}`
+      );
+    });
+  }
+
   // Initialize UI Controllers
   const hud = createHudController({
     onSegmentChange: (nextSegmentId) => {
       if (!nextSegmentId || nextSegmentId === state.segmentId) return;
       switchSegment(nextSegmentId, { instant: true, silent: false });
     },
+    onTransfer: handleTransfer,
     onZoneJump: (zoneId) => {
       state.activeZoneId = zoneId;
       persistLastZone(zoneId);
@@ -295,6 +312,9 @@ async function init() {
         showToast('點任一家餐廳右上角 ✓ 打卡，或直接貼上備份碼還原！');
       }
     },
+    onPassportClick: () => {
+      openPassportSummary();
+    },
     onToggleList: () => {
       if (listDrawer.isOpen()) {
         listDrawer.close();
@@ -329,6 +349,7 @@ async function init() {
     onZoneCctv: (zoneId) => {
       hud.openCctvModal(zoneId);
     },
+    onTransfer: handleTransfer,
     onStoreHover: () => {
       labelsDirty = true;
     },
@@ -474,7 +495,57 @@ async function init() {
       );
       return true;
     },
+    onOpenPassport: () => {
+      listDrawer.close();
+      syncDrawerState();
+      openPassportSummary();
+    },
   });
+
+  function openPassportSummary() {
+    const activeZones = getActiveZones();
+    const activeStores = getActiveStores();
+    const visitedStores = activeStores.filter((s) => state.visited.has(s.id));
+    const visitedZoneIds = new Set(visitedStores.map((s) => s.zoneId).filter(Boolean));
+    const favCount = activeStores.filter((s) => state.bookmarks.has(s.id)).length;
+
+    const catCounts = new Map();
+    for (const s of visitedStores) {
+      if (s.category) {
+        catCounts.set(s.category, (catCounts.get(s.category) || 0) + 1);
+      }
+    }
+    const topCategories = Array.from(catCounts.entries()).sort((a, b) => b[1] - a[1]);
+
+    const visitedMap =
+      userState?.visited && typeof userState.visited === 'object' ? userState.visited : {};
+    const recentStores = [...visitedStores]
+      .sort((a, b) => (Number(visitedMap[b.id]?.ts) || 0) - (Number(visitedMap[a.id]?.ts) || 0))
+      .slice(0, 6)
+      .map((s) => ({
+        name: s.name,
+        category: s.category,
+        zoneName: zoneMap.get(s.zoneId)?.name || s.zoneId,
+      }));
+
+    if (panel.isOpen()) closeStorePanel({ keepHash: false });
+    hud.openPassportModal(
+      {
+        lineCode: activeSegment?.lineCode || 'G',
+        lineColor: activeSegment?.lineColor || '#008659',
+        segmentLabel: activeSegment?.label || '綠線南段',
+        segmentShort: activeSegment?.shortLabel || '台北捷運・大學城',
+        visitedCount: visitedStores.length,
+        totalStores: activeStores.length,
+        visitedZonesCount: visitedZoneIds.size,
+        totalZones: activeZones.length,
+        favCount,
+        topCategories,
+        recentStores,
+      },
+      { onToast: showToast }
+    );
+  }
 
   window.__EXITBITE_STORAGE__ = {
     loadUserState,
@@ -637,6 +708,7 @@ async function init() {
     world.buildStreet({
       zones: activeZones,
       stores: activeStores,
+      lineColor: activeSegment?.lineColor || '#008659',
       resetCamera,
     });
 
@@ -761,7 +833,9 @@ async function init() {
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
     if (e.key === 'Escape') {
-      if (hud.isCctvModalOpen()) {
+      if (hud.isPassportModalOpen()) {
+        hud.closePassportModal();
+      } else if (hud.isCctvModalOpen()) {
         hud.closeCctvModal();
       } else if (hud.isCriteriaModalOpen()) {
         hud.closeCriteriaModal();

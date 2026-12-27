@@ -5,7 +5,7 @@
  * - IMPROVEMENT #1: Smooth edge fade/clamping + anti-overlap collision avoidance
  */
 
-import { escapeHtml, sanitizeHexColor, getStatusDisplay } from './shared.js?v=2026.12.26-2';
+import { escapeHtml, sanitizeHexColor, getStatusDisplay } from './shared.js?v=2026.12.27-1';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -50,6 +50,7 @@ export function createLabelsController({
   onZoneClick,
   onZoneBrowse,
   onZoneCctv,
+  onTransfer,
   onStoreHover,
 }) {
   const storeNodes = new Map(); // id -> { el, nameEl, statusEl, row2El, favEl, lineEl, dotEl, w, h, visible }
@@ -85,17 +86,33 @@ export function createLabelsController({
       pill.style.opacity = '0';
       pill.style.pointerEvents = 'none';
       const hasCctv = Boolean(zone.cctv?.streamUrl);
+      const transfers = Array.isArray(zone.transfers) ? zone.transfers : [];
+      const transfersHtml = transfers
+        .map((t, tIdx) => {
+          const tColor = sanitizeHexColor(t.lineColor, '#c48c31');
+          const tLabel = t.label || `轉乘 ${t.lineCode || ''} →`;
+          return `<button type="button" class="landmark-transfer" data-transfer-idx="${tIdx}" style="background:${escapeHtml(tColor)}" title="${escapeHtml(tLabel)}">${escapeHtml(tLabel)}</button>`;
+        })
+        .join('');
       pill.innerHTML = `
         <span class="landmark-badge" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.badge)}</span>
         <span class="landmark-name">${escapeHtml(zone.name || zone.id)}</span>
         <span class="landmark-en mono">${escapeHtml(vis.enLabel)}</span>
         <span class="landmark-youbike mono" hidden></span>
         ${hasCctv ? `<span class="landmark-cctv" data-cctv-zone="${escapeHtml(zone.id)}" title="查看「${escapeHtml(zone.name || zone.id)}」路口即時影像">📹</span>` : ''}
+        ${transfersHtml}
         <span class="landmark-action" data-browse-zone="${escapeHtml(zone.id)}" style="background:${escapeHtml(vis.color)}">${escapeHtml(vis.actionText)}</span>
       `;
 
       pill.addEventListener('click', (e) => {
         e.stopPropagation();
+        const transferTrigger = e.target.closest('[data-transfer-idx]');
+        if (transferTrigger && onTransfer) {
+          const idx = Number(transferTrigger.dataset.transferIdx);
+          const targetTransfer = transfers[idx];
+          if (targetTransfer) onTransfer(targetTransfer);
+          return;
+        }
         const cctvTrigger = e.target.closest('[data-cctv-zone]');
         if (cctvTrigger && onZoneCctv) {
           onZoneCctv(zone.id);

@@ -6,12 +6,12 @@
     <title>出站覓食 ExitBite｜台北捷運・大學城 3D 即時散步美食地圖</title>
     <meta
       name="description"
-      content="出站覓食 ExitBite：以日系建築剖面插畫與 3D 等角街景呈現台北捷運松山新店線全線 19 站（G19 松山～G01 新店）與師大、台大、台科大、世新、臺北大學五大校區周邊 432 家午晚餐與深夜宵夜美食地圖，結合即時天氣、YouBike 2.0 與 24 小時時間軸。"
+      content="出站覓食 ExitBite：以日系建築剖面插畫與 3D 等角街景呈現台北捷運綠線全線＋文湖線南段 33 區（24 站＋9 大學）594 家午晚餐與深夜宵夜美食地圖，結合即時天氣、YouBike 2.0、美食護照與 24 小時時間軸。"
     />
     <meta property="og:title" content="出站覓食 ExitBite｜台北捷運・大學城 3D 即時散步美食地圖" />
     <meta
       property="og:description"
-      content="以日系建築剖面插畫與 3D 等角街景探索台北捷運松山新店線全線 19 站與五大大學城周邊 432 家午晚餐與深夜宵夜，結合即時天氣、YouBike 2.0 與 24 小時時間軸。"
+      content="以日系建築剖面插畫與 3D 等角街景探索台北捷運綠線全線＋文湖線南段 33 區（24 站＋9 大學）594 家午晚餐與深夜宵夜，結合即時天氣、YouBike 2.0、美食護照與 24 小時時間軸。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://mimieiei.github.io/exitbite/" />
@@ -40,7 +40,7 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.26-2" />
+    <link rel="stylesheet" href="./css/street.css?v=2026.12.27-1" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -107,6 +107,16 @@
             title="點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店"
           >
             🍽 已吃過 0/252
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-btn-sm passport-btn"
+            id="btn-passport"
+            aria-haspopup="dialog"
+            title="產生並分享你的出站覓食護照圖卡"
+          >
+            <span aria-hidden="true">🎫</span>
+            <span>護照</span>
           </button>
         </div>
       </div>
@@ -231,6 +241,15 @@
       hidden
     ></div>
 
+    <div
+      id="passport-modal"
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="passport-modal-title"
+      hidden
+    ></div>
+
     <div id="loading-overlay" class="loading-overlay" aria-live="polite">
       <div class="loading-card">
         <span class="loading-emoji" aria-hidden="true">🍜</span>
@@ -245,6 +264,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.26-2"></script>
+    <script type="module" src="./js/main.js?v=2026.12.27-1"></script>
   </body>
 </html>
