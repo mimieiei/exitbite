@@ -7,8 +7,8 @@ import {
   createInkCylinder,
   createInkSphere,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.26-1';
-import { createStreetTree } from '../parts.js?v=2026.12.26-1';
+} from '../../core/toon.js?v=2026.12.26-2';
+import { createStreetTree } from '../parts.js?v=2026.12.26-2';
 import {
   MRT_ORANGE,
   MRT_RED,
@@ -18,7 +18,7 @@ import {
   MARBLE_WHITE,
   createSignPlaque,
   createPlanterBox,
-} from './shared.js?v=2026.12.26-1';
+} from './shared.js?v=2026.12.26-2';
 
 /**
  * Green Line South MRT station architectural variants (G10 中正紀念堂 — G01 新店).

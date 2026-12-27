@@ -109,7 +109,7 @@
         "label": "尖峰易排隊",
         "tip": "11:30–13:30 排隊最長，建議 11:00 前或 14:00 後前往"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#9e3729",
       "signText": "#f7ebd2",
       "wallTone": "#ede3d2"
@@ -307,7 +307,7 @@
         "免服務費"
       ],
       "googleMapsQuery": "黃龍莊 台北市中正區牯嶺街43號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f3ece0",
       "signText": "#3c291f",
       "wallTone": "#efe6d8"
@@ -392,7 +392,7 @@
         "label": "現炒出餐快",
         "tip": "午間號碼牌消化迅速，常伴隨合歡刀削麵分流人潮"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#2f3d4c",
       "signText": "#f5e9cf",
       "wallTone": "#ebe2d3"
@@ -493,7 +493,7 @@
         "銅板正餐"
       ],
       "googleMapsQuery": "南門福州傻瓜乾麵 台北市中正區南昌路一段59巷32號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f5f0e6",
       "signText": "#8f2f27",
       "wallTone": "#e9e2d5"
@@ -686,7 +686,7 @@
         "在地老店"
       ],
       "googleMapsQuery": "老熊牛肉麵 台北市中正區南海路38之2號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#2b2421",
       "signText": "#f3e2c4",
       "wallTone": "#e8dfd2"
@@ -790,7 +790,7 @@
         "高分小館"
       ],
       "googleMapsQuery": "福井麵疙瘩 台北市中正區寧波西街87-3號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f4efe4",
       "signText": "#284c47",
       "wallTone": "#edf0ea"
@@ -891,7 +891,7 @@
         "高CP值"
       ],
       "googleMapsQuery": "水牛城美式碳烤牛排 台北市中正區杭州南路二段94號",
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "steakhouse",
       "signBg": "#263a59",
       "signText": "#f6efe2",
       "wallTone": "#e5d8c8"
@@ -966,7 +966,7 @@
         "舒服聚餐"
       ],
       "googleMapsQuery": "家食堂 台北市中正區南昌路一段96號2樓",
-      "storefrontStyle": "jp-machiya",
+      "storefrontStyle": "hotpot-large",
       "signBg": "#544132",
       "signText": "#f3eadb",
       "wallTone": "#e8e3d5"
@@ -1131,7 +1131,7 @@
         "銅板小吃"
       ],
       "googleMapsQuery": "豆味行 台北市中正區南昌路一段64號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#63422b",
       "signText": "#f5e7cb",
       "wallTone": "#ebe1d1"
@@ -1642,7 +1642,7 @@
         "全年無休"
       ],
       "googleMapsQuery": "24小時黑白切 台北市中正區中華路二段311巷28號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#f3ece0",
       "signText": "#7d2c22",
       "wallTone": "#eae1d2"
@@ -1727,7 +1727,7 @@
         "label": "尖峰易排隊",
         "tip": "午間常排隊但翻桌極快，約 5–10 分鐘即可入座"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#7a3b26",
       "signText": "#f5e7cb",
       "wallTone": "#ece2d3"
@@ -2039,7 +2039,7 @@
         "label": "尖峰易排隊",
         "tip": "12:00–13:00 上班族與家庭客滿座，建議 11:40 前入座"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "chinese-banquet",
       "signBg": "#2c3d4a",
       "signText": "#f2ebe0",
       "wallTone": "#e9ecee"
@@ -2332,7 +2332,7 @@
         "label": "尖峰易排隊",
         "tip": "中午人潮多但座位數足、翻桌很快，下午離峰免排隊"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f4eee2",
       "signText": "#6e2c22",
       "wallTone": "#eae0d2"
@@ -2417,7 +2417,7 @@
         "label": "尖峰易排隊",
         "tip": "平日中午周邊上班族密集，建議 11:45 前或 13:15 後前往"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#2e2724",
       "signText": "#f3dfb8",
       "wallTone": "#e6dcd0"
@@ -2825,7 +2825,7 @@
         "兩千則好評"
       ],
       "googleMapsQuery": "泰和樓 台北市大安區杭州南路二段61-20號",
-      "storefrontStyle": "chinese-banquet",
+      "storefrontStyle": "hotpot-large",
       "signBg": "#7a2320",
       "signText": "#f5df9c",
       "wallTone": "#e8ddd0"
@@ -3091,7 +3091,7 @@
         "label": "現點現炸",
         "tip": "22:00–23:30 宵夜尖峰約等 10–15 分鐘，可先加官方 LINE 預訂自取"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#302825",
       "signText": "#f6df98",
       "wallTone": "#ebe2d4"
@@ -3181,7 +3181,7 @@
         "label": "可線上預訂",
         "tip": "現烤約需 10–15 分鐘，建議先以 iCHEF 線上點餐免現場久候"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#4d2a1f",
       "signText": "#f5e3c2",
       "wallTone": "#e8dfd2"
@@ -3271,7 +3271,7 @@
         "label": "深夜不限時",
         "tip": "凌晨 00:00 後仍有穩定人潮但多半有位，水餃與炒麵供應至打烊前"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#3d332c",
       "signText": "#efe4d2",
       "wallTone": "#e4dcd0"
@@ -3357,7 +3357,7 @@
         "夜貓首選"
       ],
       "googleMapsQuery": "暗角咖啡 台北市中正區廈門街1號",
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#262d36",
       "signText": "#e8dfd0",
       "wallTone": "#d8dde0"
@@ -3560,7 +3560,7 @@
         "label": "出餐翻桌快",
         "tip": "內用座位多、上麵快，晚餐一路開到近十一點"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f4eee2",
       "signText": "#7d2820",
       "wallTone": "#e6dcd0"
@@ -3650,7 +3650,7 @@
         "label": "出餐翻桌快",
         "tip": "全天不斷電且出餐快速，翻桌率高適合日常正餐"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#2d5742",
       "signText": "#f5e8c8",
       "wallTone": "#e5ebd8"
@@ -4141,7 +4141,7 @@
         "聚餐合菜"
       ],
       "googleMapsQuery": "雲南小鎮餐坊 台北市大安區泰順街40巷38號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#3a5c47",
       "signText": "#f5e7c6",
       "wallTone": "#e6e8dc"
@@ -4339,7 +4339,7 @@
         "清爽沙拉套餐"
       ],
       "googleMapsQuery": "Salt & Spice 台北市大安區師大路49巷4號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#5e3d28",
       "signText": "#f5dfaa",
       "wallTone": "#ecdfc8"
@@ -4452,7 +4452,7 @@
         "開到22:30"
       ],
       "googleMapsQuery": "牛魔王牛排 師大龍泉店 台北市大安區師大路49巷8號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "steakhouse",
       "signBg": "#292322",
       "signText": "#f5d78c",
       "wallTone": "#e6dcd2"
@@ -4655,7 +4655,7 @@
         "label": "宵夜排隊名店",
         "tip": "22:00–00:30 宵夜人潮最多，但出餐速度俐落約等 10 分鐘"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#662f1e",
       "signText": "#f5e4c3",
       "wallTone": "#eae0d2"
@@ -5005,7 +5005,7 @@
         "label": "週一二公休",
         "tip": "週五六餐點最後加點至 23:30，建議提前致電預約靠窗沙發座"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#383042",
       "signText": "#efe7f2",
       "wallTone": "#e4e0e6"
@@ -5095,7 +5095,7 @@
         "label": "座位寬敞",
         "tip": "一、二樓皆有座位，週五六深夜建議提前致電留位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#4d2c28",
       "signText": "#f3e4d3",
       "wallTone": "#e9dfd4"
@@ -5435,7 +5435,7 @@
         "慶生首選"
       ],
       "googleMapsQuery": "LE SAGE 茱莉金牛排餐酒館 台北市大安區浦城街26巷2號",
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "steakhouse",
       "signBg": "#36252b",
       "signText": "#f4e5d4",
       "wallTone": "#e6ded8"
@@ -5520,7 +5520,7 @@
         "在地老店"
       ],
       "googleMapsQuery": "龍泉深海鮮魚湯 台北市大安區師大路117巷7號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#224a4f",
       "signText": "#f2ebe0",
       "wallTone": "#e6e9e6"
@@ -5633,7 +5633,7 @@
         "聚餐首選"
       ],
       "googleMapsQuery": "瑪莉珍披薩 師大店 台北市大安區浦城街33-9號",
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#3d2926",
       "signText": "#f5e6cf",
       "wallTone": "#e9ddd1"
@@ -5746,7 +5746,7 @@
         "香料咖哩"
       ],
       "googleMapsQuery": "印渡風情印度餐廳 師大店 台北市大安區浦城街13巷26號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#7a3524",
       "signText": "#f6dc90",
       "wallTone": "#ebd9c2"
@@ -6048,7 +6048,7 @@
         "下午有營業"
       ],
       "googleMapsQuery": "糊塗麵 台北市大安區溫州街22巷11號",
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f5f0e6",
       "signText": "#8f2f27",
       "wallTone": "#ece4d8"
@@ -6491,7 +6491,7 @@
         "label": "24H不打烊",
         "tip": "凌晨時段外送單量較多，內用點餐約 8–12 分鐘上桌"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "bistro-cafe",
       "signBg": "#2c394a",
       "signText": "#f3e7c8",
       "wallTone": "#e4e7ec"
@@ -6855,7 +6855,7 @@
         "label": "深夜出餐快",
         "tip": "凌晨 00:30 後師大夜市多數攤販已收，這裡依然現點現炸"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#8c3322",
       "signText": "#f6e4b8",
       "wallTone": "#ebe2d4"
@@ -7054,7 +7054,7 @@
         "label": "尖峰易排隊",
         "tip": "118 巷人氣麵館，12:00–12:50 易客滿，建議錯開正中午"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#faf6ec",
       "signText": "#2b3036",
       "wallTone": "#efe7d6"
@@ -7159,7 +7159,7 @@
         "咖哩叻沙"
       ],
       "googleMapsQuery": "池先生 大安店 台北市大安區復興南路二段385號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#214f43",
       "signText": "#f5e6c4",
       "wallTone": "#f1ead9"
@@ -7277,7 +7277,7 @@
         "label": "尖峰易排隊",
         "tip": "用餐時段常需小等 10–15 分鐘，建議 11:30 或 17:00 開門就去"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#4a3328",
       "signText": "#f7ead4",
       "wallTone": "#e8d5c2"
@@ -7810,7 +7810,7 @@
         "label": "出餐翻桌快",
         "tip": "全天營業無午休、出餐迅速，118 巷快速午餐首選"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#b83f34",
       "signText": "#faf4e6",
       "wallTone": "#f5eee0"
@@ -8019,7 +8019,7 @@
         "label": "出餐翻桌快",
         "tip": "古早味現撈米粉湯上桌極快，百元內迅速吃飽"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -8303,7 +8303,7 @@
         "label": "出餐快速",
         "tip": "凌晨 00:00 後仍有穩定宵夜客群，翻桌迅速免久候"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f7f2e6",
       "signText": "#23302c",
       "wallTone": "#ede5d5"
@@ -8573,7 +8573,7 @@
         "label": "宵夜免排隊",
         "tip": "23:00 後依然有豐富黑白切小菜可切，出餐迅速"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f8f2e4",
       "signText": "#6e2922",
       "wallTone": "#f2e9d8"
@@ -8857,7 +8857,7 @@
         "label": "出餐翻桌快",
         "tip": "水源市場大火快炒出餐俐落，適合午休快速解決正餐"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -8937,7 +8937,7 @@
         "公館經典"
       ],
       "googleMapsQuery": "泰國小館 台北市中正區汀州路三段219號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#2f5748",
       "signText": "#f5e9ce",
       "wallTone": "#ede6d6"
@@ -9319,7 +9319,7 @@
         "越式正餐"
       ],
       "googleMapsQuery": "翠薪越南餐廳 台北市中正區羅斯福路四段24巷11號",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#f7f2e4",
       "signText": "#2b593d",
       "wallTone": "#e9ede4"
@@ -9518,7 +9518,7 @@
         "label": "出餐翻桌快",
         "tip": "現炒出餐快速、翻桌率高，午休趕時間好選擇"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -9603,7 +9603,7 @@
         "label": "出餐翻桌快",
         "tip": "全天營業免午休，乾麵魚丸湯上桌超快幾乎免等"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#faf6ec",
       "signText": "#244759",
       "wallTone": "#f1ece0"
@@ -10097,7 +10097,7 @@
         "label": "可線上點餐",
         "tip": "22:00 後外帶排隊人潮多，建議先透過 iCHEF 線上點餐再取餐"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -10187,7 +10187,7 @@
         "label": "週末熱門",
         "tip": "週五六晚間至深夜常客滿，建議提前線上或電話訂位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#25272d",
       "signText": "#e8e2d5",
       "wallTone": "#e6e0d6"
@@ -10559,7 +10559,7 @@
         "label": "小排 5–10 分",
         "tip": "下午無休，避開 12:00 與 18:00 尖峰幾乎免等"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#6b311e",
       "signText": "#f6e4bc",
       "wallTone": "#ece2d2"
@@ -10888,7 +10888,7 @@
         "label": "建議先訂位",
         "tip": "週末午晚餐與畢業季容易客滿，建議提前預約窗邊席"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#2f473b",
       "signText": "#f3ece0",
       "wallTone": "#e8ece5"
@@ -10998,7 +10998,7 @@
         "label": "尖峰易排隊",
         "tip": "平日 12:00 需排隊約 15 分鐘，建議 11:20 或 13:30 後前往"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#8a2d24",
       "signText": "#f7e5b8",
       "wallTone": "#ede3d3"
@@ -11227,7 +11227,7 @@
         "label": "小排 10 分",
         "tip": "店內座位較精巧，建議避開 12:30 最尖峰時段"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#2f5742",
       "signText": "#f5e6c4",
       "wallTone": "#e8ebd9"
@@ -11437,7 +11437,7 @@
         "label": "不太需排隊",
         "tip": "平日下午座位充裕，週末中午建議先訂位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#3c352e",
       "signText": "#f3eadb",
       "wallTone": "#ece5d9"
@@ -12025,7 +12025,7 @@
         "label": "尖峰易排隊",
         "tip": "雙煎台運作推進很快，22:30 後人潮較少"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#963322",
       "signText": "#f8e4a8",
       "wallTone": "#efe5d5"
@@ -12106,7 +12106,7 @@
         "label": "現烤需等 10–15 分",
         "tip": "純木炭現烤較費時，建議先點單或提早前往"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#2f2622",
       "signText": "#f5e0b0",
       "wallTone": "#e8dfd2"
@@ -12500,7 +12500,7 @@
         "label": "尖峰易客滿",
         "tip": "店內座位精巧，午晚餐尖峰常需候位 10–15 分鐘"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#faf6ec",
       "signText": "#2b4d3d",
       "wallTone": "#e5ede4"
@@ -13230,7 +13230,7 @@
         "label": "座位寬敞",
         "tip": "店內席次多、翻桌流暢，午晚餐尖峰多免久候"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#8a2f26",
       "signText": "#faf4e6",
       "wallTone": "#efe6d6"
@@ -13348,7 +13348,7 @@
         "label": "上菜迅速",
         "tip": "社區型麵店翻桌快速，外帶內用皆無須久候"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#faf6ec",
       "signText": "#2c3834",
       "wallTone": "#f2eadb"
@@ -13542,7 +13542,7 @@
         "label": "週末夜易客滿",
         "tip": "桶仔雞現烤需候約 30 分鐘，五六晚間建議提前訂位"
       },
-      "storefrontStyle": "chinese-banquet",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#5e221d",
       "signText": "#f5db9e",
       "wallTone": "#efe5d4",
@@ -13623,7 +13623,7 @@
         "label": "深夜免久候",
         "tip": "22:00 後學生宵夜時段人較多，出餐迅速"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-steam",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -13713,7 +13713,7 @@
         "label": "出餐快速",
         "tip": "24小時營業（凌晨約03:45–04:45清潔維護可能僅限部分品項），宵夜時段自助點餐機免久候。"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "bistro-cafe",
       "signBg": "#9e2420",
       "signText": "#f5c43d",
       "wallTone": "#f2ece0",
@@ -13799,7 +13799,7 @@
         "label": "熱門常排隊",
         "tip": "熟客多會提前致電預訂，現場點餐約需等 10–15 分鐘"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -14173,7 +14173,7 @@
         "label": "晚餐易排隊",
         "tip": "傍晚 6 點後內用與外帶人潮多，建議避開尖峰或提前點切盤"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#faf5e8",
       "signText": "#7a3022",
       "wallTone": "#f4ede0"
@@ -14258,7 +14258,7 @@
         "label": "排隊但出餐快",
         "tip": "點餐動線順暢翻桌快，通常 5–10 分鐘內即可入座"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-steam",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -14343,7 +14343,7 @@
         "午晚不斷電"
       ],
       "googleMapsQuery": "景美祖傳牛肉麵 台北市文山區景文街133號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -14542,7 +14542,7 @@
         "label": "尖峰常客滿",
         "tip": "內用座位多但翻桌快，僅收現金且供餐至 21:00"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#faf7ef",
       "signText": "#2c5e4b",
       "wallTone": "#e0ede6"
@@ -14747,7 +14747,7 @@
         "Google高分"
       ],
       "googleMapsQuery": "泰船屋 台北市文山區羅斯福路六段319號後棟1樓",
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#285954",
       "signText": "#f5e6c4",
       "wallTone": "#efe2cc"
@@ -14946,7 +14946,7 @@
         "label": "翻桌速度極快",
         "tip": "晚餐尖峰雖常排隊但上菜神速，稍候片刻即可入座"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#faf5e8",
       "signText": "#3b2c22",
       "wallTone": "#f2eadb"
@@ -15031,7 +15031,7 @@
         "label": "尖峰須抽號碼牌",
         "tip": "傍晚 6–8 點排隊人潮多，內用有最低顆數限制，建議早點到"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -15111,7 +15111,7 @@
         "高CP值"
       ],
       "googleMapsQuery": "蔡家炒羊肉 台北市文山區景美街123-1號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -15201,7 +15201,7 @@
         "label": "烤雞須現烤等候",
         "tip": "桶仔雞現烤約需 40 分鐘，建議訂位時提前預訂烤雞"
       },
-      "storefrontStyle": "chinese-banquet",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#5e221d",
       "signText": "#f5db9e",
       "wallTone": "#efe5d4",
@@ -15660,7 +15660,7 @@
         "深夜鑊氣"
       ],
       "googleMapsQuery": "景美阿華熱炒 台北市文山區景美街13號",
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -15770,7 +15770,7 @@
         "label": "尖峰稍候",
         "tip": "平日 12:00–13:00 上班族與學生較多，建議 11:40 前入座"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#8a2f26",
       "signText": "#faf4e6",
       "wallTone": "#f4efe2"
@@ -15966,7 +15966,7 @@
         "label": "不太排隊",
         "tip": "內用座位充足且翻桌快，平日中午 12:15 前皆有位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#faf7ef",
       "signText": "#2b523d",
       "wallTone": "#e8efe9"
@@ -16143,7 +16143,7 @@
         "label": "尖峰稍候",
         "tip": "平日 11:30–13:00 排隊較長，建議提前電話預訂"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "steakhouse",
       "signBg": "#faf6ec",
       "signText": "#5c3b1c",
       "wallTone": "#f4ede0"
@@ -16234,7 +16234,7 @@
         "label": "不太排隊",
         "tip": "全天候供餐且座位多，出餐速度快"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#faf6ec",
       "signText": "#263f54",
       "wallTone": "#efe7d6",
@@ -16436,7 +16436,7 @@
         "label": "不太排隊",
         "tip": "出餐俐落，適合下課空堂快速解決正餐"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "chinese-banquet",
       "signBg": "#9e3426",
       "signText": "#faf3e3",
       "wallTone": "#f4ede0"
@@ -16546,7 +16546,7 @@
         "label": "不太排隊",
         "tip": "二樓空間大，6 人以上聚餐建議提前去電保留長桌"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#2f4f3c",
       "signText": "#f7f0e0",
       "wallTone": "#f0eadc"
@@ -16961,7 +16961,7 @@
         "label": "不太排隊",
         "tip": "越晚越有宵夜氛圍，熱門黑白切 23:00 後易售完"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -17138,7 +17138,7 @@
         "label": "現炸稍候",
         "tip": "週末 22:00 後外帶訂單較多，現點現炸約需 8–10 分鐘"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#fff9eb",
       "signText": "#1a1a1a",
       "wallTone": "#f3ecdd"
@@ -18025,7 +18025,7 @@
         "label": "不太排隊",
         "tip": "平日 12:30 後座位較充裕，週末聚餐建議先打電話留位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "italian-trattoria",
       "signBg": "#44542f",
       "signText": "#f4efe2",
       "wallTone": "#f0eadf"
@@ -18249,7 +18249,7 @@
         "label": "不太排隊",
         "tip": "出餐與翻桌速度皆快，平日午晚餐多可直接入座"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#6b4714",
       "signText": "#f8e8c1",
       "wallTone": "#ece3d3"
@@ -18448,7 +18448,7 @@
         "label": "不太排隊",
         "tip": "平日晚間入座容易，餐點現點現煎需稍候約 10 分鐘"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "steakhouse",
       "signBg": "#273747",
       "signText": "#f2e6cf",
       "wallTone": "#e3e0d8"
@@ -18538,7 +18538,7 @@
         "label": "不太排隊",
         "tip": "下午無午休時段，避開 12:00 尖峰幾乎隨到隨吃"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#63321e",
       "signText": "#f7ebd2",
       "wallTone": "#efe7da"
@@ -18921,7 +18921,7 @@
         "label": "不太排隊",
         "tip": "二樓內用空間寬敞，現點炸烤約需 10–15 分鐘，亦可先電聯外帶"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#38281c",
       "signText": "#f4d89a",
       "wallTone": "#e2dad0"
@@ -19206,7 +19206,7 @@
         "label": "不太排隊",
         "tip": "全天候營業且出餐極快，凌晨時段隨時入座皆有熱湯"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#354957",
       "signText": "#f4efe4",
       "wallTone": "#e8e3d9"
@@ -19292,7 +19292,7 @@
         "label": "尖峰易排隊",
         "tip": "平日午餐與晚餐熱門，14:00–16:30 離峰幾乎免等"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f4eee2",
       "signText": "#7a2c22",
       "wallTone": "#ede5d7"
@@ -19402,7 +19402,7 @@
         "label": "翻桌快",
         "tip": "出餐迅速，平日 12:30 後座位較充裕"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#2b3e4d",
       "signText": "#f4ede0",
       "wallTone": "#e8ecee"
@@ -19492,7 +19492,7 @@
         "label": "建議訂位",
         "tip": "板前席位有限，週末午晚餐建議提前預約"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "chinese-banquet",
       "signBg": "#2c2724",
       "signText": "#f0dfbe",
       "wallTone": "#e5dfd6"
@@ -20038,7 +20038,7 @@
         "label": "建議訂位",
         "tip": "週末午晚餐熱門，建議先透過線上訂位"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#8c2b22",
       "signText": "#f6e7c8",
       "wallTone": "#efe3d4"
@@ -20219,7 +20219,7 @@
         "label": "座位寬敞",
         "tip": "平日免等，週末建議提前訂位"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "steakhouse",
       "signBg": "#2e4438",
       "signText": "#f4ede1",
       "wallTone": "#e6ebe6"
@@ -20580,7 +20580,7 @@
         "label": "現烤約等 15 分",
         "tip": "假日晚上人潮較多，建議先點單再稍候"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#7a231c",
       "signText": "#f6df98",
       "wallTone": "#e8dfd2"
@@ -20847,7 +20847,7 @@
         "label": "翻鍋極快",
         "tip": "外帶單多時約等 5–10 分鐘"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-grill",
       "signBg": "#36302a",
       "signText": "#f5df96",
       "wallTone": "#eae1d2"
@@ -20948,7 +20948,7 @@
         "label": "尖峰易排隊",
         "tip": "魚頭與魚肚常提早售完，建議 11:00 或 17:00 開門即前往"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f4f0e6",
       "signText": "#234a5c",
       "wallTone": "#eaf0f0"
@@ -21783,7 +21783,7 @@
         "label": "出餐翻桌快",
         "tip": "平日用餐流暢，尖峰稍候 5–10 分鐘即可入座"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "thai-seasia",
       "signBg": "#633c22",
       "signText": "#f6e4b8",
       "wallTone": "#efe4d0"
@@ -22040,7 +22040,7 @@
         "label": "晚餐小排",
         "tip": "目前營業至 22:00，週日公休別撲空"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#2e2622",
       "signText": "#f4e0b8",
       "wallTone": "#e8dfd2"
@@ -22131,7 +22131,7 @@
         "label": "翻桌極快",
         "tip": "全天無休一路開到凌晨三點，隨時來都有熱湯喝"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#9c2c22",
       "signText": "#f7e49e",
       "wallTone": "#ede3d4"
@@ -22507,7 +22507,7 @@
         "label": "現炸約 8 分",
         "tip": "22:30 後外送單較多，建議稍候 5–10 分鐘"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#8c3120",
       "signText": "#f7e4b2",
       "wallTone": "#ede3d4"
@@ -22712,7 +22712,7 @@
         "label": "尖峰易排隊",
         "tip": "出餐與翻桌極快，排隊隊伍推進很順暢"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#f5efe2",
       "signText": "#962920",
       "wallTone": "#efe6d8"
@@ -22798,7 +22798,7 @@
         "label": "假日小排",
         "tip": "翻桌迅速，下午離峰時段可悠閒享用"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#7a3420",
       "signText": "#f6e4bc",
       "wallTone": "#ece2d3"
@@ -22889,7 +22889,7 @@
         "label": "翻桌快",
         "tip": "全天無休供餐，離峰時段隨到隨吃"
       },
-      "storefrontStyle": "taipei-classic",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#274240",
       "signText": "#f4ece0",
       "wallTone": "#e6ecea"
@@ -22975,7 +22975,7 @@
         "label": "裝碗極快",
         "tip": "雖常有排隊但 3 分鐘內即可到手"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-soup",
       "signBg": "#8c3522",
       "signText": "#f7e5b0",
       "wallTone": "#efe5d6"
@@ -23065,7 +23065,7 @@
         "label": "不太需排隊",
         "tip": "平日晚餐氣氛悠閒，週二固定公休"
       },
-      "storefrontStyle": "exotic-casual",
+      "storefrontStyle": "taiwan-noodle",
       "signBg": "#2b5444",
       "signText": "#f5e6c4",
       "wallTone": "#e6ece4"
@@ -23352,7 +23352,7 @@
         "label": "悠閒好入座",
         "tip": "平日午後最愜意，週三公休"
       },
-      "storefrontStyle": "bistro-cafe",
+      "storefrontStyle": "jp-machiya",
       "signBg": "#42352a",
       "signText": "#f4ead8",
       "wallTone": "#ede5da"
@@ -23934,7 +23934,7 @@
         "label": "出餐極快",
         "tip": "全天營業至午夜，外帶內用皆免久候"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-steam",
       "signBg": "#7a331e",
       "signText": "#f7e5b8",
       "wallTone": "#ede3d4"
@@ -24201,7 +24201,7 @@
         "label": "現炸約 8 分",
         "tip": "外帶快速，週一公休"
       },
-      "storefrontStyle": "stall",
+      "storefrontStyle": "stall-fry",
       "signBg": "#8f2e1e",
       "signText": "#f8e4a8",
       "wallTone": "#efe4d5"

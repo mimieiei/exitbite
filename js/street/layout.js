@@ -5,7 +5,7 @@ import {
   createToonMaterial,
   createInkBox,
   addInkEdges,
-} from '../core/toon.js?v=2026.12.26-1';
+} from '../core/toon.js?v=2026.12.26-2';
 import {
   createStreetTree,
   createTreeBird,
@@ -20,10 +20,10 @@ import {
   createVehicle,
   createTaipeiBus,
   createMrtTrain,
-} from '../archetypes/parts.js?v=2026.12.26-1';
-import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.26-1';
-import { createStall } from '../archetypes/stall.js?v=2026.12.26-1';
-import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.26-1';
+} from '../archetypes/parts.js?v=2026.12.26-2';
+import { createShopfront } from '../archetypes/shopfront.js?v=2026.12.26-2';
+import { createStall } from '../archetypes/stall.js?v=2026.12.26-2';
+import { createLandmark } from '../archetypes/landmarks.js?v=2026.12.26-2';
 
 /**
  * Build the elevated Taipei MRT double-track viaduct behind MRT zones.
@@ -257,7 +257,10 @@ export function buildStreetLayout({ zones = [], stores = [], phaseFilter = null 
     const zStores = storesByZone.get(zone.id) || [];
     for (let si = 0; si < zStores.length; si++) {
       const store = zStores[si];
-      const isStall = store?.archetype === 'stall' || store?.roofStyle === 'canopy';
+      const isStall =
+        store?.archetype === 'stall' ||
+        store?.roofStyle === 'canopy' ||
+        (typeof store?.storefrontStyle === 'string' && store.storefrontStyle.startsWith('stall'));
       const shopObj = isStall ? createStall(store, si) : createShopfront(store, si);
 
       const cx = cursorX + shopObj.width / 2;
