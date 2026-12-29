@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.27-1';
+} from './shared.js?v=2026.12.29-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',

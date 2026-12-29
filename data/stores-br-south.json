@@ -12366,6 +12366,1584 @@
       "signBg": "#9a241b",
       "signText": "#fbd14b",
       "wallTone": "#ece5da"
+    },
+    {
+      "id": "tz-01",
+      "slug": "yaoyue-teahouse-maokong",
+      "name": "邀月茶坊",
+      "enName": "Yaoyue Teahouse (Maokong)",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "貓空24小時不打烊竹林茶坊・鐵觀音品茗・茶香熱炒與深夜宵夜",
+      "priceTier": "$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.3,
+      "reviewCount": "4,200+",
+      "accentColor": "#486b52",
+      "archetype": "bistro",
+      "awningColor": "#486b52",
+      "roofStyle": "cutaway",
+      "widthScale": 1.2,
+      "signShort": "邀月茶坊",
+      "signatureDishes": [
+        "正宗木柵鐵觀音現泡茶",
+        "茶油麵線與金沙豆腐",
+        "酥炸溪蝦與港式茶點"
+      ],
+      "selectionReason": "貓空最具傳奇性的 24 小時全年無休山林茶坊，竹林紅燈籠夜景宛如武俠客棧，深夜看星星泡茶必訪。",
+      "description": "隱身貓空竹林深處的經典茶藝館，數十年來 24 小時全年不打烊。夜幕降臨時滿山暖紅燈籠亮起，泡一壺回甘木柵鐵觀音，配上一桌熱騰騰茶油麵線、鳳梨蝦球與港式點心，不限時暢聊到天明。",
+      "address": "台北市文山區指南路三段40巷6號",
+      "nearestExit": "動物園站轉乘貓空纜車／棕15 至邀月茶坊",
+      "walkMinutes": 15,
+      "phone": "02-2939-2025",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "貓空傳奇茶坊",
+        "竹林夜景",
+        "茶香熱炒"
+      ],
+      "googleMapsQuery": "邀月茶坊 台北市文山區指南路三段40巷6號",
+      "queueTip": {
+        "level": "medium",
+        "label": "全天候不限時",
+        "tip": "山區入夜微涼建議帶外套，週末夜景區建議提前訂位"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#2b4532",
+      "signText": "#f5ecd8",
+      "wallTone": "#eef0ea"
+    },
+    {
+      "id": "tz-02",
+      "slug": "elsewhere-cafe-maokong",
+      "name": "生活在他方－夜貓店",
+      "enName": "Elsewhere Cafe (Maokong Night Owl)",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓空山林大人系繪本深夜咖啡館・手作千層蛋糕・露天夜景與拌麵",
+      "priceTier": "$$",
+      "priceRange": "NT$250–450",
+      "rating": 4.5,
+      "reviewCount": "2,200+",
+      "accentColor": "#5c6b5e",
+      "archetype": "cafe",
+      "awningColor": "#5c6b5e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "生活在他方",
+      "signatureDishes": [
+        "人氣抹茶與芋頭手作千層蛋糕",
+        "深夜暖胃乾拌麵",
+        "木柵鐵觀音鮮奶茶與手沖咖啡"
+      ],
+      "selectionReason": "貓空最受文青喜愛的山林深夜繪本咖啡館，週四至週日一路營業至凌晨 02:00，看夜景吃千層超浪漫。",
+      "description": "隱身指南路山腰的質感繪本咖啡館，設有露天帳篷與山景木桌席。入夜後遠眺台北萬家燈火，品嚐招牌層層細膩的手作千層蛋糕、溫熱鐵觀音鮮奶茶或一碗深夜乾拌麵，靜謐又療癒。",
+      "address": "台北市文山區指南路三段40巷8-5號",
+      "nearestExit": "動物園站轉乘貓空纜車／棕15 至貓空",
+      "walkMinutes": 15,
+      "phone": "02-8661-2081",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1560
+          ]
+        ],
+        "mon": [],
+        "tue": [],
+        "wed": [],
+        "thu": [
+          [
+            720,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "貓空深夜咖啡",
+        "手作千層蛋糕",
+        "營業至02:00",
+        "山林夜景"
+      ],
+      "googleMapsQuery": "生活在他方－夜貓店 台北市文山區指南路三段40巷8-5號",
+      "queueTip": {
+        "level": "high",
+        "label": "週四至日營業",
+        "tip": "週一至週三公休；週末夜景席次極熱門，建議提前預約"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2d362e",
+      "signText": "#f5efe2",
+      "wallTone": "#eef0e8"
+    },
+    {
+      "id": "tz-03",
+      "slug": "baoxingtang-braised-pork-muzha",
+      "name": "寶杏堂",
+      "enName": "Bao Xing Tang Braised Pork & Mutton",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "木新路復古中藥行風名店・黑金手切滷肉飯・溫補當歸羊肉湯",
+      "priceTier": "$",
+      "priceRange": "NT$100–220",
+      "rating": 4.5,
+      "reviewCount": "1,100+",
+      "accentColor": "#7a3f26",
+      "archetype": "shopfront",
+      "awningColor": "#7a3f26",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "寶杏堂",
+      "signatureDishes": [
+        "黑金膠質手切滷肉飯",
+        "清甜無騷溫補當歸羊肉湯",
+        "滷豆腐與麻油乾拌麵線"
+      ],
+      "selectionReason": "頑童大淵激推的木柵頂級滷肉飯名店，外觀宛如懷舊中藥舖，營業至 23:00 是下山覓食絕佳首選。",
+      "description": "以復古中藥櫃與暖黃燈光打造的特色台式食堂。手切帶皮肥瘦豬肉慢燉至焦糖黑金、入口即化滿嘴膠質，再配上一碗溫潤甘醇、毫無腥羶味的當歸羊小排湯，從視覺到味蕾都令人驚豔。",
+      "address": "台北市文山區木新路三段179號",
+      "nearestExit": "動物園站搭公車 8 分鐘至木新路三段",
+      "walkMinutes": 12,
+      "phone": "02-2936-1179",
+      "hours": {
+        "sun": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            960,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            960,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "黑金滷肉飯",
+        "溫補羊肉湯",
+        "營業至23:00",
+        "木柵必吃"
+      ],
+      "googleMapsQuery": "寶杏堂 台北市文山區木新路三段179號",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚間人氣高",
+        "tip": "晚餐尖峰常需候位，翻桌流暢"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#4d2616",
+      "signText": "#f8e6c2",
+      "wallTone": "#f2eadc"
+    },
+    {
+      "id": "tz-04",
+      "slug": "xihan-ginger-duck-muzha",
+      "name": "西漢帝王食補（木柵店）",
+      "enName": "Xihan Ginger Duck & Mutton (Muzha)",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "宵夜滷味",
+      "cuisine": "木柵深夜溫補鍋物・老薑麻油薑母鴨・烏蔘雞與藥膳羊肉爐",
+      "priceTier": "$$",
+      "priceRange": "NT$400–680",
+      "rating": 4.3,
+      "reviewCount": "950+",
+      "accentColor": "#9c3624",
+      "archetype": "shopfront",
+      "awningColor": "#9c3624",
+      "roofStyle": "cutaway",
+      "widthScale": 1.24,
+      "signShort": "帝王食補",
+      "signatureDishes": [
+        "黑麻油老薑紅面番鴨薑母鴨",
+        "黃金麵線配腐乳沾醬",
+        "招牌鴨肉丸與高麗菜"
+      ],
+      "selectionReason": "木新路營業至凌晨 00:05 的老牌進補鍋物，逛完貓空吹完山風下山喝碗滾燙薑母鴨最暖身。",
+      "description": "以黑麻油爆香老薑與紅面番鴨慢火燉煮，湯頭香辣甘甜、鴨肉鮮嫩不柴。點上一鍋薑母鴨加滿滿高麗菜、凍豆腐、米血與鴨肉丸，配一盤香噴噴麻油麵線，暖呼呼一路開到午夜過後。",
+      "address": "台北市文山區木新路二段295號",
+      "nearestExit": "動物園站搭公車 6 分鐘至木新路二段",
+      "walkMinutes": 10,
+      "phone": "02-2937-2898",
+      "hours": {
+        "sun": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "mon": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "tue": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "thu": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "fri": [
+          [
+            990,
+            1445
+          ]
+        ],
+        "sat": [
+          [
+            990,
+            1445
+          ]
+        ]
+      },
+      "tags": [
+        "麻油薑母鴨",
+        "營業至00:05",
+        "溫補宵夜",
+        "木柵聚餐"
+      ],
+      "googleMapsQuery": "西漢帝王食補（木柵店） 台北市文山區木新路二段295號",
+      "queueTip": {
+        "level": "medium",
+        "label": "天冷熱門",
+        "tip": "秋冬冷氣團來襲時建議提前電話預訂"
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#662014",
+      "signText": "#fbe6be",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "phase": 2,
+      "archetype": "shopfront",
+      "roofStyle": "gable",
+      "widthScale": 1.05,
+      "signBg": "#232c24",
+      "signText": "#f3e5c8",
+      "wallTone": "#ece5d8",
+      "rating": 4.5,
+      "reviewCount": "1,400+",
+      "queueTip": {
+        "level": "medium",
+        "label": "夜景熱門",
+        "tip": "週末靠窗夜景位建議提前電話訂位"
+      },
+      "id": "tz-05",
+      "zoneId": "taipei-zoo",
+      "slug": "lytea-maokong",
+      "name": "光羽塩 Lytea",
+      "enName": "Lytea Maokong Tea & Cuisine",
+      "category": "宵夜",
+      "cuisine": "貓空人氣景觀茶料理餐廳・鐵觀音茶香料理・百萬夜景營業至深夜",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–750",
+      "accentColor": "#4c5c4e",
+      "awningColor": "#4c5c4e",
+      "signShort": "光羽塩茶食",
+      "storefrontStyle": "bistro-cafe",
+      "signatureDishes": [
+        "鐵觀音茶燻放山雞",
+        "茶油麵線與桂竹筍",
+        "夜景泡茶與手作茶點"
+      ],
+      "selectionReason": "貓空人氣最高的絕美夜景茶料理餐廳，週末開至凌晨 01:00、平日至 23:30，看 101 夜景吃茶餐超浪漫。",
+      "description": "坐落貓空纜車站步行可達的質感景觀餐廳，將木柵鐵觀音入菜做出創意茶香熱炒與土雞料理，夜晚俯瞰大台北璀璨燈火，約會聚餐首選。",
+      "address": "台北市文山區指南路三段38巷14-2號",
+      "nearestExit": "捷運動物園站轉貓纜貓空站步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "02-2939-4050",
+      "hours": {
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1410
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1410
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1410
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1500
+          ]
+        ],
+        "sun": [
+          [
+            660,
+            1410
+          ]
+        ]
+      },
+      "tags": [
+        "貓空百萬夜景",
+        "鐵觀音茶料理",
+        "週末至01:00",
+        "週一公休"
+      ],
+      "googleMapsQuery": "光羽塩 Lytea 台北市文山區指南路三段38巷14-2號"
+    },
+    {
+      "id": "tz-06",
+      "slug": "maokongxian-cafe",
+      "name": "貓空閒咖啡",
+      "enName": "Cat's Cafe (Maokong)",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓空露天行動咖啡車・百萬101無遮蔽夜景・週末營業至凌晨03:00",
+      "priceTier": "$",
+      "priceRange": "NT$130–240",
+      "rating": 4.4,
+      "reviewCount": "1,900+",
+      "accentColor": "#c4862e",
+      "archetype": "cafe",
+      "awningColor": "#c4862e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "貓空閒咖啡",
+      "signatureDishes": [
+        "現煮手沖與香濃焦糖瑪奇朵",
+        "現烤厚片吐司與手工鬆餅",
+        "無遮蔽百萬台北101星空夜景"
+      ],
+      "selectionReason": "貓空最受夜衝族喜愛的露天夜景咖啡座，平日營業至 24:00、週五六開至凌晨 03:00，喝咖啡吹山風超浪漫。",
+      "description": "開闊無遮蔽的露天山頭咖啡座，一張張木桌沿著山坡面向閃耀的台北盆地與 101 夜景。不需高昂低消，點一杯熱拿鐵配現烤厚片吐司，就能吹著涼爽山風悠閒放空到凌晨三點。",
+      "address": "台北市文山區指南路三段38巷37-1號旁",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 6 分鐘",
+      "walkMinutes": 12,
+      "phone": "0953-304-776",
+      "hours": {
+        "sun": [
+          [
+            840,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            840,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            840,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            840,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            840,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            840,
+            1620
+          ]
+        ],
+        "sat": [
+          [
+            840,
+            1620
+          ]
+        ]
+      },
+      "tags": [
+        "露天夜景咖啡",
+        "營業至03:00",
+        "貓空夜衝聖地",
+        "101視野"
+      ],
+      "googleMapsQuery": "貓空閒咖啡 台北市文山區指南路三段38巷37-1號旁",
+      "queueTip": {
+        "level": "medium",
+        "label": "雨天視況營業",
+        "tip": "露天座位遇大雨可能提早打烊，週五六開至凌晨 03:00"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#7a4f16",
+      "signText": "#fcf0d2",
+      "wallTone": "#f4eee0"
+    },
+    {
+      "id": "tz-07",
+      "slug": "fourth-brother-maokong",
+      "name": "四哥的店",
+      "enName": "Fourth Brother Tea Restaurant",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "貓空30年老字號景觀茶餐・茶葉燻雞・翠玉茶溪蝦・百萬盆地夜景",
+      "priceTier": "$$",
+      "priceRange": "NT$400–700",
+      "rating": 4.3,
+      "reviewCount": "2,800+",
+      "accentColor": "#8d362b",
+      "archetype": "bistro",
+      "awningColor": "#8d362b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "四哥的店",
+      "signatureDishes": [
+        "招牌鐵觀音茶葉燻雞",
+        "酥脆翠玉茶葉炸溪蝦",
+        "茶油麵線與觀音茶雞湯"
+      ],
+      "selectionReason": "貓空深耕三十年的指標性老字號茶餐廳，大片觀景窗遠眺台北盆地，茶香料理道道鑊氣十足。",
+      "description": "貓空纜車站步行可達的人氣景觀合菜名店，主打將木柵在地鐵觀音與包種茶巧妙入菜。燻得金黃噴香的茶葉燻雞、酥脆不油的翠玉茶溪蝦與甘醇茶雞湯，是帶家人朋友遊貓空的必吃首選。",
+      "address": "台北市文山區指南路三段38巷33-1號2樓",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 5 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2939-2832",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "30年茶餐老店",
+        "茶葉燻雞",
+        "台北夜景",
+        "貓空必吃"
+      ],
+      "googleMapsQuery": "四哥的店 台北市文山區指南路三段38巷33-1號2樓",
+      "queueTip": {
+        "level": "high",
+        "label": "建議訂位",
+        "tip": "週一公休；假日靠窗景觀位建議提前電話預訂"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#5e1f18",
+      "signText": "#f8e5be",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "id": "tz-08",
+      "slug": "si-ye-maokong",
+      "name": "四爺的店",
+      "enName": "Si Ye Palace Tea Restaurant",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "貓空纜車站旁宮廷風特色茶餐・金字塔茶炒飯・獨立喫茶包廂",
+      "priceTier": "$$",
+      "priceRange": "NT$450–750",
+      "rating": 4.3,
+      "reviewCount": "2,400+",
+      "accentColor": "#b88628",
+      "archetype": "bistro",
+      "awningColor": "#b88628",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "四爺的店",
+      "signatureDishes": [
+        "招牌金字塔茶葉蛋炒飯",
+        "鐵觀音茶葉嫩煎雞腿",
+        "宮廷魚池包廂茶香合菜"
+      ],
+      "selectionReason": "緊鄰貓空纜車站的金碧輝煌中式宮廷風茶餐廳，流水錦鯉包廂極具特色，金字塔茶炒飯拍照又好吃。",
+      "description": "一踏進店內宛如穿越古代王爺府邸，拱橋流水與錦鯉池畔設有雅緻半獨立包廂。必點粒粒分明、帶著淡雅茶香的「金字塔茶炒飯」與多款功夫茶料理，親子與外國旅客都驚豔不已。",
+      "address": "台北市文山區指南路三段38巷16-2號1樓",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 2 分鐘",
+      "walkMinutes": 10,
+      "phone": "02-2234-0140",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "宮廷風茶餐",
+        "金字塔茶炒飯",
+        "貓纜站旁",
+        "景觀包廂"
+      ],
+      "googleMapsQuery": "四爺的店 台北市文山區指南路三段38巷16-2號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "假日熱門",
+        "tip": "週一公休；池畔特色包廂建議提前電話預約"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#7a5210",
+      "signText": "#fdf1d2",
+      "wallTone": "#f5efe2"
+    },
+    {
+      "id": "tz-09",
+      "slug": "longmen-inn-maokong",
+      "name": "貓空龍門客棧",
+      "enName": "Maokong Longmen Inn",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "貓空無遮蔽101百萬夜景餐廳・預訂原味脆皮桶仔雞・鐵觀音雞湯",
+      "priceTier": "$$",
+      "priceRange": "NT$450–780",
+      "rating": 4.4,
+      "reviewCount": "2,600+",
+      "accentColor": "#7a2e26",
+      "archetype": "bistro",
+      "awningColor": "#7a2e26",
+      "roofStyle": "cutaway",
+      "widthScale": 1.18,
+      "signShort": "貓空龍門客棧",
+      "signatureDishes": [
+        "現烤焦脆原味桶仔雞",
+        "茶油麵線與鹹蛋苦瓜",
+        "甘醇鐵觀音茶香雞湯"
+      ],
+      "selectionReason": "貓空視野最開闊、正對台北 101 的超人氣景觀餐廳，現烤桶仔雞皮脆肉嫩，夜景與美食雙重滿分。",
+      "description": "擁有絕佳無遮蔽高台視野，傍晚從夕陽餘暉一路欣賞到台北 101 璀璨夜景。現烤出爐的招牌桶仔雞外皮金黃酥脆、撕開雞汁直流，沾上胡椒鹽與雞油配茶油麵線，聚餐氣氛超熱鬧。",
+      "address": "台北市文山區指南路三段38巷22-2號",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 4 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2939-8865",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "101百萬夜景",
+        "現烤桶仔雞",
+        "貓空必訪",
+        "4.4星好評"
+      ],
+      "googleMapsQuery": "貓空龍門客棧 台北市文山區指南路三段38巷22-2號",
+      "queueTip": {
+        "level": "high",
+        "label": "桶仔雞須預訂",
+        "tip": "週一公休；桶仔雞與夜景第一排請務必提前電話預訂"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#4f1b16",
+      "signText": "#f6e1b2",
+      "wallTone": "#f2eadc"
+    },
+    {
+      "id": "tz-10",
+      "slug": "uncle-well-tea-maokong",
+      "name": "威叔茶莊",
+      "enName": "Uncle Well Tea House",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓空三層樓森林玻璃屋茶藝館・冠軍鐵觀音・精緻簡餐與茶甜點",
+      "priceTier": "$$",
+      "priceRange": "NT$280–520",
+      "rating": 4.6,
+      "reviewCount": "1,200+",
+      "accentColor": "#4c6d56",
+      "archetype": "cafe",
+      "awningColor": "#4c6d56",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "威叔茶莊",
+      "signatureDishes": [
+        "自家有機冠軍鐵觀音冷泡熱沖",
+        "香烤松阪豬與唐揚雞簡餐",
+        "鐵觀音巴斯克起司蛋糕"
+      ],
+      "selectionReason": "近年貓空最受矚目的三層樓森林系玻璃屋茶莊，擁有絕美透明景觀台，喝冠軍茶配精緻簡餐超愜意。",
+      "description": "由在地茶農二代打造的現代森林玻璃屋，大片落地窗將翠綠茶園與台北山景引入室內。除了現泡自家比賽冠軍茶，更提供水準極高的個人定食簡餐與茶香甜點，徹底刷新對貓空茶館的想像。",
+      "address": "台北市文山區指南路三段40巷36號",
+      "nearestExit": "動物園站搭貓空纜車轉遊園公車至威叔茶莊",
+      "walkMinutes": 15,
+      "phone": "02-2939-8361",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "森林玻璃屋",
+        "冠軍鐵觀音",
+        "4.6星高評",
+        "茶香甜點"
+      ],
+      "googleMapsQuery": "威叔茶莊 台北市文山區指南路三段40巷36號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週三公休",
+        "tip": "週三公休；週末建議提前預約玻璃屋景觀座位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2c4233",
+      "signText": "#f4ecd8",
+      "wallTone": "#eef0e8"
+    },
+    {
+      "id": "tz-11",
+      "slug": "big-teapot-maokong",
+      "name": "阿義師的大茶壺茶餐廳",
+      "enName": "Master A-Yi Big Teapot Restaurant",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "國際媒體報導貓空創意茶料理・四季春茶燜豆腐・武夷岩茶燻雞",
+      "priceTier": "$$",
+      "priceRange": "NT$400–680",
+      "rating": 4.3,
+      "reviewCount": "1,800+",
+      "accentColor": "#7a5230",
+      "archetype": "bistro",
+      "awningColor": "#7a5230",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "阿義師茶壺",
+      "signatureDishes": [
+        "四季春茶燜滑嫩豆腐",
+        "武夷岩茶燻土雞",
+        "玫瑰玉露蝦與鐵觀音炒飯"
+      ],
+      "selectionReason": "曾獲 Discovery 頻道專題報導的貓空創意茶料理名家，將各式台灣名茶與花果入菜，風味優雅迷人。",
+      "description": "阿義師深研以茶入菜數十年，將四季春、武夷岩茶與桂花融入一道道精緻中菜中。滑嫩吸汁的茶燜豆腐、燻香撲鼻的岩茶土雞與玫瑰玉露蝦皆獨具匠心，是外國旅人與在地老饕朝聖的名店。",
+      "address": "台北市文山區指南路三段38巷37-1號1樓",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 6 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2939-5615",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "創意茶料理",
+        "國際媒體報導",
+        "茶燜豆腐",
+        "貓空名店"
+      ],
+      "googleMapsQuery": "阿義師的大茶壺茶餐廳 台北市文山區指南路三段38巷37-1號1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "週一公休",
+        "tip": "週一公休；假日午晚餐建議提前電話預約"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#4d321c",
+      "signText": "#f7e9cc",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "id": "tz-12",
+      "slug": "maokong-cabin-teahouse",
+      "name": "貓空小木屋茶坊",
+      "enName": "Maokong Wooden Cabin Teahouse",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓空歐式森林小木屋景觀餐廳・手工窯烤披薩・早午餐與茶飲",
+      "priceTier": "$$",
+      "priceRange": "NT$300–550",
+      "rating": 4.3,
+      "reviewCount": "2,100+",
+      "accentColor": "#566b46",
+      "archetype": "bistro",
+      "awningColor": "#566b46",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "貓空小木屋",
+      "signatureDishes": [
+        "現烤薄脆海鮮總匯披薩",
+        "炭烤德式豬腳與鬆餅",
+        "冰釀鐵觀音水果茶"
+      ],
+      "selectionReason": "貓空難得一見的歐風原木景觀餐館，坐擁開闊山谷視野，手工披薩與鬆餅深受親子與情侶喜愛。",
+      "description": "在傳統中式茶坊林立的貓空山頭中獨樹一幟的溫馨小木屋，戶外露台視野極佳。除了香酥薄脆的手工披薩、義大利麵與下午茶鬆餅，也能品嚐清爽冰涼的木柵鐵觀音茶飲，悠閒渡過山林午後。",
+      "address": "台北市文山區指南路三段38巷28號",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 4 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2939-0649",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "山林小木屋",
+        "手工披薩",
+        "親子友善",
+        "貓空下午茶"
+      ],
+      "googleMapsQuery": "貓空小木屋茶坊 台北市文山區指南路三段38巷28號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週一公休",
+        "tip": "週一公休；週末午後戶外景觀位最受歡迎"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#36452b",
+      "signText": "#f5ecd8",
+      "wallTone": "#eef0ea"
+    },
+    {
+      "id": "tz-13",
+      "slug": "red-wood-house-maokong",
+      "name": "紅木屋休閒茶館",
+      "enName": "Red Wood House Teahouse",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓空人氣景觀鬆餅茶館・鐵觀音冰淇淋鬆餅・簡餐與輕食下午茶",
+      "priceTier": "$$",
+      "priceRange": "NT$220–420",
+      "rating": 4.3,
+      "reviewCount": "1,300+",
+      "accentColor": "#9c3e2a",
+      "archetype": "cafe",
+      "awningColor": "#9c3e2a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "紅木屋茶館",
+      "signatureDishes": [
+        "鐵觀音霜淇淋格子鬆餅",
+        "茶香燻雞三明治輕食",
+        "現泡文山包種茶與拿鐵"
+      ],
+      "selectionReason": "鄰近樟樹步道口的溫馨紅木景觀茶館，鐵觀音冰淇淋鬆餅茶韻香濃，健行賞花後歇腳首選。",
+      "description": "溫潤紅木打造的山林景觀茶館，緊鄰貓空人氣樟樹步道。漫步茶園後坐進涼爽半露天區，點一份現烤外酥內軟的鐵觀音霜淇淋鬆餅與清香文山包種茶，愜意遠眺整片台北盆地風光。",
+      "address": "台北市文山區指南路三段38巷33號",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 5 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2939-9706",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "鐵觀音鬆餅",
+        "樟樹步道旁",
+        "景觀下午茶",
+        "貓空茶館"
+      ],
+      "googleMapsQuery": "紅木屋休閒茶館 台北市文山區指南路三段38巷33號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週一公休",
+        "tip": "週一公休；假日午後賞魯冰花或健行遊客較多"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#662417",
+      "signText": "#fbe6c0",
+      "wallTone": "#f4ece0"
+    },
+    {
+      "id": "tz-14",
+      "slug": "qingquan-villa-maokong",
+      "name": "清泉山莊",
+      "enName": "Qingquan Mountain Restaurant",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "貓空在地老字號土雞城・白斬放山雞・竹筍雞湯・山產野菜快炒",
+      "priceTier": "$$",
+      "priceRange": "NT$400–650",
+      "rating": 4.3,
+      "reviewCount": "1,100+",
+      "accentColor": "#3b6a56",
+      "archetype": "shopfront",
+      "awningColor": "#3b6a56",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "清泉山莊",
+      "signatureDishes": [
+        "彈嫩鮮甜白斬放山土雞",
+        "當令綠竹筍燉雞湯",
+        "茶油炒川七與山蘇野菜"
+      ],
+      "selectionReason": "貓空老饕私藏的樸實土雞山產名店，放山白斬雞肉質彈甜、當季綠竹筍雞湯清鮮回甘。",
+      "description": "不走華麗裝潢卻憑藉紮實山產功夫菜累積無數熟客。皮 Q 肉甜的白斬土雞、鮮嫩清脆的現採竹筍雞湯與大火快炒山蘇野菜，每一口都是純粹山林好滋味，最適合全家大小爬山後圍桌大快朵頤。",
+      "address": "台北市文山區指南路三段38巷33-3號",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 5 分鐘",
+      "walkMinutes": 12,
+      "phone": "02-2938-3222",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "mon": [],
+        "tue": [],
+        "wed": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "白斬放山雞",
+        "竹筍雞湯",
+        "山產野菜",
+        "貓空土雞城"
+      ],
+      "googleMapsQuery": "清泉山莊 台北市文山區指南路三段38巷33-3號",
+      "queueTip": {
+        "level": "medium",
+        "label": "一二公休",
+        "tip": "週一、週二公休；假日家庭聚餐多建議提前電話訂位"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#244537",
+      "signText": "#f6ecd6",
+      "wallTone": "#f3efe4"
+    },
+    {
+      "id": "tz-15",
+      "slug": "maolan-cafe-maokong",
+      "name": "貓懶 MAOLAN",
+      "enName": "MAOLAN Rooftop Tea Lounge",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "異國料理",
+      "cuisine": "貓纜站旁全露天3樓景觀茶屋・101夜景小酌・茶香特調與炸物拼盤",
+      "priceTier": "$$",
+      "priceRange": "NT$300–550",
+      "rating": 4.5,
+      "reviewCount": "950+",
+      "accentColor": "#3d586e",
+      "archetype": "bistro",
+      "awningColor": "#3d586e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "貓懶景觀屋",
+      "signatureDishes": [
+        "鐵觀音特調雞尾酒與果茶",
+        "山城炭烤拼盤與酥脆薯條",
+        "露天沙發區百萬101夜景"
+      ],
+      "selectionReason": "就位在四爺樓上 3 樓的全露天慵懶景觀茶屋，出貓纜步行兩分鐘即達，坐擁零死角台北盆地夕陽與夜景。",
+      "description": "以慵懶渡假風藤編座椅與浪漫燈串打造的全戶外景觀露台，微風吹拂下將台北 101 與璀璨夜景盡收眼底。點上一杯融入木柵茶香的特調飲品與熱騰騰炸物小點，愜意度滿分。",
+      "address": "台北市文山區指南路三段38巷16-2號3樓",
+      "nearestExit": "動物園站搭貓空纜車至貓空站步行 2 分鐘",
+      "walkMinutes": 10,
+      "phone": "02-2234-0140",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1320
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            630,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "露天景觀茶屋",
+        "101夕陽夜景",
+        "貓纜2分鐘",
+        "4.5星好評"
+      ],
+      "googleMapsQuery": "貓懶 MAOLAN 台北市文山區指南路三段38巷16-2號3樓",
+      "queueTip": {
+        "level": "high",
+        "label": "夕陽時段熱門",
+        "tip": "週一公休；供餐至 21:00，傍晚賞夕陽位建議提前預約"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#233544",
+      "signText": "#f6edd8",
+      "wallTone": "#eef0ec"
+    },
+    {
+      "id": "tz-16",
+      "slug": "manfeng-beef-noodles-muzha",
+      "name": "滿豐牛肉麵",
+      "enName": "Man Feng Beef Noodles",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "木柵老街人氣紅燒牛肉麵・厚切軟嫩牛腱・香濃炸醬麵與滷味",
+      "priceTier": "$",
+      "priceRange": "NT$130–210",
+      "rating": 4.4,
+      "reviewCount": "800+",
+      "accentColor": "#8c3b28",
+      "archetype": "shopfront",
+      "awningColor": "#8c3b28",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "滿豐牛肉麵",
+      "signatureDishes": [
+        "紅燒厚切牛肉麵",
+        "半筋半肉家常寬麵",
+        "現切滷牛肚與豆乾海帶"
+      ],
+      "selectionReason": "木柵路三段巷弄內在地人私藏的 4.4 星牛肉麵名店，紅燒湯頭醇厚回甘、肉塊厚實大氣。",
+      "description": "藏身木柵老街周邊的樸實好滋味，每碗牛肉麵都用牛大骨與中藥豆瓣慢燉出甘醇順口的紅燒湯頭，厚實牛腱燉得軟嫩入味，搭配有嚼勁的手工家常麵與現切滷味，逛完動物園下山吃一碗最滿足。",
+      "address": "台北市文山區木柵路三段102巷2號",
+      "nearestExit": "動物園站搭公車 8 分鐘至木柵市場",
+      "walkMinutes": 12,
+      "phone": "02-2939-3102",
+      "hours": {
+        "sun": [
+          [
+            690,
+            900
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [],
+        "thu": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "木柵老街",
+        "厚切牛肉麵",
+        "在地私房店",
+        "4.4星好評"
+      ],
+      "googleMapsQuery": "滿豐牛肉麵 台北市文山區木柵路三段102巷2號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週三公休",
+        "tip": "週三公休、週日僅營業午餐至 15:00"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#5c2317",
+      "signText": "#f9e6c0",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "phase": 2,
+      "archetype": "shopfront",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signBg": "#8c2b1e",
+      "signText": "#f7e49e",
+      "wallTone": "#ede3d4",
+      "rating": 4.2,
+      "reviewCount": "920+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "下午無休，逛完動物園吃晚餐很順路"
+      },
+      "id": "tz-17",
+      "zoneId": "taipei-zoo",
+      "slug": "laorao-beef-noodle-muzha",
+      "name": "老饒牛肉麵店",
+      "enName": "Lao Rao Beef Noodles Muzha",
+      "category": "麵飯",
+      "cuisine": "木柵老字號清香紅燒牛肉麵・牛雜麵・滷味小菜",
+      "priceTier": "$",
+      "priceRange": "NT$120–210",
+      "accentColor": "#9c4e3d",
+      "awningColor": "#9c4e3d",
+      "signShort": "老饒牛肉麵",
+      "storefrontStyle": "taiwan-noodle",
+      "signatureDishes": [
+        "招牌紅燒牛肉麵",
+        "軟嫩牛雜寬麵",
+        "滷豆干海帶與燙青菜"
+      ],
+      "selectionReason": "木柵在地經營數十年的口碑牛肉麵老店，湯頭溫潤順口不死鹹，逛完動物園下山吃正餐首選。",
+      "description": "木新路二段上陪伴文山居民多年的傳統牛肉麵館，大塊牛腱肉燉得入味軟嫩，搭配Q彈白麵與微辣酸菜，簡單樸實卻讓人回味無窮。",
+      "address": "台北市文山區木新路二段263號",
+      "nearestExit": "捷運動物園站車程 5 分鐘（木柵商圈）",
+      "walkMinutes": 8,
+      "phone": "02-2936-1889",
+      "hours": {
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "木柵老字號",
+        "紅燒牛肉麵",
+        "全日營業",
+        "週四公休"
+      ],
+      "googleMapsQuery": "老饒牛肉麵店 台北市文山區木新路二段263號"
+    },
+    {
+      "id": "tz-18",
+      "slug": "chixiang-beef-noodles-baoyi",
+      "name": "吃香原味牛肉麵食館",
+      "enName": "Chi Xiang Original Beef Noodles",
+      "phase": 1,
+      "zoneId": "taipei-zoo",
+      "category": "麵飯",
+      "cuisine": "保儀路巷弄老字號原味清燉牛肉麵・古早味滷味・酸菜牛油",
+      "priceTier": "$",
+      "priceRange": "NT$130–210",
+      "rating": 4.3,
+      "reviewCount": "850+",
+      "accentColor": "#7a5c44",
+      "archetype": "shopfront",
+      "awningColor": "#7a5c44",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "吃香牛肉麵",
+      "signatureDishes": [
+        "招牌原味牛肉麵",
+        "半筋半肉拉麵",
+        "手工滷豆乾與牛肚切盤"
+      ],
+      "selectionReason": "保儀路 26 巷深耕多年的木柵老牌牛肉麵館，原味湯頭清甜醇厚不死鹹，週末上午九點半就能吃得到。",
+      "description": "隱身木柵市場與保儀路巷弄的在地口碑名店，不靠重油重鹹調味，以純粹牛大骨原味湯頭襯托厚實牛肉鮮甜，搭配爽脆酸菜與自製辣油，成為木柵居民週末早午餐與日常正餐的溫馨選擇。",
+      "address": "台北市文山區保儀路26巷2號",
+      "nearestExit": "動物園站搭公車 7 分鐘至木柵市場",
+      "walkMinutes": 12,
+      "phone": "02-2939-6626",
+      "hours": {
+        "sun": [
+          [
+            570,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "原味牛肉麵",
+        "保儀路老店",
+        "木柵在地美食",
+        "全天無休"
+      ],
+      "googleMapsQuery": "吃香原味牛肉麵食館 台北市文山區保儀路26巷2號",
+      "queueTip": {
+        "level": "fast",
+        "label": "全天供應",
+        "tip": "下午無午休，逛完動物園午後下山隨時都能吃熱麵"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#4d3929",
+      "signText": "#f7ecd8",
+      "wallTone": "#f4eee2"
     }
   ]
 }

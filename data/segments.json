@@ -86,8 +86,8 @@
       "lineCode": "BR",
       "lineColor": "#c48c31",
       "label": "文湖線南段",
-      "shortLabel": "忠孝復興 — 政大",
-      "subtitle": "捷運文湖線南段・東區—大安—國北教大—政大 3D 即時美食地圖",
+      "shortLabel": "忠孝復興 — 動物園",
+      "subtitle": "捷運文湖線南段・東區—大安—國北教大—政大—動物園 3D 即時美食地圖",
       "zonesFile": "./data/zones-br-south.json",
       "storesFile": "./data/stores-br-south.json",
       "zoneIds": [
@@ -97,7 +97,8 @@
         "ntue",
         "liuzhangli",
         "wanfang-hospital",
-        "nccu"
+        "nccu",
+        "taipei-zoo"
       ],
       "storePrefixes": [
         "zf-",
@@ -106,7 +107,46 @@
         "ne-",
         "lz-",
         "wf-",
-        "nc-"
+        "nc-",
+        "tz-"
+      ],
+      "edgeTransfer": {
+        "position": "start",
+        "lineCode": "G",
+        "lineColor": "#008659",
+        "targetSegment": "g-north",
+        "targetZoneId": "nanjing-fuxing",
+        "label": "← 轉乘 G16 南京復興"
+      }
+    },
+    {
+      "id": "br-north",
+      "lineCode": "BR",
+      "lineColor": "#c48c31",
+      "label": "文湖線北段",
+      "shortLabel": "中山國中 — 南港展覽館",
+      "subtitle": "捷運文湖線北段・大直—實踐—美麗華—內科737—南港 3D 即時美食地圖",
+      "zonesFile": "./data/zones-br-north.json",
+      "storesFile": "./data/stores-br-north.json",
+      "zoneIds": [
+        "zhongshan-junior-high",
+        "dazhi",
+        "usc",
+        "jiannan-rd",
+        "xihu",
+        "gangqian",
+        "neihu",
+        "nangang-exhibition"
+      ],
+      "storePrefixes": [
+        "zj-",
+        "dz-",
+        "us-",
+        "jn-",
+        "xh-",
+        "gq-",
+        "nh-",
+        "ng-"
       ],
       "edgeTransfer": {
         "position": "start",

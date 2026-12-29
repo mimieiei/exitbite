@@ -1,4 +1,4 @@
-import { getDayPeriod, getTaipeiNow } from './clock.js?v=2026.12.27-1';
+import { getDayPeriod, getTaipeiNow } from './clock.js?v=2026.12.29-1';
 
 // Subtle Taipei weekday climate variations (sun=0 .. sat=6) — used as offline/other-day fallback
 const DAY_PROFILES = [

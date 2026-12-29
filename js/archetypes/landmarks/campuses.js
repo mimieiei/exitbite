@@ -6,9 +6,9 @@ import {
   createInkBox,
   createInkCylinder,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.27-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.27-1';
-import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.27-1';
+} from '../../core/toon.js?v=2026.12.29-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.29-1';
+import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.29-1';
 
 /**
  * Campus Landmark: 國立臺灣師範大學 (NTNU) — Historic Red-Brick Arched Campus Gate & Heritage Hall!
@@ -1802,6 +1802,240 @@ export function buildNccuCampus(zone) {
   };
 }
 
+/**
+ * Campus Landmark: 實踐大學 臺北校區 (Shih Chien University, Dazhi) —
+ * Iconic exposed architectural concrete (清水模) modernist cantilevered gate,
+ * subtle form-tie grid dots, asymmetric geometric courtyard, crimson-red (#a6192e)
+ * USC architectural accent plaque, minimalist lighting, YouBike rack & street-facing bench!
+ */
+export function buildUscCampus(zone) {
+  const g = new THREE.Group();
+  const W = 11.4;
+  const winMats = [];
+  const signMats = [];
+  const globeMats = [];
+
+  const CONCRETE_LIGHT = '#d2cfc7';
+  const CONCRETE_MID = '#c2bfb6';
+  const CONCRETE_DARK = '#a8a59c';
+  const TIE_DOT = '#78756e';
+  const STEEL_DARK = '#2d3136';
+  const USC_CRIMSON = '#a6192e';
+
+  // Modernist architectural concrete terrace (z ∈ [-4.64, -0.66])
+  const terrace = createInkBox(W + 0.4, 0.14, 3.98, '#dedbd3', { castShadow: false });
+  terrace.position.set(0, 0.07, -2.65);
+  g.add(terrace);
+
+  // Asymmetric geometric courtyard pads + tranquil reflecting water strip
+  const leftLawn = createInkBox(3.1, 0.06, 2.05, '#6e9654', { edges: false, castShadow: false });
+  leftLawn.position.set(-3.75, 0.15, -2.85);
+  g.add(leftLawn);
+
+  const rightLawn = createInkBox(2.45, 0.06, 1.55, '#78a05d', { edges: false, castShadow: false });
+  rightLawn.position.set(3.95, 0.15, -3.1);
+  g.add(rightLawn);
+
+  // Asymmetric concrete promenade slab
+  const walk = createInkBox(3.2, 0.07, 3.15, '#cfccc4', { castShadow: false });
+  walk.position.set(-0.15, 0.15, -2.35);
+  g.add(walk);
+
+  // Minimalist reflecting pool strip on right foreground
+  const poolRim = createInkBox(1.85, 0.12, 0.72, CONCRETE_MID, { castShadow: false });
+  poolRim.position.set(2.45, 0.2, -2.65);
+  g.add(poolRim);
+  const poolWater = createInkBox(1.65, 0.05, 0.54, '#6a97a6', { edges: false, castShadow: false });
+  poolWater.position.set(2.45, 0.25, -2.65);
+  g.add(poolWater);
+
+  // Exposed-concrete (清水模) modernist design-hall backdrop (z ∈ [-4.47, -3.23])
+  const hallW = 7.9;
+  const hallH = 2.95;
+  const hallD = 1.24;
+  const hallZ = -3.85;
+
+  const hallBody = createInkBox(hallW, hallH, hallD, CONCRETE_MID);
+  hallBody.position.set(0, 0.14 + hallH / 2, hallZ);
+  g.add(hallBody);
+
+  // Asymmetric cantilevered upper concrete gallery volume
+  const upperBox = createInkBox(4.3, 0.68, hallD + 0.18, CONCRETE_LIGHT);
+  upperBox.position.set(1.15, 0.14 + hallH + 0.24, hallZ + 0.06);
+  g.add(upperBox);
+
+  // Sleek dark-steel vertical architectural fin + crimson USC accent strip
+  const redFin = createInkBox(0.2, hallH + 0.58, 0.26, USC_CRIMSON, { castShadow: false });
+  redFin.position.set(-2.65, 0.14 + (hallH + 0.58) / 2, hallZ + hallD / 2 + 0.04);
+  g.add(redFin);
+
+  // Horizontal modernist ribbon windows (warm glow at night)
+  const winMat = createToonMaterial('#566d7e', {
+    emissive: new THREE.Color('#ffd98c'),
+    emissiveIntensity: 0.06,
+  });
+  winMats.push(winMat);
+  for (const [wx, wy, ww, wh] of [
+    [-1.1, 1.32, 2.2, 0.66],
+    [1.85, 1.32, 2.45, 0.66],
+    [1.15, 2.38, 3.65, 0.58],
+  ]) {
+    const pane = new THREE.Mesh(new THREE.BoxGeometry(ww, wh, 0.12), winMat);
+    pane.position.set(wx, wy, hallZ + hallD / 2 + 0.02);
+    addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
+    g.add(pane);
+  }
+
+  // Helper: subtle 清水模 form-tie grid dots on exposed concrete planes
+  const tieDotGeo = new THREE.BoxGeometry(0.055, 0.055, 0.025);
+  const tieDotMat = createToonMaterial(TIE_DOT);
+  const addTieGrid = (xs, ys, zPos) => {
+    for (const dx of xs) {
+      for (const dy of ys) {
+        const dot = new THREE.Mesh(tieDotGeo, tieDotMat);
+        dot.position.set(dx, dy, zPos);
+        dot.castShadow = false;
+        g.add(dot);
+      }
+    }
+  };
+  addTieGrid([-3.45, -3.1, -2.05, -0.35, 3.35], [0.85, 1.55, 2.25, 2.8], hallZ + hallD / 2 + 0.015);
+
+  // === ICONIC 清水模 MODERNIST CANTILEVERED GATE (gateZ = -2.02) ===
+  const gateZ = -2.02;
+
+  // Monolithic left exposed-concrete pier
+  const leftMonolith = createInkBox(0.92, 2.86, 0.68, CONCRETE_LIGHT);
+  leftMonolith.position.set(-2.12, 0.14 + 1.43, gateZ);
+  g.add(leftMonolith);
+  addTieGrid([-2.38, -1.86], [0.75, 1.35, 1.95, 2.55], gateZ + 0.35);
+
+  // Crimson-red vertical architectural accent bar inset on left concrete monolith
+  const gateRedBar = createInkBox(0.14, 2.48, 0.72, USC_CRIMSON, { edges: false, castShadow: false });
+  gateRedBar.position.set(-1.72, 0.14 + 1.34, gateZ);
+  g.add(gateRedBar);
+
+  // Slimmer offset right steel-and-concrete support blade
+  const rightBlade = createInkBox(0.42, 2.54, 0.58, CONCRETE_DARK);
+  rightBlade.position.set(1.75, 0.14 + 1.27, gateZ);
+  g.add(rightBlade);
+  const rightSteelPost = createInkBox(0.12, 2.58, 0.62, STEEL_DARK, { castShadow: false });
+  rightSteelPost.position.set(1.5, 0.14 + 1.29, gateZ);
+  g.add(rightSteelPost);
+
+  // Dramatic asymmetric cantilevered 清水模 concrete roof beam extending past the right blade!
+  const cantileverBeam = createInkBox(5.45, 0.44, 0.84, CONCRETE_LIGHT);
+  cantileverBeam.position.set(0.16, 0.14 + 2.74, gateZ);
+  g.add(cantileverBeam);
+  addTieGrid([-2.2, -1.35, -0.5, 0.35, 1.2, 2.05, 2.65], [0.14 + 2.74], gateZ + 0.43);
+
+  // Crisp dark-steel shadow reveal band beneath cantilever
+  const shadowTrim = createInkBox(5.32, 0.07, 0.72, STEEL_DARK, { edges: false, castShadow: false });
+  shadowTrim.position.set(0.16, 0.14 + 2.5, gateZ);
+  g.add(shadowTrim);
+
+  // Crimson-red (#a6192e) USC architectural accent signboard mounted cleanly on cantilever face
+  const signW = 3.24;
+  const signH = 0.68;
+  const { mesh: signBoard, signMat } = createSignPlaque({
+    width: signW,
+    height: signH,
+    depth: 0.1,
+    frameColor: USC_CRIMSON,
+    emissiveColor: '#ffe8ec',
+    emissiveIntensity: 0.1,
+    gradientMap: winMat.gradientMap,
+    edgeThreshold: 20,
+    textureOptions: {
+      text: '實踐大學・USC',
+      subtext: 'SHIH CHIEN UNIVERSITY · DAZHI',
+      badgeText: '實',
+      badgeBg: '#faf6ec',
+      badgeColor: USC_CRIMSON,
+      bgColor: USC_CRIMSON,
+      textColor: '#faf6ec',
+      borderColor: '#faf6ec',
+      accentColor: '#faf6ec',
+      width: Math.round(160 * (signW / signH)),
+      height: 160,
+      align: 'left',
+    },
+  });
+  signMats.push(signMat);
+  signBoard.position.set(0.32, 0.14 + 2.78, gateZ + 0.46);
+  g.add(signBoard);
+
+  // Minimalist modernist architectural lighting (under-cantilever linear LED + square bollards)
+  const globeMat = new THREE.MeshBasicMaterial({ color: 0xf7eed6 });
+  globeMats.push(globeMat);
+  const linearLight = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.05, 0.12), globeMat);
+  linearLight.position.set(0.15, 0.14 + 2.47, gateZ);
+  g.add(linearLight);
+
+  for (const bx of [-3.3, 3.2]) {
+    const bollard = createInkBox(0.18, 0.64, 0.18, STEEL_DARK, { castShadow: false });
+    bollard.position.set(bx, 0.14 + 0.32, -1.16);
+    g.add(bollard);
+    const lens = new THREE.Mesh(new THREE.BoxGeometry(0.19, 0.14, 0.19), globeMat);
+    lens.position.set(bx, 0.14 + 0.54, -1.16);
+    g.add(lens);
+  }
+
+  // Geometric concrete planters with muted greenery
+  for (const [px, seed] of [[-4.35, 1], [4.35, 2]]) {
+    createPlanterBox(g, {
+      x: px,
+      y: 0.14,
+      z: -1.16,
+      width: 1.56,
+      height: 0.38,
+      depth: 0.54,
+      boxColor: CONCRETE_MID,
+      rimColor: STEEL_DARK,
+      rimHeight: 0.06,
+      puffCount: 4,
+      foliageSeed: seed,
+    });
+  }
+
+  for (const [tx, tz, v] of [[-4.55, -2.75, 0], [4.65, -2.8, 2]]) {
+    const t = createStreetTree(v);
+    t.scale.setScalar(0.76);
+    t.position.set(tx, 0.14, tz);
+    g.add(t);
+  }
+
+  // Plaza bench facing the street (+Z -> rotation.y = Math.PI!)
+  const bench = createBench();
+  bench.position.set(2.35, 0.14, -1.16);
+  bench.rotation.y = Math.PI;
+  g.add(bench);
+
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-2.35, 0.14, -1.18);
+  g.add(bikes);
+
+  tagLandmarkMeshes(g, zone);
+
+  return {
+    group: g,
+    width: W,
+    anchorLocal: new THREE.Vector3(0, 3.65, gateZ),
+    setNight(factor) {
+      const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+      for (const m of winMats) {
+        m.emissiveIntensity = 0.06 + f * 0.85;
+        m.color.setHex(f > 0.4 ? 0xf2d99b : 0x566d7e);
+      }
+      for (const m of signMats) m.emissiveIntensity = 0.1 + f * 0.78;
+      for (const m of globeMats) m.color.setHex(f > 0.2 ? 0xffe494 : 0xf7eed6);
+    },
+    setYouBikeCount(available) {
+      bikes.userData?.setBikeCount?.(available);
+    },
+  };
+}
+
 export const CAMPUS_BUILDERS = {
   'campus-ntnu': buildNtnuCampus,
   'campus-ntu': buildNtuCampus,
@@ -1812,4 +2046,5 @@ export const CAMPUS_BUILDERS = {
   'campus-utaipei': buildUtaipeiCampus,
   'campus-ntue': buildNtueCampus,
   'campus-nccu': buildNccuCampus,
+  'campus-usc': buildUscCampus,
 };

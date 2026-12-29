@@ -8,7 +8,7 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.27-1';
+} from './core/clock.js?v=2026.12.29-1';
 import {
   loadUserState,
   saveUserState,
@@ -18,24 +18,24 @@ import {
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.27-1';
-import { getWeatherForTime } from './core/weather.js?v=2026.12.27-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.27-1';
-import { createHudController } from './ui/hud.js?v=2026.12.27-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.27-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.27-1';
-import { createListController } from './ui/list.js?v=2026.12.27-1';
-import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.27-1';
+} from './core/storage.js?v=2026.12.29-1';
+import { getWeatherForTime } from './core/weather.js?v=2026.12.29-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.29-1';
+import { createHudController } from './ui/hud.js?v=2026.12.29-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.29-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.29-1';
+import { createListController } from './ui/list.js?v=2026.12.29-1';
+import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.29-1';
 import {
   parseSlugFromHash,
   parseZoneFromHash,
   setStoreHash,
   clearStoreHash,
   bindHashRouting,
-} from './app/router.js?v=2026.12.27-1';
-import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.27-1';
-import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.27-1';
-import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.27-1';
+} from './app/router.js?v=2026.12.29-1';
+import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.29-1';
+import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.29-1';
+import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.29-1';
 
 let userState = loadUserState();
 

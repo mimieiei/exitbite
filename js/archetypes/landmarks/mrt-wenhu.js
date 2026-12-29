@@ -7,21 +7,22 @@ import {
   createInkCylinder,
   createInkSphere,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.27-1';
-import { createStreetTree } from '../parts.js?v=2026.12.27-1';
+} from '../../core/toon.js?v=2026.12.29-1';
+import { createStreetTree } from '../parts.js?v=2026.12.29-1';
 import {
   MRT_RED,
   MRT_BLUE,
   createSignPlaque,
   createPlanterBox,
-} from './shared.js?v=2026.12.27-1';
+} from './shared.js?v=2026.12.29-1';
 
 const MRT_BROWN = '#c48c31';
 const SOGO_GREEN = '#2f7a57';
 
 /**
- * Wenhu Line (BR, #c48c31) South MRT station architectural variants:
- * BR10 忠孝復興, BR09 大安, BR08 科技大樓, BR07 六張犁, BR04 萬芳醫院.
+ * Wenhu Line (BR, #c48c31) MRT station architectural variants:
+ * South: BR10 忠孝復興, BR09 大安, BR08 科技大樓, BR07 六張犁, BR04 萬芳醫院, BR01 動物園.
+ * North: BR12 中山國中, BR14 大直, BR15 劍南路, BR16 西湖, BR17 港墘, BR19 內湖, BR24 南港展覽館.
  */
 export const WENHU_MRT_VARIANTS = {
   'zhongxiao-fuxing': {
@@ -537,6 +538,1011 @@ export const WENHU_MRT_VARIANTS = {
       wfGroup.add(lanternCap);
 
       g.add(wfGroup);
+    },
+  },
+
+  'zhongshan-junior-high': {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats, lanternMats }) {
+      const zjGroup = new THREE.Group();
+      zjGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.20, 4.90], z ∈ [-2.28, -0.82]
+
+      // Warm 錦州街 culinary street timber pergola canopy with hanging glowing lanterns
+      for (const px of [-0.98, 0.98]) {
+        for (const pz of [-0.48, 0.36]) {
+          const col = createInkBox(0.095, 1.94, 0.095, '#42352c');
+          col.position.set(px, 0.97, pz);
+          zjGroup.add(col);
+        }
+      }
+      const mainCanopy = createInkBox(2.36, 0.11, 1.06, '#b57e4a');
+      mainCanopy.position.set(0, 1.98, -0.06);
+      zjGroup.add(mainCanopy);
+      const brownFascia = createInkBox(2.4, 0.065, 1.1, MRT_BROWN, { edges: false });
+      brownFascia.position.set(0, 1.9, -0.06);
+      zjGroup.add(brownFascia);
+
+      // Slatted timber eaves detail
+      for (let i = -3; i <= 3; i++) {
+        const rib = createInkBox(0.06, 0.05, 1.12, '#8c5c34', { edges: false, castShadow: false });
+        rib.position.set(i * 0.32, 2.05, -0.06);
+        zjGroup.add(rib);
+      }
+
+      // 4 warm glowing culinary street paper lanterns suspended along front timber beam
+      const lanternMat = createToonMaterial('#e8603a', {
+        emissive: new THREE.Color('#ff8844'),
+        emissiveIntensity: 0.2,
+      });
+      lanternMats.push(lanternMat);
+      for (const lx of [-0.72, -0.24, 0.24, 0.72]) {
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), lanternMat);
+        orb.scale.set(0.88, 1.24, 0.88);
+        orb.position.set(lx, 1.66, 0.36);
+        orb.castShadow = false;
+        addInkEdges(orb, 35, SOFT_INK_LINE_MAT);
+        zjGroup.add(orb);
+        const cap = createInkCylinder(0.05, 0.05, 0.03, 8, '#2c2724', { edges: false, castShadow: false });
+        cap.position.set(lx, 1.81, 0.36);
+        zjGroup.add(cap);
+      }
+
+      // 錦州街美食 wayfinding plaque
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.56,
+        height: 0.44,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#ffecc2',
+        emissiveIntensity: 0.09,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '錦州街美食',
+          subtext: 'JINZHOU ST · 中山國中',
+          badgeText: 'BR12',
+          badgeBg: MRT_BROWN,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: MRT_BROWN,
+          width: Math.round(144 * (1.56 / 0.44)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0, 2.24, 0.38);
+      zjGroup.add(sign);
+
+      // Warm terracotta-rimmed greenery planter along front base
+      createPlanterBox(zjGroup, {
+        x: 0,
+        y: 0,
+        z: 0.56,
+        width: 1.84,
+        height: 0.34,
+        depth: 0.4,
+        boxColor: '#e6ded0',
+        rimColor: '#c26542',
+        rimHeight: 0.06,
+        rimOverhang: 0.06,
+        puffCount: 4,
+        foliageSeed: 1,
+      });
+
+      g.add(zjGroup);
+    },
+    decorateRoof({ roofGroup, roofW }) {
+      const clerestory = createInkBox(roofW * 0.42, 0.24, 0.9, '#f3ecdd');
+      clerestory.position.set(0, 0.24, -0.14);
+      roofGroup.add(clerestory);
+      const trim = createInkBox(roofW * 0.43, 0.06, 0.94, MRT_BROWN, { edges: false });
+      trim.position.set(0, 0.36, -0.14);
+      roofGroup.add(trim);
+    },
+  },
+
+  dazhi: {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats }) {
+      const dzGroup = new THREE.Group();
+      dzGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.20, 4.90], z ∈ [-2.28, -0.82]
+
+      const BRIDGE_RED = '#c23b2b';
+
+      // Crisp white-and-crimson riverside plaza frame echoing 大直橋 steel geometry
+      for (const px of [-0.94, 0.94]) {
+        for (const pz of [-0.46, 0.34]) {
+          const col = createInkBox(0.09, 1.86, 0.09, '#f3f1ec');
+          col.position.set(px, 0.93, pz);
+          dzGroup.add(col);
+        }
+      }
+      const canopy = createInkBox(2.28, 0.11, 1.02, '#f5f2eb');
+      canopy.position.set(0, 1.9, -0.06);
+      dzGroup.add(canopy);
+      const redEdge = createInkBox(2.32, 0.07, 1.06, BRIDGE_RED, { edges: false });
+      redEdge.position.set(0, 1.82, -0.06);
+      dzGroup.add(redEdge);
+
+      // Diagonal crimson steel tie-back struts evoking cable-stayed bridge tension
+      for (const dir of [-1, 1]) {
+        const strut = createInkCylinder(0.032, 0.032, 1.15, 8, BRIDGE_RED, { castShadow: false });
+        strut.position.set(dir * 0.62, 1.48, -0.44);
+        strut.rotation.z = dir * 0.62;
+        dzGroup.add(strut);
+      }
+
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.56,
+        height: 0.44,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#fff0cc',
+        emissiveIntensity: 0.08,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '大直橋・北安路',
+          subtext: 'DAZHI BRIDGE · BR14',
+          badgeText: 'BR14',
+          badgeBg: BRIDGE_RED,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: BRIDGE_RED,
+          width: Math.round(144 * (1.56 / 0.44)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0, 2.18, 0.36);
+      dzGroup.add(sign);
+
+      createPlanterBox(dzGroup, {
+        x: 0,
+        y: 0,
+        z: 0.56,
+        width: 1.88,
+        height: 0.34,
+        depth: 0.4,
+        boxColor: '#ebe7de',
+        rimColor: BRIDGE_RED,
+        rimHeight: 0.06,
+        rimOverhang: 0.06,
+        greens: ['#4b8244', '#639b56', '#7ab066'],
+        puffCount: 4,
+        foliageSeed: 2,
+      });
+
+      g.add(dzGroup);
+    },
+    decorateRoof({ roofGroup, roofW }) {
+      // Iconic 大直橋 (Dazhi Bridge) red steel cable-stayed arch + taut white stay cables on roof!
+      const BRIDGE_RED = '#c23b2b';
+      const archSpan = roofW * 0.74;
+      const halfSpan = archSpan * 0.5;
+      const archH = 1.92;
+      const archZ = -0.15;
+
+      // Sweeping segmented red steel tubular parabolic arch (clean editorial silhouette)
+      const segs = 12;
+      const archPts = [];
+      for (let i = 0; i <= segs; i++) {
+        const t = i / segs; // 0..1
+        const u = t * 2 - 1; // -1..1
+        const ax = u * halfSpan;
+        const ay = 0.22 + archH * (1 - u * u);
+        archPts.push(new THREE.Vector3(ax, ay, archZ));
+      }
+      for (let i = 0; i < segs; i++) {
+        const p0 = archPts[i];
+        const p1 = archPts[i + 1];
+        const mid = p0.clone().add(p1).multiplyScalar(0.5);
+        const len = p0.distanceTo(p1);
+        const seg = createInkBox(len + 0.05, 0.18, 0.2, BRIDGE_RED, { castShadow: false });
+        seg.position.copy(mid);
+        seg.rotation.z = Math.atan2(p1.y - p0.y, p1.x - p0.x);
+        roofGroup.add(seg);
+      }
+
+      // Twin crisp white central anchor mast fins at arch crown
+      const crownPin = createInkBox(0.24, 0.28, 0.3, '#f5f2eb', { castShadow: false });
+      crownPin.position.set(0, 0.22 + archH, archZ);
+      roofGroup.add(crownPin);
+
+      // Taut white stay-cable harp radiating from arch curve down to roof deck
+      const cableMat = new THREE.LineBasicMaterial({ color: 0xf7f4ec });
+      const cableVerts = [];
+      for (let i = 2; i <= segs - 2; i++) {
+        const p = archPts[i];
+        cableVerts.push(p.x, p.y - 0.06, archZ, p.x * 0.84, 0.16, archZ + 0.58);
+        cableVerts.push(p.x, p.y - 0.06, archZ, p.x * 0.84, 0.16, archZ - 0.58);
+      }
+      const cableGeo = new THREE.BufferGeometry();
+      cableGeo.setAttribute('position', new THREE.Float32BufferAttribute(cableVerts, 3));
+      const cables = new THREE.LineSegments(cableGeo, cableMat);
+      cables.raycast = () => {};
+      roofGroup.add(cables);
+    },
+  },
+
+  'jiannan-rd': {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats, lampMats, lanternMats }) {
+      // Iconic 美麗華百樂園 (Miramar) Ferris Wheel on right plaza (clear of stationSign y >= 3.30 & sidewalk!)
+      const miramarGroup = new THREE.Group();
+      miramarGroup.position.set(3.84, 0.14, -1.66); // x ∈ [2.46, 5.14], z ∈ [-2.26, -0.82], topY <= 2.98
+
+      const wheelR = 1.08;
+      const hubY = 1.72;
+      const wheelZ = -0.14;
+
+      // Crisp white-steel A-frame support towers (front & back pairs)
+      for (const sz of [-0.26, 0.26]) {
+        for (const dir of [-1, 1]) {
+          const leg = createInkBox(0.085, 1.88, 0.085, '#eff2f5', { castShadow: false });
+          leg.position.set(dir * 0.38, 0.9, wheelZ + sz);
+          leg.rotation.z = dir * 0.34;
+          miramarGroup.add(leg);
+        }
+      }
+      // Base pedestal plinth under A-frame
+      const plinth = createInkBox(1.74, 0.22, 0.82, '#e6e2d8', { castShadow: false });
+      plinth.position.set(0, 0.11, wheelZ);
+      miramarGroup.add(plinth);
+
+      // Circular Ferris wheel outer & inner steel rims
+      const rimMat = createToonMaterial('#f4f6f8');
+      const outerRim = new THREE.Mesh(new THREE.TorusGeometry(wheelR, 0.042, 8, 24), rimMat);
+      outerRim.position.set(0, hubY, wheelZ);
+      outerRim.castShadow = false;
+      addInkEdges(outerRim, 32, INK_LINE_MAT);
+      miramarGroup.add(outerRim);
+
+      const innerRim = new THREE.Mesh(new THREE.TorusGeometry(wheelR * 0.68, 0.024, 6, 20), rimMat);
+      innerRim.position.set(0, hubY, wheelZ);
+      innerRim.castShadow = false;
+      miramarGroup.add(innerRim);
+
+      // Glowing central Miramar hub axle
+      const hubMat = new THREE.MeshBasicMaterial({ color: 0xf7eed8 });
+      lampMats.push(hubMat);
+      const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.62, 12), hubMat);
+      hub.rotation.x = Math.PI / 2;
+      hub.position.set(0, hubY, wheelZ);
+      miramarGroup.add(hub);
+
+      // 12 radial spokes + 12 colorful pastel/glowing gondolas
+      const spokeVerts = [];
+      const gondolaCount = 12;
+      const gondolaColors = ['#f2d16b', '#7cc2cf', '#e88b78', '#89c496', '#f2e8d2', '#a99ed6'];
+      const gondolaGlowMat = createToonMaterial('#f5c96e', {
+        emissive: new THREE.Color('#ffbe55'),
+        emissiveIntensity: 0.22,
+      });
+      lanternMats.push(gondolaGlowMat);
+
+      for (let i = 0; i < gondolaCount; i++) {
+        const ang = (i / gondolaCount) * Math.PI * 2;
+        const gx = Math.cos(ang) * wheelR;
+        const gy = hubY + Math.sin(ang) * wheelR;
+        spokeVerts.push(0, hubY, wheelZ, gx, gy, wheelZ);
+
+        // Gondola cabin hanging vertically from rim pin
+        const cabinCol = gondolaColors[i % gondolaColors.length];
+        const cabin = createInkBox(0.17, 0.18, 0.18, cabinCol, {
+          castShadow: false,
+          threshold: 25,
+        });
+        cabin.position.set(gx, gy - 0.1, wheelZ);
+        miramarGroup.add(cabin);
+
+        // Glowing miniature window band on front of each gondola
+        const gWin = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.065, 0.19), gondolaGlowMat);
+        gWin.position.set(gx, gy - 0.08, wheelZ);
+        gWin.castShadow = false;
+        miramarGroup.add(gWin);
+      }
+      const spokeGeo = new THREE.BufferGeometry();
+      spokeGeo.setAttribute('position', new THREE.Float32BufferAttribute(spokeVerts, 3));
+      const spokes = new THREE.LineSegments(spokeGeo, SOFT_INK_LINE_MAT);
+      spokes.raycast = () => {};
+      miramarGroup.add(spokes);
+
+      // Miramar wayfinding plaque & compact front planter (maxZ = -1.66 + 0.62 + 0.20 = -0.84)
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.46,
+        height: 0.4,
+        depth: 0.07,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#fff0c8',
+        emissiveIntensity: 0.08,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '美麗華・摩天輪',
+          subtext: 'MIRAMAR · BR15',
+          badgeText: 'BR15',
+          badgeBg: MRT_BROWN,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: MRT_BROWN,
+          width: Math.round(140 * (1.46 / 0.4)),
+          height: 140,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(-0.18, 0.72, 0.56);
+      miramarGroup.add(sign);
+
+      createPlanterBox(miramarGroup, {
+        x: 0.04,
+        y: 0,
+        z: 0.62,
+        width: 1.56,
+        height: 0.3,
+        depth: 0.36,
+        boxColor: '#ebe7de',
+        rimColor: '#4c7e96',
+        rimHeight: 0.055,
+        rimOverhang: 0.05,
+        puffCount: 3,
+        foliageSeed: 0,
+      });
+
+      g.add(miramarGroup);
+    },
+    decorateRoof({ roofGroup, roofW }) {
+      const mallSkylight = createInkBox(roofW * 0.44, 0.24, 1.02, '#dce5ec');
+      mallSkylight.position.set(0, 0.24, -0.14);
+      roofGroup.add(mallSkylight);
+    },
+  },
+
+  xihu: {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats, lampMats }) {
+      const xhGroup = new THREE.Group();
+      xhGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.18, 4.92], z ∈ [-2.28, -0.82]
+
+      // 西湖市場 2F 美食廣場 warm clerestory glass-and-concrete pavilion
+      for (const px of [-0.98, 0.98]) {
+        for (const pz of [-0.5, 0.3]) {
+          const col = createInkBox(0.11, 1.84, 0.11, '#c9c6be');
+          col.position.set(px, 0.92, pz);
+          xhGroup.add(col);
+        }
+      }
+      // Sleek architectural concrete slab roof + elevated warm clerestory monitor
+      const mainSlab = createInkBox(2.36, 0.12, 1.06, '#d6d3cb');
+      mainSlab.position.set(0, 1.88, -0.1);
+      xhGroup.add(mainSlab);
+
+      const clerestoryGlass = createInkBox(1.56, 0.32, 0.62, '#cfe4ec', {
+        castShadow: false,
+        matOpts: { transparent: true, opacity: 0.56 },
+      });
+      clerestoryGlass.position.set(0, 2.08, -0.12);
+      xhGroup.add(clerestoryGlass);
+      const clerestoryCap = createInkBox(1.74, 0.08, 0.74, '#474c52');
+      clerestoryCap.position.set(0, 2.26, -0.12);
+      xhGroup.add(clerestoryCap);
+
+      // Rear glazed food-hall wall & warm interior dining light strips
+      const backGlass = createInkBox(1.86, 1.54, 0.07, '#cfe4ec', {
+        edges: false,
+        castShadow: false,
+        matOpts: { transparent: true, opacity: 0.48 },
+      });
+      backGlass.position.set(0, 0.88, -0.5);
+      xhGroup.add(backGlass);
+
+      const warmStripMat = new THREE.MeshBasicMaterial({ color: 0xf7ecd2 });
+      lampMats.push(warmStripMat);
+      for (const ly of [1.78, 2.06]) {
+        const strip = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.05, 0.12), warmStripMat);
+        strip.position.set(0, ly, -0.12);
+        xhGroup.add(strip);
+      }
+
+      // Warm timber dining counter accent inside pavilion
+      const counter = createInkBox(1.54, 0.54, 0.36, '#c48f58', { castShadow: false });
+      counter.position.set(0, 0.27, -0.2);
+      xhGroup.add(counter);
+
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.62,
+        height: 0.44,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#ffeec6',
+        emissiveIntensity: 0.09,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '西湖市場美食',
+          subtext: 'XIHU MARKET 2F · BR16',
+          badgeText: '2F',
+          badgeBg: MRT_BROWN,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: MRT_BROWN,
+          width: Math.round(144 * (1.62 / 0.44)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0, 1.72, 0.4);
+      xhGroup.add(sign);
+
+      createPlanterBox(xhGroup, {
+        x: 0,
+        y: 0,
+        z: 0.56,
+        width: 1.88,
+        height: 0.34,
+        depth: 0.4,
+        boxColor: '#d4d0c7',
+        rimColor: '#56646e',
+        rimHeight: 0.06,
+        rimOverhang: 0.06,
+        puffCount: 4,
+        foliageSeed: 3,
+      });
+
+      g.add(xhGroup);
+    },
+    decorateRoof({ roofGroup, roofW }) {
+      // Sleek elevated glass-and-concrete clerestory skylight spine
+      const glassMonitor = createInkBox(roofW * 0.56, 0.28, 0.92, '#cde2ea', {
+        castShadow: false,
+        matOpts: { transparent: true, opacity: 0.62 },
+      });
+      glassMonitor.position.set(0, 0.26, -0.14);
+      roofGroup.add(glassMonitor);
+      const metalCap = createInkBox(roofW * 0.58, 0.07, 1.0, '#4a5057');
+      metalCap.position.set(0, 0.42, -0.14);
+      roofGroup.add(metalCap);
+    },
+  },
+
+  gangqian: {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats, lanternMats }) {
+      const gqGroup = new THREE.Group();
+      gqGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.20, 4.90], z ∈ [-2.22, -0.82]
+
+      const VERMILION = '#b8362a';
+      const GOLD = '#d9a944';
+      const SLATE = '#343940';
+
+      // Classic 內科 737 巷美食街 vermilion-and-gold entrance archway (牌樓)
+      for (const px of [-0.94, 0.94]) {
+        const plinth = createInkBox(0.32, 0.36, 0.32, '#e2dacb', { castShadow: false });
+        plinth.position.set(px, 0.18, 0.06);
+        gqGroup.add(plinth);
+
+        const col = createInkCylinder(0.095, 0.105, 1.92, 10, VERMILION);
+        col.position.set(px, 1.3, 0.06);
+        gqGroup.add(col);
+
+        // Gold collar rings at base & capital
+        for (const ry of [0.42, 2.12]) {
+          const ring = createInkCylinder(0.115, 0.115, 0.06, 10, GOLD, { edges: false, castShadow: false });
+          ring.position.set(px, ry, 0.06);
+          gqGroup.add(ring);
+        }
+      }
+
+      // Main vermilion arch crossbeam + gold-trimmed double-tier upturned slate eaves
+      const lintel = createInkBox(2.26, 0.22, 0.28, VERMILION);
+      lintel.position.set(0, 2.18, 0.06);
+      gqGroup.add(lintel);
+
+      const lowerEave = createInkBox(2.54, 0.12, 0.62, SLATE);
+      lowerEave.position.set(0, 2.38, 0.06);
+      gqGroup.add(lowerEave);
+
+      const upperEave = createInkBox(1.86, 0.12, 0.48, SLATE);
+      upperEave.position.set(0, 2.58, 0.06);
+      gqGroup.add(upperEave);
+
+      const goldRidge = createInkBox(1.94, 0.07, 0.16, GOLD, { edges: false, castShadow: false });
+      goldRidge.position.set(0, 2.67, 0.06);
+      gqGroup.add(goldRidge);
+
+      // Iconic glowing "737巷" archway signboard
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.56,
+        height: 0.48,
+        depth: 0.09,
+        frameColor: GOLD,
+        emissiveColor: '#ffe8a8',
+        emissiveIntensity: 0.12,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '737巷美食街',
+          subtext: 'NEIHU LANE 737 · BR17',
+          badgeText: '737',
+          badgeBg: GOLD,
+          badgeColor: '#2a1610',
+          bgColor: VERMILION,
+          textColor: '#fff7e4',
+          borderColor: GOLD,
+          accentColor: GOLD,
+          width: Math.round(144 * (1.56 / 0.48)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0, 2.16, 0.24);
+      gqGroup.add(sign);
+
+      // 4 warm glowing red-gold night-market lanterns beneath the archway
+      const lanternMat = createToonMaterial('#eb4c34', {
+        emissive: new THREE.Color('#ff6e38'),
+        emissiveIntensity: 0.24,
+      });
+      lanternMats.push(lanternMat);
+      for (const lx of [-0.66, -0.26, 0.26, 0.66]) {
+        const orb = new THREE.Mesh(new THREE.SphereGeometry(0.115, 10, 8), lanternMat);
+        orb.scale.set(0.86, 1.24, 0.86);
+        orb.position.set(lx, 1.82, 0.12);
+        orb.castShadow = false;
+        addInkEdges(orb, 35, SOFT_INK_LINE_MAT);
+        gqGroup.add(orb);
+        const tassel = createInkCylinder(0.014, 0.02, 0.09, 6, GOLD, { edges: false, castShadow: false });
+        tassel.position.set(lx, 1.64, 0.12);
+        gqGroup.add(tassel);
+      }
+
+      // Flanking terracotta planters (keep central archway walk open!)
+      for (const [px, seed] of [[-0.94, 0], [0.94, 2]]) {
+        createPlanterBox(gqGroup, {
+          x: px,
+          y: 0,
+          z: 0.56,
+          width: 0.66,
+          height: 0.34,
+          depth: 0.38,
+          boxColor: '#c96b4b',
+          rimColor: '#efe7d6',
+          rimHeight: 0.06,
+          rimOverhang: 0.05,
+          puffCount: 2,
+          foliageSeed: seed,
+        });
+      }
+
+      g.add(gqGroup);
+    },
+  },
+
+  neihu: {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats, lampMats }) {
+      const nhGroup = new THREE.Group();
+      nhGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.18, 4.92], z ∈ [-2.28, -0.82]
+
+      // Left side: sleek glass CITYLINK facade tower cue
+      const clX = -0.78;
+      const clZ = -0.18;
+      const clFrame = createInkBox(0.92, 2.26, 0.78, '#edf0f2');
+      clFrame.position.set(clX, 1.13, clZ);
+      nhGroup.add(clFrame);
+
+      const clGlass = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.92, 0.82), winMat);
+      clGlass.position.set(clX, 1.14, clZ);
+      clGlass.castShadow = false;
+      addInkEdges(clGlass, 24, SOFT_INK_LINE_MAT);
+      nhGroup.add(clGlass);
+
+      // Crisp aluminum mullions across CITYLINK curtain wall
+      for (const my of [0.76, 1.24, 1.72]) {
+        const mullion = createInkBox(0.84, 0.045, 0.84, '#d9dfe4', { edges: false, castShadow: false });
+        mullion.position.set(clX, my, clZ);
+        nhGroup.add(mullion);
+      }
+      const clCrown = createInkBox(0.98, 0.1, 0.86, MRT_BROWN);
+      clCrown.position.set(clX, 2.3, clZ);
+      nhGroup.add(clCrown);
+
+      // Right side: 碧湖公園 (Bihu Park) warm lakeside cedar pergola & reflecting pond
+      const pgX = 0.58;
+      for (const px of [pgX - 0.62, pgX + 0.62]) {
+        for (const pz of [-0.48, 0.34]) {
+          const post = createInkBox(0.085, 1.84, 0.085, '#6e4d32');
+          post.position.set(px, 0.92, pz);
+          nhGroup.add(post);
+        }
+      }
+      const pgRoof = createInkBox(1.52, 0.1, 1.04, '#b8824c');
+      pgRoof.position.set(pgX, 1.88, -0.07);
+      nhGroup.add(pgRoof);
+      for (let s = -2; s <= 2; s++) {
+        const slat = createInkBox(0.06, 0.05, 1.08, '#996839', { edges: false, castShadow: false });
+        slat.position.set(pgX + s * 0.28, 1.95, -0.07);
+        nhGroup.add(slat);
+      }
+
+      // Warm soffit glow under lakeside pergola
+      const pgGlowMat = new THREE.MeshBasicMaterial({ color: 0xf7eed6 });
+      lampMats.push(pgGlowMat);
+      const pgLight = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.045, 0.1), pgGlowMat);
+      pgLight.position.set(pgX, 1.8, -0.07);
+      nhGroup.add(pgLight);
+
+      // Shimmering Bihu lakeside reflecting pond basin
+      const pondRim = createInkBox(1.36, 0.16, 0.68, '#dfd7c8', { castShadow: false });
+      pondRim.position.set(pgX, 0.08, -0.02);
+      nhGroup.add(pondRim);
+      const pondWater = createInkBox(1.2, 0.05, 0.52, '#5f9ea8', { edges: false, castShadow: false });
+      pondWater.position.set(pgX, 0.15, -0.02);
+      nhGroup.add(pondWater);
+
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.56,
+        height: 0.42,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#fff0c8',
+        emissiveIntensity: 0.08,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '碧湖・CITYLINK',
+          subtext: 'BIHU PARK · NEIHU BR19',
+          badgeText: 'BR19',
+          badgeBg: MRT_BROWN,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: '#3f7e8a',
+          width: Math.round(140 * (1.56 / 0.42)),
+          height: 140,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0.18, 2.2, 0.36);
+      nhGroup.add(sign);
+
+      // Lush lakeside willow-green planter along front edge
+      createPlanterBox(nhGroup, {
+        x: 0.08,
+        y: 0,
+        z: 0.58,
+        width: 1.92,
+        height: 0.32,
+        depth: 0.38,
+        boxColor: '#e5dfd3',
+        rimColor: '#4c8577',
+        rimHeight: 0.06,
+        rimOverhang: 0.05,
+        greens: ['#4d8546', '#67a15a', '#7db56b'],
+        puffCount: 4,
+        foliageSeed: 2,
+      });
+
+      g.add(nhGroup);
+    },
+  },
+
+  'nangang-exhibition': {
+    rightCenterpiece: true,
+    decoratePlaza({ g, W, hallH, hallD, hallZ, winMat, signMats, lampMats }) {
+      // Bannan Blue (#0070bd) dual-line interchange fascia stripe beneath Wenhu Brown band
+      const blueBand = createInkBox(W - 0.8, 0.12, hallD + 0.13, MRT_BLUE, { edges: false });
+      blueBand.position.set(0, 2.93 + hallH - 0.45, hallZ);
+      g.add(blueBand);
+
+      const ngGroup = new THREE.Group();
+      ngGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.14, 4.96], z ∈ [-2.28, -0.82]
+
+      // Grand silver-steel & glass exhibition transfer pavilion
+      for (const px of [-0.88, 0.94]) {
+        for (const pz of [-0.5, 0.28]) {
+          const col = createInkBox(0.095, 1.9, 0.095, '#8c96a0');
+          col.position.set(px, 0.95, pz);
+          ngGroup.add(col);
+        }
+      }
+      const silverRoof = createInkBox(2.28, 0.12, 1.08, '#cfd6dc');
+      silverRoof.position.set(0.03, 1.94, -0.11);
+      ngGroup.add(silverRoof);
+
+      // Dual-line Blue (#0070bd) + Gold-Brown (#c48c31) fascia accent bars
+      const blueTrim = createInkBox(2.24, 0.05, 1.04, MRT_BLUE, { edges: false });
+      blueTrim.position.set(0.03, 1.85, -0.11);
+      ngGroup.add(blueTrim);
+      const goldTrim = createInkBox(2.24, 0.05, 1.04, MRT_BROWN, { edges: false });
+      goldTrim.position.set(0.03, 1.8, -0.11);
+      ngGroup.add(goldTrim);
+
+      const glassWall = createInkBox(1.74, 1.56, 0.07, '#cfe4ec', {
+        edges: false,
+        castShadow: false,
+        matOpts: { transparent: true, opacity: 0.5 },
+      });
+      glassWall.position.set(0.03, 0.88, -0.5);
+      ngGroup.add(glassWall);
+
+      const expoGlowMat = new THREE.MeshBasicMaterial({ color: 0xf5f1de });
+      lampMats.push(expoGlowMat);
+      const expoStrip = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.05, 0.12), expoGlowMat);
+      expoStrip.position.set(0.03, 1.74, -0.11);
+      ngGroup.add(expoStrip);
+
+      // Twin Wenhu Gold-Brown (#c48c31) + Bannan Blue (#0070bd) terminal transfer totem (BR24 × BL23)
+      const tx = -1.2;
+      const tz = 0.44;
+      const totem = createInkBox(0.38, 1.72, 0.14, '#2b323a');
+      totem.position.set(tx, 0.86, tz);
+      ngGroup.add(totem);
+      const brBar = createInkBox(0.13, 1.3, 0.16, MRT_BROWN, { edges: false, castShadow: false });
+      brBar.position.set(tx - 0.085, 0.74, tz);
+      ngGroup.add(brBar);
+      const blBar = createInkBox(0.13, 1.3, 0.16, MRT_BLUE, { edges: false, castShadow: false });
+      blBar.position.set(tx + 0.085, 0.74, tz);
+      ngGroup.add(blBar);
+
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.64,
+        height: 0.46,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#eef4ff',
+        emissiveIntensity: 0.09,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '南港展覽館轉乘',
+          subtext: 'BR24 × BL23 · EXPO HALL',
+          badgeText: 'BL23',
+          badgeBg: MRT_BLUE,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: MRT_BLUE,
+          width: Math.round(144 * (1.64 / 0.46)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0.08, 2.22, 0.36);
+      ngGroup.add(sign);
+
+      createPlanterBox(ngGroup, {
+        x: 0.24,
+        y: 0,
+        z: 0.56,
+        width: 1.66,
+        height: 0.34,
+        depth: 0.38,
+        boxColor: '#dce1e6',
+        rimColor: MRT_BLUE,
+        rimHeight: 0.06,
+        rimOverhang: 0.05,
+        puffCount: 4,
+        foliageSeed: 1,
+      });
+
+      g.add(ngGroup);
+    },
+    decorateRoof({ roofGroup, roofW }) {
+      // Iconic 南港展覽館 sweeping curved silver-grey wave roof with blue-gold dual-line accent!
+      const waveSpan = roofW * 0.84;
+      const segs = 10;
+      const segW = waveSpan / segs;
+
+      for (let i = 0; i < segs; i++) {
+        const t0 = i / segs;
+        const t1 = (i + 1) / segs;
+        const tm = (t0 + t1) * 0.5;
+        const x0 = (t0 - 0.5) * waveSpan;
+        const x1 = (t1 - 0.5) * waveSpan;
+        const xm = (tm - 0.5) * waveSpan;
+
+        // Graceful double-crest exhibition wave profile
+        const y0 = 0.46 + 0.34 * Math.sin(t0 * Math.PI * 2 - Math.PI * 0.5) + 0.14 * Math.sin(t0 * Math.PI);
+        const y1 = 0.46 + 0.34 * Math.sin(t1 * Math.PI * 2 - Math.PI * 0.5) + 0.14 * Math.sin(t1 * Math.PI);
+        const ym = (y0 + y1) * 0.5;
+        const slope = Math.atan2(y1 - y0, x1 - x0);
+        const len = Math.hypot(x1 - x0, y1 - y0);
+
+        const wavePanel = createInkBox(len + 0.04, 0.12, 2.25, '#d1d8df', {
+          castShadow: false,
+          threshold: 28,
+        });
+        wavePanel.position.set(xm, ym, -0.12);
+        wavePanel.rotation.z = slope;
+        roofGroup.add(wavePanel);
+
+        // Dual-line blue & gold front edge accent following the wave
+        const edgeCol = i % 2 === 0 ? MRT_BLUE : MRT_BROWN;
+        const edgeStrip = createInkBox(len + 0.03, 0.055, 0.08, edgeCol, {
+          edges: false,
+          castShadow: false,
+        });
+        edgeStrip.position.set(xm, ym - 0.04, 1.02);
+        edgeStrip.rotation.z = slope;
+        roofGroup.add(edgeStrip);
+      }
+
+      // Slim steel support struts anchoring wave canopy to roof deck
+      for (const sx of [-waveSpan * 0.36, 0, waveSpan * 0.36]) {
+        const strut = createInkBox(0.12, 0.56, 0.12, '#69737d', { castShadow: false });
+        strut.position.set(sx, 0.32, -0.12);
+        roofGroup.add(strut);
+      }
+    },
+  },
+
+  'taipei-zoo': {
+    rightCenterpiece: true,
+    decoratePlaza({ g, winMat, signMats }) {
+      const zooGroup = new THREE.Group();
+      zooGroup.position.set(3.55, 0.14, -1.62); // x ∈ [2.20, 4.94], z ∈ [-2.28, -0.82]
+
+      const WOOD_WARM = '#b57e46';
+      const ZOO_GREEN = '#3f6e49';
+
+      // --- Warm wooden Taipei Zoo entrance arch (foreground) ---
+      for (const px of [-0.88, 0.88]) {
+        const post = createInkCylinder(0.1, 0.11, 1.82, 8, WOOD_WARM);
+        post.position.set(px, 0.91, 0.24);
+        zooGroup.add(post);
+      }
+      const crossBeam = createInkBox(2.12, 0.16, 0.24, WOOD_WARM);
+      crossBeam.position.set(0, 1.82, 0.24);
+      zooGroup.add(crossBeam);
+
+      // Pitched forest-green gable roof over wooden Zoo arch
+      for (const dir of [-1, 1]) {
+        const slope = createInkBox(1.24, 0.1, 0.58, ZOO_GREEN);
+        slope.position.set(dir * 0.54, 2.04, 0.24);
+        slope.rotation.z = -dir * 0.24;
+        zooGroup.add(slope);
+      }
+
+      const { mesh: sign, signMat } = createSignPlaque({
+        width: 1.54,
+        height: 0.44,
+        depth: 0.08,
+        frameColor: '#fbf8f0',
+        emissiveColor: '#fff2cc',
+        emissiveIntensity: 0.09,
+        gradientMap: winMat.gradientMap,
+        edgeThreshold: 22,
+        castShadow: false,
+        textureOptions: {
+          text: '動物園・貓空纜車',
+          subtext: 'TAIPEI ZOO · MAOKONG BR01',
+          badgeText: 'BR01',
+          badgeBg: ZOO_GREEN,
+          badgeColor: '#ffffff',
+          bgColor: '#fbf8f0',
+          textColor: '#1a1a1a',
+          borderColor: '#1a1a1a',
+          accentColor: ZOO_GREEN,
+          width: Math.round(144 * (1.54 / 0.44)),
+          height: 144,
+          align: 'left',
+        },
+      });
+      signMats.push(signMat);
+      sign.position.set(0, 1.84, 0.38);
+      zooGroup.add(sign);
+
+      // --- Playful 貓空纜車 (Maokong Gondola) angled cable & 2 colorful floating cabins ---
+      const cableZ = -0.34;
+      const pLeft = new THREE.Vector3(-1.12, 2.16, cableZ);
+      const pRight = new THREE.Vector3(1.26, 2.86, cableZ); // topY = 3.00 < stationSign 3.30
+
+      // Compact steel gondola pylons at both ends
+      const leftPylon = createInkBox(0.12, pLeft.y, 0.12, '#626b73', { castShadow: false });
+      leftPylon.position.set(pLeft.x, pLeft.y / 2, cableZ);
+      zooGroup.add(leftPylon);
+      const leftCross = createInkBox(0.36, 0.07, 0.22, '#626b73', { castShadow: false });
+      leftCross.position.set(pLeft.x, pLeft.y, cableZ);
+      zooGroup.add(leftCross);
+
+      const rightPylon = createInkBox(0.13, pRight.y, 0.13, '#626b73', { castShadow: false });
+      rightPylon.position.set(pRight.x, pRight.y / 2, cableZ);
+      zooGroup.add(rightPylon);
+      const rightCross = createInkBox(0.38, 0.07, 0.24, '#626b73', { castShadow: false });
+      rightCross.position.set(pRight.x, pRight.y, cableZ);
+      zooGroup.add(rightCross);
+
+      // Twin angled haul cables connecting left & right pylons
+      const cableGeo = new THREE.BufferGeometry();
+      cableGeo.setAttribute(
+        'position',
+        new THREE.Float32BufferAttribute(
+          [
+            pLeft.x, pLeft.y + 0.04, cableZ - 0.05, pRight.x, pRight.y + 0.04, cableZ - 0.05,
+            pLeft.x, pLeft.y + 0.04, cableZ + 0.05, pRight.x, pRight.y + 0.04, cableZ + 0.05,
+          ],
+          3
+        )
+      );
+      const cableLines = new THREE.LineSegments(cableGeo, INK_LINE_MAT);
+      cableLines.raycast = () => {};
+      zooGroup.add(cableLines);
+
+      // 2 colorful floating Maokong Gondola cabins suspended along the angled cable
+      const cabinSpecs = [
+        { t: 0.3, color: '#e6b23a' }, // sunny yellow cabin
+        { t: 0.72, color: '#3b9687' }, // cheerful Maokong teal-green cabin
+      ];
+      for (const spec of cabinSpecs) {
+        const cx = THREE.MathUtils.lerp(pLeft.x, pRight.x, spec.t);
+        const cy = THREE.MathUtils.lerp(pLeft.y, pRight.y, spec.t);
+
+        // Hanger arm from cable down to cabin roof
+        const hanger = createInkCylinder(0.016, 0.016, 0.28, 6, '#393e44', {
+          edges: false,
+          castShadow: false,
+        });
+        hanger.position.set(cx, cy - 0.12, cableZ);
+        zooGroup.add(hanger);
+
+        // Rounded-silhouette gondola cabin body
+        const cabinBody = createInkBox(0.36, 0.36, 0.32, spec.color, { castShadow: false });
+        cabinBody.position.set(cx, cy - 0.42, cableZ);
+        zooGroup.add(cabinBody);
+
+        // Glowing panoramic gondola window band (lights up warmly at night!)
+        const cabinWin = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.15, 0.24), winMat);
+        cabinWin.position.set(cx, cy - 0.37, cableZ);
+        cabinWin.castShadow = false;
+        addInkEdges(cabinWin, 25, SOFT_INK_LINE_MAT);
+        zooGroup.add(cabinWin);
+      }
+
+      // Flanking lush Zoo forest planters
+      for (const [px, seed] of [[-0.86, 1], [0.86, 3]]) {
+        createPlanterBox(zooGroup, {
+          x: px,
+          y: 0,
+          z: 0.56,
+          width: 0.74,
+          height: 0.34,
+          depth: 0.38,
+          boxColor: '#c9a67d',
+          rimColor: ZOO_GREEN,
+          rimHeight: 0.06,
+          rimOverhang: 0.05,
+          greens: ['#3f783c', '#58944c', '#72ad5e'],
+          puffCount: 3,
+          foliageSeed: seed,
+        });
+      }
+
+      g.add(zooGroup);
     },
   },
 };

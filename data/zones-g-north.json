@@ -69,7 +69,14 @@
           "lineColor": "#c48c31",
           "targetSegment": "br-south",
           "targetZoneId": "zhongxiao-fuxing",
-          "label": "轉乘 BR 文湖線 →"
+          "label": "BR 南段 ↘"
+        },
+        {
+          "lineCode": "BR",
+          "lineColor": "#c48c31",
+          "targetSegment": "br-north",
+          "targetZoneId": "zhongshan-junior-high",
+          "label": "BR 北段 ↗"
         }
       ]
     },

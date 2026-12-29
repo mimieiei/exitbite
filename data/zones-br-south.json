@@ -117,6 +117,22 @@
       "busStopLabel": "國立政治大學",
       "youbikeStationNo": "500105018",
       "storeCount": 18
+    },
+    {
+      "id": "taipei-zoo",
+      "name": "動物園站",
+      "enName": "TAIPEI ZOO",
+      "shortEnName": "TAIPEI ZOO",
+      "code": "BR01",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "新光路二段・貓空纜車百萬夜景茶坊・木柵老街茶餐與深夜宵夜",
+      "landmarkType": "mrt-taipei-zoo",
+      "busStopLabel": "捷運動物園站",
+      "youbikeStationNo": "500105019"
     }
   ]
 }
