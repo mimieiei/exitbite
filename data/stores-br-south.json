@@ -8786,6 +8786,1536 @@
       "wallTone": "#e6dfd3"
     },
     {
+      "id": "lg-01",
+      "slug": "formosa-chang-anju",
+      "name": "鬍鬚張魯肉飯（台北安居店）",
+      "enName": "Formosa Chang Braised Pork Rice (Taipei Anju)",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "麵飯",
+      "cuisine": "國民品牌魯肉飯・唐山排骨・四神湯・全天候供餐",
+      "priceTier": "$",
+      "priceRange": "NT$100–200",
+      "rating": 4.1,
+      "reviewCount": "620+",
+      "accentColor": "#b82924",
+      "archetype": "shopfront",
+      "awningColor": "#b82924",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "鬍鬚張魯肉飯",
+      "signatureDishes": [
+        "黃金粹魯魯肉飯",
+        "酥炸唐山排骨",
+        "四神湯"
+      ],
+      "selectionReason": "安居街明亮新穎的 iPlus+ 門市，全天候 10:30–21:30 營業不午休，隨時吃得到熱騰騰魯肉飯。",
+      "description": "結合現代明亮用餐環境與經典古早味手藝的鬍鬚張 iPlus+ 台北安居店，招牌滷肉油亮濃郁、肥瘦適中，搭配現炸唐山排骨與清甜苦瓜排骨湯，是麟光生活圈安心的日常食堂。",
+      "address": "台北市大安區安居街48號1樓",
+      "nearestExit": "麟光站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2736-7289",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "魯肉飯",
+        "全天候營業",
+        "安居街美食",
+        "平價正餐"
+      ],
+      "googleMapsQuery": "鬍鬚張魯肉飯（台北安居店） 台北市大安區安居街48號1樓",
+      "queueTip": {
+        "level": "low",
+        "label": "翻桌迅速",
+        "tip": "支援自助點餐與電子支付，尖峰時段出餐流暢"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#8c1d18",
+      "signText": "#fef3c7",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "lg-02",
+      "slug": "xiaoya-herbal-luwei-heping",
+      "name": "小鴨藥膳加熱滷味（和平店）",
+      "enName": "Xiaoya Herbal Braised Snacks (Heping)",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "小吃",
+      "cuisine": "藥膳加熱滷味・鴨血豆腐・王子麵・麟光宵夜",
+      "priceTier": "$",
+      "priceRange": "NT$100–220",
+      "rating": 4.3,
+      "reviewCount": "380+",
+      "accentColor": "#6f3b26",
+      "archetype": "shopfront",
+      "awningColor": "#6f3b26",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "小鴨藥膳滷味",
+      "signatureDishes": [
+        "藥膳鴨血豆腐",
+        "手工甜不辣",
+        "季節時蔬王子麵"
+      ],
+      "selectionReason": "和平東路三段人氣深夜加熱滷味，湯頭帶溫潤中藥清香，營業至 23:00 是麟光晚歸首選。",
+      "description": "位於麟光站對面巷口的藥膳加熱滷味專賣，數十種新鮮蔬菜、豆製品與肉片現點現燙，濃郁卻不死鹹的藥膳滷汁淋上特製辣醬，越晚越熱鬧。",
+      "address": "台北市信義區和平東路三段391巷2號",
+      "nearestExit": "麟光站 1 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "藥膳滷味",
+        "營業至23:00",
+        "麟光宵夜",
+        "銅板美食"
+      ],
+      "googleMapsQuery": "小鴨藥膳加熱滷味（和平店） 台北市信義區和平東路三段391巷2號",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚餐宵夜微排",
+        "tip": "19:00–21:30 現煮需等候約 10 分鐘，最晚點餐 22:30"
+      },
+      "storefrontStyle": "stall-soup",
+      "signBg": "#4a2515",
+      "signText": "#fde6c2",
+      "wallTone": "#f2e8da"
+    },
+    {
+      "id": "lg-03",
+      "slug": "gwoo-chicken-soup",
+      "name": "雞窩餐廳",
+      "enName": "G-Woo Chicken Soup Restaurant",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "台菜",
+      "cuisine": "驥園副牌・砂鍋土雞湯・乾煸四季豆・精緻川味合菜",
+      "priceTier": "$$$",
+      "priceRange": "NT$450–850",
+      "rating": 4.3,
+      "reviewCount": "1,600+",
+      "accentColor": "#7c2d23",
+      "archetype": "shopfront",
+      "awningColor": "#7c2d23",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "雞窩餐廳",
+      "signatureDishes": [
+        "砂鍋原味土雞湯",
+        "乾煸四季豆",
+        "蔥餅夾京醬肉絲"
+      ],
+      "selectionReason": "台北名店驥園川菜平價子品牌，搬至和平東路三段後依舊是麟光最具代表性的砂鍋雞湯名店。",
+      "description": "承襲驥園招牌老母雞湯工法，以超過 20 小時慢火熬出金黃濃稠、滿口膠質的砂鍋土雞湯，並貼心提供小份量選擇，搭配脆嫩乾煸四季豆與現烙蔥餅最對味。",
+      "address": "台北市信義區和平東路三段377號",
+      "nearestExit": "麟光站 1 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "wed": [],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1050,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "砂鍋土雞湯",
+        "驥園副牌",
+        "聚餐名店",
+        "週三公休"
+      ],
+      "googleMapsQuery": "雞窩餐廳 台北市信義區和平東路三段377號",
+      "queueTip": {
+        "level": "high",
+        "label": "建議訂位",
+        "tip": "假日午晚餐常客滿，建議提前預約並預留雞湯"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#5c1f18",
+      "signText": "#f8e3b8",
+      "wallTone": "#f3ebdf"
+    },
+    {
+      "id": "lg-04",
+      "slug": "heji-soy-milk",
+      "name": "和記豆漿店",
+      "enName": "Heji Soy Milk & Clay-Oven Shaobing",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "早餐",
+      "cuisine": "炭火貼爐厚燒餅・焦香豆漿・鹹豆漿・麟光排隊老店",
+      "priceTier": "$",
+      "priceRange": "NT$60–120",
+      "rating": 4.3,
+      "reviewCount": "2,100+",
+      "accentColor": "#355c47",
+      "archetype": "shopfront",
+      "awningColor": "#355c47",
+      "roofStyle": "cutaway",
+      "widthScale": 0.94,
+      "signShort": "和記豆漿店",
+      "signatureDishes": [
+        "炭烤厚燒餅夾蔥蛋",
+        "酥餅甜鹹口味",
+        "古早味鹹豆漿"
+      ],
+      "selectionReason": "隱身麟光巷弄的無招牌傳奇早餐，堅持傳統炭火鐵桶貼爐現烤厚燒餅，出爐香氣迷人。",
+      "description": "在地經營數十年的古早味中式早餐名店，師傅現場手工桿麵並以木炭鐵爐貼烤厚燒餅，外層焦香酥脆、內裡越嚼越甜，配上一碗熱騰騰鹹豆漿就是台北經典早晨。",
+      "address": "台北市信義區和平東路三段463巷2之2號",
+      "nearestExit": "麟光站 1 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            390,
+            660
+          ]
+        ],
+        "mon": [
+          [
+            390,
+            660
+          ]
+        ],
+        "tue": [
+          [
+            390,
+            660
+          ]
+        ],
+        "wed": [],
+        "thu": [],
+        "fri": [
+          [
+            390,
+            660
+          ]
+        ],
+        "sat": [
+          [
+            390,
+            660
+          ]
+        ]
+      },
+      "tags": [
+        "炭烤厚燒餅",
+        "古早味早餐",
+        "排隊名店",
+        "週三四公休"
+      ],
+      "googleMapsQuery": "和記豆漿店 台北市信義區和平東路三段463巷2之2號",
+      "queueTip": {
+        "level": "high",
+        "label": "早起排隊",
+        "tip": "熱門厚燒餅常於 10:00 前售完，建議早起前往"
+      },
+      "storefrontStyle": "stall-steam",
+      "signBg": "#234232",
+      "signText": "#f7efd8",
+      "wallTone": "#f4eee2"
+    },
+    {
+      "id": "lg-05",
+      "slug": "xiangbin-roast-meats",
+      "name": "香濱燒臘",
+      "enName": "Xiangbin Cantonese Roast Meats",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "燒臘",
+      "cuisine": "40年港式燒臘・脆皮燒鴨腿・油雞・鹹魚雞粒炒飯",
+      "priceTier": "$",
+      "priceRange": "NT$110–170",
+      "rating": 4.2,
+      "reviewCount": "950+",
+      "accentColor": "#9b2c2c",
+      "archetype": "shopfront",
+      "awningColor": "#9b2c2c",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "香濱燒臘",
+      "signatureDishes": [
+        "燒鴨腿飯",
+        "招牌三寶飯",
+        "鹹魚雞粒炒飯"
+      ],
+      "selectionReason": "和平東路三段飄香超過四十年的港式燒臘老字號，脆皮燒鴨與鑊氣炒飯深受麟光居民喜愛。",
+      "description": "陪伴麟光在地人長大的老字號港式燒臘店，櫥窗掛滿油亮焦脆的燒鴨與玫瑰油雞，除招牌三寶飯與限量鴨腿外，大火快炒的鹹魚雞粒炒飯更是內行熟客必點。",
+      "address": "台北市信義區和平東路三段393號",
+      "nearestExit": "麟光站 1 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2739-3205",
+      "hours": {
+        "sun": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ],
+        "wed": [],
+        "thu": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            810
+          ],
+          [
+            990,
+            1220
+          ]
+        ]
+      },
+      "tags": [
+        "港式燒臘",
+        "40年老店",
+        "鴨腿限量",
+        "週三公休"
+      ],
+      "googleMapsQuery": "香濱燒臘 台北市信義區和平東路三段393號",
+      "queueTip": {
+        "level": "medium",
+        "label": "用餐時段排隊",
+        "tip": "中午 12:00 鴨腿容易售罄，建議提早買"
+      },
+      "storefrontStyle": "hk-roast",
+      "signBg": "#7f1d1d",
+      "signText": "#fef0c7",
+      "wallTone": "#f5ece0"
+    },
+    {
+      "id": "lg-06",
+      "slug": "xiaomijo-cafe",
+      "name": "小米酒咖啡館 Xiaomijo",
+      "enName": "Xiaomijo Cafe",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "咖啡",
+      "cuisine": "靜巷職人咖啡・手沖單品・胡蘿蔔蛋糕・雞蛋沙拉三明治",
+      "priceTier": "$$",
+      "priceRange": "NT$160–300",
+      "rating": 4.4,
+      "reviewCount": "620+",
+      "accentColor": "#4a5568",
+      "archetype": "shopfront",
+      "awningColor": "#4a5568",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "小米酒咖啡館",
+      "signatureDishes": [
+        "手沖單品咖啡",
+        "肉桂胡蘿蔔蛋糕",
+        "日式雞蛋沙拉三明治"
+      ],
+      "selectionReason": "由永康街搬遷至和平東路三段靜巷的安靜系質感咖啡館，手沖與手作輕食口碑極佳。",
+      "description": "藏身富陽街與和平東路三段巷弄間的沉靜咖啡空間，木質桌椅與柔和光線適合閱讀或專心工作，手沖咖啡風味細膩，搭配微辛香的胡蘿蔔蛋糕令人回味。",
+      "address": "台北市大安區和平東路三段308巷37號",
+      "nearestExit": "麟光站 1 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1080
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            720,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "靜巷咖啡",
+        "手沖單品",
+        "手作甜點",
+        "週一公休"
+      ],
+      "googleMapsQuery": "小米酒咖啡館 Xiaomijo 台北市大安區和平東路三段308巷37號",
+      "queueTip": {
+        "level": "low",
+        "label": "安靜舒適",
+        "tip": "週末午後較容易客滿，店內適合低聲交談與閱讀"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#2d3748",
+      "signText": "#f7fafc",
+      "wallTone": "#f2efe9"
+    },
+    {
+      "id": "lg-07",
+      "slug": "huohong-hand-pulled-noodles",
+      "name": "火紅手桿麵",
+      "enName": "Huohong Hand-Pulled Noodles",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "麵飯",
+      "cuisine": "河南手工扯麵・番茄蛋牛肉扯麵・酸白菜・安居街排隊名店",
+      "priceTier": "$",
+      "priceRange": "NT$110–210",
+      "rating": 4.4,
+      "reviewCount": "540+",
+      "accentColor": "#b45309",
+      "archetype": "shopfront",
+      "awningColor": "#b45309",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "火紅手桿麵",
+      "signatureDishes": [
+        "番茄蛋牛肉扯麵",
+        "紅燒牛肉扯麵",
+        "手工酸白菜"
+      ],
+      "selectionReason": "安居街巷弄超人氣手工河南扯麵，寬厚麵條嚼勁十足，每逢用餐時段總吸引老饕排隊。",
+      "description": "現點現扯的寬版手工麵條厚實彈牙、極易吸附濃郁湯汁，招牌番茄蛋牛肉扯麵酸甜開胃，搭配爽脆微酸的手工酸白菜更是層次滿分。",
+      "address": "台北市大安區安居街46巷1號",
+      "nearestExit": "麟光站 1 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            810
+          ],
+          [
+            1050,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "手工扯麵",
+        "排隊名店",
+        "安居街美食",
+        "週日公休"
+      ],
+      "googleMapsQuery": "火紅手桿麵 台北市大安區安居街46巷1號",
+      "queueTip": {
+        "level": "high",
+        "label": "易排隊取號",
+        "tip": "建議開門前 10 分鐘抵達領號碼牌，售完即提早打烊"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5ede1"
+    },
+    {
+      "id": "lg-08",
+      "slug": "xiaohui-cold-noodles",
+      "name": "小慧涼麵店",
+      "enName": "Xiaohui Cold Noodles",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "小吃",
+      "cuisine": "臥龍街爆量涼麵・麻醬蒜香・料多綜合味噌湯・超高CP值",
+      "priceTier": "$",
+      "priceRange": "NT$55–100",
+      "rating": 4.3,
+      "reviewCount": "3,200+",
+      "accentColor": "#2f6f5e",
+      "archetype": "shopfront",
+      "awningColor": "#2f6f5e",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "小慧涼麵店",
+      "signatureDishes": [
+        "大份麻醬涼麵",
+        "三合一味噌蛋花貢丸湯",
+        "炒麵"
+      ],
+      "selectionReason": "臥龍街傳奇銅板排隊名店，小份涼麵堆得像座小山，是周邊學生與上班族最愛的高CP值小吃。",
+      "description": "隱身臥龍街巷弄的人氣涼麵攤，以驚人份量與親民價格聞名台北。麵條冰涼順口、淋上香濃芝麻醬與蒜泥，再配一碗裝滿蛋花、豆腐與貢丸的味噌湯超有飽足感。",
+      "address": "台北市大安區臥龍街151巷10號",
+      "nearestExit": "麟光站 1 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            720,
+            1110
+          ]
+        ],
+        "tue": [
+          [
+            720,
+            1110
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1110
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1110
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1110
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1110
+          ]
+        ]
+      },
+      "tags": [
+        "爆量涼麵",
+        "銅板美食",
+        "臥龍街名店",
+        "週日公休"
+      ],
+      "googleMapsQuery": "小慧涼麵店 台北市大安區臥龍街151巷10號",
+      "queueTip": {
+        "level": "high",
+        "label": "午餐大排長龍",
+        "tip": "中午排隊人潮長但出餐極快，下午 14:00 後較好買"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#1e4d40",
+      "signText": "#f4f1e6",
+      "wallTone": "#f4efe6"
+    },
+    {
+      "id": "lg-09",
+      "slug": "laotong-eatery",
+      "name": "老童小吃部",
+      "enName": "Laotong Local Eatery",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "麵飯",
+      "cuisine": "500碗入選・老童拌麵・阿嬤滷肉飯・紅油抄手",
+      "priceTier": "$",
+      "priceRange": "NT$90–190",
+      "rating": 4.4,
+      "reviewCount": "410+",
+      "accentColor": "#8b3a2b",
+      "archetype": "shopfront",
+      "awningColor": "#8b3a2b",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "老童小吃部",
+      "signatureDishes": [
+        "老童招牌拌麵",
+        "阿嬤滷肉飯",
+        "鮮肉紅油抄手"
+      ],
+      "selectionReason": "榮獲 500 碗肯定的安居街新銳質感小吃店，把台式家常與眷村滷味做得乾淨又講究。",
+      "description": "走簡約文青風格的安居街人氣麵飯小館，招牌拌麵醬香醇厚、麵體彈牙，手切膠質滷肉飯與香麻紅油抄手皆水準在線，是一人獨食也自在的日常食堂。",
+      "address": "台北市大安區安居街80號1樓",
+      "nearestExit": "麟光站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "500碗入選",
+        "文青麵館",
+        "安居街美食",
+        "滷肉飯"
+      ],
+      "googleMapsQuery": "老童小吃部 台北市大安區安居街80號1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "尖峰稍候",
+        "tip": "12:00–13:00 內用易客滿，外帶出餐快速"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#5e241a",
+      "signText": "#fae7c8",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "lg-10",
+      "slug": "louisa-coffee-heping-linguang",
+      "name": "路易莎咖啡（和平麟光店）",
+      "enName": "Louisa Coffee (Heping Linguang)",
+      "phase": 1,
+      "zoneId": "linguang",
+      "category": "咖啡",
+      "cuisine": "連鎖平價咖啡・莊園拿鐵・磚壓吐司・早起通勤好去處",
+      "priceTier": "$",
+      "priceRange": "NT$75–160",
+      "rating": 4.1,
+      "reviewCount": "310+",
+      "accentColor": "#c2591a",
+      "archetype": "shopfront",
+      "awningColor": "#c2591a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "路易莎咖啡",
+      "signatureDishes": [
+        "莊園級美式拿鐵",
+        "花生培根磚壓吐司",
+        "泰式奶茶"
+      ],
+      "selectionReason": "和平東路三段明亮舒適的日常咖啡據點，早上七點即開門服務麟光站通勤族。",
+      "description": "緊鄰和平東路三段主幹道的路易莎門市，提供平價單品手沖、莊園拿鐵與熱騰騰磚壓吐司輕食，無論早晨外帶提神或午後整理工作都十分便利。",
+      "address": "台北市大安區和平東路三段310號1樓",
+      "nearestExit": "麟光站 1 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "mon": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "tue": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            420,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            420,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "連鎖咖啡",
+        "平價早餐",
+        "插座辦公",
+        "和平東路"
+      ],
+      "googleMapsQuery": "路易莎咖啡（和平麟光店） 台北市大安區和平東路三段310號1樓",
+      "queueTip": {
+        "level": "low",
+        "label": "點餐迅速",
+        "tip": "平日上午通勤時段外帶人潮較多，可先線上點餐"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#8c3c0e",
+      "signText": "#fff5e6",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "xha-01",
+      "slug": "mos-burger-xinglong",
+      "name": "摩斯漢堡（興隆店）",
+      "enName": "MOS Burger (Xinglong)",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "速食",
+      "cuisine": "日式米漢堡・摩斯紅茶・海洋珍珠堡・營業至23:00",
+      "priceTier": "$",
+      "priceRange": "NT$120–230",
+      "rating": 4.1,
+      "reviewCount": "720+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.05,
+      "signShort": "摩斯漢堡",
+      "signatureDishes": [
+        "海洋珍珠堡",
+        "薑燒珍珠堡",
+        "冰紅茶配檸檬片"
+      ],
+      "selectionReason": "興隆路三段與辛亥站生活圈少數營業至 23:00 的明亮漢堡店，現做米漢堡與紅茶最受青睞。",
+      "description": "位於興隆路與辛亥生活圈交會的摩斯漢堡門市，從清晨六點營業至晚間十一點，無論早起買早餐蛋堡或晚歸來份現煎燒肉米漢堡都非常方便。",
+      "address": "台北市文山區興隆路三段44號",
+      "nearestExit": "辛亥站步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "營業至23:00",
+        "米漢堡",
+        "早餐",
+        "連鎖速食"
+      ],
+      "googleMapsQuery": "摩斯漢堡（興隆店） 台北市文山區興隆路三段44號",
+      "queueTip": {
+        "level": "low",
+        "label": "現點現做",
+        "tip": "米漢堡現做約需 5 分鐘，可用 MOS Order 預點"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#991b1b",
+      "signText": "#fffbeb",
+      "wallTone": "#f6f0e6"
+    },
+    {
+      "id": "xha-02",
+      "slug": "penglai-bistro-xinhai",
+      "name": "蓬萊小館",
+      "enName": "Penglai Home-Style Eatery",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "台菜",
+      "cuisine": "台韓山東家常熱炒・厚實海鮮煎餅・椒麻雞飯・炒碼麵",
+      "priceTier": "$$",
+      "priceRange": "NT$130–280",
+      "rating": 4.3,
+      "reviewCount": "890+",
+      "accentColor": "#7c3f26",
+      "archetype": "shopfront",
+      "awningColor": "#7c3f26",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "蓬萊小館",
+      "signatureDishes": [
+        "厚實酥脆海鮮煎餅",
+        "椒麻雞飯",
+        "什錦炒碼麵"
+      ],
+      "selectionReason": "辛亥路四段與興隆路口人氣最旺的平價家常小館，每桌必點厚實海鮮煎餅與山東熱炒。",
+      "description": "辛亥站居民口耳相傳的高CP值社區餐館，菜單融合台式熱炒、山東燒雞與韓式料理。招牌海鮮煎餅外酥內軟、蝦仁滿滿，份量大方，獨食或家庭聚餐都適合。",
+      "address": "台北市文山區辛亥路四段258-1號",
+      "nearestExit": "辛亥站步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "海鮮煎餅",
+        "平價熱炒",
+        "辛亥站名店",
+        "週二公休"
+      ],
+      "googleMapsQuery": "蓬萊小館 台北市文山區辛亥路四段258-1號",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚餐易客滿",
+        "tip": "18:00–19:30 內用人潮多，建議提早到店或外帶"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#522616",
+      "signText": "#fbead2",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "id": "xha-03",
+      "slug": "mars-coffee-xinhai",
+      "name": "Mars Coffee 馬斯咖啡",
+      "enName": "Mars Coffee Roasters",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "咖啡",
+      "cuisine": "清水模自家烘焙咖啡・單品手沖・焦糖布丁・甜甜圈鬆餅",
+      "priceTier": "$$",
+      "priceRange": "NT$130–250",
+      "rating": 4.6,
+      "reviewCount": "340+",
+      "accentColor": "#4b5563",
+      "archetype": "shopfront",
+      "awningColor": "#4b5563",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "Mars Coffee",
+      "signatureDishes": [
+        "自家烘焙手沖咖啡",
+        "手工焦糖布丁",
+        "造型甜甜圈鬆餅"
+      ],
+      "selectionReason": "辛亥路四段質感極佳的清水模自家烘焙咖啡館，咖啡香氣濃郁、備有插座且環境安靜。",
+      "description": "位在捷運辛亥站步行五分鐘內的精品咖啡空間，簡約灰調清水模裝潢搭配溫暖木質吧台，供應多款自家烘焙單品豆與手作布丁甜點，是文山區難得的靜謐跑咖基地。",
+      "address": "台北市文山區辛亥路四段235號",
+      "nearestExit": "辛亥站步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "自家烘焙",
+        "清水模咖啡",
+        "有插座",
+        "週一公休"
+      ],
+      "googleMapsQuery": "Mars Coffee 馬斯咖啡 台北市文山區辛亥路四段235號",
+      "queueTip": {
+        "level": "low",
+        "label": "悠閒好坐",
+        "tip": "平日午後安靜好辦公，週末建議 14:00 前入座"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#374151",
+      "signText": "#f9fafb",
+      "wallTone": "#eeece8"
+    },
+    {
+      "id": "xha-04",
+      "slug": "zheyijia-noodle-xingde",
+      "name": "這一家麵店（興德市場）",
+      "enName": "Zheyijia Traditional Noodles (Xingde Market)",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "麵飯",
+      "cuisine": "興德市場三代老店・古早味米粉湯・大鍋黑白切・特製韭菜醬",
+      "priceTier": "$",
+      "priceRange": "NT$70–150",
+      "rating": 4.4,
+      "reviewCount": "680+",
+      "accentColor": "#8c3b2b",
+      "archetype": "shopfront",
+      "awningColor": "#8c3b2b",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "這一家麵店",
+      "signatureDishes": [
+        "古早味米粉湯",
+        "綜合黑白切滷味",
+        "古早味陽春麵"
+      ],
+      "selectionReason": "藏身興德市場內傳承三代的近一甲子老麵攤，大鍋滾煮米粉湯配澎湃黑白切與獨門韭菜醬。",
+      "description": "辛亥與萬芳在地人從小吃到大的市場早午餐傳奇。攤前整排現切內臟、嘴邊肉與油豆腐任君挑選，淋上招牌蒜香韭菜醬配一碗大骨米粉湯，滿載老台北人情味。",
+      "address": "台北市文山區興德路6巷4號1樓",
+      "nearestExit": "辛亥站步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            420,
+            810
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            420,
+            810
+          ]
+        ],
+        "wed": [
+          [
+            420,
+            810
+          ]
+        ],
+        "thu": [
+          [
+            420,
+            810
+          ]
+        ],
+        "fri": [
+          [
+            420,
+            810
+          ]
+        ],
+        "sat": [
+          [
+            420,
+            810
+          ]
+        ]
+      },
+      "tags": [
+        "市場老店",
+        "米粉湯黑白切",
+        "早午餐",
+        "週一公休"
+      ],
+      "googleMapsQuery": "這一家麵店（興德市場） 台北市文山區興德路6巷4號1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "早市熱鬧",
+        "tip": "週末 09:00–11:30 生意最旺，熱門切料太晚會賣完"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#5c2317",
+      "signText": "#fde7c7",
+      "wallTone": "#f4ece0"
+    },
+    {
+      "id": "xha-05",
+      "slug": "lianhe-coffee-xinglong",
+      "name": "聯禾咖啡",
+      "enName": "Lianhe Siphon Coffee (Since 1983)",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "咖啡",
+      "cuisine": "1983年虹吸咖啡老店・自家烘焙單品・復古輕食鬆餅",
+      "priceTier": "$$",
+      "priceRange": "NT$120–240",
+      "rating": 4.4,
+      "reviewCount": "310+",
+      "accentColor": "#5b4030",
+      "archetype": "shopfront",
+      "awningColor": "#5b4030",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "聯禾咖啡",
+      "signatureDishes": [
+        "虹吸式單品咖啡",
+        "經典厚片吐司早餐",
+        "手作鬆餅"
+      ],
+      "selectionReason": "創立於 1983 年的興隆路復古虹吸咖啡老館，陪伴文山區走過四十餘載歲月。",
+      "description": "保留濃厚八〇年代老派喫茶氛圍的自家烘焙咖啡店，吧台飄散現煮虹吸咖啡醇香，供應各式單品黑咖啡、傳統早餐與輕食三明治，是慢活品咖的在地私房名單。",
+      "address": "台北市文山區興隆路二段129號1樓",
+      "nearestExit": "辛亥站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "mon": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "tue": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            510,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            510,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "1983老店",
+        "虹吸咖啡",
+        "復古喫茶",
+        "自家烘焙"
+      ],
+      "googleMapsQuery": "聯禾咖啡 台北市文山區興隆路二段129號1樓",
+      "queueTip": {
+        "level": "low",
+        "label": "步調悠閒",
+        "tip": "上午早餐時段熟客多，午後適合安靜品飲單品"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3e291e",
+      "signText": "#f7e6ce",
+      "wallTone": "#f1e8dc"
+    },
+    {
+      "id": "xha-06",
+      "slug": "bafang-yunji-jingmei-xinglong",
+      "name": "八方雲集（景美興隆店）",
+      "enName": "Bafang Yunji (Jingmei Xinglong)",
+      "phase": 1,
+      "zoneId": "xinhai",
+      "category": "麵飯",
+      "cuisine": "連鎖鍋貼水餃・招牌酥脆鍋貼・酸辣湯・玉米濃湯",
+      "priceTier": "$",
+      "priceRange": "NT$85–160",
+      "rating": 4,
+      "reviewCount": "420+",
+      "accentColor": "#c04b24",
+      "archetype": "shopfront",
+      "awningColor": "#c04b24",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "八方雲集",
+      "signatureDishes": [
+        "招牌酥脆鍋貼",
+        "韓式辣味水餃",
+        "酸辣湯"
+      ],
+      "selectionReason": "興隆路二段最親民穩定的午晚餐首選，現煎鍋貼與多種口味水餃快速解飢。",
+      "description": "服務靜心與辛亥周邊住戶多年的連鎖鍋貼水餃專賣，金黃酥底鍋貼、韭菜與鮮蝦水餃搭配熱騰騰酸辣湯，價格實惠、出餐俐落。",
+      "address": "台北市文山區興隆路二段84號",
+      "nearestExit": "辛亥站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "鍋貼水餃",
+        "平價日常",
+        "快速出餐",
+        "興隆路"
+      ],
+      "googleMapsQuery": "八方雲集（景美興隆店） 台北市文山區興隆路二段84號",
+      "queueTip": {
+        "level": "low",
+        "label": "出餐快速",
+        "tip": "晚餐 18:00–19:30 外帶單較多，可先電話預訂"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#8c3114",
+      "signText": "#fff3db",
+      "wallTone": "#f5eee4"
+    },
+    {
       "id": "wf-01",
       "slug": "fuding-tangbao",
       "name": "福鼎湯包店",
@@ -10581,6 +12111,1609 @@
       "signBg": "#9a241b",
       "signText": "#fbd14b",
       "wallTone": "#ece5da"
+    },
+    {
+      "id": "wc-01",
+      "slug": "zhanan-bistro-muzha",
+      "name": "渣男 Taiwan Bistro（木柵二渣）",
+      "enName": "Zhanan Taiwan Bistro (Muzha)",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "居酒屋",
+      "cuisine": "台式深夜餐酒館・麻辣牛三寶滷味・地瓜稀飯・精釀調酒",
+      "priceTier": "$$$",
+      "priceRange": "NT$400–750",
+      "rating": 4.4,
+      "reviewCount": "1,300+",
+      "accentColor": "#2c3e50",
+      "archetype": "shopfront",
+      "awningColor": "#2c3e50",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "渣男木柵二渣",
+      "signatureDishes": [
+        "牛三寶滷味拼盤",
+        "特製蒜蓉麻醬乾麵",
+        "古早味地瓜稀飯"
+      ],
+      "selectionReason": "萬芳社區站步行可達的超人氣台式深夜餐酒館，營業至凌晨 01:30 是文山區微醺首選。",
+      "description": "隱身萬芳路上的復古摩登台味小酒館，把傳統黑白切滷味升級為精緻下酒菜。招牌牛三寶入味彈牙，配上一碗暖胃地瓜稀飯與台灣精釀生啤，越夜越有氣氛。",
+      "address": "台北市文山區萬芳路9-1號",
+      "nearestExit": "萬芳社區站步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1530
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1530
+          ]
+        ]
+      },
+      "tags": [
+        "營業至01:30",
+        "台式餐酒館",
+        "招牌滷味",
+        "萬芳社區"
+      ],
+      "googleMapsQuery": "渣男 Taiwan Bistro（木柵二渣） 台北市文山區萬芳路9-1號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末建議訂位",
+        "tip": "週五、週六 20:00 後極易客滿，建議線上預訂"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#1a252f",
+      "signText": "#f4d38c",
+      "wallTone": "#ede6dc"
+    },
+    {
+      "id": "wc-02",
+      "slug": "wenminghao-wanmei",
+      "name": "紋鳴號",
+      "enName": "Wenminghao Rice Cake & Cafe",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "咖啡",
+      "cuisine": "萬美街藝文咖啡館・台灣米蛋糕・純米甜點・手沖咖啡",
+      "priceTier": "$$",
+      "priceRange": "NT$150–280",
+      "rating": 4.6,
+      "reviewCount": "180+",
+      "accentColor": "#5c6b57",
+      "archetype": "shopfront",
+      "awningColor": "#5c6b57",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "紋鳴號",
+      "signatureDishes": [
+        "手作純米戚風蛋糕",
+        "季節水果米點心",
+        "手沖單品咖啡"
+      ],
+      "selectionReason": "深耕萬美街山坡社區的特色藝文咖啡空間，以溫潤純米蛋糕與靜謐氛圍深受鄰里喜愛。",
+      "description": "坐落於萬美街一段巷弄內的質感社區咖啡館，結合小型藝文展演與米食烘焙理念，主打無麩質口感細緻的台灣米蛋糕與茶飲咖啡，為山坡住宅區添上一抹文藝暖意。",
+      "address": "台北市文山區萬美街一段63號",
+      "nearestExit": "萬芳社區站步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "純米甜點",
+        "山坡社區咖啡",
+        "藝文空間",
+        "萬美街"
+      ],
+      "googleMapsQuery": "紋鳴號 台北市文山區萬美街一段63號",
+      "queueTip": {
+        "level": "low",
+        "label": "靜謐愜意",
+        "tip": "每日手作米蛋糕口味限量，建議午後前往挑選"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3b4837",
+      "signText": "#f5f2e8",
+      "wallTone": "#f2efe7"
+    },
+    {
+      "id": "wc-03",
+      "slug": "serene-day-cafe",
+      "name": "Serene Day Cafe",
+      "enName": "Serene Day Cafe",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "早午餐",
+      "cuisine": "不限時靜巷早午餐・手作佛卡夏・歐姆蛋盤・手沖咖啡",
+      "priceTier": "$$",
+      "priceRange": "NT$220–360",
+      "rating": 4.6,
+      "reviewCount": "290+",
+      "accentColor": "#7b6149",
+      "archetype": "shopfront",
+      "awningColor": "#7b6149",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "Serene Day",
+      "signatureDishes": [
+        "手作迷迭香佛卡夏早午餐",
+        "香煎雞腿早午餐盤",
+        "拿鐵咖啡"
+      ],
+      "selectionReason": "萬芳社區與萬芳醫院交界靜巷內的高評價不限時早午餐，現烤佛卡夏與咖啡皆細緻用心。",
+      "description": "由主理人用心打理的溫馨早午餐咖啡館，木質暖調空間讓人徹底放鬆。現烤佛卡夏外脆內軟，搭配新鮮生菜、滑嫩炒蛋與一杯香濃拿鐵，是週末慢食早午餐好去處。",
+      "address": "台北市文山區興隆路三段192巷2弄2號",
+      "nearestExit": "萬芳社區站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            480,
+            1020
+          ]
+        ],
+        "mon": [
+          [
+            480,
+            1020
+          ]
+        ],
+        "tue": [],
+        "wed": [],
+        "thu": [
+          [
+            480,
+            1020
+          ]
+        ],
+        "fri": [
+          [
+            480,
+            1020
+          ]
+        ],
+        "sat": [
+          [
+            480,
+            1020
+          ]
+        ]
+      },
+      "tags": [
+        "靜巷早午餐",
+        "手作佛卡夏",
+        "不限時",
+        "週二三公休"
+      ],
+      "googleMapsQuery": "Serene Day Cafe 台北市文山區興隆路三段192巷2弄2號",
+      "queueTip": {
+        "level": "medium",
+        "label": "一人作業現做",
+        "tip": "週末早午餐時段座位較滿，出餐細心需稍微等候"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#574331",
+      "signText": "#faf3e8",
+      "wallTone": "#f4eee6"
+    },
+    {
+      "id": "wc-04",
+      "slug": "yonezawa-udon-wanfang",
+      "name": "米澤製麵（台北萬芳店）",
+      "enName": "Yonezawa Udon (Taipei Wanfang)",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "日式",
+      "cuisine": "自家製讚岐烏龍麵・明太子溫玉烏龍・現炸天婦羅",
+      "priceTier": "$",
+      "priceRange": "NT$130–240",
+      "rating": 4.3,
+      "reviewCount": "650+",
+      "accentColor": "#3d5a73",
+      "archetype": "shopfront",
+      "awningColor": "#3d5a73",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "米澤製麵",
+      "signatureDishes": [
+        "明太子溫玉烏龍麵",
+        "濃郁豚骨烏龍麵",
+        "現炸海老天婦羅"
+      ],
+      "selectionReason": "主打自家製麵的平價日式烏龍麵專賣，麵條滑順彈牙，自助夾取現炸天婦羅選擇豐富。",
+      "description": "萬芳生活圈人氣極高的日式烏龍麵食堂，堅持自家製麵打造 Q 彈咬勁，無論清爽柴魚高湯、濃郁豚骨或拌入半熟溫泉蛋的明太子烏龍，配上酥脆炸蝦與唐揚雞都很滿足。",
+      "address": "台北市文山區興隆路三段117號",
+      "nearestExit": "萬芳社區站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "自家製烏龍麵",
+        "平價日式",
+        "現炸天婦羅",
+        "萬芳商圈"
+      ],
+      "googleMapsQuery": "米澤製麵（台北萬芳店） 台北市文山區興隆路三段117號",
+      "queueTip": {
+        "level": "low",
+        "label": "動線流暢",
+        "tip": "採自助點餐取炸物結帳，用餐翻桌速度快"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#273c4f",
+      "signText": "#f5f0e4",
+      "wallTone": "#f2ece2"
+    },
+    {
+      "id": "wc-05",
+      "slug": "singmathai-wanfang",
+      "name": "星馬泰料理餐廳",
+      "enName": "SingMaThai Southeast Asian Kitchen",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "異國",
+      "cuisine": "星馬泰南洋料理・舒肥海南雞飯・大馬椰漿飯・手作樓梯餅",
+      "priceTier": "$$",
+      "priceRange": "NT$180–340",
+      "rating": 4.5,
+      "reviewCount": "980+",
+      "accentColor": "#2d7a64",
+      "archetype": "shopfront",
+      "awningColor": "#2d7a64",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "星馬泰料理",
+      "signatureDishes": [
+        "舒肥海南雞腿飯",
+        "咖哩叻沙湯麵",
+        "手作高塔樓梯餅"
+      ],
+      "selectionReason": "萬芳商圈口碑極佳的南洋料理名店，海南雞嫩滑多汁、香脆浮誇的印度樓梯餅吸睛又好吃。",
+      "description": "匯集新加坡、馬來西亞與泰國經典風味的人氣餐館，招牌舒肥海南雞腿搭配雞油香飯與三色醬汁清爽不膩，香濃叻沙麵與現煎酥甜樓梯餅（Roti Tisu）更是每桌必點。",
+      "address": "台北市文山區興隆路三段112巷3號",
+      "nearestExit": "萬芳社區站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            870
+          ],
+          [
+            1050,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "海南雞飯",
+        "南洋料理",
+        "手作樓梯餅",
+        "高評價"
+      ],
+      "googleMapsQuery": "星馬泰料理餐廳 台北市文山區興隆路三段112巷3號",
+      "queueTip": {
+        "level": "medium",
+        "label": "用餐時段熱門",
+        "tip": "晚餐 18:30 後常需候位，樓梯餅現做值得點"
+      },
+      "storefrontStyle": "thai-seasia",
+      "signBg": "#1c5746",
+      "signText": "#fef3c7",
+      "wallTone": "#f4efe6"
+    },
+    {
+      "id": "wc-06",
+      "slug": "patio-46-american-bistro",
+      "name": "PATIO 46 沛緹歐美式餐廳",
+      "enName": "PATIO 46 American Restaurant",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "美式",
+      "cuisine": "正宗美式漢堡・炭烤豬肋排・早午餐・大螢幕球賽聚餐",
+      "priceTier": "$$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.5,
+      "reviewCount": "1,400+",
+      "accentColor": "#7a2e2e",
+      "archetype": "shopfront",
+      "awningColor": "#7a2e2e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.1,
+      "signShort": "PATIO 46",
+      "signatureDishes": [
+        "美式手作牛肉漢堡",
+        "炭烤煙燻豬肋排",
+        "派對炸物拼盤"
+      ],
+      "selectionReason": "由飯店行政主廚操刀的正宗美式餐廳，份量澎湃、氣氛熱鬧，是文山區聚餐慶生首選。",
+      "description": "寬敞挑高的美式工業風空間，供應多汁厚實的手打牛肉漢堡、慢烤入味的煙燻豬肋排與豐富早午餐拼盤，搭上大螢幕賽事轉播，適合與親友大口吃肉暢聊。",
+      "address": "台北市文山區興隆路三段112巷4弄46號1樓",
+      "nearestExit": "萬芳社區站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "美式漢堡",
+        "炭烤豬肋排",
+        "聚餐首選",
+        "文山區名店"
+      ],
+      "googleMapsQuery": "PATIO 46 沛緹歐美式餐廳 台北市文山區興隆路三段112巷4弄46號1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日建議訂位",
+        "tip": "週末聚餐人潮多，建議提前透過網路訂位"
+      },
+      "storefrontStyle": "steakhouse",
+      "signBg": "#521c1c",
+      "signText": "#f9e5c0",
+      "wallTone": "#efe8df"
+    },
+    {
+      "id": "wc-07",
+      "slug": "starbucks-wanfang",
+      "name": "星巴克（萬芳門市）",
+      "enName": "Starbucks (Wanfang)",
+      "phase": 1,
+      "zoneId": "wanfang-community",
+      "category": "咖啡",
+      "cuisine": "連鎖精品咖啡・那堤・焦糖瑪奇朵・輕食三明治",
+      "priceTier": "$$",
+      "priceRange": "NT$125–240",
+      "rating": 4.2,
+      "reviewCount": "620+",
+      "accentColor": "#1e5631",
+      "archetype": "shopfront",
+      "awningColor": "#1e5631",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "星巴克",
+      "signatureDishes": [
+        "經典那堤",
+        "焦糖瑪奇朵",
+        "起司牛肉可頌"
+      ],
+      "selectionReason": "萬芳生活圈交通最便利的穩定咖啡據點，清晨七點起供應現煮義式咖啡與烘焙輕食。",
+      "description": "位於興隆路三段核心據點的星巴克門市，明亮簡潔的空間提供各式經典義式咖啡、季節星冰樂與現烤鹹派三明治，適合通勤外帶或短暫歇腳。",
+      "address": "台北市文山區興隆路三段111號",
+      "nearestExit": "萬芳社區站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            420,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "連鎖咖啡",
+        "早起開門",
+        "輕食烘焙",
+        "萬芳生活圈"
+      ],
+      "googleMapsQuery": "星巴克（萬芳門市） 台北市文山區興隆路三段111號",
+      "queueTip": {
+        "level": "low",
+        "label": "出杯穩定",
+        "tip": "平日早晨 08:00–09:00 外帶較多，可用行動預點"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#143d22",
+      "signText": "#f4f7f2",
+      "wallTone": "#f3f1eb"
+    },
+    {
+      "id": "mz-01",
+      "slug": "the-who-bistro-muzha",
+      "name": "徙巷小餐酒 The Who Bistro",
+      "enName": "The Who Bistro (Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "餐酒館",
+      "cuisine": "木柵深夜餐酒館・創意義大利麵・下酒炸物・特色調酒",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–700",
+      "rating": 4.6,
+      "reviewCount": "380+",
+      "accentColor": "#36454f",
+      "archetype": "shopfront",
+      "awningColor": "#36454f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "徙巷小餐酒",
+      "signatureDishes": [
+        "松露野菇燉飯",
+        "特製香料烤雞翅",
+        "季節果香調酒"
+      ],
+      "selectionReason": "隱身木柵路三段巷弄的質感小餐酒館，一路營業至凌晨 00:30，是木柵難得的深夜微醺基地。",
+      "description": "藏在木柵路三段靜巷裡的溫暖小餐酒館，白天供應義大利麵與燉飯簡餐，入夜則搖身一變為放鬆小酌空間，創意調酒搭配酥香下酒菜深受在地年輕人喜愛。",
+      "address": "台北市文山區木柵路三段49巷12號",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ],
+        "tue": [],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1470
+          ]
+        ]
+      },
+      "tags": [
+        "營業至00:30",
+        "木柵餐酒館",
+        "調酒小酌",
+        "週二公休"
+      ],
+      "googleMapsQuery": "徙巷小餐酒 The Who Bistro 台北市文山區木柵路三段49巷12號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週末晚間熱門",
+        "tip": "週五、週六深夜座位有限，建議提前訂位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#232f36",
+      "signText": "#f5e1b8",
+      "wallTone": "#eee9e1"
+    },
+    {
+      "id": "mz-02",
+      "slug": "mcdonalds-muzha",
+      "name": "麥當勞（台北木柵店）",
+      "enName": "McDonald's (Taipei Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "速食",
+      "cuisine": "連鎖速食・經典大麥克・早餐滿福堡・營業至午夜",
+      "priceTier": "$",
+      "priceRange": "NT$120–220",
+      "rating": 4,
+      "reviewCount": "1,800+",
+      "accentColor": "#b82924",
+      "archetype": "shopfront",
+      "awningColor": "#b82924",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "麥當勞",
+      "signatureDishes": [
+        "大麥克套餐",
+        "豬肉滿福堡加蛋",
+        "麥脆雞"
+      ],
+      "selectionReason": "木柵路三段核心地標速食門市，每日 06:00–24:00 穩定供應早餐與午夜宵夜。",
+      "description": "位在木柵最熱鬧的木柵路三段街口，座位數充足、出餐迅速，是周邊學生讀書小歇與木柵居民深夜覓食的常駐據點。",
+      "address": "台北市文山區木柵路三段57號1樓",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "營業至24:00",
+        "連鎖速食",
+        "木柵商圈",
+        "早餐"
+      ],
+      "googleMapsQuery": "麥當勞（台北木柵店） 台北市文山區木柵路三段57號1樓",
+      "queueTip": {
+        "level": "low",
+        "label": "翻桌快",
+        "tip": "善用自助點餐機或 APP 預點可免去櫃檯排隊"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#991b1b",
+      "signText": "#facc15",
+      "wallTone": "#f5efe6",
+      "brandKey": "mcdonalds"
+    },
+    {
+      "id": "mz-03",
+      "slug": "mos-burger-muzha",
+      "name": "摩斯漢堡（木柵店）",
+      "enName": "MOS Burger (Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "速食",
+      "cuisine": "日式米漢堡・摩斯吉士漢堡・冰紅茶・營業至24:00",
+      "priceTier": "$",
+      "priceRange": "NT$120–230",
+      "rating": 4.1,
+      "reviewCount": "910+",
+      "accentColor": "#2f6b4f",
+      "archetype": "shopfront",
+      "awningColor": "#2f6b4f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "摩斯漢堡",
+      "signatureDishes": [
+        "海洋珍珠堡",
+        "摩斯鱈魚堡",
+        "現煮冰紅茶"
+      ],
+      "selectionReason": "木柵路三段另一間營業至 24:00 的人氣速食店，清爽日式米漢堡與紅茶適合各時段用餐。",
+      "description": "木柵鬧區少數開到午夜的日式漢堡門市，提供現點現做的米漢堡、酥脆和風炸雞與經典紅茶，早晨通勤與晚間宵夜皆能輕鬆享用。",
+      "address": "台北市文山區木柵路三段41-1號",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "營業至24:00",
+        "米漢堡",
+        "木柵路三段",
+        "連鎖速食"
+      ],
+      "googleMapsQuery": "摩斯漢堡（木柵店） 台北市文山區木柵路三段41-1號",
+      "queueTip": {
+        "level": "low",
+        "label": "座位舒適",
+        "tip": "現做米漢堡約等 5 分鐘，內用環境整潔安靜"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#1e4a35",
+      "signText": "#f7f1e1",
+      "wallTone": "#f5efe5"
+    },
+    {
+      "id": "mz-04",
+      "slug": "ruins-coffee-roasters-muzha",
+      "name": "小廢墟咖啡 Ruins Coffee Roasters",
+      "enName": "Ruins Coffee Roasters (Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "咖啡",
+      "cuisine": "景美溪畔老倉庫咖啡・自家烘焙單品・手沖・肉桂捲",
+      "priceTier": "$$",
+      "priceRange": "NT$160–300",
+      "rating": 4.5,
+      "reviewCount": "2,400+",
+      "accentColor": "#5a4a3f",
+      "archetype": "shopfront",
+      "awningColor": "#5a4a3f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "小廢墟咖啡",
+      "signatureDishes": [
+        "自家烘焙手沖咖啡",
+        "小廢墟冰拿鐵",
+        "手作肉桂捲與司康"
+      ],
+      "selectionReason": "木柵最具代表性的文青地標咖啡館，由景美溪畔廢棄水電倉庫改造，烘豆實力與空間氛圍皆一流。",
+      "description": "保留斑駁磚牆、老件家具與高挑閣樓的廢墟美學咖啡館，緊鄰景美溪堤防。自家烘焙單品豆風味明亮純淨，午後在自然採光下品一杯手沖配手作甜點極具魅力。",
+      "address": "台北市文山區木柵路三段242號",
+      "nearestExit": "木柵站步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            780,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            780,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            780,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            780,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            780,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            780,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "老屋廢墟風",
+        "自家烘焙",
+        "木柵地標咖啡",
+        "週一公休"
+      ],
+      "googleMapsQuery": "小廢墟咖啡 Ruins Coffee Roasters 台北市文山區木柵路三段242號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末易客滿",
+        "tip": "週末 14:00–17:00 常客滿，建議開店後不久前往"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3b3029",
+      "signText": "#f4e6d2",
+      "wallTone": "#ebe4da"
+    },
+    {
+      "id": "mz-05",
+      "slug": "sanlaocun-muzha",
+      "name": "三老村",
+      "enName": "Sanlaocun Village Eatery",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "台菜",
+      "cuisine": "木柵老字號眷村味・山東燒雞・冰鎮醬豬腳・手工水餃",
+      "priceTier": "$$",
+      "priceRange": "NT$150–320",
+      "rating": 4.2,
+      "reviewCount": "1,100+",
+      "accentColor": "#8c2d23",
+      "archetype": "shopfront",
+      "awningColor": "#8c2d23",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "三老村",
+      "signatureDishes": [
+        "招牌山東燒雞",
+        "冰鎮醬豬腳",
+        "手工高麗菜水餃"
+      ],
+      "selectionReason": "木柵路三段飄香數十年的經典眷村味名店，酸香開胃的山東燒雞與各式滷味小菜遠近馳名。",
+      "description": "深受文山區老饕喜愛的眷村風味麵食小館，必點撕得細緻、淋滿蒜醋汁的山東燒雞與 Q 彈冰鎮豬腳，搭配紮實手工水餃或熱騰騰牛肉麵，滿滿懷舊好滋味。",
+      "address": "台北市文山區木柵路三段5號",
+      "nearestExit": "木柵站步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "山東燒雞",
+        "眷村老店",
+        "手工水餃",
+        "週日公休"
+      ],
+      "googleMapsQuery": "三老村 台北市文山區木柵路三段5號",
+      "queueTip": {
+        "level": "medium",
+        "label": "外帶滷味多",
+        "tip": "晚餐時段山東燒雞熱門，建議提前預訂外帶"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#631d16",
+      "signText": "#fbe6c0",
+      "wallTone": "#f4ece0"
+    },
+    {
+      "id": "mz-06",
+      "slug": "zhiri-shokudo-muzha",
+      "name": "知日食堂",
+      "enName": "Zhiri Local Eatery",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "小吃",
+      "cuisine": "木柵集應廟旁巷弄小吃・蚵仔滷肉飯・綜合麵線・蒸蛋湯",
+      "priceTier": "$",
+      "priceRange": "NT$75–150",
+      "rating": 4.5,
+      "reviewCount": "320+",
+      "accentColor": "#9a5b25",
+      "archetype": "shopfront",
+      "awningColor": "#9a5b25",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "知日食堂",
+      "signatureDishes": [
+        "肥美蚵仔滷肉飯",
+        "大腸蚵仔綜合麵線",
+        "古早味蒸蛋湯"
+      ],
+      "selectionReason": "隱身木柵集應廟旁保儀路巷弄的高評價台式小食堂，滷肉飯鋪滿鮮蚵與叉燒肉超具特色。",
+      "description": "乾淨明亮的保儀路在地人氣小吃，招牌蚵仔滷肉飯將鹹香手切滷肉與飽滿鮮蚵完美結合，配上滑嫩古早味蒸蛋湯與軟嫩知日叉燒，是木柵市場周邊隱藏版好店。",
+      "address": "台北市文山區保儀路74巷7號",
+      "nearestExit": "木柵站步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            600,
+            810
+          ],
+          [
+            1020,
+            1170
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            810
+          ],
+          [
+            1020,
+            1170
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            810
+          ],
+          [
+            1020,
+            1170
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            810
+          ],
+          [
+            1020,
+            1170
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            810
+          ],
+          [
+            1020,
+            1170
+          ]
+        ],
+        "sat": [
+          [
+            480,
+            810
+          ]
+        ]
+      },
+      "tags": [
+        "蚵仔滷肉飯",
+        "保儀路美食",
+        "集應廟旁",
+        "週日公休"
+      ],
+      "googleMapsQuery": "知日食堂 台北市文山區保儀路74巷7號",
+      "queueTip": {
+        "level": "medium",
+        "label": "午餐熱門",
+        "tip": "週六僅營業早午餐時段至 13:30，建議早點來"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#6b3d16",
+      "signText": "#fdf0d5",
+      "wallTone": "#f4ede2"
+    },
+    {
+      "id": "mz-07",
+      "slug": "maixiangyuan-pizza-muzha",
+      "name": "麥香園手工披薩",
+      "enName": "Maixiangyuan Handmade Pizza",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "義式",
+      "cuisine": "木柵站對面創意手工披薩・麻辣臭豆腐披薩・青醬義大利麵",
+      "priceTier": "$$",
+      "priceRange": "NT$180–340",
+      "rating": 4.4,
+      "reviewCount": "460+",
+      "accentColor": "#b54832",
+      "archetype": "shopfront",
+      "awningColor": "#b54832",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "麥香園披薩",
+      "signatureDishes": [
+        "麻辣臭豆腐手工披薩",
+        "羅勒青醬義大利麵",
+        "經典瑪格麗特披薩"
+      ],
+      "selectionReason": "就在捷運木柵站正對面的創意手工披薩店，把台式麻辣臭豆腐融入現烤餅皮驚豔無數饕客。",
+      "description": "距離木柵站步行僅兩分鐘的溫馨披薩小館，現桿薄脆餅皮香氣十足。最具話題的麻辣臭豆腐披薩鹹香過癮，搭配主廚自製濃郁青醬義大利麵，是在地人私藏口袋名單。",
+      "address": "台北市文山區木柵路四段38號",
+      "nearestExit": "木柵站步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            840
+          ],
+          [
+            960,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "麻辣臭豆腐披薩",
+        "手工披薩",
+        "木柵站正對面",
+        "創意台味"
+      ],
+      "googleMapsQuery": "麥香園手工披薩 台北市文山區木柵路四段38號",
+      "queueTip": {
+        "level": "low",
+        "label": "現點現烤",
+        "tip": "披薩現烤約需 15 分鐘，外帶可先電話預訂"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#7d2f20",
+      "signText": "#fff0d9",
+      "wallTone": "#f5ece1"
+    },
+    {
+      "id": "mz-08",
+      "slug": "muzha-pan-fried-buns",
+      "name": "木柵水煎包",
+      "enName": "Muzha Pan-Fried Buns",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "小吃",
+      "cuisine": "木柵市場數十年排隊名攤・拳頭大水煎包・招牌玉米肉包",
+      "priceTier": "$",
+      "priceRange": "NT$25–75",
+      "rating": 4.4,
+      "reviewCount": "920+",
+      "accentColor": "#3a6b52",
+      "archetype": "shopfront",
+      "awningColor": "#3a6b52",
+      "roofStyle": "cutaway",
+      "widthScale": 0.94,
+      "signShort": "木柵水煎包",
+      "signatureDishes": [
+        "招牌玉米鮮肉水煎包",
+        "韭菜冬粉水煎包",
+        "高麗菜素水煎包"
+      ],
+      "selectionReason": "飄香數十年的木柵市場超人氣銅板點心，個頭如拳頭般紮實飽滿，獨特玉米肉包必吃。",
+      "description": "緊鄰木柵市場的排隊水煎包老攤，手工現包厚實老麵外皮煎至兩面金黃焦脆，咬開滿滿高麗菜甜脆多汁，其中鮮甜多汁的「玉米肉包」更是許多木柵人的童年回憶。",
+      "address": "台北市文山區指南路一段46號",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            510,
+            1020
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            510,
+            1020
+          ]
+        ],
+        "wed": [
+          [
+            510,
+            1020
+          ]
+        ],
+        "thu": [],
+        "fri": [
+          [
+            510,
+            1020
+          ]
+        ],
+        "sat": [
+          [
+            510,
+            1020
+          ]
+        ]
+      },
+      "tags": [
+        "銅板點心",
+        "木柵市場",
+        "玉米肉包",
+        "週一四公休"
+      ],
+      "googleMapsQuery": "木柵水煎包 台北市文山區指南路一段46號",
+      "queueTip": {
+        "level": "medium",
+        "label": "出爐即搶空",
+        "tip": "剛起鍋時最酥脆，遇大單購買可能需等下一鍋約 10 分鐘"
+      },
+      "storefrontStyle": "stall-steam",
+      "signBg": "#254a37",
+      "signText": "#f6efd8",
+      "wallTone": "#f4eee4"
+    },
+    {
+      "id": "mz-09",
+      "slug": "pangjia-pork-thick-soup-muzha",
+      "name": "龐家肉羹",
+      "enName": "Pangjia Pork Thick Soup (Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "小吃",
+      "cuisine": "木柵超人氣早午餐小吃・手工赤肉羹・五穀油飯・味噌湯加整顆蒸蛋",
+      "priceTier": "$",
+      "priceRange": "NT$65–130",
+      "rating": 4.4,
+      "reviewCount": "980+",
+      "accentColor": "#7c4a2d",
+      "archetype": "shopfront",
+      "awningColor": "#7c4a2d",
+      "roofStyle": "cutaway",
+      "widthScale": 0.96,
+      "signShort": "龐家肉羹",
+      "signatureDishes": [
+        "手工赤肉羹麵",
+        "五穀油飯",
+        "味噌湯加整顆蒸蛋"
+      ],
+      "selectionReason": "木柵在地人氣爆棚的古早味早餐小吃，赤肉羹滑嫩彈牙，味噌湯放進整顆蒸蛋更是招牌必點。",
+      "description": "飄香木柵多年的高人氣古早味肉羹老店，堅持手工醃製赤肉條裹薄粉現煮，湯頭鮮甜微勾芡；內行熟客還會點一碗味噌蒸蛋湯配五穀油飯，是早起覓食的銅板極品。",
+      "address": "台北市文山區新光路一段193號",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "02-8661-9286",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            360,
+            810
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            810
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            810
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            810
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            810
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            810
+          ]
+        ]
+      },
+      "tags": [
+        "手工赤肉羹",
+        "味噌蒸蛋湯",
+        "銅板早午餐",
+        "週日公休"
+      ],
+      "googleMapsQuery": "龐家肉羹 台北市文山區新光路一段193號",
+      "queueTip": {
+        "level": "medium",
+        "label": "早午餐熱鬧",
+        "tip": "平日上午與週六生意極佳，熱門蒸蛋常提早賣完"
+      },
+      "storefrontStyle": "stall-soup",
+      "signBg": "#522e19",
+      "signText": "#fde9c9",
+      "wallTone": "#f4ede2"
+    },
+    {
+      "id": "mz-10",
+      "slug": "louisa-coffee-muzha",
+      "name": "路易莎咖啡（木柵直營店）",
+      "enName": "Louisa Coffee (Muzha)",
+      "phase": 1,
+      "zoneId": "muzha",
+      "category": "咖啡",
+      "cuisine": "直營連鎖咖啡・莊園拿鐵・輕食三明治・讀書辦公",
+      "priceTier": "$",
+      "priceRange": "NT$75–160",
+      "rating": 4.1,
+      "reviewCount": "520+",
+      "accentColor": "#c2591a",
+      "archetype": "shopfront",
+      "awningColor": "#c2591a",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "路易莎咖啡",
+      "signatureDishes": [
+        "莊園級拿鐵",
+        "燻雞佛卡夏三明治",
+        "黑糖雪點奶茶"
+      ],
+      "selectionReason": "木柵路三段核心地段直營門市，營業時間長至 21:00，空間明亮是通勤與閱讀好去處。",
+      "description": "緊鄰木柵路三段主街的路易莎直營店，從早晨七點半營業至晚間九點，提供穩定高品質的義式咖啡、茶飲與多款輕食早午餐。",
+      "address": "台北市文山區木柵路三段63號",
+      "nearestExit": "木柵站步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            450,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "直營咖啡",
+        "木柵路三段",
+        "輕食早餐",
+        "營業至21:00"
+      ],
+      "googleMapsQuery": "路易莎咖啡（木柵直營店） 台北市文山區木柵路三段63號",
+      "queueTip": {
+        "level": "low",
+        "label": "座位寬敞",
+        "tip": "平日下午安靜好坐，適合讀書或使用筆電"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#8c3c0e",
+      "signText": "#fff5e6",
+      "wallTone": "#f5efe6"
     },
     {
       "id": "nc-01",

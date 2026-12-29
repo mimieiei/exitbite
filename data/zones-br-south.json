@@ -17,7 +17,8 @@
       "subtitle": "復興南路一段・安東街・大安路一段・SOGO 轉乘商圈經典名店與宵夜",
       "landmarkType": "mrt-zhongxiao-fuxing",
       "busStopLabel": "捷運忠孝復興站",
-      "youbikeStationNo": "500101247"
+      "youbikeStationNo": "500101247",
+      "storeCount": 18
     },
     {
       "id": "daan",
@@ -33,7 +34,8 @@
       "subtitle": "信義路四段・四維路・信維市場刀切麵、頂級鍋物與大安深夜酒場",
       "landmarkType": "mrt-daan",
       "busStopLabel": "捷運大安站",
-      "youbikeStationNo": "500101134"
+      "youbikeStationNo": "500101134",
+      "storeCount": 18
     },
     {
       "id": "tech-building",
@@ -49,7 +51,8 @@
       "subtitle": "和平東路二段118巷・瑞安街・成功國宅人氣麵食、拉麵與深夜咖啡",
       "landmarkType": "mrt-tech-building",
       "busStopLabel": "捷運科技大樓站",
-      "youbikeStationNo": "500101001"
+      "youbikeStationNo": "500101001",
+      "storeCount": 18
     },
     {
       "id": "ntue",
@@ -65,7 +68,8 @@
       "subtitle": "和平東路二段・臥龍街・敦化南路二段學生高 CP 值正餐與深夜食堂",
       "landmarkType": "campus-ntue",
       "busStopLabel": "國立臺北教育大學",
-      "youbikeStationNo": "500101166"
+      "youbikeStationNo": "500101166",
+      "storeCount": 18
     },
     {
       "id": "liuzhangli",
@@ -85,6 +89,40 @@
       "storeCount": 18
     },
     {
+      "id": "linguang",
+      "name": "麟光站",
+      "enName": "LINGUANG",
+      "shortEnName": "LINGUANG",
+      "code": "BR06",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "和平東路三段・富陽街・臥龍街・炭烤厚燒餅與老饕砂鍋雞湯",
+      "landmarkType": "mrt-linguang",
+      "busStopLabel": "捷運麟光站",
+      "youbikeStationNo": "500101100",
+      "storeCount": 10
+    },
+    {
+      "id": "xinhai",
+      "name": "辛亥站",
+      "enName": "XINHAI",
+      "shortEnName": "XINHAI",
+      "code": "BR05",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "辛亥路四段・興隆路二段・興德市場三代麵攤與靜巷自家烘焙咖啡",
+      "landmarkType": "mrt-xinhai",
+      "busStopLabel": "捷運辛亥站",
+      "youbikeStationNo": "500105023",
+      "storeCount": 6
+    },
+    {
       "id": "wanfang-hospital",
       "name": "萬芳醫院站",
       "enName": "WANFANG HOSPITAL",
@@ -100,6 +138,40 @@
       "busStopLabel": "捷運萬芳醫院站",
       "youbikeStationNo": "500105048",
       "storeCount": 18
+    },
+    {
+      "id": "wanfang-community",
+      "name": "萬芳社區站",
+      "enName": "WANFANG COMMUNITY",
+      "shortEnName": "WANFANG COMM.",
+      "code": "BR03",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "萬芳路・萬美街山坡社區靜巷餐酒館、手作早午餐與人氣南洋料理",
+      "landmarkType": "mrt-wanfang-community",
+      "busStopLabel": "捷運萬芳社區站",
+      "youbikeStationNo": "500105021",
+      "storeCount": 7
+    },
+    {
+      "id": "muzha",
+      "name": "木柵站",
+      "enName": "MUZHA",
+      "shortEnName": "MUZHA",
+      "code": "BR02",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "木柵路三四段・保儀路・木柵市場老店、景美溪畔老屋咖啡與餐酒館",
+      "landmarkType": "mrt-muzha",
+      "busStopLabel": "捷運木柵站",
+      "youbikeStationNo": "500105020",
+      "storeCount": 10
     },
     {
       "id": "nccu",
@@ -132,7 +204,8 @@
       "subtitle": "新光路二段・貓空纜車百萬夜景茶坊・木柵老街茶餐與深夜宵夜",
       "landmarkType": "mrt-taipei-zoo",
       "busStopLabel": "捷運動物園站",
-      "youbikeStationNo": "500105019"
+      "youbikeStationNo": "500105019",
+      "storeCount": 18
     }
   ]
 }

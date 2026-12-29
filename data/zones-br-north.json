@@ -17,7 +17,25 @@
       "subtitle": "錦州街・興安街・民權東路三段溫體牛、花膠雞鍋與深夜居酒屋",
       "landmarkType": "mrt-zhongshan-junior-high",
       "busStopLabel": "捷運中山國中站",
-      "youbikeStationNo": "500107024"
+      "youbikeStationNo": "500107024",
+      "storeCount": 18
+    },
+    {
+      "id": "songshan-airport",
+      "name": "松山機場站",
+      "enName": "SONGSHAN AIRPORT",
+      "shortEnName": "SONGSHAN AIRP.",
+      "code": "BR13",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 1,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "松山機場航廈美食廣場・跑道第一排賞機咖啡與敦化北路人氣名店",
+      "landmarkType": "mrt-songshan-airport",
+      "busStopLabel": "捷運松山機場站",
+      "youbikeStationNo": "500110086",
+      "storeCount": 10
     },
     {
       "id": "dazhi",
@@ -33,7 +51,8 @@
       "subtitle": "北安路・明水路老字號鹽酥雞、米粉湯、豆花與港式合菜名店",
       "landmarkType": "mrt-dazhi",
       "busStopLabel": "捷運大直站",
-      "youbikeStationNo": "500107011"
+      "youbikeStationNo": "500107011",
+      "storeCount": 18
     },
     {
       "id": "usc",
@@ -49,7 +68,8 @@
       "subtitle": "大直街46巷・實踐大學學生高 CP 值義大利麵、涼麵與深夜烤物",
       "landmarkType": "campus-usc",
       "busStopLabel": "實踐大學",
-      "youbikeStationNo": "500107005"
+      "youbikeStationNo": "500107005",
+      "storeCount": 18
     },
     {
       "id": "jiannan-rd",
@@ -65,7 +85,8 @@
       "subtitle": "美麗華摩天輪・春大直・樂群二三路星級牛排、餐酒與深夜燒鳥",
       "landmarkType": "mrt-jiannan-rd",
       "busStopLabel": "捷運劍南路站",
-      "youbikeStationNo": "500107008"
+      "youbikeStationNo": "500107008",
+      "storeCount": 18
     },
     {
       "id": "xihu",
@@ -102,6 +123,23 @@
       "storeCount": 18
     },
     {
+      "id": "wende",
+      "name": "文德站",
+      "enName": "WENDE",
+      "shortEnName": "WENDE",
+      "code": "BR18",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 2,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "文德路・碧湖公園・內湖高中周邊湖景咖啡、老字號台菜與人氣麵食",
+      "landmarkType": "mrt-wende",
+      "busStopLabel": "捷運文德站",
+      "youbikeStationNo": "500108028",
+      "storeCount": 13
+    },
+    {
       "id": "neihu",
       "name": "內湖站",
       "enName": "NEIHU",
@@ -117,6 +155,74 @@
       "busStopLabel": "捷運內湖站",
       "youbikeStationNo": "500108082",
       "storeCount": 18
+    },
+    {
+      "id": "dahu-park",
+      "name": "大湖公園站",
+      "enName": "DAHU PARK",
+      "shortEnName": "DAHU PARK",
+      "code": "BR20",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 2,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "成功路五段・大湖山莊街・錦帶橋周邊親子美式、歐風餐館與客家老味",
+      "landmarkType": "mrt-dahu-park",
+      "busStopLabel": "捷運大湖公園站",
+      "youbikeStationNo": "500108016",
+      "storeCount": 6
+    },
+    {
+      "id": "huzhou",
+      "name": "葫洲站",
+      "enName": "HUZHOU",
+      "shortEnName": "HUZHOU",
+      "code": "BR21",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 2,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "康寧路三段・民權東路六段・康寧大學生活圈人氣便當、深夜鍋物與甜點",
+      "landmarkType": "mrt-huzhou",
+      "busStopLabel": "捷運葫洲站",
+      "youbikeStationNo": "500108057",
+      "storeCount": 12
+    },
+    {
+      "id": "donghu",
+      "name": "東湖站",
+      "enName": "DONGHU",
+      "shortEnName": "DONGHU",
+      "code": "BR22",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 2,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "東湖路・五分街・安康路在地人氣水餃、泡系拉麵與 24H 深夜宵夜街",
+      "landmarkType": "mrt-donghu",
+      "busStopLabel": "捷運東湖站",
+      "youbikeStationNo": "500108110",
+      "storeCount": 18
+    },
+    {
+      "id": "nangang-software-park",
+      "name": "南港軟體園區站",
+      "enName": "NANGANG SOFTWARE PARK",
+      "shortEnName": "NANGANG SWP",
+      "code": "BR23",
+      "badge": "BR",
+      "kind": "mrt",
+      "phase": 2,
+      "accentColor": "#c48c31",
+      "lineColor": "#c48c31",
+      "subtitle": "三重路・經貿二路・中信好食城與 LaLaport 科技園區商務聚餐美食",
+      "landmarkType": "mrt-nangang-software-park",
+      "busStopLabel": "捷運南港軟體園區站",
+      "youbikeStationNo": "500111097",
+      "storeCount": 13
     },
     {
       "id": "nangang-exhibition",

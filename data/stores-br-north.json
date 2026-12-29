@@ -1727,6 +1727,932 @@
       "googleMapsQuery": "鼎記水餃 錦州店 台北市中山區錦州街429號"
     },
     {
+      "id": "sa-01",
+      "slug": "meowvelous-dunbei-club",
+      "name": "貓下去敦北俱樂部",
+      "enName": "Meowvelous Taipei Dunbei Club",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "餐酒館",
+      "cuisine": "台北指標新台味餐酒館・冠軍薯條・台北涼麵・創意調酒",
+      "priceTier": "$$$",
+      "priceRange": "NT$600–1,100",
+      "rating": 4.3,
+      "reviewCount": "4,200+",
+      "accentColor": "#2d3a4b",
+      "archetype": "shopfront",
+      "awningColor": "#2d3a4b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "貓下去敦北",
+      "signatureDishes": [
+        "冠軍薯條佐大蒜美乃滋",
+        "招牌台北涼麵",
+        "排骨飯與創意調酒"
+      ],
+      "selectionReason": "敦化北路近松山機場的台北傳奇餐酒館，營業至 23:00，是接送機聚會與深夜微醺地標。",
+      "description": "以當代摩登風格重新詮釋台北飲食文化的知名俱樂部餐酒館，招牌冠軍薯條、椒麻涼麵、脆皮炸雞與多款主題調酒皆極具記憶點，氣氛熱鬧迷人。",
+      "address": "台北市松山區敦化北路218號",
+      "nearestExit": "松山機場站 3 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1380
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "tue": [],
+        "wed": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "營業至23:00",
+        "台北指標餐酒館",
+        "冠軍薯條",
+        "週二公休"
+      ],
+      "googleMapsQuery": "貓下去敦北俱樂部 台北市松山區敦化北路218號",
+      "queueTip": {
+        "level": "high",
+        "label": "務必訂位",
+        "tip": "晚間與週末極為熱門，強烈建議提前線上預訂"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#1b2430",
+      "signText": "#f5d896",
+      "wallTone": "#ece7df"
+    },
+    {
+      "id": "sa-02",
+      "slug": "fujin-tree-taiwanese-cuisine-dunbei",
+      "name": "富錦樹台菜香檳（敦北店）",
+      "enName": "Fujin Tree Taiwanese Cuisine & Champagne (Dunbei)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "台菜",
+      "cuisine": "米其林一星時尚台菜・樹子水蓮・老皮嫩肉・香檳搭餐",
+      "priceTier": "$$$",
+      "priceRange": "NT$900–1,600",
+      "rating": 4.4,
+      "reviewCount": "2,900+",
+      "accentColor": "#3f5e4d",
+      "archetype": "shopfront",
+      "awningColor": "#3f5e4d",
+      "roofStyle": "cutaway",
+      "widthScale": 1.14,
+      "signShort": "富錦樹台菜",
+      "signatureDishes": [
+        "松花蒼蠅頭",
+        "樹子炒水蓮",
+        "特調棗泥蜜汁排骨"
+      ],
+      "selectionReason": "連續多年榮獲米其林一星的創始旗艦店，坐落敦化北路綠蔭巷弄，是宴請國際旅客首選。",
+      "description": "將精緻台菜料理結合法式香檳慢食美學的米其林一星名店，綠意滿盈的明亮空間搭配細膩不油膩的經典台菜，距離松山機場僅步行可達，極具國際代表性。",
+      "address": "台北市松山區敦化北路199巷17號1樓",
+      "nearestExit": "松山機場站 3 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            720,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            720,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "米其林一星",
+        "時尚台菜",
+        "商務宴客",
+        "敦化北路"
+      ],
+      "googleMapsQuery": "富錦樹台菜香檳（敦北店） 台北市松山區敦化北路199巷17號1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "強烈建議訂位",
+        "tip": "平日商務午餐與週末聚餐皆熱門，務必提前預約"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#274032",
+      "signText": "#f7ead0",
+      "wallTone": "#f3efe7"
+    },
+    {
+      "id": "sa-03",
+      "slug": "bohe-coffee-minzu",
+      "name": "波赫士領地精品咖啡館（民族店）",
+      "enName": "Bohe Specialty Coffee (Minzu Runway View)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "咖啡",
+      "cuisine": "機場跑道第一排賞機咖啡・提拉米蘇・千層蛋糕・德國豬腳",
+      "priceTier": "$$",
+      "priceRange": "NT$240–480",
+      "rating": 4.6,
+      "reviewCount": "1,500+",
+      "accentColor": "#5c4b3b",
+      "archetype": "shopfront",
+      "awningColor": "#5c4b3b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "波赫士領地",
+      "signatureDishes": [
+        "麥森瓷器精品咖啡",
+        "招牌義式提拉米蘇",
+        "脆皮德國豬腳"
+      ],
+      "selectionReason": "獨棟純白三層樓坐擁松山機場跑道第一排視野，邊喝精品咖啡邊近距離看飛機起降。",
+      "description": "飛機迷與跑咖族必訪的民族東路景觀咖啡館，大片落地窗直面松山機場跑道，搭配德國麥森瓷器盛裝的精品咖啡、綿密提拉米蘇與義式烤半雞，寵物友善且氣氛絕佳。",
+      "address": "台北市中山區民族東路478號",
+      "nearestExit": "松山機場站 3 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            540,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            540,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "賞機第一排",
+        "寵物友善",
+        "提拉米蘇",
+        "精品咖啡"
+      ],
+      "googleMapsQuery": "波赫士領地精品咖啡館（民族店） 台北市中山區民族東路478號",
+      "queueTip": {
+        "level": "high",
+        "label": "窗邊位熱門",
+        "tip": "二、三樓面跑道景觀席最搶手，建議預約訂位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#3e3126",
+      "signText": "#f8ecd8",
+      "wallTone": "#f6f3ee"
+    },
+    {
+      "id": "sa-04",
+      "slug": "jizhihaowei-tsa",
+      "name": "極之好味（松山機場店）",
+      "enName": "The Best Way Cantonese Roast (TSA T2)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "燒臘",
+      "cuisine": "香港鏞記名廚主理・脆皮燒肉・叉燒燒鴨・冰火菠蘿油",
+      "priceTier": "$$",
+      "priceRange": "NT$220–360",
+      "rating": 4.3,
+      "reviewCount": "280+",
+      "accentColor": "#9b2c2c",
+      "archetype": "shopfront",
+      "awningColor": "#9b2c2c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "極之好味",
+      "signatureDishes": [
+        "名廚招牌叉燒飯",
+        "化皮脆皮燒肉",
+        "冰火菠蘿油配絲襪奶茶"
+      ],
+      "selectionReason": "由前香港鏞記名廚楊華志主理、進駐松山機場第二航廈 2F 美食廣場的精品港式燒臘。",
+      "description": "主打正宗粵式燒味工法，焦香蜜汁叉燒、酥脆化皮燒肉與油亮燒鴨皆以個人套餐呈現，搭機前就能在航廈裡輕鬆品嚐星級港味與冰火菠蘿油。",
+      "address": "台北市松山區敦化北路340-10號 第二航廈2樓",
+      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "航廈美食",
+        "名廚港式燒臘",
+        "冰火菠蘿油",
+        "第二航廈2F"
+      ],
+      "googleMapsQuery": "極之好味（松山機場店） 台北市松山區敦化北路340-10號 第二航廈2樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "午餐時段排隊",
+        "tip": "12:00–13:30 搭機旅客與上班族較多，出餐俐落"
+      },
+      "storefrontStyle": "hk-roast",
+      "signBg": "#741d1d",
+      "signText": "#fef0c7",
+      "wallTone": "#f4ece0"
+    },
+    {
+      "id": "sa-05",
+      "slug": "pinchuanlan-tsa",
+      "name": "品川蘭（松山機場店）",
+      "enName": "Pin Chuan Lan Beef Noodles (TSA T1)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "麵飯",
+      "cuisine": "第一航廈精品牛肉麵・川味紅燒・蘭味清燉・帶骨牛小排麵",
+      "priceTier": "$$",
+      "priceRange": "NT$260–420",
+      "rating": 4.2,
+      "reviewCount": "640+",
+      "accentColor": "#7c3426",
+      "archetype": "shopfront",
+      "awningColor": "#7c3426",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "品川蘭",
+      "signatureDishes": [
+        "川味紅燒滿漢牛肉麵",
+        "蘭味清燉牛肉麵",
+        "斤餅捲牛肉"
+      ],
+      "selectionReason": "松山機場第一航廈 2F 最具代表性的中式牛肉麵名店，無論出國前暖胃或迎賓皆合適。",
+      "description": "將川味紅燒與甘甜清燉兩大派系牛肉麵精緻呈現，湯頭濃郁不膩、牛腱軟嫩入味，搭配現烙酥香的斤餅捲牛肉，讓旅客在登機前就能嚐到道地台灣牛肉麵。",
+      "address": "台北市松山區敦化北路340-9號 第一航廈2樓",
+      "nearestExit": "松山機場站 1 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "第一航廈2F",
+        "精品牛肉麵",
+        "斤餅捲牛肉",
+        "迎賓暖胃"
+      ],
+      "googleMapsQuery": "品川蘭（松山機場店） 台北市松山區敦化北路340-9號 第一航廈2樓",
+      "queueTip": {
+        "level": "low",
+        "label": "內用寬敞",
+        "tip": "國際線航班起降前後較熱鬧，一般時段入座順暢"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#592217",
+      "signText": "#fae6c2",
+      "wallTone": "#f3ebdf"
+    },
+    {
+      "id": "sa-06",
+      "slug": "wuhuama-tsa",
+      "name": "五花馬水餃館（松山機場店）",
+      "enName": "Wuhuama Dumplings (TSA T2)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "麵飯",
+      "cuisine": "第二航廈美食廣場・多口味水餃・牛肉捲餅・小米粥",
+      "priceTier": "$",
+      "priceRange": "NT$130–240",
+      "rating": 4,
+      "reviewCount": "410+",
+      "accentColor": "#b45309",
+      "archetype": "shopfront",
+      "awningColor": "#b45309",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "五花馬水餃",
+      "signatureDishes": [
+        "高麗菜鮮肉水餃",
+        "酥香牛肉捲餅",
+        "酸辣湯"
+      ],
+      "selectionReason": "松山機場第二航廈 2F 平價親切的中式麵食選擇，水餃與現烙捲餅快速又飽足。",
+      "description": "進駐第二航廈二樓美食廣場的知名水餃連鎖，供應高麗菜、韭菜、鮮蝦等多種水餃與香酥牛肉捲餅，適合帶長輩小孩候機或看飛機順道用餐。",
+      "address": "台北市松山區敦化北路340-10號 第二航廈2樓",
+      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "第二航廈2F",
+        "手工水餃",
+        "牛肉捲餅",
+        "平價正餐"
+      ],
+      "googleMapsQuery": "五花馬水餃館（松山機場店） 台北市松山區敦化北路340-10號 第二航廈2樓",
+      "queueTip": {
+        "level": "low",
+        "label": "出餐快速",
+        "tip": "美食廣場座位充裕，取餐迅速不趕時間"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5eee4",
+      "brandKey": "wuhuama"
+    },
+    {
+      "id": "sa-07",
+      "slug": "tkk-fried-chicken-tsa",
+      "name": "頂呱呱（松山機場店）",
+      "enName": "TKK Fried Chicken (TSA T2)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "速食",
+      "cuisine": "台灣本土炸雞・招牌呱呱包・地瓜薯條・原味炸雞",
+      "priceTier": "$",
+      "priceRange": "NT$140–240",
+      "rating": 4.1,
+      "reviewCount": "520+",
+      "accentColor": "#c2410c",
+      "archetype": "shopfront",
+      "awningColor": "#c2410c",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "頂呱呱",
+      "signatureDishes": [
+        "招牌油飯呱呱包",
+        "台式原味炸雞",
+        "黃金地瓜薯條"
+      ],
+      "selectionReason": "台灣本土最具代表性的炸雞品牌進駐第二航廈 2F，呱呱包與地瓜薯條是離台前必吃滋味。",
+      "description": "位於第二航廈美食街的頂呱呱門市，現炸多汁的台味炸雞、包著香菇油飯的獨門呱呱包與綿密甜香的地瓜薯條，搭配微甜紅茶雪泥超涮嘴。",
+      "address": "台北市松山區敦化北路340-10號 第二航廈2樓",
+      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            600,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            600,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "台灣炸雞",
+        "呱呱包",
+        "第二航廈2F",
+        "地瓜薯條"
+      ],
+      "googleMapsQuery": "頂呱呱（松山機場店） 台北市松山區敦化北路340-10號 第二航廈2樓",
+      "queueTip": {
+        "level": "low",
+        "label": "取餐快速",
+        "tip": "可外帶至 3F 觀景台附近休息區輕鬆享用"
+      },
+      "storefrontStyle": "stall-fry",
+      "signBg": "#9a3412",
+      "signText": "#fffbeb",
+      "wallTone": "#f6efe6"
+    },
+    {
+      "id": "sa-08",
+      "slug": "hanlin-tea-room-tsa",
+      "name": "翰林茶館（松山機場店）",
+      "enName": "Hanlin Tea Room (TSA T1)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "茶飲",
+      "cuisine": "原創珍珠奶茶・茶膳鍋物・功夫茶麵・第一航廈2F",
+      "priceTier": "$$",
+      "priceRange": "NT$180–380",
+      "rating": 4,
+      "reviewCount": "370+",
+      "accentColor": "#4a5d4e",
+      "archetype": "shopfront",
+      "awningColor": "#4a5d4e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "翰林茶館",
+      "signatureDishes": [
+        "原創黑珍珠鮮奶茶",
+        "功夫茶麵套餐",
+        "花雕雞茶膳"
+      ],
+      "selectionReason": "進駐第一航廈 2F 的台灣原創珍珠奶茶名店，登機前來杯現搖珍奶配熱茶麵最對味。",
+      "description": "承襲台南發源的經典茶館風華，供應茶香醇厚的原創珍珠奶茶、熊貓珍奶與多款熱騰騰中式茶膳簡餐，是國際旅客抵台第一杯珍奶的絕佳選擇。",
+      "address": "台北市松山區敦化北路340-9號 第一航廈2樓",
+      "nearestExit": "松山機場站 1 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "原創珍奶",
+        "第一航廈2F",
+        "中式茶膳",
+        "台灣名茶"
+      ],
+      "googleMapsQuery": "翰林茶館（松山機場店） 台北市松山區敦化北路340-9號 第一航廈2樓",
+      "queueTip": {
+        "level": "low",
+        "label": "座位舒適",
+        "tip": "熱食供餐至 17:00，飲品外帶至 18:00"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#2e3d31",
+      "signText": "#f4ebd4",
+      "wallTone": "#f2eee5"
+    },
+    {
+      "id": "sa-09",
+      "slug": "starbucks-tsa",
+      "name": "星巴克（松山機場門市）",
+      "enName": "Starbucks (Songshan Airport T2)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "咖啡",
+      "cuisine": "第二航廈寬敞咖啡廳・經典那堤・早班機提神首選",
+      "priceTier": "$$",
+      "priceRange": "NT$125–240",
+      "rating": 4.3,
+      "reviewCount": "1,100+",
+      "accentColor": "#1e5631",
+      "archetype": "shopfront",
+      "awningColor": "#1e5631",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "星巴克",
+      "signatureDishes": [
+        "經典熱那堤",
+        "冷萃咖啡",
+        "起司里肌可頌"
+      ],
+      "selectionReason": "第二航廈 2F 空間最寬敞的咖啡據點，清晨六點即開門，備有部分插座方便候機辦公。",
+      "description": "服務國內外旅客的松山機場星巴克門市，高挑舒適的座位區適合候機整理信件或與親友小聚，從清晨首班機時段即供應熱騰騰咖啡與烘焙點心。",
+      "address": "台北市松山區敦化北路340-10號 第二航廈2樓",
+      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "早班機開門",
+        "寬敞座位",
+        "第二航廈2F",
+        "連鎖咖啡"
+      ],
+      "googleMapsQuery": "星巴克（松山機場門市） 台北市松山區敦化北路340-10號 第二航廈2樓",
+      "queueTip": {
+        "level": "low",
+        "label": "候機好坐",
+        "tip": "早上 07:00–08:30 搭機尖峰較多人排隊"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#143d22",
+      "signText": "#f4f7f2",
+      "wallTone": "#f3f1eb"
+    },
+    {
+      "id": "sa-10",
+      "slug": "mos-burger-tsa",
+      "name": "摩斯漢堡（松山機場店）",
+      "enName": "MOS Burger (Songshan Airport T2)",
+      "phase": 1,
+      "zoneId": "songshan-airport",
+      "category": "速食",
+      "cuisine": "第二航廈2F早班機早餐・米漢堡・摩斯紅茶・快速輕食",
+      "priceTier": "$",
+      "priceRange": "NT$120–230",
+      "rating": 4.1,
+      "reviewCount": "890+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "摩斯漢堡",
+      "signatureDishes": [
+        "培根雞蛋堡早餐",
+        "海洋珍珠堡",
+        "冰紅茶"
+      ],
+      "selectionReason": "清晨六點營業的第二航廈 2F 熱門早餐與輕食據點，國內線搭機前後填飽肚子最方便。",
+      "description": "緊鄰第二航廈二樓美食街的摩斯漢堡門市，從清晨六點起供應現做早餐漢堡、米漢堡與玉米濃湯，是趕早班機旅客最熟悉的溫暖滋味。",
+      "address": "台北市松山區敦化北路340-9號2樓",
+      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "",
+      "hours": {
+        "sun": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "早班機早餐",
+        "米漢堡",
+        "第二航廈2F",
+        "連鎖速食"
+      ],
+      "googleMapsQuery": "摩斯漢堡（松山機場店） 台北市松山區敦化北路340-9號2樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "早晨尖峰",
+        "tip": "早班機時段排隊較長，建議提前用 APP 點餐"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#991b1b",
+      "signText": "#fffbeb",
+      "wallTone": "#f6f0e6"
+    },
+    {
       "id": "dz-01",
       "slug": "taiwan-salted-crispy-chicken-dazhi",
       "name": "台灣塩酥雞（創始總店）",
@@ -10342,6 +11268,1289 @@
       "wallTone": "#f4f7fb"
     },
     {
+      "id": "wd-01",
+      "slug": "dahu-restaurant-wende",
+      "name": "大湖餐館",
+      "enName": "Dahu Taiwanese Restaurant",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "麵飯",
+      "cuisine": "碧湖公園旁35年老字號台菜・油條鮮蚵・豆干肉絲・京都排骨",
+      "priceTier": "$$",
+      "priceRange": "NT$320–550",
+      "rating": 4.4,
+      "reviewCount": "2,400+",
+      "accentColor": "#9b2c2c",
+      "archetype": "shopfront",
+      "awningColor": "#9b2c2c",
+      "roofStyle": "gable",
+      "widthScale": 1.08,
+      "signShort": "大湖餐館",
+      "signatureDishes": [
+        "老饕必點油條鮮蚵",
+        "鑊氣京都排骨與魚香烘蛋",
+        "鮮嫩白斬雞"
+      ],
+      "selectionReason": "碧湖公園旁屹立超過 35 年的人氣台菜熱炒老館，出菜神速、道道鑊氣十足。",
+      "description": "緊鄰碧湖公園與捷運文德站的內湖老字號家常台菜館。每到午晚餐總是高朋滿座，油條鮮蚵、豆干肉絲、京都排骨與魚香烘蛋都是內湖居民家庭聚餐必點的經典功夫菜。",
+      "address": "台北市內湖區內湖路二段103巷76號",
+      "nearestExit": "文德站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2627-0675",
+      "hours": {
+        "sun": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "35年台菜老店",
+        "碧湖公園旁",
+        "家庭聚餐",
+        "週一公休"
+      ],
+      "googleMapsQuery": "大湖餐館 台北市內湖區內湖路二段103巷76號",
+      "queueTip": {
+        "level": "high",
+        "label": "假日必訂位",
+        "tip": "週末午晚餐經常客滿，建議提前電話預約"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#661818",
+      "signText": "#fde6b8",
+      "wallTone": "#f3eadc"
+    },
+    {
+      "id": "wd-02",
+      "slug": "elephant-garden-neihu",
+      "name": "象園咖啡（內湖店）",
+      "enName": "Elephant Garden Cafe (Neihu)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "異國料理",
+      "cuisine": "碧湖公園第一排湖景餐廳・招牌小象鬆餅・早午餐・義大利麵",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–650",
+      "rating": 4.3,
+      "reviewCount": "3,500+",
+      "accentColor": "#15803d",
+      "archetype": "cafe",
+      "awningColor": "#15803d",
+      "roofStyle": "flat",
+      "widthScale": 1.12,
+      "signShort": "象園咖啡內湖",
+      "signatureDishes": [
+        "造型可愛小象冰淇淋鬆餅",
+        "明太子鮮蝦義大利麵",
+        "湖景經典早午餐盤"
+      ],
+      "selectionReason": "正對碧湖公園的內湖指標性湖景親子咖啡餐廳，招牌小象鬆餅人氣不墜。",
+      "description": "坐擁碧湖公園翠綠湖景的溫馨親子與聚餐咖啡館。寬敞庭院與落地窗視野極佳，提供義大利麵、燉飯、排餐以及超吸睛的造型小象鬆餅，是文德站散步遛小孩後最棒的歇腳處。",
+      "address": "台北市內湖區內湖路二段192號",
+      "nearestExit": "文德站 1 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-2792-6080",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "碧湖湖景第一排",
+        "小象鬆餅",
+        "親子友善",
+        "早午餐聚餐"
+      ],
+      "googleMapsQuery": "象園咖啡 內湖店 台北市內湖區內湖路二段192號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末易客滿",
+        "tip": "假日窗邊湖景位搶手，建議事先線上訂位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#14532d",
+      "signText": "#dcfce7",
+      "wallTone": "#eef5f0"
+    },
+    {
+      "id": "wd-03",
+      "slug": "shoshin-wende",
+      "name": "初心菓寮（文德總本店）",
+      "enName": "Shoshin Castella & Matcha (Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "日料",
+      "cuisine": "阿默旗下京都町家風甘味處・加壽手以羅長崎蛋糕・抹茶冰品",
+      "priceTier": "$$",
+      "priceRange": "NT$180–360",
+      "rating": 4.4,
+      "reviewCount": "1,900+",
+      "accentColor": "#374151",
+      "archetype": "cafe",
+      "awningColor": "#374151",
+      "roofStyle": "gable",
+      "widthScale": 1.06,
+      "signShort": "初心菓寮本舖",
+      "signatureDishes": [
+        "加壽手以羅傳統長崎蛋糕",
+        "宇治抹茶霜淇淋紅豆白玉",
+        "京都焙茶戚風蛋糕"
+      ],
+      "selectionReason": "文德站 2 號出口旁宛如一秒飛京都的町家甘味名店，阿默集團打造的高質感和菓子本舖。",
+      "description": "由阿默企業打造的日系和菓子與甘味總本店，黑色木格柵與京都町家建築在文德路上格外醒目。一樓販售經典加壽手以羅長崎蛋糕與抹茶伴手禮，二樓甘味處則能細品京都風抹茶甜點。",
+      "address": "台北市內湖區文德路86號",
+      "nearestExit": "文德站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2659-2389",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "京都町家風",
+        "長崎蛋糕",
+        "宇治抹茶",
+        "文德站地標"
+      ],
+      "googleMapsQuery": "初心菓寮 文德總本店 台北市內湖區文德路86號",
+      "queueTip": {
+        "level": "medium",
+        "label": "午後人潮多",
+        "tip": "週末下午茶時段較易客滿，外帶伴手禮免久候"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#1f2937",
+      "signText": "#f5e6cc",
+      "wallTone": "#efe8dd"
+    },
+    {
+      "id": "wd-04",
+      "slug": "qiaoji-wende",
+      "name": "喬記（文德店）",
+      "enName": "Qiao Ji Noodle House (Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "麵飯",
+      "cuisine": "文德路巷弄人氣麵館・溫州大餛飩・炸醬麵・豐富黑白切小菜",
+      "priceTier": "$",
+      "priceRange": "NT$90–180",
+      "rating": 4.3,
+      "reviewCount": "980+",
+      "accentColor": "#9a3412",
+      "archetype": "shopfront",
+      "awningColor": "#9a3412",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "喬記麵館",
+      "signatureDishes": [
+        "飽滿鮮蝦溫州大餛飩麵",
+        "古早味手工炸醬麵",
+        "涼拌豬耳朵與滷豆干小菜"
+      ],
+      "selectionReason": "文德路 22 巷上班族與居民的日常食堂，麵條 Q 彈、門口整排台式小菜超誘人。",
+      "description": "深耕文德路巷弄多年的平價實力派麵館。從滑嫩飽滿的溫州大餛飩、紅油抄手到手工水餃與炸醬麵樣樣到位，店口琳瑯滿目的台式黑白切與涼拌小菜更是老饕每訪必夾。",
+      "address": "台北市內湖區文德路22巷27弄1號",
+      "nearestExit": "文德站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2658-2227",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "溫州大餛飩",
+        "文德巷弄麵店",
+        "小菜豐富",
+        "週日公休"
+      ],
+      "googleMapsQuery": "喬記 文德店 台北市內湖區文德路22巷27弄1號",
+      "queueTip": {
+        "level": "medium",
+        "label": "平日中午夯",
+        "tip": "12:00–13:00 內科上班族較多，翻桌速度快"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#7c2d12",
+      "signText": "#ffedd5",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "wd-05",
+      "slug": "wende-potstickers",
+      "name": "文德鍋貼",
+      "enName": "Wende Crispy Potstickers",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "小吃",
+      "cuisine": "文德路22巷排隊金黃鍋貼・高麗菜鮮肉水餃・酸辣湯",
+      "priceTier": "$",
+      "priceRange": "NT$80–150",
+      "rating": 4.3,
+      "reviewCount": "720+",
+      "accentColor": "#b45309",
+      "archetype": "stall",
+      "awningColor": "#b45309",
+      "roofStyle": "flat",
+      "widthScale": 0.94,
+      "signShort": "文德鍋貼",
+      "signatureDishes": [
+        "現煎金黃酥脆招牌鍋貼",
+        "高麗菜鮮肉水餃",
+        "料多勾芡酸辣湯"
+      ],
+      "selectionReason": "藏身文德路 22 巷的人氣現煎鍋貼老店，底部焦脆不油、內餡清甜多汁。",
+      "description": "文德站周邊居民口耳相傳的巷弄排隊鍋貼名店。現包現煎的長條鍋貼底部煎出誘人金黃冰花脆皮，咬開湧出高麗菜與溫體豬肉的清甜肉汁，配上一碗熱騰騰酸辣湯最對味。",
+      "address": "台北市內湖區文德路22巷44弄1號",
+      "nearestExit": "文德站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2657-4401",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "金黃脆皮鍋貼",
+        "文德巷弄老店",
+        "內湖銅板食",
+        "週日公休"
+      ],
+      "googleMapsQuery": "文德鍋貼 台北市內湖區文德路22巷44弄1號",
+      "queueTip": {
+        "level": "medium",
+        "label": "現煎需略等",
+        "tip": "平日午餐起鍋搶購快，建議先打電話預訂"
+      },
+      "storefrontStyle": "stall-fry",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "wd-06",
+      "slug": "miankuangkuang-wende",
+      "name": "麵匡匡拉麵食堂（內湖文德店）",
+      "enName": "Mian Kuang Kuang Ramen (Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "日料",
+      "cuisine": "平價台日風味拉麵・招牌豚骨・金沙鹹蛋黃拉麵・明太子叉燒飯",
+      "priceTier": "$",
+      "priceRange": "NT$150–250",
+      "rating": 4.5,
+      "reviewCount": "610+",
+      "accentColor": "#1e3a5f",
+      "archetype": "shopfront",
+      "awningColor": "#1e3a5f",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "麵匡匡文德",
+      "signatureDishes": [
+        "招牌濃醇豚骨拉麵",
+        "創意鹹蛋黃金沙拉麵",
+        "炙燒明太子叉燒飯"
+      ],
+      "selectionReason": "文德路大馬路上的高 CP 值溫馨拉麵食堂，鹹香順口湯頭深受內湖高中學生喜愛。",
+      "description": "主打不死鹹、溫潤順口湯頭的平價日式拉麵食堂。提供豚骨、雞白湯、醬油與特色金沙鹹蛋黃拉麵，搭配炙燒叉燒與溏心蛋，百元價位就能在明亮舒適空間輕鬆享受熱騰騰拉麵。",
+      "address": "台北市內湖區文德路147號",
+      "nearestExit": "文德站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2657-0147",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "平價拉麵",
+        "文德站2分鐘",
+        "明太子叉燒飯",
+        "學生愛店"
+      ],
+      "googleMapsQuery": "麵匡匡拉麵食堂 內湖文德店 台北市內湖區文德路147號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌快速",
+        "tip": "晚餐 18:30–19:30 人潮較多，候位通常在 10 分內"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#0f2942",
+      "signText": "#e0f2fe",
+      "wallTone": "#eef2f5"
+    },
+    {
+      "id": "wd-07",
+      "slug": "zhongxing-village-neihu",
+      "name": "中興眷村（內湖成功店）",
+      "enName": "Zhongxing Military Village (Neihu)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "麵飯",
+      "cuisine": "2025新開幕眷村名店・黑金滷肉飯・凝香滷味・老火雞湯麵",
+      "priceTier": "$",
+      "priceRange": "NT$100–220",
+      "rating": 4.5,
+      "reviewCount": "380+",
+      "accentColor": "#7f1d1d",
+      "archetype": "shopfront",
+      "awningColor": "#7f1d1d",
+      "roofStyle": "gable",
+      "widthScale": 1,
+      "signShort": "中興眷村",
+      "signatureDishes": [
+        "閃亮膠質黑金滷肉飯",
+        "秘製凝香眷村滷味拼盤",
+        "慢熬金黃老火雞湯麵"
+      ],
+      "selectionReason": "2025 年插旗內湖成功路三段的話題眷村小吃，黑金滷肉飯與滷味水準亮眼。",
+      "description": "以復古文青眷村風格進駐內湖成功路三段的人氣麵飯館。招牌黑金滷肉飯肥瘦均勻、黏唇回甘，搭配多款入味凝香滷味與溫潤雞湯，從午餐一路熱賣到晚間九點半。",
+      "address": "台北市內湖區成功路三段169號",
+      "nearestExit": "文德站 2 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2790-0169",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "2025新開幕",
+        "黑金滷肉飯",
+        "眷村滷味",
+        "成功路三段"
+      ],
+      "googleMapsQuery": "中興眷村 內湖成功店 台北市內湖區成功路三段169號",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚餐人氣旺",
+        "tip": "用餐尖峰外帶單較多，內用翻桌快"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#450a0a",
+      "signText": "#fee2e2",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "wd-08",
+      "slug": "reeds-coffee-neihu",
+      "name": "REEDS coffee & bakery（內湖店）",
+      "enName": "REEDS Coffee & Bakery (Neihu)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "異國料理",
+      "cuisine": "挑高不限時質感咖啡廳・自家烘焙肉桂捲・手作麵包・精品拿鐵",
+      "priceTier": "$$",
+      "priceRange": "NT$160–340",
+      "rating": 4.5,
+      "reviewCount": "1,350+",
+      "accentColor": "#57534e",
+      "archetype": "cafe",
+      "awningColor": "#57534e",
+      "roofStyle": "flat",
+      "widthScale": 1.06,
+      "signShort": "REEDS咖啡",
+      "signatureDishes": [
+        "現烤焦糖核桃肉桂捲",
+        "手作塩可頌與歐式麵包",
+        "自家烘焙香醇拿鐵"
+      ],
+      "selectionReason": "成功路三段挑高不限時烘焙咖啡廳，每日現烤肉桂捲與歐包香氣迷人。",
+      "description": "結合自家烘焙麵包坊與挑高工業風咖啡廳的內湖人氣據點。一進門就能聞到剛出爐肉桂捲與歐式麵包的誘人麥香，二樓寬敞座位附插座且不限時，深受自由工作者與咖啡迷推崇。",
+      "address": "台北市內湖區成功路三段146號",
+      "nearestExit": "文德站 2 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "02-2790-3266",
+      "hours": {
+        "sun": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            480,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            480,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "不限時咖啡廳",
+        "現烤肉桂捲",
+        "自家烘焙麵包",
+        "挑高空間"
+      ],
+      "googleMapsQuery": "REEDS coffee & bakery 台北市內湖區成功路三段146號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週末早午較滿",
+        "tip": "人氣肉桂捲與吐司建議中午前挑選種類最齊全"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#292524",
+      "signText": "#f5f5f4",
+      "wallTone": "#f2efea"
+    },
+    {
+      "id": "wd-09",
+      "slug": "calacala-neihu",
+      "name": "CaLACaLA 義大利廚房（內湖店）",
+      "enName": "CaLACaLA Italian Kitchen (Neihu)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "異國料理",
+      "cuisine": "歐式鄉村風獨棟義式餐廳・義大利麵・燉飯・爐烤排餐聚餐",
+      "priceTier": "$$$",
+      "priceRange": "NT$420–750",
+      "rating": 4.3,
+      "reviewCount": "1,650+",
+      "accentColor": "#b45309",
+      "archetype": "bistro",
+      "awningColor": "#b45309",
+      "roofStyle": "gable",
+      "widthScale": 1.1,
+      "signShort": "CaLACaLA義廚",
+      "signatureDishes": [
+        "青醬海鮮總匯義大利麵",
+        "松露野菇牛肝菌燉飯",
+        "爐烤香料德國豬腳"
+      ],
+      "selectionReason": "內湖經營多年的歐式鄉村風浪漫義式餐廳，獨棟復古裝潢極具氛圍感。",
+      "description": "以紅磚、拱門與古典水晶燈打造南歐莊園風情的老字號義式餐廳。餐點涵蓋義大利麵、燉飯、披薩與排餐套餐，份量誠意十足，是內湖站與文德站周邊約會慶生的經典選擇。",
+      "address": "台北市內湖區陽光街240號",
+      "nearestExit": "文德站 2 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-8752-3208",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "歐式鄉村風",
+        "義式聚餐",
+        "約會慶生",
+        "經典義大利麵"
+      ],
+      "googleMapsQuery": "CaLACaLA 義大利廚房 內湖店 台北市內湖區陽光街240號",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日建議訂位",
+        "tip": "週末家庭與情侶聚餐多，建議事先電話訂位"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5ede2"
+    },
+    {
+      "id": "wd-10",
+      "slug": "wujia-baozi-wende",
+      "name": "內湖吳家包子店",
+      "enName": "Neihu Wu Family Steamed Buns",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "小吃",
+      "cuisine": "文德黃昏市場30年老攤・手工鮮肉包・高麗菜包・黑糖饅頭",
+      "priceTier": "$",
+      "priceRange": "NT$25–90",
+      "rating": 4.4,
+      "reviewCount": "540+",
+      "accentColor": "#c2410c",
+      "archetype": "stall",
+      "awningColor": "#c2410c",
+      "roofStyle": "flat",
+      "widthScale": 0.92,
+      "signShort": "吳家包子店",
+      "signatureDishes": [
+        "手工老麵鮮肉包",
+        "爽脆高麗菜冬粉包",
+        "手工黑糖核桃饅頭"
+      ],
+      "selectionReason": "飄香文德黃昏市場逾 30 年的手工老麵蒸包，內湖高中放學與主婦加菜必買。",
+      "description": "位在文德路 66 巷黃昏市場旁的人氣手工包子老店。堅持以老麵發酵揉出 Q 彈帶麥香的外皮，鮮肉包咬下湯汁飽滿、高麗菜包清甜爽脆，出爐時蒸氣繚繞，常吸引排隊搶購。",
+      "address": "台北市內湖區文德路66巷43號",
+      "nearestExit": "文德站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2657-6642",
+      "hours": {
+        "sun": [
+          [
+            390,
+            750
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            390,
+            750
+          ],
+          [
+            900,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            390,
+            750
+          ],
+          [
+            900,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            390,
+            750
+          ],
+          [
+            900,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            390,
+            750
+          ],
+          [
+            900,
+            1140
+          ]
+        ],
+        "sat": [
+          [
+            390,
+            750
+          ],
+          [
+            900,
+            1140
+          ]
+        ]
+      },
+      "tags": [
+        "30年老麵包子",
+        "文德黃昏市場",
+        "銅板點心",
+        "週一公休"
+      ],
+      "googleMapsQuery": "內湖吳家包子店 台北市內湖區文德路66巷43號",
+      "queueTip": {
+        "level": "medium",
+        "label": "出爐即搶空",
+        "tip": "下午 16:00–17:30 黃昏市場出爐時段最熱門"
+      },
+      "storefrontStyle": "stall-steam",
+      "signBg": "#7c2d12",
+      "signText": "#ffedd5",
+      "wallTone": "#f5ede4"
+    },
+    {
+      "id": "wd-11",
+      "slug": "starbucks-wende",
+      "name": "星巴克（內湖文德門市）",
+      "enName": "Starbucks (Neihu Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "異國料理",
+      "cuisine": "捷運文德站旁質感咖啡門市・手沖咖啡・星冰樂・輕食早午餐",
+      "priceTier": "$$",
+      "priceRange": "NT$130–260",
+      "rating": 4.3,
+      "reviewCount": "1,100+",
+      "accentColor": "#00704a",
+      "archetype": "cafe",
+      "awningColor": "#00704a",
+      "roofStyle": "flat",
+      "widthScale": 1.02,
+      "signShort": "星巴克文德",
+      "signatureDishes": [
+        "燕麥奶那堤咖啡",
+        "經典烤雞生吐司三明治",
+        "焦糖瑪奇朵與季節星冰樂"
+      ],
+      "selectionReason": "距離文德站步行 2 分鐘的寬敞星巴克門市，逛完碧湖公園喝杯咖啡最愜意。",
+      "description": "緊鄰捷運文德站與碧湖公園生活圈的明亮星巴克門市。採光舒適、座位充足，無論早晨通勤帶杯美式咖啡，或週末午後閱讀辦公、與親友小聚都非常方便。",
+      "address": "台北市內湖區文德路210號1樓",
+      "nearestExit": "文德站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2657-8210",
+      "hours": {
+        "sun": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            420,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            420,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "文德站2分鐘",
+        "碧湖公園周邊",
+        "咖啡辦公",
+        "連鎖品質"
+      ],
+      "googleMapsQuery": "星巴克 內湖文德門市 台北市內湖區文德路210號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐穩定",
+        "tip": "平日上午 08:00–09:00 上班族外帶咖啡較多"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#004d33",
+      "signText": "#e6f7f0",
+      "wallTone": "#eef5f2"
+    },
+    {
+      "id": "wd-12",
+      "slug": "mos-burger-wende",
+      "name": "摩斯漢堡（內湖文德店）",
+      "enName": "MOS Burger (Neihu Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "異國料理",
+      "cuisine": "文德站2號出口旁兩層樓門市・海洋珍珠堡・燒肉米漢堡・紅茶",
+      "priceTier": "$",
+      "priceRange": "NT$110–210",
+      "rating": 4.1,
+      "reviewCount": "920+",
+      "accentColor": "#15803d",
+      "archetype": "shopfront",
+      "awningColor": "#15803d",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "摩斯文德店",
+      "signatureDishes": [
+        "現做海洋珍珠米漢堡",
+        "薑燒珍珠堡配和風炸雞",
+        "經典現泡摩斯冰紅茶"
+      ],
+      "selectionReason": "文德站 2 號出口一出來即達的兩層樓資深門市，學生早餐與上班族快速正餐首選。",
+      "description": "駐點捷運文德站出口正旁的兩層樓摩斯漢堡。提供現點現做的經典米漢堡、酥脆和風炸雞與招牌冰紅茶，二樓明亮寬敞的用餐空間陪伴無數內湖高中學生度過放學時光。",
+      "address": "台北市內湖區文德路212號1樓",
+      "nearestExit": "文德站 2 號出口步行 1 分鐘",
+      "walkMinutes": 1,
+      "phone": "02-2658-5212",
+      "hours": {
+        "sun": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            390,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            390,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "文德站出口即達",
+        "經典米漢堡",
+        "學生早午餐",
+        "兩層樓座位"
+      ],
+      "googleMapsQuery": "摩斯漢堡 內湖文德店 台北市內湖區文德路212號",
+      "queueTip": {
+        "level": "fast",
+        "label": "可APP點餐",
+        "tip": "建議使用 MOS Order 先點餐免去現場等候"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#14532d",
+      "signText": "#dcfce7",
+      "wallTone": "#f0f5f1"
+    },
+    {
+      "id": "wd-13",
+      "slug": "bafang-wende",
+      "name": "八方雲集（內湖文德店）",
+      "enName": "Bafang Dumpling (Neihu Wende)",
+      "phase": 2,
+      "zoneId": "wende",
+      "category": "小吃",
+      "cuisine": "文德路66巷人氣平價鍋貼水餃・招牌韓式辣味鍋貼・玉米濃湯",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.1,
+      "reviewCount": "640+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "flat",
+      "widthScale": 0.96,
+      "signShort": "八方雲集文德",
+      "signatureDishes": [
+        "招牌高麗菜與韭菜鍋貼",
+        "韓式辣味鍋貼",
+        "酸辣湯與香濃玉米濃湯"
+      ],
+      "selectionReason": "文德路 66 巷日常最穩定的國民平價鍋貼水餃，出餐迅速、銅板價就能吃飽。",
+      "description": "深耕文德路巷弄的國民鍋貼水餃名店。金黃酥脆的招牌鍋貼、微辣開胃的韓式鍋貼與飽滿水餃，搭配古早味乾麵與酸辣湯，是在地居民與上班族不想煩惱吃什麼時的安心選擇。",
+      "address": "台北市內湖區文德路66巷55號",
+      "nearestExit": "文德站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2658-6655",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "國民鍋貼",
+        "韓式辣味鍋貼",
+        "銅板飽足",
+        "文德路66巷"
+      ],
+      "googleMapsQuery": "八方雲集 內湖文德店 台北市內湖區文德路66巷55號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐迅速",
+        "tip": "平日 12:00 尖峰外帶較多，建議避開整點"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#7f1d1d",
+      "signText": "#fee2e2",
+      "wallTone": "#f5eceb"
+    },
+    {
       "id": "nh-01",
       "slug": "taikoban-oden-bar-neihu",
       "name": "太鼓判 ODEN BAR",
@@ -12047,6 +14256,4772 @@
       "signBg": "#78350f",
       "signText": "#fef3c7",
       "wallTone": "#f6efe4"
+    },
+    {
+      "id": "dh-01",
+      "slug": "triple-cafe-dahu",
+      "name": "Triple Cafe（大湖店）",
+      "enName": "Triple Cafe (Dahu Park)",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "異國料理",
+      "cuisine": "大湖公園正對面美式親子餐廳・厚切牛肉漢堡・早午餐・兒童遊戲室",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–680",
+      "rating": 4.4,
+      "reviewCount": "2,600+",
+      "accentColor": "#92400e",
+      "archetype": "bistro",
+      "awningColor": "#92400e",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "Triple Cafe",
+      "signatureDishes": [
+        "美式厚切起司牛肉漢堡",
+        "明太子鮮蝦義大利麵",
+        "澎湃美式大早午餐與木碗沙拉"
+      ],
+      "selectionReason": "大湖公園站 1 號出口步行 2 分鐘、正對大湖公園的超人氣親子與寵物友善美式餐廳。",
+      "description": "坐落成功路五段大湖公園正對面的高人氣木質工業風美式餐廳。除了大份量手作漢堡、木碗沙拉、早午餐與燉飯外，更貼心規劃兒童遊戲室與寵物友善空間，假日家庭聚餐總是一位難求。",
+      "address": "台北市內湖區成功路五段118號",
+      "nearestExit": "大湖公園站 1 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2791-7620",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "大湖公園對面",
+        "親子遊戲室",
+        "寵物友善",
+        "美式漢堡早午餐"
+      ],
+      "googleMapsQuery": "Triple Cafe 台北市內湖區成功路五段118號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末必訂位",
+        "tip": "假日親子客極多，建議提前一週電話或線上訂位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#451a03",
+      "signText": "#fde68a",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "dh-02",
+      "slug": "le-lakeshore-dahu",
+      "name": "樂湖 Le Lakeshore",
+      "enName": "Le Lakeshore Bistro",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "異國料理",
+      "cuisine": "大湖山莊歐風靜巷餐館・金沙軟殼蟹義大利麵・舒肥鴨胸・手作甜點",
+      "priceTier": "$$$",
+      "priceRange": "NT$400–720",
+      "rating": 4.6,
+      "reviewCount": "680+",
+      "accentColor": "#1d4ed8",
+      "archetype": "cafe",
+      "awningColor": "#1d4ed8",
+      "roofStyle": "gable",
+      "widthScale": 1.04,
+      "signShort": "樂湖餐酒館",
+      "signatureDishes": [
+        "檸香金沙軟殼蟹義大利麵",
+        "香煎舒肥法式鴨胸",
+        "野菇時蔬鐵鍋烘烤蛋"
+      ],
+      "selectionReason": "隱身大湖山莊街、鄰近大溝溪步道的優雅藍白歐風餐館，餐點細膩且寵物友善。",
+      "description": "以典雅海藍色門面與大片落地窗妝點大湖山莊靜巷的歐風質感餐廳。從大湖公園或大溝溪親水步道散步過來最剛好，招牌金沙軟殼蟹義大利麵與手作甜點深受在地居民與老饕喜愛。",
+      "address": "台北市內湖區大湖山莊街221號1樓",
+      "nearestExit": "大湖公園站 1 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "02-2793-2211",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1140
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1140
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1140
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "大湖山莊靜巷",
+        "歐風義式料理",
+        "寵物友善",
+        "週一公休"
+      ],
+      "googleMapsQuery": "樂湖 Le Lakeshore 台北市內湖區大湖山莊街221號",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日建議預約",
+        "tip": "週末散步與登山客多，建議透過 inline 提前訂位"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#1e3a8a",
+      "signText": "#eff6ff",
+      "wallTone": "#f2f5fa"
+    },
+    {
+      "id": "dh-03",
+      "slug": "dahu-noodle-house",
+      "name": "大湖麵館",
+      "enName": "Dahu Noodle House",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "麵飯",
+      "cuisine": "大湖山莊街人氣麵館・超澎湃自助小菜櫃・紅油抄手・韭菜水餃",
+      "priceTier": "$",
+      "priceRange": "NT$90–190",
+      "rating": 4.3,
+      "reviewCount": "920+",
+      "accentColor": "#9a3412",
+      "archetype": "shopfront",
+      "awningColor": "#9a3412",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "大湖麵館",
+      "signatureDishes": [
+        "香辣過癮紅油抄手麵",
+        "手工飽滿韭菜水餃",
+        "琳瑯滿目滷味油雞小菜櫃"
+      ],
+      "selectionReason": "大湖山莊爬完大溝溪步道必訪的在地排隊麵館，小菜櫃豐富到讓人選擇障礙。",
+      "description": "隱身大湖山莊街 219 巷的超人氣在地麵館，每逢假日登山健行結束時段總是一座難求。除了紮實耐吃的乾拌麵、紅油抄手與水餃，門口滿滿一排現切滷味與涼拌小菜更是靈魂所在。",
+      "address": "台北市內湖區大湖山莊街219巷5號",
+      "nearestExit": "大湖公園站 1 號出口步行 8 分鐘",
+      "walkMinutes": 8,
+      "phone": "02-2796-2195",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "大湖山莊人氣店",
+        "豐富小菜櫃",
+        "紅油抄手",
+        "週一二公休"
+      ],
+      "googleMapsQuery": "大湖麵館 台北市內湖區大湖山莊街219巷5號",
+      "queueTip": {
+        "level": "high",
+        "label": "假日中午必排",
+        "tip": "週末 12:00 爬山人潮湧入，建議 11:30 前報到"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#7c2d12",
+      "signText": "#ffedd5",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "dh-04",
+      "slug": "mu-time-dahu-hotel",
+      "name": "暮午食間 MU TIME（大湖樸旅）",
+      "enName": "MU TIME Bistro (Dahu Park Hotel)",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "異國料理",
+      "cuisine": "大湖樸旅3F木質質感餐廳・早午餐・義大利麵・安靜下午茶",
+      "priceTier": "$$$",
+      "priceRange": "NT$350–620",
+      "rating": 4.5,
+      "reviewCount": "420+",
+      "accentColor": "#3f6212",
+      "archetype": "cafe",
+      "awningColor": "#3f6212",
+      "roofStyle": "flat",
+      "widthScale": 1.06,
+      "signShort": "暮午食間",
+      "signatureDishes": [
+        "慢燉紅酒牛肉飯",
+        "明太子奶油海鮮義大利麵",
+        "手工甜點與精品茶飲"
+      ],
+      "selectionReason": "藏身成功路五段大湖樸旅 3 樓的靜謐質感餐廳，溫潤木質調設計優雅舒適。",
+      "description": "位於大湖樸旅三樓的質感全日餐飲空間，大片採光與溫潤木質居家設計隔絕車水馬龍。提供講究食材的精緻早午餐、義大利麵與下午茶點心，是想在大湖周邊安靜聊天聚餐的秘境。",
+      "address": "台北市內湖區成功路五段462號3樓",
+      "nearestExit": "大湖公園站 2 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-2633-8555",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "飯店質感餐廳",
+        "靜謐木質調",
+        "早午餐下午茶",
+        "成功路五段"
+      ],
+      "googleMapsQuery": "暮午食間 MU TIME 台北市內湖區成功路五段462號3樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "環境悠閒",
+        "tip": "週末午間建議先透過 inline 預約座位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#27400b",
+      "signText": "#ecfccb",
+      "wallTone": "#f3f5ee"
+    },
+    {
+      "id": "dh-05",
+      "slug": "yixiangyuan-dahu",
+      "name": "溢香園（成功店）",
+      "enName": "Yi Xiang Yuan Shanghai Cuisine",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "麵飯",
+      "cuisine": "成功路五段老字號江浙上海菜・生菜蝦鬆・蔥燒鯽魚・上海點心",
+      "priceTier": "$$$",
+      "priceRange": "NT$480–800",
+      "rating": 4.2,
+      "reviewCount": "1,150+",
+      "accentColor": "#7c2d12",
+      "archetype": "shopfront",
+      "awningColor": "#7c2d12",
+      "roofStyle": "gable",
+      "widthScale": 1.1,
+      "signShort": "溢香園江浙菜",
+      "signatureDishes": [
+        "清爽酥脆生菜鮮蝦鬆",
+        "入味化骨蔥燒鯽魚",
+        "現蒸小籠湯包與上海菜飯"
+      ],
+      "selectionReason": "成功路五段上經營多年的正宗江浙上海老館，大湖公園一帶帶長輩聚餐首選。",
+      "description": "古色古香的成功路五段江浙上海菜名店。無論是酥香爽口的生菜蝦鬆、骨酥肉嫩的蔥燒鯽魚，還是手工蒸餃與砂鍋醃篤鮮皆展現老牌功力，從小家庭單點到圓桌合菜都相當合適。",
+      "address": "台北市內湖區成功路五段59號",
+      "nearestExit": "大湖公園站 2 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "02-2633-6059",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "江浙上海老館",
+        "生菜蝦鬆",
+        "家庭合菜",
+        "成功路五段"
+      ],
+      "googleMapsQuery": "溢香園 成功店 台北市內湖區成功路五段59號",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日合菜多",
+        "tip": "週末長輩家庭聚餐熱門，建議提前電話訂桌"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#431407",
+      "signText": "#fed7aa",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "dh-06",
+      "slug": "hakka-kitchen-dahu",
+      "name": "廚房客家美食（成功店）",
+      "enName": "Hakka Kitchen (Chenggong)",
+      "phase": 2,
+      "zoneId": "dahu-park",
+      "category": "麵飯",
+      "cuisine": "大湖公園旁地道客家合菜・客家小炒・梅干扣肉・芋頭米粉鍋",
+      "priceTier": "$$$",
+      "priceRange": "NT$400–680",
+      "rating": 4.3,
+      "reviewCount": "1,250+",
+      "accentColor": "#8c2d19",
+      "archetype": "shopfront",
+      "awningColor": "#8c2d19",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "廚房客家美食",
+      "signatureDishes": [
+        "鹹香下飯經典客家小炒",
+        "入口即化梅干扣肉配刈包",
+        "古早味芋頭鮮蝦米粉鍋"
+      ],
+      "selectionReason": "大湖公園站 2 號出口步行 4 分鐘的道地客家菜名館，賞完錦帶橋聚餐最對味。",
+      "description": "坐落成功路四段尾端、緊鄰大湖公園站的老字號客家料理餐廳。主打鑊氣十足的客家小炒、肥而不膩的梅干扣肉、薑絲大腸與料多香濃的芋頭米粉，道道鹹香開胃、深受內湖家庭客喜愛。",
+      "address": "台北市內湖區成功路四段347號",
+      "nearestExit": "大湖公園站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2793-6168",
+      "hours": {
+        "sun": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "道地客家菜",
+        "梅干扣肉",
+        "芋頭米粉鍋",
+        "大湖公園4分鐘"
+      ],
+      "googleMapsQuery": "廚房客家美食 成功店 台北市內湖區成功路四段347號",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日建議訂位",
+        "tip": "週末合菜客多，建議提早電話預約座位"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#5c1a0e",
+      "signText": "#fde6c4",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "hz-01",
+      "slug": "chientu-minquan-huzhou",
+      "name": "錢都日式涮涮鍋（內湖民權店）",
+      "enName": "Chien Tu Shabu (Neihu Minquan)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "鍋物",
+      "cuisine": "葫洲站深夜國民涮涮鍋・經典昆布高湯・自助飲料霜淇淋・營業至00:00",
+      "priceTier": "$$",
+      "priceRange": "NT$300–520",
+      "rating": 4.3,
+      "reviewCount": "1,650+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.1,
+      "signShort": "錢都內湖民權",
+      "signatureDishes": [
+        "招牌昆布高湯梅花豬鍋",
+        "海陸雙拼涮涮鍋",
+        "自助飲料吧與雙口味霜淇淋"
+      ],
+      "selectionReason": "葫洲站步行 2 分鐘的國民人氣涮涮鍋，一路營業至午夜 00:00，天冷吃宵夜首選。",
+      "description": "坐落民權東路六段 312 號二樓的寬敞錢都門市。以甘甜耐喝的經典昆布高湯、新鮮蔬菜盤與澎湃自助飲料霜淇淋吧深受康寧生活圈居民喜愛，更是葫洲站少數營業至半夜的暖胃鍋物。",
+      "address": "台北市內湖區民權東路六段312號2樓",
+      "nearestExit": "葫洲站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2633-0312",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "國民涮涮鍋",
+        "營業至00:00",
+        "葫洲站2分鐘",
+        "霜淇淋自助吧"
+      ],
+      "googleMapsQuery": "錢都日式涮涮鍋 內湖民權店 台北市內湖區民權東路六段312號2樓",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐易候位",
+        "tip": "18:30–20:30 尖峰常需抽號，最後收客約 22:30"
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#7f1d1d",
+      "signText": "#fef08a",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "hz-02",
+      "slug": "dongyin-blade-huzhou",
+      "name": "東引快刀手（內湖店）",
+      "enName": "Dongyin Quick Blade Noodles (Neihu)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "宵夜滷味",
+      "cuisine": "民權東路六段深夜麵館・牛油招牌麵・紅油抄手・澎湃滷味至02:00",
+      "priceTier": "$",
+      "priceRange": "NT$110–250",
+      "rating": 4.3,
+      "reviewCount": "2,200+",
+      "accentColor": "#7c2d12",
+      "archetype": "shopfront",
+      "awningColor": "#7c2d12",
+      "roofStyle": "flat",
+      "widthScale": 1.04,
+      "signShort": "東引快刀手",
+      "signatureDishes": [
+        "牛油麻醬雙拼招牌麵",
+        "香辣紅油抄手",
+        "現切入味花干豬頭皮滷味"
+      ],
+      "selectionReason": "葫洲圓環旁一路亮燈至凌晨 02:00 的超人氣深夜麵館與滷味名店。",
+      "description": "緊鄰民權東路六段與葫洲站的寬敞明亮麵食宵夜館。以香氣濃郁的牛油乾麵、招牌麻醬麵與種類豐富的祖傳切盤滷味聞名，從午餐一路開到凌晨兩點，是內湖東側夜貓族填飽肚子的指標據點。",
+      "address": "台北市內湖區民權東路六段288號",
+      "nearestExit": "葫洲站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2633-2880",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1560
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1560
+          ]
+        ]
+      },
+      "tags": [
+        "營業至02:00",
+        "牛油招牌麵",
+        "深夜切盤滷味",
+        "葫洲圓環"
+      ],
+      "googleMapsQuery": "東引快刀手 內湖店 台北市內湖區民權東路六段288號",
+      "queueTip": {
+        "level": "medium",
+        "label": "宵夜人氣旺",
+        "tip": "22:00 後宵夜人潮絡繹不絕，內用翻桌快"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#431407",
+      "signText": "#fed7aa",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "hz-03",
+      "slug": "yubabuneng-chicken-huzhou",
+      "name": "欲罷不能鹹水雞（東湖康寧店）",
+      "enName": "Yubabuneng Salted Chicken (Kangning)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "宵夜",
+      "cuisine": "康寧路三段清爽系宵夜・半隻去骨鹹水雞・爽脆時蔬配特調胡椒",
+      "priceTier": "$",
+      "priceRange": "NT$100–220",
+      "rating": 4.5,
+      "reviewCount": "480+",
+      "accentColor": "#15803d",
+      "archetype": "stall",
+      "awningColor": "#15803d",
+      "roofStyle": "flat",
+      "widthScale": 0.92,
+      "signShort": "欲罷不能鹹水雞",
+      "signatureDishes": [
+        "去骨半隻鹹水雞超值套餐",
+        "爽脆龍鬚菜花椰菜時蔬",
+        "獨門蒜泥蔥花胡椒調味"
+      ],
+      "selectionReason": "康寧路三段明湖國小旁超人氣清爽宵夜，營業至 23:00，蔬菜與去骨雞肉超澎湃。",
+      "description": "隱身康寧路三段 165 巷的排隊鹹水雞名攤。主打現點去骨、皮脆肉彈的鹹水雞，搭配十多種每日新鮮翠綠時蔬，拌上蒜泥、洋蔥與特製胡椒高湯，是深夜想吃宵夜又不想太油膩的絕佳選擇。",
+      "address": "台北市內湖區康寧路三段165巷14弄1號旁",
+      "nearestExit": "葫洲站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "0936-165-141",
+      "hours": {
+        "sun": [
+          [
+            990,
+            1380
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            990,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            990,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            990,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            990,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "清爽系宵夜",
+        "營業至23:00",
+        "去骨鹹水雞",
+        "週一公休"
+      ],
+      "googleMapsQuery": "欲罷不能鹹水雞 台北市內湖區康寧路三段165巷",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚間易售完",
+        "tip": "人氣蔬菜與雞胸肉建議 21:30 前購買"
+      },
+      "storefrontStyle": "stall-soup",
+      "signBg": "#14532d",
+      "signText": "#dcfce7",
+      "wallTone": "#eef5f0"
+    },
+    {
+      "id": "hz-04",
+      "slug": "chishang-bento-huzhou",
+      "name": "池上木片便當（葫洲店）",
+      "enName": "Chishang Wood Box Bento (Huzhou)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "麵飯",
+      "cuisine": "葫洲站傳奇排隊便當・香Q池上米・清爽家常配菜・招牌雞腿飯",
+      "priceTier": "$",
+      "priceRange": "NT$100–140",
+      "rating": 4.5,
+      "reviewCount": "1,350+",
+      "accentColor": "#b45309",
+      "archetype": "shopfront",
+      "awningColor": "#b45309",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "池上便當葫洲",
+      "signatureDishes": [
+        "招牌木片經典飯包",
+        "酥炸現滷大雞腿飯",
+        "古早味香酥排骨飯"
+      ],
+      "selectionReason": "被內湖在地人譽為葫洲最強的傳奇排隊木片便當，米飯香 Q、配菜清爽不油膩。",
+      "description": "緊鄰捷運葫洲站的排隊便當霸主。環境乾淨明亮、嚴選粒粒分明的池上好米裝入透氣木片盒，搭配少油清爽的每日現炒家常菜與酥香炸雞腿，每到餐期總吸引長長排隊人龍。",
+      "address": "台北市內湖區康寧路三段16巷3號",
+      "nearestExit": "葫洲站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2633-5959",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            840
+          ],
+          [
+            990,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "葫洲便當王",
+        "清爽配菜",
+        "木片飯包",
+        "週日公休"
+      ],
+      "googleMapsQuery": "池上木片便當 葫洲店 台北市內湖區康寧路三段16巷3號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰排隊快",
+        "tip": "12:00 與 18:00 排隊人長但動線極快，約 10 分鐘內取餐"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "hz-05",
+      "slug": "heyue-drumstick-huzhou",
+      "name": "和悅雞腿",
+      "enName": "He Yue Crispy Chicken Bento",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "麵飯",
+      "cuisine": "民權東路六段296巷排隊便當・酥脆黃金大雞腿・滷雞腿・日式豬排",
+      "priceTier": "$",
+      "priceRange": "NT$110–150",
+      "rating": 4.4,
+      "reviewCount": "890+",
+      "accentColor": "#991b1b",
+      "archetype": "shopfront",
+      "awningColor": "#991b1b",
+      "roofStyle": "flat",
+      "widthScale": 0.96,
+      "signShort": "和悅雞腿",
+      "signatureDishes": [
+        "外酥內嫩黃金炸雞腿飯",
+        "古早味入味滷大雞腿",
+        "厚切酥炸日式豬排飯"
+      ],
+      "selectionReason": "葫洲站 2 號出口巷弄超高 CP 值排隊便當名店，酥脆多汁大雞腿百吃不膩。",
+      "description": "藏身民權東路六段 296 巷美食聚落的超人氣便當店。招牌黃金炸雞腿外皮薄脆卡滋、咬下雞汁四溢，搭配四樣爽口配菜與免費熱湯，是附近上班族與康寧大學學生最愛的日常正餐。",
+      "address": "台北市內湖區民權東路六段296巷5號",
+      "nearestExit": "葫洲站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2631-8296",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            840
+          ],
+          [
+            1020,
+            1200
+          ]
+        ]
+      },
+      "tags": [
+        "黃金大雞腿",
+        "葫洲高CP便當",
+        "296巷美食",
+        "週日公休"
+      ],
+      "googleMapsQuery": "和悅雞腿 台北市內湖區民權東路六段296巷5號",
+      "queueTip": {
+        "level": "high",
+        "label": "午餐必排",
+        "tip": "12:00 前去或先電話預訂可避開排隊"
+      },
+      "storefrontStyle": "stall-fry",
+      "signBg": "#7f1d1d",
+      "signText": "#fef08a",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "hz-06",
+      "slug": "yongji-bistro-huzhou",
+      "name": "雍記小館",
+      "enName": "Yong Ji Home-Style Restaurant",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "麵飯",
+      "cuisine": "葫洲巷弄在地人氣合菜・預訂制紹興醉雞・豆酥鱈魚・大蝦仁煎蛋",
+      "priceTier": "$$",
+      "priceRange": "NT$320–580",
+      "rating": 4.5,
+      "reviewCount": "760+",
+      "accentColor": "#78350f",
+      "archetype": "shopfront",
+      "awningColor": "#78350f",
+      "roofStyle": "gable",
+      "widthScale": 1.04,
+      "signShort": "雍記小館",
+      "signatureDishes": [
+        "酒香迷人預訂制紹興雞",
+        "香酥嫩滑豆酥鱈魚",
+        "厚實爆汁大蝦仁煎蛋"
+      ],
+      "selectionReason": "內湖在地人私藏的平價實力派合菜館，道道家常功夫菜份量足、回訪率超高。",
+      "description": "隱身康寧路三段 16 巷內的低調人氣合菜館。菜色揉合江浙與台式家常風味，招牌紹興雞酒香入骨、豆酥鱈魚香氣逼人，加上親民實在的價格，每到週末都是在地家庭聚餐首選。",
+      "address": "台北市內湖區康寧路三段16巷117號",
+      "nearestExit": "葫洲站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2633-2946",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "葫洲人氣合菜",
+        "預訂紹興雞",
+        "豆酥鱈魚",
+        "週一公休"
+      ],
+      "googleMapsQuery": "雍記小館 台北市內湖區康寧路三段16巷117號",
+      "queueTip": {
+        "level": "high",
+        "label": "紹興雞需預訂",
+        "tip": "週末建議提前電話訂位並同步預留紹興雞"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#451a03",
+      "signText": "#fde68a",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "hz-07",
+      "slug": "banxiasheng-cafe-huzhou",
+      "name": "半夏生",
+      "enName": "Ban Xia Sheng Dessert & Coffee",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "日料",
+      "cuisine": "葫洲靜巷日系老宅甜點咖啡・手作達克瓦茲・本和香糖烤布丁",
+      "priceTier": "$$",
+      "priceRange": "NT$220–400",
+      "rating": 4.6,
+      "reviewCount": "950+",
+      "accentColor": "#3f6212",
+      "archetype": "cafe",
+      "awningColor": "#3f6212",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "半夏生甜點",
+      "signatureDishes": [
+        "沖繩本和香糖焦糖烤布丁",
+        "外酥內軟手作達克瓦茲",
+        "手沖單品與靜岡抹茶拿鐵"
+      ],
+      "selectionReason": "藏身康寧路三段 99 巷的絕美日系木質甜點咖啡廳，達克瓦茲與烤布丁紅遍台北。",
+      "description": "隱匿於葫洲站住宅靜巷中的日系職人甜點店。極簡白牆與溫潤原木窗景散發寧靜美學，每日限量供應的達克瓦茲、本和香糖烤布丁與季節水果蛋糕細膩不甜膩，是甜點控專程搭文湖線朝聖的秘境。",
+      "address": "台北市內湖區康寧路三段99巷17弄24號1樓",
+      "nearestExit": "葫洲站 1 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2633-9833",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1080
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            720,
+            1080
+          ]
+        ],
+        "wed": [
+          [
+            720,
+            1080
+          ]
+        ],
+        "thu": [
+          [
+            720,
+            1080
+          ]
+        ],
+        "fri": [
+          [
+            720,
+            1080
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1080
+          ]
+        ]
+      },
+      "tags": [
+        "日系甜點秘境",
+        "手作達克瓦茲",
+        "本和香糖布丁",
+        "週一公休"
+      ],
+      "googleMapsQuery": "半夏生 台北市內湖區康寧路三段99巷17弄24號",
+      "queueTip": {
+        "level": "high",
+        "label": "午後易客滿",
+        "tip": "內用座位不多，建議開店時段前往以免甜點完售"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#27400b",
+      "signText": "#ecfccb",
+      "wallTone": "#f3f5ee"
+    },
+    {
+      "id": "hz-08",
+      "slug": "small-tree-brunch-huzhou",
+      "name": "小樹天然早午餐",
+      "enName": "Small Tree Natural Brunch",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "異國料理",
+      "cuisine": "民權東路六段原型健康早午餐・招牌生菜捲・現打全豆漿・精力湯",
+      "priceTier": "$",
+      "priceRange": "NT$90–190",
+      "rating": 4.5,
+      "reviewCount": "520+",
+      "accentColor": "#047857",
+      "archetype": "cafe",
+      "awningColor": "#047857",
+      "roofStyle": "flat",
+      "widthScale": 0.96,
+      "signShort": "小樹早午餐",
+      "signatureDishes": [
+        "清爽滿滿蘋果苜蓿芽生菜捲",
+        "溫熱現磨非基改全豆漿",
+        "原型蔬果能量早午餐盤"
+      ],
+      "selectionReason": "葫洲站 2 號出口巷內高評價健康系早午餐，少油少鹽原型食物深受在地人喜愛。",
+      "description": "主打無過度調味、嚴選新鮮蔬果與原型食材的溫馨早午餐店。招牌手工生菜捲口感清脆爽口，搭配濃郁不濾渣的現磨全豆漿與溫潤精力湯，讓早晨吃得健康又有滿滿元氣。",
+      "address": "台北市內湖區民權東路六段296巷46之1號",
+      "nearestExit": "葫洲站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2631-0296",
+      "hours": {
+        "sun": [
+          [
+            360,
+            840
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            840
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            840
+          ]
+        ],
+        "wed": [
+          [
+            360,
+            840
+          ]
+        ],
+        "thu": [
+          [
+            360,
+            840
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            840
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            840
+          ]
+        ]
+      },
+      "tags": [
+        "原型健康早午餐",
+        "招牌生菜捲",
+        "現磨全豆漿",
+        "葫洲296巷"
+      ],
+      "googleMapsQuery": "小樹天然早午餐 台北市內湖區民權東路六段296巷46之1號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週末早晨夯",
+        "tip": "僅營業至 14:00（最後點餐 13:30），假日建議提早來"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#064e3b",
+      "signText": "#d1fae5",
+      "wallTone": "#eef5f2"
+    },
+    {
+      "id": "hz-09",
+      "slug": "liangshehan-huzhou",
+      "name": "梁社漢排骨（內湖葫洲店）",
+      "enName": "Liang She Han Pork Chop (Huzhou)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "麵飯",
+      "cuisine": "五星主廚監製厚切炸排骨・玫瑰油雞飯・明亮點餐機快餐",
+      "priceTier": "$",
+      "priceRange": "NT$120–190",
+      "rating": 4.1,
+      "reviewCount": "640+",
+      "accentColor": "#9a3412",
+      "archetype": "shopfront",
+      "awningColor": "#9a3412",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "梁社漢葫洲",
+      "signatureDishes": [
+        "厚切古早味炸排骨飯",
+        "油亮嫩口玫瑰油雞飯",
+        "椒麻嫩雞腿飯"
+      ],
+      "selectionReason": "民權東路六段 300 號的明亮乾淨排骨名店，自助點餐快速、品質穩定不踩雷。",
+      "description": "坐落葫洲站旁民權東路六段顯眼店面的梁社漢排骨。主打厚實多汁的古早味炸排骨、滷排骨與玫瑰油雞飯，搭配清爽配菜與自助點餐機，無論通勤外帶或內用都乾淨迅速。",
+      "address": "台北市內湖區民權東路六段300號1樓",
+      "nearestExit": "葫洲站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2634-0300",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "厚切炸排骨",
+        "玫瑰油雞",
+        "葫洲站2分鐘",
+        "自助點餐機"
+      ],
+      "googleMapsQuery": "梁社漢排骨 內湖葫洲店 台北市內湖區民權東路六段300號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐迅速",
+        "tip": "線上點餐或自助機點餐皆快速方便"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#7c2d12",
+      "signText": "#ffedd5",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "hz-10",
+      "slug": "starbucks-huzhou",
+      "name": "星巴克（內湖葫洲門市）",
+      "enName": "Starbucks (Neihu Huzhou)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "異國料理",
+      "cuisine": "葫洲站旁寬敞街邊門市・手沖咖啡・輕食早午餐・社區會客廳",
+      "priceTier": "$$",
+      "priceRange": "NT$130–260",
+      "rating": 4.3,
+      "reviewCount": "1,200+",
+      "accentColor": "#00704a",
+      "archetype": "cafe",
+      "awningColor": "#00704a",
+      "roofStyle": "flat",
+      "widthScale": 1.04,
+      "signShort": "星巴克葫洲",
+      "signatureDishes": [
+        "經典那堤與冷萃咖啡",
+        "牛肉可頌早午餐",
+        "抹茶那堤與手工蛋糕"
+      ],
+      "selectionReason": "葫洲站 2 號出口步行 2 分鐘的挑高明亮星巴克，清晨 06:30 即開門迎客。",
+      "description": "位於民權東路六段 312 號一樓的寬敞星巴克門市，清晨六點半即亮燈飄散咖啡香。舒適沙發與長桌空間是康寧社區居民晨間讀報、上班族商務討論的日常據點。",
+      "address": "台北市內湖區民權東路六段312號1樓",
+      "nearestExit": "葫洲站 2 號出口步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2634-6312",
+      "hours": {
+        "sun": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            390,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            390,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "清晨06:30營業",
+        "葫洲站2分鐘",
+        "社區咖啡廳",
+        "舒適座位"
+      ],
+      "googleMapsQuery": "星巴克 內湖葫洲門市 台北市內湖區民權東路六段312號1樓",
+      "queueTip": {
+        "level": "fast",
+        "label": "早鳥順暢",
+        "tip": "週末上午 10:00 後座位較滿，平日午後舒適"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#004d33",
+      "signText": "#e6f7f0",
+      "wallTone": "#eef5f2"
+    },
+    {
+      "id": "hz-11",
+      "slug": "skylark-hala-huzhou",
+      "name": "Skylark 洋食·芳鄰（東湖康寧店）",
+      "enName": "Skylark Western Dining (Hala)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "異國料理",
+      "cuisine": "哈拉影城2F經典日系洋食・現烤麵包吃到飽・牛排漢堡排・焗烤",
+      "priceTier": "$$$",
+      "priceRange": "NT$420–750",
+      "rating": 4.3,
+      "reviewCount": "2,100+",
+      "accentColor": "#1e40af",
+      "archetype": "bistro",
+      "awningColor": "#1e40af",
+      "roofStyle": "cutaway",
+      "widthScale": 1.12,
+      "signShort": "Skylark芳鄰",
+      "signatureDishes": [
+        "現烤可頌軟法麵包無限續",
+        "日式多汁起司漢堡排",
+        "經典洋食牛排與奶油焗烤"
+      ],
+      "selectionReason": "駐守哈拉影城 2 樓多年的經典日系洋食餐廳，現烤麵包吃到飽與看電影聚餐絕配。",
+      "description": "康寧路三段哈拉影城二樓最受家庭喜愛的日系洋食餐廳。寬敞舒適的卡座空間供應多汁漢堡排、牛排、義大利麵與海鮮焗烤，點套餐更享熱騰騰現烤麵包無限續盤，看電影前後聚餐最滿足。",
+      "address": "台北市內湖區康寧路三段72號2樓（哈拉影城2F）",
+      "nearestExit": "葫洲站 1 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2633-9572",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "哈拉影城2F",
+        "現烤麵包吃到飽",
+        "日系家庭洋食",
+        "看電影聚餐"
+      ],
+      "googleMapsQuery": "Skylark 洋食芳鄰 東湖康寧店 台北市內湖區康寧路三段72號2樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "週末建議訂位",
+        "tip": "假日電影散場與晚餐時段較滿，建議提前預約"
+      },
+      "storefrontStyle": "steakhouse",
+      "signBg": "#172554",
+      "signText": "#dbeafe",
+      "wallTone": "#eef2f7"
+    },
+    {
+      "id": "hz-12",
+      "slug": "bafang-kangning-huzhou",
+      "name": "八方雲集（內湖康寧店）",
+      "enName": "Bafang Dumpling (Kangning)",
+      "phase": 2,
+      "zoneId": "huzhou",
+      "category": "小吃",
+      "cuisine": "康寧路三段平價鍋貼水餃・招牌鍋貼・紹辣乾麵・酸辣湯",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.1,
+      "reviewCount": "580+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "flat",
+      "widthScale": 0.96,
+      "signShort": "八方雲集康寧",
+      "signatureDishes": [
+        "金黃招牌鍋貼",
+        "韭菜鮮肉水餃",
+        "香辣紹辣乾麵配酸辣湯"
+      ],
+      "selectionReason": "康寧路三段近葫洲站與哈拉影城的平價日常美食，學生與上班族快速飽足首選。",
+      "description": "位在康寧路三段主幹道的八方雲集門市，供應現煎酥脆鍋貼、飽滿水餃與香辣開胃的紹辣乾麵，乾淨實惠且出餐迅速，是在地日常最可靠的銅板晚餐。",
+      "address": "台北市內湖區康寧路三段54之7號",
+      "nearestExit": "葫洲站 1 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2633-5407",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "康寧路三段",
+        "國民鍋貼",
+        "銅板正餐",
+        "出餐快速"
+      ],
+      "googleMapsQuery": "八方雲集 內湖康寧店 台北市內湖區康寧路三段54之7號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌極快",
+        "tip": "用餐尖峰外帶人潮多，內用通常免久候"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#7f1d1d",
+      "signText": "#fee2e2",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "do-01",
+      "slug": "shenyieweigui-donghu",
+      "name": "深夜未歸（東湖店）",
+      "enName": "Midnight Unreturned Diner (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "宵夜",
+      "cuisine": "東湖路24小時全天候宵夜・炒泡麵・鍋燒意麵・蛋餅吐司炒飯",
+      "priceTier": "$",
+      "priceRange": "NT$90–210",
+      "rating": 4.3,
+      "reviewCount": "1,450+",
+      "accentColor": "#1e3a8a",
+      "archetype": "shopfront",
+      "awningColor": "#1e3a8a",
+      "roofStyle": "flat",
+      "widthScale": 1.04,
+      "signShort": "深夜未歸24H",
+      "signatureDishes": [
+        "銷魂沙茶牛肉炒泡麵",
+        "海鮮鍋燒意麵與蛋炒飯",
+        "酥皮蛋餅與總匯吐司"
+      ],
+      "selectionReason": "東湖路 24 小時全年不打烊的宵夜霸主，橫跨中西式熱食隨時慰藉夜貓族。",
+      "description": "駐守東湖路 24 號、24 小時燈火通明的複合式深夜食堂。無論凌晨三點想吃一盤鑊氣炒泡麵、熱騰騰鍋燒意麵，或來份酥脆蛋餅配奶茶，超豐富菜單隨時滿足東湖夜歸人的胃。",
+      "address": "台北市內湖區東湖路24號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2633-2424",
+      "hours": {
+        "sun": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "24小時營業",
+        "東湖宵夜霸主",
+        "炒泡麵鍋燒麵",
+        "中西式全包"
+      ],
+      "googleMapsQuery": "深夜未歸 東湖店 台北市內湖區東湖路24號",
+      "queueTip": {
+        "level": "medium",
+        "label": "深夜外帶夯",
+        "tip": "22:00–01:00 宵夜尖峰外送單多，內用座位充足"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#172554",
+      "signText": "#dbeafe",
+      "wallTone": "#eef2f7"
+    },
+    {
+      "id": "do-02",
+      "slug": "changsheng-ramen-donghu",
+      "name": "長生塩人（東湖店）",
+      "enName": "Changsheng Salt Ramen (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "日料",
+      "cuisine": "東湖深夜排隊鹽味拉麵・清甜雞豚湯頭・辣味肉醬・日式炒麵",
+      "priceTier": "$$",
+      "priceRange": "NT$160–260",
+      "rating": 4.6,
+      "reviewCount": "1,250+",
+      "accentColor": "#374151",
+      "archetype": "shopfront",
+      "awningColor": "#374151",
+      "roofStyle": "gable",
+      "widthScale": 0.98,
+      "signShort": "長生塩人東湖",
+      "signatureDishes": [
+        "招牌清甜鹽味拉麵",
+        "香辣濃郁辣味肉醬拉麵",
+        "高人氣日式鐵板炒麵"
+      ],
+      "selectionReason": "插旗東湖即天天大排長龍的深夜拉麵名店，一路營業至 23:30，百元價位超有誠意。",
+      "description": "康寧路三段 217 巷口每晚飄散迷人湯香的排隊深夜拉麵。主打清澈回甘的鹽味湯頭、醬油、辛口肉醬拉麵與隱藏人氣王日式炒麵，平實價格與深夜營業時段讓東湖拉麵控趨之若鶩。",
+      "address": "台北市內湖區康寧路三段217巷1號1樓",
+      "nearestExit": "東湖站 3 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "0975-217-001",
+      "hours": {
+        "sun": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "mon": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "tue": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "wed": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "thu": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "fri": [
+          [
+            1020,
+            1410
+          ]
+        ],
+        "sat": [
+          [
+            1020,
+            1410
+          ]
+        ]
+      },
+      "tags": [
+        "深夜排隊拉麵",
+        "營業至23:30",
+        "清甜鹽味湯頭",
+        "東湖名店"
+      ],
+      "googleMapsQuery": "長生塩人 東湖店 台北市內湖區康寧路三段217巷1號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚間必排隊",
+        "tip": "22:00 後排隊人潮明顯減少，宵夜場最輕鬆"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#1f2937",
+      "signText": "#f5e6cc",
+      "wallTone": "#efe8dd"
+    },
+    {
+      "id": "do-03",
+      "slug": "torimachi-izakaya-donghu",
+      "name": "鳥居町日料居酒屋（東湖店）",
+      "enName": "Torimachi Izakaya (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "日料",
+      "cuisine": "東湖路深夜平價居酒屋・超長雞肉串・炙燒握壽司・海鮮丼至00:00",
+      "priceTier": "$$$",
+      "priceRange": "NT$400–720",
+      "rating": 4.5,
+      "reviewCount": "980+",
+      "accentColor": "#991b1b",
+      "archetype": "bistro",
+      "awningColor": "#991b1b",
+      "roofStyle": "cutaway",
+      "widthScale": 1.04,
+      "signShort": "鳥居町居酒屋",
+      "signatureDishes": [
+        "霸氣超長炭烤雞肉串",
+        "炙燒比目魚鮭魚握壽司",
+        "豪華綜合生魚片海鮮丼"
+      ],
+      "selectionReason": "東湖路 113 巷人氣日式居酒屋，串燒、壽司與海鮮丼一次滿足，營業至午夜 00:00。",
+      "description": "距離捷運東湖站步行僅數分鐘的溫馨日式居酒屋。從平價香烤肉串、焦糖鮭魚炙燒握壽司到澎湃海鮮丼應有盡有，配上一杯冰涼生啤，是東湖居民下班小酌與深夜聚餐的首選。",
+      "address": "台北市內湖區東湖路113巷9號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2634-5173",
+      "hours": {
+        "sun": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            1050,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            1050,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "東湖居酒屋",
+        "營業至00:00",
+        "超長雞肉串",
+        "炙燒壽司"
+      ],
+      "googleMapsQuery": "鳥居町日料居酒屋 東湖店 台北市內湖區東湖路113巷9號",
+      "queueTip": {
+        "level": "medium",
+        "label": "週末建議訂位",
+        "tip": "最後點餐 23:30，週五週六晚間常客滿"
+      },
+      "storefrontStyle": "stall-grill",
+      "signBg": "#7f1d1d",
+      "signText": "#fef3c7",
+      "wallTone": "#f4ebe3"
+    },
+    {
+      "id": "do-04",
+      "slug": "taiwan-first-fried-chicken-donghu",
+      "name": "台灣第一家塩酥雞（東湖康寧店）",
+      "enName": "Taiwan No.1 Fried Chicken (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "宵夜",
+      "cuisine": "康寧路三段深夜炸物・無骨鹽酥雞・煉乳銀絲卷・深海魷魚至00:00",
+      "priceTier": "$",
+      "priceRange": "NT$90–210",
+      "rating": 4.3,
+      "reviewCount": "580+",
+      "accentColor": "#b45309",
+      "archetype": "stall",
+      "awningColor": "#b45309",
+      "roofStyle": "flat",
+      "widthScale": 0.94,
+      "signShort": "第一家鹽酥雞",
+      "signatureDishes": [
+        "蒜香九層塔無骨鹽酥雞",
+        "酥炸深海大魷魚",
+        "金黃煉乳銀絲卷"
+      ],
+      "selectionReason": "康寧路三段 165 巷在地人最熟悉的深夜炸物攤，品項齊全且一路熱賣到午夜 00:00。",
+      "description": "位在明湖國小與東湖商圈交界巷弄的人氣鹽酥雞攤。食材豐富整齊，招牌無骨鹽酥雞、深海魷魚、四季豆與煉乳銀絲卷炸得酥香不膩，灑上招牌胡椒鹽與九層塔，是東湖必買宵夜。",
+      "address": "台北市內湖區康寧路三段165巷18號",
+      "nearestExit": "東湖站 3 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "0922-165-018",
+      "hours": {
+        "sun": [
+          [
+            990,
+            1440
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            990,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            990,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            990,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            990,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            990,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "深夜鹽酥雞",
+        "營業至00:00",
+        "煉乳銀絲卷",
+        "週一公休"
+      ],
+      "googleMapsQuery": "台灣第一家塩酥雞 台北市內湖區康寧路三段165巷18號",
+      "queueTip": {
+        "level": "medium",
+        "label": "宵夜尖峰微排",
+        "tip": "21:00–23:00 現場外帶人潮較多，約等 10 分鐘"
+      },
+      "storefrontStyle": "stall-fry",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "do-05",
+      "slug": "yonghe-soymilk-kangle-donghu",
+      "name": "台北永和豆漿大王（東湖康樂店）",
+      "enName": "Taipei Yonghe Soy Milk (Donghu Kangle)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "宵夜",
+      "cuisine": "康樂街跨夜豆漿宵夜・現烤燒餅油條・手工蛋餅・小籠包通宵熱賣",
+      "priceTier": "$",
+      "priceRange": "NT$60–140",
+      "rating": 4.1,
+      "reviewCount": "890+",
+      "accentColor": "#1d4ed8",
+      "archetype": "shopfront",
+      "awningColor": "#1d4ed8",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "東湖永和豆漿",
+      "signatureDishes": [
+        "現烤燒餅夾酥脆油條",
+        "古早味起司鮪魚蛋餅",
+        "溫熱濃醇甜豆漿與鹹豆漿"
+      ],
+      "selectionReason": "康樂街上從傍晚 17:30 一路營業至隔天上午 10:30 的跨夜豆漿老店，深夜暖胃必備。",
+      "description": "駐點東湖康樂街 63 號的傳統跨夜豆漿大王。每晚五點半亮燈一路賣到隔日早市，現烤燒餅油條、熱騰騰小籠包與濃郁炭香豆漿，是東湖夜歸族與早起通勤族最親切的日常食堂。",
+      "address": "台北市內湖區康樂街63號",
+      "nearestExit": "東湖站 3 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "02-2631-0063",
+      "hours": {
+        "sun": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "mon": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "tue": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "wed": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "thu": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "fri": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ],
+        "sat": [
+          [
+            0,
+            630
+          ],
+          [
+            1050,
+            1440
+          ]
+        ]
+      },
+      "tags": [
+        "跨夜通宵豆漿",
+        "燒餅油條",
+        "東湖康樂街",
+        "傳統宵夜"
+      ],
+      "googleMapsQuery": "台北永和豆漿大王 台北市內湖區康樂街63號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快速",
+        "tip": "深夜與清晨 07:30 外帶尖峰出餐皆迅速"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#1e3a8a",
+      "signText": "#eff6ff",
+      "wallTone": "#eef2f7"
+    },
+    {
+      "id": "do-06",
+      "slug": "ayi-chicken-cutlet-donghu",
+      "name": "東湖阿姨雞排（協力旺）",
+      "enName": "Donghu Auntie Crispy Chicken Cutlet",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "宵夜",
+      "cuisine": "康寧路三段老牌酥脆香雞排・多汁厚實・營業至23:00",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.4,
+      "reviewCount": "460+",
+      "accentColor": "#dc2626",
+      "archetype": "stall",
+      "awningColor": "#dc2626",
+      "roofStyle": "flat",
+      "widthScale": 0.92,
+      "signShort": "東湖阿姨雞排",
+      "signatureDishes": [
+        "古早味酥脆大香雞排",
+        "甘梅地瓜薯條",
+        "現炸甜不辣與雞蛋豆腐"
+      ],
+      "selectionReason": "東湖巷弄在地老牌炸雞排攤，外皮酥脆鎖住肉汁，一路熱賣至深夜 23:00。",
+      "description": "隱身康寧路三段 165 巷弄的在地人氣傳統香雞排攤。堅持現點現炸，金黃顆粒麵衣咬下卡滋作響、雞肉厚實多汁，再撒上滿滿胡椒鹽與辣粉，是東湖學生與上班族晚間解饞首選。",
+      "address": "台北市內湖區康寧路三段165巷25弄2號",
+      "nearestExit": "東湖站 3 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "0919-165-025",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            930,
+            1380
+          ]
+        ],
+        "tue": [
+          [
+            930,
+            1380
+          ]
+        ],
+        "wed": [
+          [
+            930,
+            1380
+          ]
+        ],
+        "thu": [
+          [
+            930,
+            1380
+          ]
+        ],
+        "fri": [
+          [
+            930,
+            1380
+          ]
+        ],
+        "sat": [
+          [
+            930,
+            1380
+          ]
+        ]
+      },
+      "tags": [
+        "古早味香雞排",
+        "營業至23:00",
+        "東湖在地老攤",
+        "週日公休"
+      ],
+      "googleMapsQuery": "協力旺雞排 東湖 台北市內湖區康寧路三段165巷25弄2號",
+      "queueTip": {
+        "level": "medium",
+        "label": "現炸約8分",
+        "tip": "傍晚放學與 21:00 宵夜時段較多外帶客"
+      },
+      "storefrontStyle": "stall-fry",
+      "signBg": "#991b1b",
+      "signText": "#fef2f2",
+      "wallTone": "#f6eeee"
+    },
+    {
+      "id": "do-07",
+      "slug": "wangjia-dumplings-donghu",
+      "name": "王家水餃館（東湖總店）",
+      "enName": "Wang Family Dumpling House (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "麵飯",
+      "cuisine": "東湖35年傳奇第一水餃・飽滿韭菜豬肉水餃・酸辣湯・雙榨乾麵",
+      "priceTier": "$",
+      "priceRange": "NT$100–200",
+      "rating": 4.3,
+      "reviewCount": "3,800+",
+      "accentColor": "#9b2c2c",
+      "archetype": "shopfront",
+      "awningColor": "#9b2c2c",
+      "roofStyle": "gable",
+      "widthScale": 1.06,
+      "signShort": "東湖王家水餃",
+      "signatureDishes": [
+        "招牌大顆飽滿韭菜豬肉水餃",
+        "料多滑順招牌酸辣湯",
+        "古早味現切小菜與豬耳朵"
+      ],
+      "selectionReason": "飄香東湖路 119 巷超過 35 年的地標級水餃神店，皮 Q 餡滿、東湖人從小吃到大。",
+      "description": "說到東湖美食無人不知的超級老字號。只專注賣一種招牌韭菜豬肉水餃卻紅遍全台北，手工擀製厚實 Q 彈水餃皮包入爆汁鮮甜內餡，搭一碗酸辣湯與滷味小菜就是東湖最經典的味道。",
+      "address": "台北市內湖區東湖路119巷2號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2631-8277",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "tue": [],
+        "wed": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "東湖第一水餃",
+        "35年老字號",
+        "韭菜豬肉水餃",
+        "週二公休"
+      ],
+      "googleMapsQuery": "王家水餃館 台北市內湖區東湖路119巷2號",
+      "queueTip": {
+        "level": "high",
+        "label": "尖峰常排隊",
+        "tip": "翻桌速度極快，也可外帶冷凍水餃回家煮"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#661818",
+      "signText": "#fde6b8",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "do-08",
+      "slug": "menya-xinjia-donghu",
+      "name": "麵屋昕家",
+      "enName": "Menya Xinjia Foam Chicken Ramen",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "日料",
+      "cuisine": "東湖拉麵扛霸子・關西泡系雞白湯拉麵・酒釀溏心蛋・炙燒叉燒飯",
+      "priceTier": "$$",
+      "priceRange": "NT$260–380",
+      "rating": 4.6,
+      "reviewCount": "2,100+",
+      "accentColor": "#1e293b",
+      "archetype": "shopfront",
+      "awningColor": "#1e293b",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "麵屋昕家",
+      "signatureDishes": [
+        "招牌關西泡系雞白湯拉麵",
+        "特製豪華雙叉燒拉麵",
+        "香氣逼人炙燒叉燒飯"
+      ],
+      "selectionReason": "東湖評價最高的職人級泡系雞白湯拉麵名店，綿密奶香湯頭與酒釀溏心蛋堪稱一絕。",
+      "description": "深受台北拉麵迷推崇的東湖職人拉麵店。將濃醇雞白湯打發成細緻綿密的關西「泡系」奶泡，完整包覆彈牙細麵，搭配軟嫩舒肥雞胸、炙燒梅花豬與獨特酒香溏心蛋，層次感驚艷。",
+      "address": "台北市內湖區康寧路三段189巷11弄12號",
+      "nearestExit": "東湖站 3 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2631-1895",
+      "hours": {
+        "sun": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            810
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "泡系雞白湯",
+        "東湖拉麵王",
+        "酒釀溏心蛋",
+        "週一公休"
+      ],
+      "googleMapsQuery": "麵屋昕家 台北市內湖區康寧路三段189巷11弄12號",
+      "queueTip": {
+        "level": "high",
+        "label": "開門前排隊",
+        "tip": "座位精巧且限量售完為止，建議開門前 15 分鐘抵達"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#0f172a",
+      "signText": "#f8fafc",
+      "wallTone": "#edeff2"
+    },
+    {
+      "id": "do-09",
+      "slug": "chuanxiangyuan-donghu",
+      "name": "川香園小館",
+      "enName": "Chuan Xiang Yuan Sichuan Kitchen",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "麵飯",
+      "cuisine": "東湖路43巷實力川味・雞雜燃麵・香麻口水雞・手撕高麗菜",
+      "priceTier": "$$",
+      "priceRange": "NT$160–320",
+      "rating": 4.5,
+      "reviewCount": "920+",
+      "accentColor": "#9f1239",
+      "archetype": "shopfront",
+      "awningColor": "#9f1239",
+      "roofStyle": "flat",
+      "widthScale": 0.98,
+      "signShort": "川香園小館",
+      "signatureDishes": [
+        "香麻夠勁重慶雞雜燃麵",
+        "花椒紅油口水雞",
+        "鑊氣手撕包菜與麻辣砂鍋"
+      ],
+      "selectionReason": "藏身東湖路 43 巷的嗜辣者天堂，正宗川味紅油香麻不嗆喉，Google 高分口碑爆棚。",
+      "description": "低調卻實力深厚的東湖人氣川味麵館與熱炒小館。老闆親自煉製道地花椒紅油，無論是一口上癮的雞雜燃麵、嫩滑口水雞還是酸辣粉都香氣四溢、麻香帶勁，無辣不歡者必訪。",
+      "address": "台北市內湖區東湖路43巷3弄12號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2630-7433",
+      "hours": {
+        "sun": [],
+        "mon": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "正宗川味燃麵",
+        "香麻口水雞",
+        "嗜辣必訪",
+        "週日公休"
+      ],
+      "googleMapsQuery": "川香園小館 台北市內湖區東湖路43巷3弄12號",
+      "queueTip": {
+        "level": "medium",
+        "label": "尖峰易滿座",
+        "tip": "內用桌數不多，建議 11:30 或 17:30 提早入座"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#881337",
+      "signText": "#ffe4e6",
+      "wallTone": "#f5ecef"
+    },
+    {
+      "id": "do-10",
+      "slug": "koufu-goose-donghu",
+      "name": "口福鵝肉",
+      "enName": "Kou Fu Goose Meat (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "麵飯",
+      "cuisine": "東湖路43巷老字號鵝肉・現切多汁鹹水鵝・鵝肉湯麵・熱炒",
+      "priceTier": "$$",
+      "priceRange": "NT$150–320",
+      "rating": 4.3,
+      "reviewCount": "680+",
+      "accentColor": "#3f6212",
+      "archetype": "shopfront",
+      "awningColor": "#3f6212",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "口福鵝肉",
+      "signatureDishes": [
+        "現切多汁鹹水鵝肉盤",
+        "鮮甜鵝湯意麵",
+        "鵝油拌飯與滷桂竹筍"
+      ],
+      "selectionReason": "東湖路 43 巷經營多年的口碑鵝肉老店，鵝肉鮮甜多汁不柴、平價熱炒也夠味。",
+      "description": "東湖在地居民想吃鵝肉時第一個想到的老字號。每日現煮鮮嫩多汁的鹹水鵝肉切盤，沾上特製甜辣蒜蓉醬超涮嘴，配上一碗濃郁清甜的鵝肉湯麵或鵝油拌飯，樸實卻讓人回味無窮。",
+      "address": "台北市內湖區東湖路43巷18號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2631-4318",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "現切鹹水鵝肉",
+        "鵝油拌飯",
+        "東湖老字號",
+        "週一公休"
+      ],
+      "googleMapsQuery": "口福鵝肉 台北市內湖區東湖路43巷18號",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚餐熱鬧",
+        "tip": "鵝腿部位熱門，建議 19:00 前到店點餐"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#27400b",
+      "signText": "#ecfccb",
+      "wallTone": "#f3f5ee"
+    },
+    {
+      "id": "do-11",
+      "slug": "hangmianfang-donghu",
+      "name": "夯麵坊（東湖創始店）",
+      "enName": "Hang Mian Fang Pasta (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "異國料理",
+      "cuisine": "東湖路33巷平價義大利麵老店・奶油焗烤・披薩・飲料自助吧",
+      "priceTier": "$",
+      "priceRange": "NT$150–260",
+      "rating": 4.3,
+      "reviewCount": "1,350+",
+      "accentColor": "#b45309",
+      "archetype": "shopfront",
+      "awningColor": "#b45309",
+      "roofStyle": "gable",
+      "widthScale": 1.02,
+      "signShort": "夯麵坊東湖",
+      "signatureDishes": [
+        "青醬嫩雞義大利麵",
+        "牽絲奶油海鮮焗烤飯",
+        "酥脆手工薄片披薩"
+      ],
+      "selectionReason": "陪伴東湖學子長大的高 CP 值平價義麵創始老店，醬汁濃郁且附飲料自助吧。",
+      "description": "深耕東湖路 33 巷多年的超人氣平價義大利麵、燉飯與焗烤專賣店。百元價位就能享用份量十足的各式醬汁義麵與熱騰騰牽絲焗烤，內用還附飲料無限暢飲，是學生與家庭客最愛。",
+      "address": "台北市內湖區東湖路33巷6號",
+      "nearestExit": "東湖站 3 號出口步行 6 分鐘",
+      "walkMinutes": 6,
+      "phone": "02-2631-3306",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "平價義大利麵",
+        "飲料自助吧",
+        "東湖創始店",
+        "學生家庭愛店"
+      ],
+      "googleMapsQuery": "夯麵坊 東湖店 台北市內湖區東湖路33巷6號",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日家庭客多",
+        "tip": "週末午晚餐熱門，建議提早到場候位"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f5ede2"
+    },
+    {
+      "id": "do-12",
+      "slug": "wangjia-kitchen-wufen-donghu",
+      "name": "王家小館（五分街）",
+      "enName": "Wang Family Kitchen (Wufen St)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "麵飯",
+      "cuisine": "五分街老字號家常熱炒・糖醋排骨・豆瓣鮮魚・超下飯媽媽味",
+      "priceTier": "$$",
+      "priceRange": "NT$250–450",
+      "rating": 4.4,
+      "reviewCount": "890+",
+      "accentColor": "#7c2d12",
+      "archetype": "shopfront",
+      "awningColor": "#7c2d12",
+      "roofStyle": "flat",
+      "widthScale": 1.02,
+      "signShort": "五分街王家館",
+      "signatureDishes": [
+        "酸甜酥香糖醋排骨",
+        "下飯神菜豆瓣南洋魚",
+        "蔥爆牛肉與菜脯蛋"
+      ],
+      "selectionReason": "東湖五分街每到餐期必定客滿的家常熱炒老館，百元起跳的媽媽味功夫菜超親民。",
+      "description": "緊鄰捷運東湖站五分街上的超人氣平價家常熱炒小館。沒有浮誇裝潢卻憑藉紮實火候圈粉無數在地家庭，糖醋排骨、豆瓣魚與各式現炒青菜道道下飯，是東湖最溫暖的日常餐桌。",
+      "address": "台北市內湖區五分街6號",
+      "nearestExit": "東湖站 2 號出口步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2633-0006",
+      "hours": {
+        "sun": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "mon": [],
+        "tue": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            840
+          ],
+          [
+            1020,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "五分街熱炒",
+        "平價家常菜",
+        "糖醋排骨",
+        "週一公休"
+      ],
+      "googleMapsQuery": "王家小館 台北市內湖區五分街6號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐常客滿",
+        "tip": "18:00 後極易滿座，建議提早到或先電話詢問"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#431407",
+      "signText": "#fed7aa",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "do-13",
+      "slug": "xiyu-suancaiyu-donghu",
+      "name": "喜魚小酸菜魚（東湖店）",
+      "enName": "Xi Yu Mini Sauerkraut Fish (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "鍋物",
+      "cuisine": "東湖超人氣個人獨享酸菜魚・金湯酸辣・白飯飲料無限續",
+      "priceTier": "$$",
+      "priceRange": "NT$220–340",
+      "rating": 4.5,
+      "reviewCount": "720+",
+      "accentColor": "#ca8a04",
+      "archetype": "shopfront",
+      "awningColor": "#ca8a04",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "喜魚小酸菜魚",
+      "signatureDishes": [
+        "招牌老壇金湯酸菜魚",
+        "香辣過癮毛血旺個人鍋",
+        "內用白飯飲料無限享用"
+      ],
+      "selectionReason": "進駐東湖即引爆排隊人潮的個人獨享酸菜魚，酸香開胃、白飯飲料免費續超佛心。",
+      "description": "專為一人食與小聚打造的東湖高人氣酸菜魚專賣店。滑嫩無刺烏鱧魚片浸潤在金黃酸爽微麻的老壇酸菜湯頭裡，另有壽喜燒與番茄湯底可選，內用白飯與飲料無限供應，CP 值滿分。",
+      "address": "台北市內湖區東湖路119巷50弄2號",
+      "nearestExit": "東湖站 3 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-2631-5002",
+      "hours": {
+        "sun": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "個人酸菜魚",
+        "白飯飲料吃到飽",
+        "東湖話題店",
+        "酸辣開胃"
+      ],
+      "googleMapsQuery": "喜魚小酸菜魚 東湖店 台北市內湖區東湖路119巷50弄2號",
+      "queueTip": {
+        "level": "high",
+        "label": "晚餐人氣旺",
+        "tip": "18:30–20:00 較易候位，建議避開整點尖峰"
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#713f12",
+      "signText": "#fef9c3",
+      "wallTone": "#f7f2e4"
+    },
+    {
+      "id": "do-14",
+      "slug": "azhi-breakfast-donghu",
+      "name": "阿枝早點",
+      "enName": "A-Zhi Giant Egg Pancake Breakfast",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "小吃",
+      "cuisine": "東湖傳奇巨無霸早點・蘿蔔絲蛋餅・韭菜盒蛋餅・古早味奶茶",
+      "priceTier": "$",
+      "priceRange": "NT$50–120",
+      "rating": 4.4,
+      "reviewCount": "1,650+",
+      "accentColor": "#b91c1c",
+      "archetype": "stall",
+      "awningColor": "#b91c1c",
+      "roofStyle": "flat",
+      "widthScale": 0.94,
+      "signShort": "東湖阿枝早點",
+      "signatureDishes": [
+        "巨無霸手作蘿蔔絲蛋餅",
+        "爆餡香煎韭菜蛋餅",
+        "古早味現煎豬排蛋吐司"
+      ],
+      "selectionReason": "東湖無人不知的傳奇排隊早餐神店，把滿滿蘿蔔絲與韭菜餡包進酥脆厚蛋餅超銷魂。",
+      "description": "藏身東湖安泰街巷弄、吸引全台北早餐控專程早起朝聖的神級早點。招牌蘿蔔絲蛋餅與韭菜蛋餅將飽滿手工內餡裹進金黃酥脆厚餅皮，一份就能飽到中午，淋上特製辣椒醬油更是無敵。",
+      "address": "台北市內湖區安泰街53巷16號",
+      "nearestExit": "東湖站 3 號出口步行 9 分鐘",
+      "walkMinutes": 9,
+      "phone": "02-2631-2053",
+      "hours": {
+        "sun": [
+          [
+            360,
+            720
+          ]
+        ],
+        "mon": [
+          [
+            360,
+            720
+          ]
+        ],
+        "tue": [
+          [
+            360,
+            720
+          ]
+        ],
+        "wed": [],
+        "thu": [
+          [
+            360,
+            720
+          ]
+        ],
+        "fri": [
+          [
+            360,
+            720
+          ]
+        ],
+        "sat": [
+          [
+            360,
+            720
+          ]
+        ]
+      },
+      "tags": [
+        "東湖傳奇早餐",
+        "巨無霸蘿蔔絲蛋餅",
+        "排隊神店",
+        "週三公休"
+      ],
+      "googleMapsQuery": "阿枝早點 台北市內湖區安泰街53巷16號",
+      "queueTip": {
+        "level": "high",
+        "label": "週末早起排",
+        "tip": "假日 08:30–10:30 排隊較長，熱門蘿蔔絲常提早售完"
+      },
+      "storefrontStyle": "stall-steam",
+      "signBg": "#7f1d1d",
+      "signText": "#fef08a",
+      "wallTone": "#f5efe6"
+    },
+    {
+      "id": "do-15",
+      "slug": "ganquan-tofu-pudding-donghu",
+      "name": "甘泉豆花（東湖店）",
+      "enName": "Ganquan Traditional Tofu Pudding Donghu",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "麵飯",
+      "cuisine": "東湖在地三十年老字號手工古早味傳統豆花・花生紅豆粉圓",
+      "priceTier": "$",
+      "priceRange": "NT$50–90",
+      "rating": 4.5,
+      "reviewCount": "920+",
+      "accentColor": "#8c5a3c",
+      "archetype": "shopfront",
+      "awningColor": "#8c5a3c",
+      "roofStyle": "cutaway",
+      "widthScale": 0.95,
+      "signShort": "甘泉豆花",
+      "signatureDishes": [
+        "古早味軟花生手工豆花",
+        "綜合粉圓紅豆薑汁豆花",
+        "沁涼黑糖刨冰豆花"
+      ],
+      "selectionReason": "深耕東湖超過三十年的在地人氣老店，手工豆花綿密細緻、入口即化，飯後來一碗最療癒。",
+      "description": "藏身康寧路三段 189 巷的人氣傳統豆花老店，從傍晚一路熱賣到晚間十點半，夏天消暑冰豆花、冬天暖心薑汁熱豆花皆深受東湖居民喜愛。",
+      "address": "台北市內湖區康寧路三段189巷12弄1號",
+      "nearestExit": "捷運東湖站步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "02-2633-2868",
+      "hours": {
+        "mon": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "tue": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "wed": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "thu": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "fri": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "sat": [
+          [
+            960,
+            1350
+          ]
+        ],
+        "sun": [
+          [
+            960,
+            1350
+          ]
+        ]
+      },
+      "tags": [
+        "30年老字號",
+        "手工傳統豆花",
+        "東湖必吃"
+      ],
+      "googleMapsQuery": "甘泉豆花 東湖店 台北市內湖區康寧路三段189巷12弄1號",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐極快",
+        "tip": "晚餐後人潮多但外帶推進神速"
+      },
+      "storefrontStyle": "taipei-classic",
+      "signBg": "#5c3824",
+      "signText": "#f7e9d0",
+      "wallTone": "#efe7da"
+    },
+    {
+      "id": "do-16",
+      "slug": "sushi-express-donghu",
+      "name": "爭鮮迴轉壽司（東湖店）",
+      "enName": "Sushi Express (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "日料",
+      "cuisine": "康寧路三段平價迴轉壽司・鮭魚握壽司・炙燒焦糖鮭魚・鮮魚味噌湯",
+      "priceTier": "$",
+      "priceRange": "NT$180–360",
+      "rating": 4.2,
+      "reviewCount": "1,100+",
+      "accentColor": "#0f766e",
+      "archetype": "shopfront",
+      "awningColor": "#0f766e",
+      "roofStyle": "flat",
+      "widthScale": 1,
+      "signShort": "爭鮮東湖店",
+      "signatureDishes": [
+        "鮮嫩厚切鮭魚握壽司",
+        "焦糖炙燒鮭魚壽司",
+        "滿滿鮭魚料鮮魚味噌湯"
+      ],
+      "selectionReason": "東湖站步行 4 分鐘最親切的平價迴轉壽司，想輕鬆吃壽司免傷荷包的首選。",
+      "description": "位於康寧路三段 189 巷口的爭鮮迴轉壽司東湖店。從經典鮭魚握壽司、干貝、花蛤味噌湯到季節限定新品每盤均一平價，一個人想快速吃壽司或帶小朋友聚餐都超受歡迎。",
+      "address": "台北市內湖區康寧路三段189巷15號",
+      "nearestExit": "東湖站 3 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2632-0189",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "平價迴轉壽司",
+        "鮭魚握壽司",
+        "東湖站4分鐘",
+        "一人友善"
+      ],
+      "googleMapsQuery": "爭鮮迴轉壽司 東湖店 台北市內湖區康寧路三段189巷15號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌迅速",
+        "tip": "週末 18:30 晚餐略需候位，平日時段隨到隨吃"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#115e59",
+      "signText": "#ccfbf1",
+      "wallTone": "#eef5f3"
+    },
+    {
+      "id": "do-17",
+      "slug": "mos-burger-donghu",
+      "name": "摩斯漢堡（東湖店）",
+      "enName": "MOS Burger (Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "異國料理",
+      "cuisine": "東湖路經典現做米漢堡・摩斯吉士漢堡・和風炸雞・冰紅茶",
+      "priceTier": "$",
+      "priceRange": "NT$110–210",
+      "rating": 4.1,
+      "reviewCount": "950+",
+      "accentColor": "#15803d",
+      "archetype": "shopfront",
+      "awningColor": "#15803d",
+      "roofStyle": "cutaway",
+      "widthScale": 0.98,
+      "signShort": "摩斯東湖店",
+      "signatureDishes": [
+        "超級大麥海洋珍珠堡",
+        "經典摩斯吉士漢堡",
+        "現泡檸檬冰紅茶"
+      ],
+      "selectionReason": "東湖商圈深耕多年的明亮摩斯門市，早餐與快速午餐最安心的現做漢堡選擇。",
+      "description": "坐落東湖路 113 巷口的摩斯漢堡東湖店。清晨七點即供應現做早餐吐司與漢堡，午晚餐則提供招牌米漢堡與沙拉輕食，是東湖居民日常最熟悉的日系速食據點。",
+      "address": "台北市內湖區東湖路113巷1號",
+      "nearestExit": "東湖站 3 號出口步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "02-2633-5113",
+      "hours": {
+        "sun": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            420,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            420,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "現做米漢堡",
+        "東湖路商圈",
+        "日系速食",
+        "早餐供應"
+      ],
+      "googleMapsQuery": "摩斯漢堡 東湖店 台北市內湖區東湖路113巷1號",
+      "queueTip": {
+        "level": "fast",
+        "label": "可APP預訂",
+        "tip": "早午餐尖峰可用 MOS Order 先下單免等待"
+      },
+      "storefrontStyle": "exotic-casual",
+      "signBg": "#14532d",
+      "signText": "#dcfce7",
+      "wallTone": "#f0f5f1"
+    },
+    {
+      "id": "do-18",
+      "slug": "bafang-new-donghu",
+      "name": "八方雲集（新東湖店）",
+      "enName": "Bafang Dumpling (New Donghu)",
+      "phase": 2,
+      "zoneId": "donghu",
+      "category": "小吃",
+      "cuisine": "東湖路130號人氣鍋貼水餃・招牌鍋貼・田園雞肉鍋貼・酸辣湯",
+      "priceTier": "$",
+      "priceRange": "NT$80–160",
+      "rating": 4.1,
+      "reviewCount": "620+",
+      "accentColor": "#b91c1c",
+      "archetype": "shopfront",
+      "awningColor": "#b91c1c",
+      "roofStyle": "flat",
+      "widthScale": 0.96,
+      "signShort": "八方雲集東湖",
+      "signatureDishes": [
+        "現煎金黃招牌鍋貼",
+        "韭菜與高麗菜鮮肉水餃",
+        "酸辣湯配古早味乾麵"
+      ],
+      "selectionReason": "東湖路主幹道上的超便利國民鍋貼水餃，銅板價吃飽又快速。",
+      "description": "位在東湖路 130 號熱鬧街邊的八方雲集新東湖店。乾淨明亮、出餐俐落，現煎酥香鍋貼與多口味水餃搭配熱湯，是東湖上班族與學生日常覓食的高 CP 值好夥伴。",
+      "address": "台北市內湖區東湖路130號",
+      "nearestExit": "東湖站 3 號出口步行 7 分鐘",
+      "walkMinutes": 7,
+      "phone": "02-2632-0130",
+      "hours": {
+        "sun": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "mon": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "tue": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "wed": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "thu": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "fri": [
+          [
+            630,
+            1230
+          ]
+        ],
+        "sat": [
+          [
+            630,
+            1230
+          ]
+        ]
+      },
+      "tags": [
+        "國民鍋貼",
+        "東湖路主街",
+        "平價飽足",
+        "出餐快速"
+      ],
+      "googleMapsQuery": "八方雲集 新東湖店 台北市內湖區東湖路130號",
+      "queueTip": {
+        "level": "fast",
+        "label": "翻桌極快",
+        "tip": "平日晚餐外帶人潮多，內用通常免等"
+      },
+      "storefrontStyle": "taiwan-noodle",
+      "signBg": "#7f1d1d",
+      "signText": "#fee2e2",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "nsp-01",
+      "slug": "royal-host-nangang-swp",
+      "name": "樂雅樂餐廳（南港園區店）",
+      "enName": "Royal Host (Nangang Software Park)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "異國料理",
+      "cuisine": "南軟一期老字號日系家庭洋食・漢堡排牛排・咖哩飯・商務午餐",
+      "priceTier": "$$$",
+      "priceRange": "NT$350–650",
+      "rating": 4.3,
+      "reviewCount": "1,350+",
+      "accentColor": "#991b1b",
+      "archetype": "bistro",
+      "awningColor": "#991b1b",
+      "roofStyle": "flat",
+      "widthScale": 1.08,
+      "signShort": "樂雅樂南軟",
+      "signatureDishes": [
+        "經典黑胡椒鐵板漢堡排",
+        "日系香濃牛肉咖哩飯",
+        "香煎沙朗牛排商務套餐"
+      ],
+      "selectionReason": "駐守南港軟體園區一期多年的經典日系洋食餐廳，空間寬敞是園區商務聚餐老據點。",
+      "description": "緊鄰南港軟體園區一期辦公大樓的日系家庭餐廳。明亮整潔的卡座空間提供現煎牛排、日式漢堡排、咖哩飯與豐富兒童餐，無論平日園區商務簡報午餐或假日家庭聚餐都相當合適。",
+      "address": "台北市南港區經貿二路66-1號",
+      "nearestExit": "南港軟體園區站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2783-8066",
+      "hours": {
+        "sun": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            450,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            450,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "南軟一期老據點",
+        "日系洋食",
+        "商務午餐",
+        "家庭聚餐"
+      ],
+      "googleMapsQuery": "樂雅樂餐廳 南港園區店 台北市南港區經貿二路66-1號",
+      "queueTip": {
+        "level": "medium",
+        "label": "平日中午夯",
+        "tip": "12:00–13:00 園區上班族聚餐多，建議 inline 預訂"
+      },
+      "storefrontStyle": "steakhouse",
+      "signBg": "#7f1d1d",
+      "signText": "#fef3c7",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "nsp-02",
+      "slug": "gonnaeat-nangang-ctbc",
+      "name": "gonnaEAT 共樂遊（南港中信店）",
+      "enName": "gonnaEAT (Nangang CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "異國料理",
+      "cuisine": "雄獅旗下地中海原型輕食・舒肥雞沙拉碗・燕麥優格炸雞・義大利麵",
+      "priceTier": "$$$",
+      "priceRange": "NT$360–620",
+      "rating": 4.5,
+      "reviewCount": "1,650+",
+      "accentColor": "#047857",
+      "archetype": "cafe",
+      "awningColor": "#047857",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "gonnaEAT南港",
+      "signatureDishes": [
+        "優格燕麥去骨炸雞",
+        "地中海舒肥雞穀物能量碗",
+        "爐烤蔬菜帕尼尼與鮮榨果汁"
+      ],
+      "selectionReason": "南軟站空橋直達中信 C 棟 1F 的人氣地中海健康輕食餐廳，科技人午餐愛店。",
+      "description": "由雄獅集團打造的地中海飲食概念餐廳，坐落中國信託金融園區 C 棟一樓。主打好肉好菜原型食物，招牌優格燕麥炸雞清爽不油膩、穀物沙拉碗營養滿分，空間明亮時尚極具活力。",
+      "address": "台北市南港區經貿二路186號C棟1樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2651-5525",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "地中海原型美食",
+        "優格燕麥炸雞",
+        "中信C棟1F",
+        "空橋直達"
+      ],
+      "googleMapsQuery": "gonnaEAT 南港中信店 台北市南港區經貿二路186號C棟1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "午間熱門",
+        "tip": "平日商業午餐與假日早午餐建議提前線上訂位"
+      },
+      "storefrontStyle": "bistro-cafe",
+      "signBg": "#064e3b",
+      "signText": "#d1fae5",
+      "wallTone": "#eef5f2"
+    },
+    {
+      "id": "nsp-03",
+      "slug": "grazie-nangang-ctbc",
+      "name": "義式屋古拉爵（南港中信店）",
+      "enName": "Grazie Italian Restaurant (CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "異國料理",
+      "cuisine": "中信A棟2F挑高義式餐廳・拿坡里披薩・多人派對分享餐・義大利麵",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–680",
+      "rating": 4.3,
+      "reviewCount": "2,100+",
+      "accentColor": "#9a3412",
+      "archetype": "bistro",
+      "awningColor": "#9a3412",
+      "roofStyle": "gable",
+      "widthScale": 1.12,
+      "signShort": "古拉爵南港",
+      "signatureDishes": [
+        "窯烤瑪格麗特與明太子披薩",
+        "烏賊墨燉飯與蒜香蛤蜊麵",
+        "多人歡聚分享派對套餐"
+      ],
+      "selectionReason": "中信金融園區 A 棟 2F 空間最氣派的義式聚餐名店，多人分享餐 CP 值超高。",
+      "description": "挑高寬敞且充滿華麗摩登氛圍的義式屋古拉爵南港中信店。從現烤薄脆義式披薩、義大利麵、烤雞到豐盛開胃菜應有盡有，特別適合南軟部門慶功與家庭多人聚餐。",
+      "address": "台北市南港區經貿二路166號A棟2樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2783-1662",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "挑高義式餐廳",
+        "多人分享餐",
+        "中信A棟2F",
+        "部門聚餐"
+      ],
+      "googleMapsQuery": "義式屋古拉爵 南港中信店 台北市南港區經貿二路166號A棟2樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "聚餐建議預約",
+        "tip": "平日中午 6 人以上聚餐建議提早電話訂位"
+      },
+      "storefrontStyle": "italian-trattoria",
+      "signBg": "#7c2d12",
+      "signText": "#ffedd5",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "nsp-04",
+      "slug": "kanpai-nangang-ctbc",
+      "name": "乾杯燒肉居酒屋（南港中信店）",
+      "enName": "Kanpai Yakiniku (Nangang CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "日料",
+      "cuisine": "中信C棟1F熱血日式燒肉・冷藏澳洲和牛・八點乾杯・生啤酒",
+      "priceTier": "$$$$",
+      "priceRange": "NT$850–1,400",
+      "rating": 4.5,
+      "reviewCount": "1,850+",
+      "accentColor": "#b91c1c",
+      "archetype": "bistro",
+      "awningColor": "#b91c1c",
+      "roofStyle": "cutaway",
+      "widthScale": 1.1,
+      "signShort": "乾杯燒肉南港",
+      "signatureDishes": [
+        "冷藏熟成澳洲和牛牛五花",
+        "鹽蔥厚切牛舌",
+        "招牌親親五花肉與冰涼生啤"
+      ],
+      "selectionReason": "南軟園區下班最熱血的燒肉聚餐指標，高品質冷藏和牛與歡樂乾杯氣氛滿點。",
+      "description": "進駐中信園區 C 棟一樓的人氣日式燒肉居酒屋。嚴選穀飼熟成冷藏澳洲和牛與伊比利豬，搭配熱鬧的晚間八點乾杯互動與冰涼生啤酒，是南港科技人下班慶功首選。",
+      "address": "台北市南港區經貿二路186號C棟1樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2786-6066",
+      "hours": {
+        "sun": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "冷藏澳洲和牛",
+        "熱血燒肉聚餐",
+        "中信C棟1F",
+        "下班小酌"
+      ],
+      "googleMapsQuery": "乾杯燒肉居酒屋 南港中信店 台北市南港區經貿二路186號C棟1樓",
+      "queueTip": {
+        "level": "high",
+        "label": "晚間建議訂位",
+        "tip": "週五晚間與週末常滿座，建議 inline 提前預約"
+      },
+      "storefrontStyle": "korean-bbq",
+      "signBg": "#7f1d1d",
+      "signText": "#fef08a",
+      "wallTone": "#f5eceb"
+    },
+    {
+      "id": "nsp-05",
+      "slug": "kurogeya-nangang-ctbc",
+      "name": "黑毛屋（南港中信店）",
+      "enName": "Kurogeya Shabu (Nangang CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "鍋物",
+      "cuisine": "乾杯集團頂級個人日式鍋物・日本A5和牛・伊比利豬・壽喜燒",
+      "priceTier": "$$$$",
+      "priceRange": "NT$680–1,280",
+      "rating": 4.5,
+      "reviewCount": "1,400+",
+      "accentColor": "#1f2937",
+      "archetype": "shopfront",
+      "awningColor": "#1f2937",
+      "roofStyle": "gable",
+      "widthScale": 1.06,
+      "signShort": "黑毛屋南港",
+      "signatureDishes": [
+        "日本A5和牛涮涮鍋",
+        "西班牙伊比利豬壽喜燒",
+        "博多風味雞肉水炊鍋"
+      ],
+      "selectionReason": "乾杯集團旗下講究食材的個人鍋物名店，U 型吧台一人也能優雅享受 A5 和牛鍋。",
+      "description": "坐落中信園區 C 棟一樓的精緻個人日式鍋物專門店。主打日本 A5 和牛、西班牙伊比利豬與四款道地日式湯頭（涮涮鍋、壽喜燒、水炊鍋、摩滋鍋），搭配最後的雜炊或拉麵收尾，暖心又奢華。",
+      "address": "台北市南港區經貿二路186號C棟1樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2786-5669",
+      "hours": {
+        "sun": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            900
+          ],
+          [
+            1020,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "日本A5和牛鍋",
+        "個人精緻鍋物",
+        "中信C棟1F",
+        "壽喜燒水炊鍋"
+      ],
+      "googleMapsQuery": "黑毛屋 南港中信店 台北市南港區經貿二路186號C棟1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日建議預約",
+        "tip": "天冷與週末晚間較滿，建議提前透過 inline 訂位"
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#111827",
+      "signText": "#f5e6cc",
+      "wallTone": "#edeae4"
+    },
+    {
+      "id": "nsp-06",
+      "slug": "syabuyo-nangang-ctbc",
+      "name": "涮乃葉（南港中信店）",
+      "enName": "Syabu-Yo Shabu Buffet (CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "鍋物",
+      "cuisine": "中信C棟2F日式涮涮鍋吃到飽・新鮮蔬菜水霧吧・特製牛肉咖哩飯",
+      "priceTier": "$$$",
+      "priceRange": "NT$480–750",
+      "rating": 4.3,
+      "reviewCount": "2,300+",
+      "accentColor": "#3f6212",
+      "archetype": "shopfront",
+      "awningColor": "#3f6212",
+      "roofStyle": "flat",
+      "widthScale": 1.12,
+      "signShort": "涮乃葉南港",
+      "signatureDishes": [
+        "現切安格斯牛與國產豬吃到飽",
+        "水霧保鮮翠綠時蔬自助吧",
+        "超人氣特製咖哩飯與抹茶霜淇淋"
+      ],
+      "selectionReason": "中信園區 C 棟 2F 最受歡迎的日式健康涮涮鍋吃到飽，新鮮蔬菜吧與咖哩飯超圈粉。",
+      "description": "主打「健康新鮮」的日本雲雀集團涮涮鍋吃到飽品牌。除了現切肉品與多款清爽日式湯底，更以水霧保鮮的豐富時蔬吧、濃郁牛肉咖哩飯、蕨餅與霜淇淋成為南軟上班族與家庭最愛。",
+      "address": "台北市南港區經貿二路186號C棟2樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2785-0886",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "日式涮涮鍋吃到飽",
+        "蔬菜自助吧",
+        "中信C棟2F",
+        "咖哩飯霜淇淋"
+      ],
+      "googleMapsQuery": "涮乃葉 南港中信店 台北市南港區經貿二路186號C棟2樓",
+      "queueTip": {
+        "level": "high",
+        "label": "週末必訂位",
+        "tip": "假日午晚餐幾乎滿座，務必提前線上預約"
+      },
+      "storefrontStyle": "hotpot-large",
+      "signBg": "#27400b",
+      "signText": "#ecfccb",
+      "wallTone": "#f3f5ee"
+    },
+    {
+      "id": "nsp-07",
+      "slug": "daheya-nangang-ctbc",
+      "name": "大河屋燒肉丼串燒（中信南港店）",
+      "enName": "Daheya Yakiniku Donburi (CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "日料",
+      "cuisine": "中信C棟3F屋台風燒肉丼・炙燒牛排丼・明太子串燒・味噌湯暢飲",
+      "priceTier": "$$",
+      "priceRange": "NT$260–450",
+      "rating": 4.3,
+      "reviewCount": "980+",
+      "accentColor": "#78350f",
+      "archetype": "shopfront",
+      "awningColor": "#78350f",
+      "roofStyle": "cutaway",
+      "widthScale": 1.02,
+      "signShort": "大河屋南港",
+      "signatureDishes": [
+        "炙燒無骨牛小排丼",
+        "明太子燒烤雞腿串",
+        "免費自助味噌湯與麥茶"
+      ],
+      "selectionReason": "中信園區 C 棟 3F 高 CP 值日式燒肉丼與串燒，上班族快速享用現烤肉山首選。",
+      "description": "洋溢濃厚江戶屋台燈籠風情的日式燒肉丼飯專賣店。以獨門日式燒肉醬炙燒厚切牛排與嫩雞腿鋪滿熱飯，搭配多款平價串燒與免費熱味噌湯自助吧，深受南軟上班族喜愛。",
+      "address": "台北市南港區經貿二路186號C棟3樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2785-0388",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1260
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1260
+          ]
+        ]
+      },
+      "tags": [
+        "炙燒燒肉丼",
+        "日式串燒",
+        "中信C棟3F",
+        "味噌湯暢飲"
+      ],
+      "googleMapsQuery": "大河屋 中信南港店 台北市南港區經貿二路186號C棟3樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "平日午餐熱門",
+        "tip": "12:00–13:00 園區午餐人潮多，13:15 後免候位"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#451a03",
+      "signText": "#fde68a",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "nsp-08",
+      "slug": "1010xiang-nangang-ctbc",
+      "name": "1010湘（南港中信店）",
+      "enName": "1010 Hunan Cuisine (Nangang CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "麵飯",
+      "cuisine": "瓦城集團時髦湖南菜・神仙孜然肋排骨・臭豆腐肥腸阿干鍋・剁椒魚頭",
+      "priceTier": "$$$",
+      "priceRange": "NT$550–880",
+      "rating": 4.5,
+      "reviewCount": "1,650+",
+      "accentColor": "#9f1239",
+      "archetype": "shopfront",
+      "awningColor": "#9f1239",
+      "roofStyle": "gable",
+      "widthScale": 1.1,
+      "signShort": "1010湘南港",
+      "signatureDishes": [
+        "神仙孜然肋排骨",
+        "香辣過癮臭豆腐肥腸阿干鍋",
+        "霸王魚頭與神仙缽飯"
+      ],
+      "selectionReason": "中信園區 C 棟 1F 香辣帶勁的時髦湘菜餐廳，商務款待與多人聚餐氣氛極佳。",
+      "description": "將傳統湖南菜以摩登質感呈現的知名中菜品牌。必點香氣逼人的神仙孜然肋排骨、香辣入味的臭豆腐肥腸阿干鍋與一碗一蒸的神仙缽飯，道道下飯夠味，是南軟聚餐首選。",
+      "address": "台北市南港區經貿二路186號C棟1樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2782-0899",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "時髦湖南菜",
+        "孜然肋排骨",
+        "中信C棟1F",
+        "商務聚餐"
+      ],
+      "googleMapsQuery": "1010湘 南港中信店 台北市南港區經貿二路186號C棟1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "聚餐建議訂位",
+        "tip": "平日商務聚餐與週末家庭客多，建議線上訂位"
+      },
+      "storefrontStyle": "chinese-banquet",
+      "signBg": "#881337",
+      "signText": "#ffe4e6",
+      "wallTone": "#f5ecef"
+    },
+    {
+      "id": "nsp-09",
+      "slug": "verythai-nangang-ctbc",
+      "name": "非常泰概念餐坊（南港中信店）",
+      "enName": "Very Thai Restaurant (Nangang CTBC)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "異國料理",
+      "cuisine": "中信C棟1F微醺時尚泰菜・月亮蝦餅・酸辣蝦湯・泰式啤酒",
+      "priceTier": "$$$",
+      "priceRange": "NT$550–850",
+      "rating": 4.5,
+      "reviewCount": "1,350+",
+      "accentColor": "#b45309",
+      "archetype": "bistro",
+      "awningColor": "#b45309",
+      "roofStyle": "cutaway",
+      "widthScale": 1.08,
+      "signShort": "非常泰南港",
+      "signatureDishes": [
+        "厚切酥脆原味月亮蝦餅",
+        "香辣嫩烤松阪豬",
+        "酸辣濃郁冬蔭功海鮮湯"
+      ],
+      "selectionReason": "結合泰式經典美饌與 Lounge 微醺氛圍的人氣概念餐坊，南軟下班聚會超放鬆。",
+      "description": "瓦城集團旗下走時髦餐酒風格的泰式餐廳，坐落中信園區 C 棟一樓。除了經典月亮蝦餅、綠咖哩與炭烤松阪豬，更精選多款泰國與世界精釀啤酒，讓下班聚餐多一分熱帶微醺感。",
+      "address": "台北市南港區經貿二路186號C棟1樓",
+      "nearestExit": "南港軟體園區站 1 號出口空橋步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2782-0889",
+      "hours": {
+        "sun": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "時尚泰式餐酒",
+        "月亮蝦餅",
+        "中信C棟1F",
+        "微醺聚餐"
+      ],
+      "googleMapsQuery": "非常泰 南港中信店 台北市南港區經貿二路186號C棟1樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "晚間熱門",
+        "tip": "週五下班與假日建議透過 inline 提前預約"
+      },
+      "storefrontStyle": "thai-seasia",
+      "signBg": "#78350f",
+      "signText": "#fef3c7",
+      "wallTone": "#f6efe4"
+    },
+    {
+      "id": "nsp-10",
+      "slug": "hilai-dumpling-lalaport",
+      "name": "漢來上海湯包（LaLaport南港店）",
+      "enName": "Hi-Lai Shanghai Dumpling (LaLaport)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "麵飯",
+      "cuisine": "2026全新開幕・18摺爆汁小籠湯包・川香擔擔麵・排骨蛋炒飯",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–650",
+      "rating": 4.5,
+      "reviewCount": "620+",
+      "accentColor": "#9b2c2c",
+      "archetype": "shopfront",
+      "awningColor": "#9b2c2c",
+      "roofStyle": "flat",
+      "widthScale": 1.06,
+      "signShort": "漢來上海湯包",
+      "signatureDishes": [
+        "手工18摺爆汁小籠湯包",
+        "酥脆生煎湯包與排骨蛋炒飯",
+        "私房紅油抄手與酸辣湯"
+      ],
+      "selectionReason": "2026 年 1 月盛大進駐 LaLaport 南港 6F 的人氣星級湯包名店，皮薄汁鮮水準極高。",
+      "description": "漢來美食人氣品牌於 2026 年全新進駐 LaLaport 南港 6 樓。師傅現擀現包 18 摺小籠湯包，咬開鮮甜肉汁滿溢，搭配金黃粒粒分明的排骨蛋炒飯與酥香生煎包，是商場必吃中點。",
+      "address": "台北市南港區經貿二路131號6樓（LaLaport南港6F）",
+      "nearestExit": "南港軟體園區站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2785-0688",
+      "hours": {
+        "sun": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "mon": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "tue": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "wed": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "thu": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1260
+          ]
+        ],
+        "fri": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ],
+        "sat": [
+          [
+            690,
+            870
+          ],
+          [
+            1020,
+            1290
+          ]
+        ]
+      },
+      "tags": [
+        "2026全新開幕",
+        "18摺小籠湯包",
+        "LaLaport南港6F",
+        "漢來美食"
+      ],
+      "googleMapsQuery": "漢來上海湯包 LaLaport南港店 台北市南港區經貿二路131號6樓",
+      "queueTip": {
+        "level": "high",
+        "label": "新店人氣旺",
+        "tip": "週末常需現場抽號，建議提前線上候位或離峰前往"
+      },
+      "storefrontStyle": "stall-steam",
+      "signBg": "#661818",
+      "signText": "#fde6b8",
+      "wallTone": "#f4ece1"
+    },
+    {
+      "id": "nsp-11",
+      "slug": "ippudo-lalaport-nangang",
+      "name": "一風堂（LaLaport南港店）",
+      "enName": "IPPUDO Ramen (LaLaport Nangang)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "日料",
+      "cuisine": "博多豚骨拉麵名店・白丸元味・赤丸新味・酥炸唐揚雞・LaLaport B1",
+      "priceTier": "$$",
+      "priceRange": "NT$240–360",
+      "rating": 4.3,
+      "reviewCount": "780+",
+      "accentColor": "#1e293b",
+      "archetype": "shopfront",
+      "awningColor": "#1e293b",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signShort": "一風堂南港",
+      "signatureDishes": [
+        "經典濃厚白丸元味拉麵",
+        "香辣蒜油赤丸新味拉麵",
+        "現炸多汁唐揚炸雞與煎餃"
+      ],
+      "selectionReason": "博多拉麵代表進駐 LaLaport 南港 B1，隨時想喝一碗濃厚溫潤豚骨拉麵最方便。",
+      "description": "來自日本九州博多的經典豚骨拉麵品牌，進駐 LaLaport 南港 B1 美食街。招牌白丸元味湯頭醇厚回甘、赤丸新味則融入秘製辣味噌與黑蒜油，搭配細直麵與煎餃是逛街快速充能首選。",
+      "address": "台北市南港區經貿二路131號B1（LaLaport南港B1）",
+      "nearestExit": "南港軟體園區站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2785-0138",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "博多豚骨拉麵",
+        "LaLaport南港B1",
+        "白丸赤丸",
+        "逛街美食"
+      ],
+      "googleMapsQuery": "一風堂 LaLaport南港店 台北市南港區經貿二路131號B1",
+      "queueTip": {
+        "level": "medium",
+        "label": "餐期出餐快",
+        "tip": "平日 12:00 與週末午後美食街座位較滿，建議錯峰"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#0f172a",
+      "signText": "#f8fafc",
+      "wallTone": "#edeff2"
+    },
+    {
+      "id": "nsp-12",
+      "slug": "gyukatsu-kyoto-lalaport",
+      "name": "京都勝牛（LaLaport南港店）",
+      "enName": "Gyukatsu Kyoto Katsugyu (LaLaport)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "日料",
+      "cuisine": "日本第一炸牛排專門店・60秒高溫鎖汁・七種沾醬陶板現煎",
+      "priceTier": "$$$",
+      "priceRange": "NT$420–680",
+      "rating": 4.4,
+      "reviewCount": "690+",
+      "accentColor": "#7c2d12",
+      "archetype": "shopfront",
+      "awningColor": "#7c2d12",
+      "roofStyle": "gable",
+      "widthScale": 1.04,
+      "signShort": "京都勝牛南港",
+      "signatureDishes": [
+        "招牌翼板炸牛排御膳",
+        "極上和牛炸牛排配溫泉蛋",
+        "小陶板DIY熟度與高麗菜續加"
+      ],
+      "selectionReason": "來自京都的人氣炸牛排專門店進駐 LaLaport 南港，酥薄麵衣與粉嫩牛排超誘人。",
+      "description": "日本市佔率第一的京都炸牛排專門店。以 190 度高溫快炸 60 秒鎖住三分熟粉嫩肉汁，上桌後可依喜好在個人小陶板上微煎至理想熟度，搭配山葵、和風咖哩與溫泉蛋等七種吃法樂趣無窮。",
+      "address": "台北市南港區經貿二路131號5樓（LaLaport南港5F）",
+      "nearestExit": "南港軟體園區站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2785-0589",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "京都炸牛排",
+        "陶板現煎",
+        "LaLaport南港5F",
+        "高麗菜續加"
+      ],
+      "googleMapsQuery": "京都勝牛 LaLaport南港店 台北市南港區經貿二路131號5樓",
+      "queueTip": {
+        "level": "medium",
+        "label": "假日易候位",
+        "tip": "週末午晚餐人潮較多，建議提早線上預約"
+      },
+      "storefrontStyle": "steakhouse",
+      "signBg": "#431407",
+      "signText": "#fed7aa",
+      "wallTone": "#f4ece3"
+    },
+    {
+      "id": "nsp-13",
+      "slug": "katsusei-lalaport-nangang",
+      "name": "伊勢路勝勢日式豬排（LaLaport南港店）",
+      "enName": "Iseji Katsusei Tonkatsu (LaLaport)",
+      "phase": 2,
+      "zoneId": "nangang-software-park",
+      "category": "日料",
+      "cuisine": "LaLaport 6F職人炸豬排・極黑黑豚里肌・越光米高麗菜無限續",
+      "priceTier": "$$$",
+      "priceRange": "NT$380–580",
+      "rating": 4.5,
+      "reviewCount": "740+",
+      "accentColor": "#374151",
+      "archetype": "shopfront",
+      "awningColor": "#374151",
+      "roofStyle": "cutaway",
+      "widthScale": 1.06,
+      "signShort": "勝勢日式豬排",
+      "signatureDishes": [
+        "極黑黑豚厚切里肌豬排",
+        "軟嫩腰內肉豬排套餐",
+        "越光米白飯與高麗菜絲續加"
+      ],
+      "selectionReason": "LaLaport 南港 6F 人氣日式炸豬排，嚴選熟成台灣究好豬與日本麵包粉酥脆不膩。",
+      "description": "慕里諾餐飲集團引進日本三重縣名店「伊勢路勝勢日式豬排」進駐 LaLaport 南港 6 樓。嚴選台灣頂級熟成豬肉裹上鮮磨麵包粉炸至金黃酥香，搭配越光米飯、高麗菜絲與味噌湯無限續加，誠意滿滿。",
+      "address": "台北市南港區經貿二路131號6樓（LaLaport南港6F）",
+      "nearestExit": "南港軟體園區站 2 號出口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2785-0668",
+      "hours": {
+        "sun": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "mon": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "tue": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "wed": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "thu": [
+          [
+            660,
+            1290
+          ]
+        ],
+        "fri": [
+          [
+            660,
+            1320
+          ]
+        ],
+        "sat": [
+          [
+            660,
+            1320
+          ]
+        ]
+      },
+      "tags": [
+        "熟成黑豚豬排",
+        "LaLaport南港6F",
+        "越光米續加",
+        "慕里諾集團"
+      ],
+      "googleMapsQuery": "伊勢路勝勢日式豬排 LaLaport南港店 台北市南港區經貿二路131號6樓",
+      "queueTip": {
+        "level": "high",
+        "label": "週末人氣旺",
+        "tip": "最後點餐平日 20:45 / 假日 21:15，建議提早候位"
+      },
+      "storefrontStyle": "jp-machiya",
+      "signBg": "#1f2937",
+      "signText": "#f5e6cc",
+      "wallTone": "#efe8dd"
     },
     {
       "id": "ng-01",

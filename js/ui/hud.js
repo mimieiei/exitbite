@@ -2,13 +2,13 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.29-1';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.29-1';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.29-2';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.29-2';
 import {
   renderPassportCanvas,
   downloadPassportPng,
   sharePassportCard,
-} from '../app/passport.js?v=2026.12.29-1';
+} from '../app/passport.js?v=2026.12.29-2';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -531,7 +531,7 @@ export function createHudController({
           </ul>
         </div>
         <div class="modal-foot-note">
-          <strong>涵蓋範圍：</strong>貫通台北捷運<strong>松山新店線（綠線 G19 松山—G01 新店）</strong>與<strong>文湖線（棕線 BR24 南港展覽館—BR01 動物園）</strong>雙線 32 站，並延伸至<strong>師大、台大、台科大、世新、臺北大學、東吳、北市大、國北教大、政大、實踐大學</strong>十大校園生活圈，全網 42 區 756 家涵蓋午晚餐正餐與凌晨深夜宵夜。<br/>
+          <strong>涵蓋範圍：</strong>100% 貫通台北捷運<strong>松山新店線（綠線 G19 松山—G01 新店全線 19 站）</strong>與<strong>文湖線（棕線 BR24 南港展覽館—BR01 動物園全線 24 站）</strong>，並延伸至<strong>師大、台大、台科大、世新、臺北大學、東吳、北市大、國北教大、政大、實踐大學</strong>十大校園生活圈，全網 52 區 861 家實地驗證午晚餐正餐與凌晨深夜宵夜。<br/>
           <strong>操作提示：</strong>拖曳畫面或按鍵盤 <code>←</code> / <code>→</code> 漫步街區、滾輪縮放、拖動下方時間軸觀察日夜光影與營業狀態變化。
         </div>
       </div>
