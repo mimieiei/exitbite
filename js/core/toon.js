@@ -328,6 +328,16 @@ export const BRAND_CONFIGS = {
   miankuang: { shape: 'square', totem: false, bg: '#2b313a', fg: '#f5eee0', accent: '#d47835' },
   kouxuanpin: { shape: 'square', totem: false, bg: '#a33326', fg: '#f5e29e', accent: '#2b2420' },
   xindian: { shape: 'square', totem: false, bg: '#2d2b28', fg: '#e6d8be', accent: '#9e3a32' },
+  starbucks: { shape: 'circle', totem: true, bg: '#00704a', fg: '#f7f3e8', accent: '#1e3932' },
+  mos: { shape: 'square', totem: true, bg: '#c8102e', fg: '#faf6ec', accent: '#2b2926' },
+  bafang: { shape: 'square', totem: false, bg: '#d49a2a', fg: '#1d1b18', accent: '#faf4e4' },
+  louisa: { shape: 'circle', totem: true, bg: '#d96b27', fg: '#faf4e6', accent: '#2b2520' },
+  formosa: { shape: 'circle', totem: false, bg: '#b83227', fg: '#f7d86a', accent: '#24201d' },
+  sushiexpress: { shape: 'circle', totem: false, bg: '#e05a2b', fg: '#faf6ec', accent: '#233240' },
+  liangshehan: { shape: 'square', totem: false, bg: '#9b2226', fg: '#f2c96b', accent: '#2b231e' },
+  kfc: { shape: 'square', totem: true, bg: '#b81d24', fg: '#faf6ec', accent: '#1d1b18' },
+  subway: { shape: 'square', totem: true, bg: '#006837', fg: '#f5c43d', accent: '#faf6ec' },
+  sanshang: { shape: 'circle', totem: false, bg: '#c0392b', fg: '#faf3e0', accent: '#e8b948' },
 };
 
 /**
@@ -622,6 +632,217 @@ export function createBrandEmblemTexture(brandKey) {
       ctx.fillStyle = cfg.fg;
       ctx.font = `900 46px ${tcFont}`;
       ctx.fillText('辛殿', cx, cy + 6);
+      break;
+    }
+    case 'starbucks': {
+      // Forest green double-ring + cream 5-point crown/star emblem
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 46, 0, Math.PI * 2);
+      ctx.stroke();
+      // 5-point star + subtle crown arcs
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 - Math.PI / 2;
+        const r = i % 2 === 0 ? 34 : 15;
+        const x = cx + Math.cos(ang) * r;
+        const y = cy + Math.sin(ang) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fill();
+      break;
+    }
+    case 'mos': {
+      // Bold crimson square with crisp cream MOS + subtle mountain/sun underline
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 5;
+      ctx.strokeRect(20, 20, 120, 120);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 44px ${tcFont}`;
+      ctx.fillText('MOS', cx, cy - 8);
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 6;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(36, 108);
+      ctx.quadraticCurveTo(80, 92, 124, 108);
+      ctx.stroke();
+      break;
+    }
+    case 'bafang': {
+      // Amber-gold square with ink pleated dumpling crest + 八方
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.arc(cx, 66, 36, Math.PI, 0);
+      ctx.quadraticCurveTo(cx, 82, cx - 36, 66);
+      ctx.fill();
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 5;
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 40px ${tcFont}`;
+      ctx.fillText('八方', cx, 110);
+      break;
+    }
+    case 'louisa': {
+      // Warm terracotta-orange medallion with classic profile silhouette + inner ring
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      // Stylized head + coffee-leaf hair crest silhouette
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.arc(cx - 2, cy - 10, 24, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(cx - 22, cy + 36);
+      ctx.quadraticCurveTo(cx, cy + 8, cx + 26, cy + 36);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.bg;
+      ctx.beginPath();
+      ctx.arc(cx + 12, cy - 10, 7, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'formosa': {
+      // Warm red seal with iconic curved handlebar mustache + bold 張
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 50px ${tcFont}`;
+      ctx.fillText('張', cx, cy - 12);
+      // Iconic curved mustache
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(42, 108);
+      ctx.quadraticCurveTo(60, 122, 80, 104);
+      ctx.quadraticCurveTo(100, 122, 118, 108);
+      ctx.stroke();
+      break;
+    }
+    case 'sushiexpress': {
+      // Coral-orange medallion with ocean wave arc + sushi crest (爭鮮)
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0.15, Math.PI - 0.15);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.roundRect ? ctx.roundRect(42, 42, 76, 30, 14) : ctx.rect(42, 42, 76, 30);
+      ctx.fill();
+      ctx.fillStyle = cfg.bg;
+      ctx.fillRect(68, 42, 24, 30);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 34px ${tcFont}`;
+      ctx.fillText('爭鮮', cx, 106);
+      break;
+    }
+    case 'liangshehan': {
+      // Deep crimson square with double gold seal frame + bold 梁
+      ctx.strokeStyle = cfg.fg;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(22, 22, 116, 116);
+      ctx.lineWidth = 2.5;
+      ctx.strokeRect(32, 32, 96, 96);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 66px ${tcFont}`;
+      ctx.fillText('梁', cx, cy + 4);
+      break;
+    }
+    case 'kfc': {
+      // Classic red-and-cream vertical stripes + crisp black bowtie emblem + KFC
+      ctx.fillStyle = cfg.fg;
+      ctx.fillRect(40, 12, 26, 136);
+      ctx.fillRect(94, 12, 26, 136);
+      ctx.fillStyle = cfg.bg;
+      ctx.fillRect(24, 46, 112, 54);
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 42px ${tcFont}`;
+      ctx.fillText('KFC', cx, 74);
+      // Iconic black bowtie below
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.moveTo(cx, 116);
+      ctx.lineTo(54, 104);
+      ctx.lineTo(54, 128);
+      ctx.closePath();
+      ctx.moveTo(cx, 116);
+      ctx.lineTo(106, 104);
+      ctx.lineTo(106, 128);
+      ctx.closePath();
+      ctx.fill();
+      break;
+    }
+    case 'subway': {
+      // Forest green square with opposing yellow & cream arrows + SUB
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.moveTo(26, 54);
+      ctx.lineTo(50, 38);
+      ctx.lineTo(50, 48);
+      ctx.lineTo(126, 48);
+      ctx.lineTo(126, 60);
+      ctx.lineTo(50, 60);
+      ctx.lineTo(50, 70);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.accent;
+      ctx.beginPath();
+      ctx.moveTo(134, 106);
+      ctx.lineTo(110, 90);
+      ctx.lineTo(110, 100);
+      ctx.lineTo(34, 100);
+      ctx.lineTo(34, 112);
+      ctx.lineTo(110, 112);
+      ctx.lineTo(110, 122);
+      ctx.closePath();
+      ctx.fill();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 32px ${tcFont}`;
+      ctx.fillText('SUB', cx, cy + 1);
+      break;
+    }
+    case 'sanshang': {
+      // Warm red medallion with steaming noodle bowl + chopsticks + 巧福
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 56, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.beginPath();
+      ctx.arc(cx, 66, 34, 0, Math.PI);
+      ctx.closePath();
+      ctx.fill();
+      // Chopsticks
+      ctx.strokeStyle = cfg.accent;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(46, 52);
+      ctx.lineTo(116, 44);
+      ctx.moveTo(48, 60);
+      ctx.lineTo(116, 56);
+      ctx.stroke();
+      ctx.fillStyle = cfg.fg;
+      ctx.font = `900 34px ${tcFont}`;
+      ctx.fillText('巧福', cx, 114);
       break;
     }
     default:

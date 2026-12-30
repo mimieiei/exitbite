@@ -239,7 +239,16 @@
       "landmarkType": "mrt-nangang-exhibition",
       "busStopLabel": "捷運南港展覽館站",
       "youbikeStationNo": "500111013",
-      "storeCount": 18
+      "storeCount": 18,
+      "transfers": [
+        {
+          "lineCode": "BL",
+          "lineColor": "#0070bd",
+          "targetSegment": "bl-east",
+          "targetZoneId": "nangang",
+          "label": "← 轉乘 BL22 南港"
+        }
+      ]
     }
   ]
 }

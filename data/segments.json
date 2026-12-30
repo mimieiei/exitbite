@@ -176,6 +176,50 @@
         "targetZoneId": "nanjing-fuxing",
         "label": "← 轉乘 G16 南京復興"
       }
+    },
+    {
+      "id": "bl-east",
+      "lineCode": "BL",
+      "lineColor": "#0070bd",
+      "label": "板南線東段",
+      "shortLabel": "北車 — 南港",
+      "subtitle": "捷運板南線東段・北車—華山—北科大—東區—信義—南港 3D 即時美食地圖",
+      "zonesFile": "./data/zones-bl-east.json",
+      "storesFile": "./data/stores-bl-east.json",
+      "zoneIds": [
+        "taipei-main",
+        "shandao-temple",
+        "zhongxiao-xinsheng",
+        "ntut",
+        "zhongxiao-dunhua",
+        "sys-memorial",
+        "city-hall",
+        "yongchun",
+        "houshanpi",
+        "kunyang",
+        "nangang"
+      ],
+      "storePrefixes": [
+        "tm-",
+        "sd-",
+        "zx-",
+        "nk-",
+        "zd-",
+        "sy-",
+        "ch-",
+        "yc-",
+        "hs-",
+        "ky-",
+        "nk2-"
+      ],
+      "edgeTransfer": {
+        "position": "start",
+        "lineCode": "G",
+        "lineColor": "#008659",
+        "targetSegment": "g-north",
+        "targetZoneId": "ximen",
+        "label": "← 轉乘 G12 西門"
+      }
     }
   ]
 }

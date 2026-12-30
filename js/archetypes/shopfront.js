@@ -12,8 +12,8 @@ import {
   BRAND_CONFIGS,
   createBrandEmblemTexture,
   createTaegeukTexture,
-} from '../core/toon.js?v=2026.12.29-2';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.29-2';
+} from '../core/toon.js?v=2026.12.30-1';
+import { createPottedPlant, hashString } from './parts.js?v=2026.12.30-1';
 
 const WALL_PALETTE = ['#f4efe2', '#efe7d6', '#f6efe4', '#ebe2d0', '#f1e6d5'];
 
@@ -140,21 +140,23 @@ export function createShopfront(store, index = 0) {
                       : WALL_PALETTE[seed % WALL_PALETTE.length]);
   const awningHex =
     store?.awningColor ||
-    (style === 'hk-roast'
-      ? '#b83b32'
-      : style === 'thai-seasia'
-        ? (seed % 2 === 0 ? '#2d736e' : '#c96f55')
-        : style === 'italian-trattoria'
-          ? '#4b7a54'
-          : style === 'steakhouse'
-            ? '#2d3036'
-            : style === 'taiwan-noodle'
-              ? '#b84234'
-              : style === 'exotic-casual'
-                ? '#267a73'
-                : style === 'hotpot-large'
-                  ? '#5c2c28'
-                  : store?.accentColor || '#c99330');
+    (brandCfg
+      ? brandCfg.bg
+      : style === 'hk-roast'
+        ? '#b83b32'
+        : style === 'thai-seasia'
+          ? (seed % 2 === 0 ? '#2d736e' : '#c96f55')
+          : style === 'italian-trattoria'
+            ? '#4b7a54'
+            : style === 'steakhouse'
+              ? '#2d3036'
+              : style === 'taiwan-noodle'
+                ? '#b84234'
+                : style === 'exotic-casual'
+                  ? '#267a73'
+                  : style === 'hotpot-large'
+                    ? '#5c2c28'
+                    : store?.accentColor || '#c99330');
   const accentHex = store?.accentColor || awningHex;
   const signLabel = store?.signShort || store?.name || '美食店';
 
@@ -744,8 +746,8 @@ export function createShopfront(store, index = 0) {
       awningGroup.add(ribs);
     }
 
-    // Classic red-white stripes for hk-roast
-    if (cuisineTheme === 'hk-roast') {
+    // Classic red-white stripes for hk-roast or KFC, plus subtle brand accent stripe on branded awnings
+    if (cuisineTheme === 'hk-roast' || brandKey === 'kfc') {
       const stripeTotal = 7;
       const stripeW = awningW / stripeTotal;
       for (let s = 1; s < stripeTotal; s += 2) {
@@ -758,6 +760,14 @@ export function createShopfront(store, index = 0) {
         stripe.rotation.x = 0.34;
         awningGroup.add(stripe);
       }
+    } else if (brandCfg) {
+      const valAccent = createInkBox(awningW, 0.045, 0.06, brandCfg.fg, {
+        edges: false,
+        castShadow: false,
+        receiveShadow: false,
+      });
+      valAccent.position.set(0, -0.28, awningD / 2 - 0.035);
+      awningGroup.add(valAccent);
     }
   }
   g.add(awningGroup);
@@ -1417,9 +1427,19 @@ export function createShopfront(store, index = 0) {
     }
   } else if (cuisineTheme === 'exotic-casual') {
     // Tasteful, varied international casual restaurant — NO cookie-cutter triangle flags!
-    // 1) Warm timber doorframe trim
+    // 1) Warm timber doorframe trim + bold geometric signboard cornice trim
     const winZ = D / 2 - wallT / 2 + 0.036;
     const timber = '#8c5d38';
+    const geoCols = ['#cfa038', '#c96f55', '#2d736e'];
+    for (let gi = 0; gi < 6; gi++) {
+      const gx = -(W - 0.5) / 2 + (gi + 0.5) * ((W - 0.5) / 6);
+      const tile = createInkBox(0.28, 0.075, 0.09, geoCols[gi % geoCols.length], {
+        edges: false,
+        castShadow: false,
+      });
+      tile.position.set(gx, H + 0.14, D / 2 - 0.02);
+      g.add(tile);
+    }
     const exDoorX = openingW / 2 - 0.44;
     const exLintel = createInkBox(0.86, 0.07, 0.06, timber, { castShadow: false, receiveShadow: false });
     exLintel.position.set(exDoorX, openingH + 0.01, winZ);
@@ -1588,6 +1608,10 @@ export function createShopfront(store, index = 0) {
       slat.position.set(winCenterX + k * (winW * 0.18), openingH / 2 + 0.06, D / 2 - wallT / 2 + 0.036);
       g.add(slat);
     }
+    // Traditional wooden vertical-slat transom (格子欄間) above front glass
+    const ranmaBar = createInkBox(openingW - 0.04, 0.035, 0.04, '#5a3d28', { edges: false, castShadow: false });
+    ranmaBar.position.set(0, openingH - 0.12, D / 2 - wallT / 2 + 0.036);
+    g.add(ranmaBar);
 
     // 2) Large 3-panel deep indigo or dark crimson Noren curtain
     const norenColor = seed % 2 === 0 ? '#2e4663' : '#8f342b';
@@ -1660,7 +1684,7 @@ export function createShopfront(store, index = 0) {
   } else if (cuisineTheme === 'bistro-cafe') {
     // 1) Compact sidewalk bistro table + 2 chairs on front-left sidewalk
     const bistroX = -W / 2 + 0.94;
-    const bistroZ = D / 2 + 0.48;
+    const bistroZ = D / 2 + 0.38;
 
     const tableTop = createInkCylinder(0.24, 0.24, 0.04, 10, '#b88655', {
       castShadow: false,
@@ -1668,6 +1692,14 @@ export function createShopfront(store, index = 0) {
     });
     tableTop.position.set(bistroX, 0.5, bistroZ);
     g.add(tableTop);
+
+    // Compact café sun-umbrella cue tucked cleanly over the bistro table (strictly behind z = -0.52 pedestrians!)
+    const umbPole = createInkCylinder(0.018, 0.02, 0.62, 6, '#35383d', { edges: false, castShadow: false });
+    umbPole.position.set(bistroX, 0.82, bistroZ);
+    g.add(umbPole);
+    const umbCanopy = createInkCylinder(0.04, 0.24, 0.12, 8, awningHex, { castShadow: false, receiveShadow: false });
+    umbCanopy.position.set(bistroX, 1.13, bistroZ);
+    g.add(umbCanopy);
 
     const tableStem = createInkCylinder(0.03, 0.035, 0.48, 6, '#35383d', {
       edges: false,
@@ -1905,6 +1937,14 @@ export function createShopfront(store, index = 0) {
     }
   }
   if (brandCfg) {
+    // Signature brand color accent strip across front header so chains pop immediately at street level
+    const brandBand = createInkBox(W - 0.12, 0.075, 0.06, brandCfg.bg, { edges: false, castShadow: false });
+    brandBand.position.set(0, H - headerH + 0.04, D / 2 + 0.01);
+    g.add(brandBand);
+    const brandHighlight = createInkBox(W * 0.44, 0.032, 0.07, brandCfg.fg, { edges: false, castShadow: false });
+    brandHighlight.position.set(0, H - headerH + 0.04, D / 2 + 0.015);
+    g.add(brandHighlight);
+
     const emblemTex = createBrandEmblemTexture(brandKey);
     const ironMat = createToonMaterial('#25272b');
     const emblemFaceMat = new THREE.MeshToonMaterial({

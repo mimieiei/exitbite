@@ -158,7 +158,16 @@
       "subtitle": "西門町・紅樓老字號排骨、石頭火鍋、阿宗麵線與通宵宵夜",
       "landmarkType": "mrt-ximen",
       "busStopLabel": "捷運西門站",
-      "youbikeStationNo": "500106052"
+      "youbikeStationNo": "500106052",
+      "transfers": [
+        {
+          "lineCode": "BL",
+          "lineColor": "#0070bd",
+          "targetSegment": "bl-east",
+          "targetZoneId": "taipei-main",
+          "label": "轉乘 BL 板南線 →"
+        }
+      ]
     },
     {
       "id": "scu",

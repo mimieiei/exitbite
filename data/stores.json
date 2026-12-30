@@ -3184,7 +3184,8 @@
       "storefrontStyle": "stall-grill",
       "signBg": "#4d2a1f",
       "signText": "#f5e3c2",
-      "wallTone": "#e8dfd2"
+      "wallTone": "#e8dfd2",
+      "brandKey": "caramelmaple"
     },
     {
       "id": "gt-17",

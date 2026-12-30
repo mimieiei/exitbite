@@ -1,8 +1,9 @@
-import { buildMrtStation } from './mrt-shell.js?v=2026.12.29-2';
-import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.29-2';
-import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.29-2';
-import { WENHU_MRT_VARIANTS } from './mrt-wenhu.js?v=2026.12.29-2';
-import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.29-2';
+import { buildMrtStation } from './mrt-shell.js?v=2026.12.30-1';
+import { SOUTH_MRT_VARIANTS } from './mrt-south.js?v=2026.12.30-1';
+import { NORTH_MRT_VARIANTS } from './mrt-north.js?v=2026.12.30-1';
+import { WENHU_MRT_VARIANTS } from './mrt-wenhu.js?v=2026.12.30-1';
+import { BANNAN_MRT_VARIANTS } from './mrt-bannan.js?v=2026.12.30-1';
+import { CAMPUS_BUILDERS, buildNtnuCampus } from './campuses.js?v=2026.12.30-1';
 
 /**
  * Registry of all MRT station architectural variants keyed by canonical station slug.
@@ -12,6 +13,7 @@ export const MRT_VARIANTS = {
   ...SOUTH_MRT_VARIANTS,
   ...NORTH_MRT_VARIANTS,
   ...WENHU_MRT_VARIANTS,
+  ...BANNAN_MRT_VARIANTS,
 };
 
 export function registerMrtVariant(variantKey, spec) {

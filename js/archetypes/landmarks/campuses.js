@@ -6,9 +6,9 @@ import {
   createInkBox,
   createInkCylinder,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.29-2';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.29-2';
-import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.29-2';
+} from '../../core/toon.js?v=2026.12.30-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.30-1';
+import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.30-1';
 
 /**
  * Campus Landmark: 國立臺灣師範大學 (NTNU) — Historic Red-Brick Arched Campus Gate & Heritage Hall!
@@ -2036,6 +2036,225 @@ export function buildUscCampus(zone) {
   };
 }
 
+/**
+ * Campus Landmark: 國立臺北科技大學 (National Taipei University of Technology — NTUT) —
+ * Iconic 北科大紅樓 (Red House) historic red-brick arched colonnade gate,
+ * navy-blue (#004b87) signboard, historic brick hall backdrop, courtyard planters,
+ * evening lamp posts, 5-slot YouBike rack & street-facing plaza bench!
+ */
+export function buildNtutCampus(zone) {
+  const g = new THREE.Group();
+  const W = 11.4;
+  const winMats = [];
+  const signMats = [];
+  const globeMats = [];
+
+  const RED_BRICK = '#a63f33';
+  const BRICK_DARK = '#853026';
+  const CREAM_STONE = '#efe6d4';
+  const NTUT_NAVY = '#004b87';
+  const GOLD = '#d9b566';
+
+  // Courtyard stone terrace (z ∈ [-4.64, -0.66])
+  const terrace = createInkBox(W + 0.4, 0.14, 3.98, '#e6ded0', { castShadow: false });
+  terrace.position.set(0, 0.07, -2.65);
+  g.add(terrace);
+
+  for (const lx of [-3.65, 3.65]) {
+    const lawn = createInkBox(3.3, 0.06, 2.2, '#78a059', { edges: false, castShadow: false });
+    lawn.position.set(lx, 0.15, -2.85);
+    g.add(lawn);
+  }
+  const walk = createInkBox(2.9, 0.07, 3.1, '#c99374', { castShadow: false });
+  walk.position.set(0, 0.15, -2.35);
+  g.add(walk);
+
+  // Historic 北科大紅樓 (Red House) brick backdrop hall (z ∈ [-4.47, -3.23])
+  const hallW = 7.9;
+  const hallH = 2.88;
+  const hallD = 1.24;
+  const hallZ = -3.85;
+
+  const hallBody = createInkBox(hallW, hallH, hallD, RED_BRICK);
+  hallBody.position.set(0, 0.14 + hallH / 2, hallZ);
+  g.add(hallBody);
+  const hallPlinth = createInkBox(hallW + 0.16, 0.46, hallD + 0.12, CREAM_STONE);
+  hallPlinth.position.set(0, 0.37, hallZ);
+  g.add(hallPlinth);
+  const hallBelt = createInkBox(hallW + 0.18, 0.14, hallD + 0.14, CREAM_STONE);
+  hallBelt.position.set(0, 0.14 + hallH * 0.52, hallZ);
+  g.add(hallBelt);
+  const hallCornice = createInkBox(hallW + 0.24, 0.2, hallD + 0.2, CREAM_STONE);
+  hallCornice.position.set(0, 0.14 + hallH, hallZ);
+  g.add(hallCornice);
+
+  // Historic dark-slate hipped roof crown & central Red House gable dormer
+  const roofCrown = createInkBox(hallW * 0.88, 0.42, hallD * 0.86, '#393e46');
+  roofCrown.position.set(0, 0.14 + hallH + 0.28, hallZ);
+  g.add(roofCrown);
+  const dormer = createInkBox(2.1, 0.56, hallD * 0.68, BRICK_DARK);
+  dormer.position.set(0, 0.14 + hallH + 0.42, hallZ + 0.18);
+  g.add(dormer);
+
+  const winMat = createToonMaterial('#516678', {
+    emissive: new THREE.Color('#ffd88a'),
+    emissiveIntensity: 0.06,
+  });
+  winMats.push(winMat);
+  for (const wx of [-2.95, -1.8, -0.65, 0.65, 1.8, 2.95]) {
+    for (const wy of [1.18, 2.22]) {
+      const pane = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.62, 0.12), winMat);
+      pane.position.set(wx, wy, hallZ + hallD / 2 + 0.02);
+      addInkEdges(pane, 25, SOFT_INK_LINE_MAT);
+      g.add(pane);
+    }
+  }
+
+  // === ICONIC 北科大紅樓 HISTORIC RED-BRICK ARCHED COLONNADE GATE (gateZ = -2.02) ===
+  const gateZ = -2.02;
+  const pierSpecs = [
+    [-2.78, 0.52, 2.34],
+    [-1.34, 0.62, 2.72],
+    [1.34, 0.62, 2.72],
+    [2.78, 0.52, 2.34],
+  ];
+  for (const [px, pw, ph] of pierSpecs) {
+    const shaft = createInkBox(pw, ph, 0.58, RED_BRICK);
+    shaft.position.set(px, 0.14 + ph / 2, gateZ);
+    g.add(shaft);
+    const base = createInkBox(pw + 0.14, 0.36, 0.7, CREAM_STONE);
+    base.position.set(px, 0.32, gateZ);
+    g.add(base);
+    // Classic Red House cream limestone horizontal band & capital
+    const band = createInkBox(pw + 0.06, 0.12, 0.64, CREAM_STONE, { castShadow: false });
+    band.position.set(px, 0.14 + ph * 0.56, gateZ);
+    g.add(band);
+    const cap = createInkBox(pw + 0.16, 0.18, 0.72, CREAM_STONE);
+    cap.position.set(px, 0.14 + ph + 0.08, gateZ);
+    g.add(cap);
+  }
+
+  // Arched red-brick side colonnade portals with cream limestone keystones
+  const archGeo = new THREE.CylinderGeometry(0.44, 0.44, 0.5, 12, 1, false, 0, Math.PI);
+  archGeo.rotateZ(Math.PI / 2);
+  archGeo.rotateY(Math.PI / 2);
+  const archMat = createToonMaterial(BRICK_DARK);
+  for (const ax of [-2.06, 2.06]) {
+    const arch = new THREE.Mesh(archGeo, archMat);
+    arch.position.set(ax, 0.14 + 2.0, gateZ);
+    arch.scale.set(1.0, 0.76, 1.0);
+    arch.castShadow = false;
+    addInkEdges(arch, 28, INK_LINE_MAT);
+    g.add(arch);
+    const keystone = createInkBox(0.22, 0.24, 0.56, CREAM_STONE, { castShadow: false });
+    keystone.position.set(ax, 0.14 + 2.34, gateZ);
+    g.add(keystone);
+  }
+
+  const mainLintel = createInkBox(3.54, 0.46, 0.66, CREAM_STONE);
+  mainLintel.position.set(0, 0.14 + 2.78, gateZ);
+  g.add(mainLintel);
+  const mainCap = createInkBox(3.74, 0.16, 0.76, NTUT_NAVY);
+  mainCap.position.set(0, 0.14 + 3.08, gateZ);
+  g.add(mainCap);
+
+  // Bold navy-blue (#004b87) NTUT academic signboard ("臺北科技大學・NTUT")
+  const signW = 3.24;
+  const signH = 0.68;
+  const { mesh: signBoard, signMat } = createSignPlaque({
+    width: signW,
+    height: signH,
+    depth: 0.1,
+    frameColor: NTUT_NAVY,
+    emissiveColor: '#e4f0ff',
+    emissiveIntensity: 0.1,
+    gradientMap: winMat.gradientMap,
+    edgeThreshold: 20,
+    textureOptions: {
+      text: '臺北科技大學・NTUT',
+      subtext: 'NATIONAL TAIPEI UNIV. OF TECHNOLOGY',
+      badgeText: '北科',
+      badgeBg: GOLD,
+      badgeColor: '#0e2440',
+      bgColor: NTUT_NAVY,
+      textColor: '#faf6ec',
+      borderColor: GOLD,
+      accentColor: GOLD,
+      width: Math.round(160 * (signW / signH)),
+      height: 160,
+      align: 'left',
+    },
+  });
+  signMats.push(signMat);
+  signBoard.position.set(0, 0.14 + 2.78, gateZ + 0.36);
+  g.add(signBoard);
+
+  // Evening campus lamp posts flanking the main colonnade gate
+  const globeMat = new THREE.MeshBasicMaterial({ color: 0xf7eed6 });
+  globeMats.push(globeMat);
+  for (const lx of [-1.34, 1.34]) {
+    const stem = createInkCylinder(0.04, 0.055, 0.42, 8, '#343a40', { castShadow: false });
+    stem.position.set(lx, 0.14 + 3.06, gateZ);
+    g.add(stem);
+    const globe = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), globeMat);
+    globe.position.set(lx, 0.14 + 3.32, gateZ);
+    g.add(globe);
+  }
+
+  for (const [px, seed] of [[-4.2, 1], [4.2, 3]]) {
+    createPlanterBox(g, {
+      x: px,
+      y: 0.14,
+      z: -1.16,
+      width: 1.68,
+      height: 0.38,
+      depth: 0.56,
+      boxColor: CREAM_STONE,
+      rimColor: RED_BRICK,
+      rimHeight: 0.07,
+      puffCount: 4,
+      foliageSeed: seed,
+    });
+  }
+
+  for (const [tx, tz, v] of [[-4.45, -2.65, 2], [4.45, -2.65, 0]]) {
+    const t = createStreetTree(v);
+    t.scale.setScalar(0.76);
+    t.position.set(tx, 0.14, tz);
+    g.add(t);
+  }
+
+  // Plaza bench facing the street (+Z -> rotation.y = Math.PI!)
+  const bench = createBench();
+  bench.position.set(2.35, 0.14, -1.16);
+  bench.rotation.y = Math.PI;
+  g.add(bench);
+
+  const bikes = createYouBikeRack(5);
+  bikes.position.set(-2.35, 0.14, -1.18);
+  g.add(bikes);
+
+  tagLandmarkMeshes(g, zone);
+
+  return {
+    group: g,
+    width: W,
+    anchorLocal: new THREE.Vector3(0, 3.65, gateZ),
+    setNight(factor) {
+      const f = Math.max(0, Math.min(1, Number.isFinite(factor) ? factor : 0));
+      for (const m of winMats) {
+        m.emissiveIntensity = 0.06 + f * 0.85;
+        m.color.setHex(f > 0.4 ? 0xf2d99b : 0x516678);
+      }
+      for (const m of signMats) m.emissiveIntensity = 0.1 + f * 0.78;
+      for (const m of globeMats) m.color.setHex(f > 0.2 ? 0xffe494 : 0xf7eed6);
+    },
+    setYouBikeCount(available) {
+      bikes.userData?.setBikeCount?.(available);
+    },
+  };
+}
+
 export const CAMPUS_BUILDERS = {
   'campus-ntnu': buildNtnuCampus,
   'campus-ntu': buildNtuCampus,
@@ -2047,4 +2266,5 @@ export const CAMPUS_BUILDERS = {
   'campus-ntue': buildNtueCampus,
   'campus-nccu': buildNccuCampus,
   'campus-usc': buildUscCampus,
+  'campus-ntut': buildNtutCampus,
 };

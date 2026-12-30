@@ -18,7 +18,16 @@
       "landmarkType": "mrt-zhongxiao-fuxing",
       "busStopLabel": "捷運忠孝復興站",
       "youbikeStationNo": "500101247",
-      "storeCount": 18
+      "storeCount": 18,
+      "transfers": [
+        {
+          "lineCode": "BL",
+          "lineColor": "#0070bd",
+          "targetSegment": "bl-east",
+          "targetZoneId": "zhongxiao-dunhua",
+          "label": "轉乘 BL 板南線 →"
+        }
+      ]
     },
     {
       "id": "daan",

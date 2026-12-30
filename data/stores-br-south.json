@@ -8874,7 +8874,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#8c1d18",
       "signText": "#fef3c7",
-      "wallTone": "#f5efe6"
+      "wallTone": "#f5efe6",
+      "brandKey": "formosa"
     },
     {
       "id": "lg-02",
@@ -9670,95 +9671,94 @@
       "wallTone": "#f4ece1"
     },
     {
-      "id": "lg-10",
-      "slug": "louisa-coffee-heping-linguang",
-      "name": "路易莎咖啡（和平麟光店）",
-      "enName": "Louisa Coffee (Heping Linguang)",
-      "phase": 1,
-      "zoneId": "linguang",
-      "category": "咖啡",
-      "cuisine": "連鎖平價咖啡・莊園拿鐵・磚壓吐司・早起通勤好去處",
-      "priceTier": "$",
-      "priceRange": "NT$75–160",
-      "rating": 4.1,
-      "reviewCount": "310+",
-      "accentColor": "#c2591a",
+      "phase": 2,
       "archetype": "shopfront",
-      "awningColor": "#c2591a",
       "roofStyle": "cutaway",
-      "widthScale": 1.02,
-      "signShort": "路易莎咖啡",
+      "widthScale": 0.95,
+      "signBg": "#7a2c1c",
+      "signText": "#f7e49e",
+      "wallTone": "#efe6d8",
+      "rating": 4.4,
+      "reviewCount": "420+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "lg-10",
+      "zoneId": "linguang",
+      "slug": "aqingshi-hk-dumpling-linguang",
+      "name": "阿清師港式煎餃蒸餃",
+      "enName": "Master Qing HK Crispy Dumplings",
+      "category": "麵飯",
+      "cuisine": "和平東路巷弄人氣冰花脆皮港式煎餃・手工現蒸蒸餃・酸辣湯",
+      "priceTier": "$",
+      "priceRange": "NT$80–150",
+      "accentColor": "#8c3b24",
+      "awningColor": "#8c3b24",
+      "signShort": "阿清師煎餃",
+      "storefrontStyle": "stall-steam",
       "signatureDishes": [
-        "莊園級美式拿鐵",
-        "花生培根磚壓吐司",
-        "泰式奶茶"
+        "金黃冰花脆皮港式煎餃",
+        "手工現包鮮肉蒸餃",
+        "料多酸辣湯與玉米濃湯"
       ],
-      "selectionReason": "和平東路三段明亮舒適的日常咖啡據點，早上七點即開門服務麟光站通勤族。",
-      "description": "緊鄰和平東路三段主幹道的路易莎門市，提供平價單品手沖、莊園拿鐵與熱騰騰磚壓吐司輕食，無論早晨外帶提神或午後整理工作都十分便利。",
-      "address": "台北市大安區和平東路三段310號1樓",
-      "nearestExit": "麟光站 1 號出口步行 4 分鐘",
-      "walkMinutes": 4,
-      "phone": "",
+      "selectionReason": "麟光站與和平東路三段口碑極佳的手工煎餃蒸餃攤，金黃酥脆冰花底皮超涮嘴。",
+      "description": "下午四點開賣一路熱煎至晚間十點的在地人氣餃子店，手工現包餡料飽滿多汁，煎餃底部煎得金黃酥脆，配碗熱酸辣湯百元就能吃飽滿足。",
+      "address": "台北市大安區和平東路三段308巷2號",
+      "nearestExit": "捷運麟光站步行 5 分鐘",
+      "walkMinutes": 5,
+      "phone": "0932-186-308",
       "hours": {
-        "sun": [
-          [
-            420,
-            1140
-          ]
-        ],
         "mon": [
           [
-            420,
-            1140
+            960,
+            1320
           ]
         ],
         "tue": [
           [
-            420,
-            1140
+            960,
+            1320
           ]
         ],
         "wed": [
           [
-            420,
-            1140
+            960,
+            1320
           ]
         ],
         "thu": [
           [
-            420,
-            1140
+            960,
+            1320
           ]
         ],
         "fri": [
           [
-            420,
-            1140
+            960,
+            1320
           ]
         ],
         "sat": [
           [
-            420,
-            1140
+            960,
+            1320
+          ]
+        ],
+        "sun": [
+          [
+            960,
+            1320
           ]
         ]
       },
       "tags": [
-        "連鎖咖啡",
-        "平價早餐",
-        "插座辦公",
-        "和平東路"
+        "冰花脆皮煎餃",
+        "手工蒸餃",
+        "麟光在地美食"
       ],
-      "googleMapsQuery": "路易莎咖啡（和平麟光店） 台北市大安區和平東路三段310號1樓",
-      "queueTip": {
-        "level": "low",
-        "label": "點餐迅速",
-        "tip": "平日上午通勤時段外帶人潮較多，可先線上點餐"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#8c3c0e",
-      "signText": "#fff5e6",
-      "wallTone": "#f5efe6"
+      "googleMapsQuery": "阿清師港式煎餃蒸餃 台北市大安區和平東路三段308巷2號"
     },
     {
       "id": "xha-01",
@@ -9849,7 +9849,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#991b1b",
       "signText": "#fffbeb",
-      "wallTone": "#f6f0e6"
+      "wallTone": "#f6f0e6",
+      "brandKey": "mos"
     },
     {
       "id": "xha-02",
@@ -10313,7 +10314,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#8c3114",
       "signText": "#fff3db",
-      "wallTone": "#f5eee4"
+      "wallTone": "#f5eee4",
+      "brandKey": "bafang"
     },
     {
       "id": "wf-01",
@@ -12110,7 +12112,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#9a241b",
       "signText": "#fbd14b",
-      "wallTone": "#ece5da"
+      "wallTone": "#ece5da",
+      "brandKey": "mcdonalds"
     },
     {
       "id": "wc-01",
@@ -12677,95 +12680,95 @@
       "wallTone": "#efe8df"
     },
     {
-      "id": "wc-07",
-      "slug": "starbucks-wanfang",
-      "name": "星巴克（萬芳門市）",
-      "enName": "Starbucks (Wanfang)",
-      "phase": 1,
-      "zoneId": "wanfang-community",
-      "category": "咖啡",
-      "cuisine": "連鎖精品咖啡・那堤・焦糖瑪奇朵・輕食三明治",
-      "priceTier": "$$",
-      "priceRange": "NT$125–240",
-      "rating": 4.2,
-      "reviewCount": "620+",
-      "accentColor": "#1e5631",
+      "phase": 2,
       "archetype": "shopfront",
-      "awningColor": "#1e5631",
-      "roofStyle": "cutaway",
-      "widthScale": 1.04,
-      "signShort": "星巴克",
+      "roofStyle": "flat",
+      "widthScale": 1,
+      "signBg": "#d49a2a",
+      "signText": "#1f1c18",
+      "wallTone": "#efe8da",
+      "rating": 4.1,
+      "reviewCount": "620+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "wc-07",
+      "zoneId": "wanfang-community",
+      "slug": "bafang-yunji-wanfang",
+      "name": "八方雲集（萬芳店）",
+      "enName": "Bafang Yunji Wanfang",
+      "brandKey": "bafang",
+      "category": "麵飯",
+      "cuisine": "萬芳平價國民招牌鍋貼・鮮蝦水餃・酸辣湯與乾麵",
+      "priceTier": "$",
+      "priceRange": "NT$85–160",
+      "accentColor": "#d49a2a",
+      "awningColor": "#d49a2a",
+      "signShort": "八方雲集",
+      "storefrontStyle": "taipei-classic",
       "signatureDishes": [
-        "經典那堤",
-        "焦糖瑪奇朵",
-        "起司牛肉可頌"
+        "金黃焦脆招牌鍋貼",
+        "韓式辣味與玉米水餃",
+        "酸辣湯配紹辣乾麵"
       ],
-      "selectionReason": "萬芳生活圈交通最便利的穩定咖啡據點，清晨七點起供應現煮義式咖啡與烘焙輕食。",
-      "description": "位於興隆路三段核心據點的星巴克門市，明亮簡潔的空間提供各式經典義式咖啡、季節星冰樂與現烤鹹派三明治，適合通勤外帶或短暫歇腳。",
-      "address": "台北市文山區興隆路三段111號",
-      "nearestExit": "萬芳社區站步行 9 分鐘",
-      "walkMinutes": 9,
-      "phone": "",
+      "selectionReason": "萬芳生活圈最穩定的平價國民鍋貼水餃店，全天營業、現煎酥香又快速。",
+      "description": "台灣人日常正餐最親切的好鄰居，現煎底部金黃焦香的招牌鍋貼與多口味飽滿水餃，搭配玉米濃湯或酸辣湯百元就能飽足一餐。",
+      "address": "台北市文山區興隆路三段98號",
+      "nearestExit": "捷運萬芳社區站車程 3 分鐘（萬芳商圈）",
+      "walkMinutes": 7,
+      "phone": "02-2930-5598",
       "hours": {
-        "sun": [
-          [
-            420,
-            1290
-          ]
-        ],
         "mon": [
           [
-            420,
+            630,
             1290
           ]
         ],
         "tue": [
           [
-            420,
+            630,
             1290
           ]
         ],
         "wed": [
           [
-            420,
+            630,
             1290
           ]
         ],
         "thu": [
           [
-            420,
+            630,
             1290
           ]
         ],
         "fri": [
           [
-            420,
+            630,
             1290
           ]
         ],
         "sat": [
           [
-            420,
+            630,
+            1290
+          ]
+        ],
+        "sun": [
+          [
+            630,
             1290
           ]
         ]
       },
       "tags": [
-        "連鎖咖啡",
-        "早起開門",
-        "輕食烘焙",
-        "萬芳生活圈"
+        "國民鍋貼水餃",
+        "全日營業",
+        "出餐快速"
       ],
-      "googleMapsQuery": "星巴克（萬芳門市） 台北市文山區興隆路三段111號",
-      "queueTip": {
-        "level": "low",
-        "label": "出杯穩定",
-        "tip": "平日早晨 08:00–09:00 外帶較多，可用行動預點"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#143d22",
-      "signText": "#f4f7f2",
-      "wallTone": "#f3f1eb"
+      "googleMapsQuery": "八方雲集 萬芳店 台北市文山區興隆路三段98號"
     },
     {
       "id": "mz-01",
@@ -13058,7 +13061,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#1e4a35",
       "signText": "#f7f1e1",
-      "wallTone": "#f5efe5"
+      "wallTone": "#f5efe5",
+      "brandKey": "mos"
     },
     {
       "id": "mz-04",
@@ -13625,95 +13629,95 @@
       "wallTone": "#f4ede2"
     },
     {
-      "id": "mz-10",
-      "slug": "louisa-coffee-muzha",
-      "name": "路易莎咖啡（木柵直營店）",
-      "enName": "Louisa Coffee (Muzha)",
-      "phase": 1,
-      "zoneId": "muzha",
-      "category": "咖啡",
-      "cuisine": "直營連鎖咖啡・莊園拿鐵・輕食三明治・讀書辦公",
-      "priceTier": "$",
-      "priceRange": "NT$75–160",
-      "rating": 4.1,
-      "reviewCount": "520+",
-      "accentColor": "#c2591a",
+      "phase": 2,
       "archetype": "shopfront",
-      "awningColor": "#c2591a",
-      "roofStyle": "cutaway",
-      "widthScale": 1.02,
-      "signShort": "路易莎咖啡",
+      "roofStyle": "flat",
+      "widthScale": 1,
+      "signBg": "#9b2226",
+      "signText": "#f8e6b4",
+      "wallTone": "#ede5d7",
+      "rating": 4.1,
+      "reviewCount": "540+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "mz-10",
+      "zoneId": "muzha",
+      "slug": "liangshehan-muzha3",
+      "name": "梁社漢排骨（木柵三店）",
+      "enName": "Liang She Han Bento Muzha",
+      "brandKey": "liangshehan",
+      "category": "麵飯",
+      "cuisine": "木柵路三段五星主廚厚切炸排骨飯・玫瑰油雞飯・台式便當",
+      "priceTier": "$",
+      "priceRange": "NT$120–195",
+      "accentColor": "#9b2226",
+      "awningColor": "#9b2226",
+      "signShort": "梁社漢排骨",
+      "storefrontStyle": "taipei-classic",
       "signatureDishes": [
-        "莊園級拿鐵",
-        "燻雞佛卡夏三明治",
-        "黑糖雪點奶茶"
+        "厚切香酥炸排骨飯",
+        "古早味滷排骨飯",
+        "椒麻雞與玫瑰油雞飯"
       ],
-      "selectionReason": "木柵路三段核心地段直營門市，營業時間長至 21:00，空間明亮是通勤與閱讀好去處。",
-      "description": "緊鄰木柵路三段主街的路易莎直營店，從早晨七點半營業至晚間九點，提供穩定高品質的義式咖啡、茶飲與多款輕食早午餐。",
-      "address": "台北市文山區木柵路三段63號",
-      "nearestExit": "木柵站步行 8 分鐘",
+      "selectionReason": "木柵路三段乾淨明亮的質感排骨便當，厚切排骨扎實多汁、自助點餐快速免等。",
+      "description": "坐落木柵核心商圈的現代台式便當店，招牌厚切炸排骨外酥內嫩、配菜爽口不油膩，無論上班午餐或家庭外帶晚餐皆方便安心。",
+      "address": "台北市文山區木柵路三段98號",
+      "nearestExit": "捷運木柵站步行 8 分鐘",
       "walkMinutes": 8,
-      "phone": "",
+      "phone": "02-2936-8098",
       "hours": {
-        "sun": [
-          [
-            450,
-            1260
-          ]
-        ],
         "mon": [
           [
-            450,
-            1260
+            630,
+            1200
           ]
         ],
         "tue": [
           [
-            450,
-            1260
+            630,
+            1200
           ]
         ],
         "wed": [
           [
-            450,
-            1260
+            630,
+            1200
           ]
         ],
         "thu": [
           [
-            450,
-            1260
+            630,
+            1200
           ]
         ],
         "fri": [
           [
-            450,
-            1260
+            630,
+            1200
           ]
         ],
         "sat": [
           [
-            450,
-            1260
+            630,
+            1200
+          ]
+        ],
+        "sun": [
+          [
+            630,
+            1200
           ]
         ]
       },
       "tags": [
-        "直營咖啡",
-        "木柵路三段",
-        "輕食早餐",
-        "營業至21:00"
+        "厚切炸排骨",
+        "木柵便當",
+        "自助點餐快"
       ],
-      "googleMapsQuery": "路易莎咖啡（木柵直營店） 台北市文山區木柵路三段63號",
-      "queueTip": {
-        "level": "low",
-        "label": "座位寬敞",
-        "tip": "平日下午安靜好坐，適合讀書或使用筆電"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#8c3c0e",
-      "signText": "#fff5e6",
-      "wallTone": "#f5efe6"
+      "googleMapsQuery": "梁社漢排骨 木柵三店 台北市文山區木柵路三段98號"
     },
     {
       "id": "nc-01",
@@ -15498,7 +15502,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#9a241b",
       "signText": "#fbd14b",
-      "wallTone": "#ece5da"
+      "wallTone": "#ece5da",
+      "brandKey": "mcdonalds"
     },
     {
       "id": "tz-01",

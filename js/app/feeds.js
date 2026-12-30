@@ -1,5 +1,5 @@
-import { fetchLiveTaipeiWeather } from '../core/weather.js?v=2026.12.29-2';
-import { fetchLiveYouBike } from '../core/youbike.js?v=2026.12.29-2';
+import { fetchLiveTaipeiWeather } from '../core/weather.js?v=2026.12.30-1';
+import { fetchLiveYouBike } from '../core/youbike.js?v=2026.12.30-1';
 
 const WEATHER_POLL_MS = 15 * 60 * 1000;
 const YOUBIKE_POLL_MS = 2 * 60 * 1000;

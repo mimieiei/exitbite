@@ -2471,95 +2471,94 @@
       "wallTone": "#f2eee5"
     },
     {
-      "id": "sa-09",
-      "slug": "starbucks-tsa",
-      "name": "星巴克（松山機場門市）",
-      "enName": "Starbucks (Songshan Airport T2)",
-      "phase": 1,
-      "zoneId": "songshan-airport",
-      "category": "咖啡",
-      "cuisine": "第二航廈寬敞咖啡廳・經典那堤・早班機提神首選",
-      "priceTier": "$$",
-      "priceRange": "NT$125–240",
-      "rating": 4.3,
-      "reviewCount": "1,100+",
-      "accentColor": "#1e5631",
+      "phase": 2,
       "archetype": "shopfront",
-      "awningColor": "#1e5631",
-      "roofStyle": "cutaway",
-      "widthScale": 1.06,
-      "signShort": "星巴克",
+      "roofStyle": "flat",
+      "widthScale": 1,
+      "signBg": "#8c2218",
+      "signText": "#f8e6b4",
+      "wallTone": "#ede5d7",
+      "rating": 4.3,
+      "reviewCount": "380+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "sa-09",
+      "zoneId": "songshan-airport",
+      "slug": "maiji-char-siu-tsa",
+      "name": "麥記叉燒（松山機場店）",
+      "enName": "Maiji Cantonese BBQ Songshan Airport",
+      "category": "燒臘",
+      "cuisine": "松山機場一航廈人氣港式蜜汁叉燒飯・脆皮燒肉・港點套餐",
+      "priceTier": "$$",
+      "priceRange": "NT$180–320",
+      "accentColor": "#9b2c2c",
+      "awningColor": "#9b2c2c",
+      "signShort": "麥記叉燒",
+      "storefrontStyle": "hk-roast",
       "signatureDishes": [
-        "經典熱那堤",
-        "冷萃咖啡",
-        "起司里肌可頌"
+        "厚切蜜汁焦香叉燒飯",
+        "化皮脆燒肉拼油雞雙拼",
+        "港式例湯與絲襪奶茶"
       ],
-      "selectionReason": "第二航廈 2F 空間最寬敞的咖啡據點，清晨六點即開門，備有部分插座方便候機辦公。",
-      "description": "服務國內外旅客的松山機場星巴克門市，高挑舒適的座位區適合候機整理信件或與親友小聚，從清晨首班機時段即供應熱騰騰咖啡與烘焙點心。",
-      "address": "台北市松山區敦化北路340-10號 第二航廈2樓",
-      "nearestExit": "松山機場站 2 號出口步行 3 分鐘",
-      "walkMinutes": 3,
-      "phone": "",
+      "selectionReason": "2025 年 9 月強勢回歸松山機場第一航廈的人氣港式燒臘，早上六點就吃得到熱騰騰叉燒飯。",
+      "description": "搭早班機或接送機也能大快朵頤的港式燒臘專賣，油亮焦香的厚切叉燒搭配粒粒分明熱米飯，為旅客補足元氣。",
+      "address": "台北市松山區敦化北路340-9號 第一航廈1樓",
+      "nearestExit": "捷運松山機場站步行 2 分鐘",
+      "walkMinutes": 2,
+      "phone": "02-2718-8868",
       "hours": {
-        "sun": [
-          [
-            360,
-            1140
-          ]
-        ],
         "mon": [
           [
             360,
-            1140
+            1200
           ]
         ],
         "tue": [
           [
             360,
-            1140
+            1200
           ]
         ],
         "wed": [
           [
             360,
-            1140
+            1200
           ]
         ],
         "thu": [
           [
             360,
-            1140
+            1200
           ]
         ],
         "fri": [
           [
             360,
-            1140
+            1200
           ]
         ],
         "sat": [
           [
             360,
-            1140
+            1200
+          ]
+        ],
+        "sun": [
+          [
+            360,
+            1200
           ]
         ]
       },
       "tags": [
-        "早班機開門",
-        "寬敞座位",
-        "第二航廈2F",
-        "連鎖咖啡"
+        "松山機場一航廈",
+        "港式蜜汁叉燒",
+        "早班機熱食"
       ],
-      "googleMapsQuery": "星巴克（松山機場門市） 台北市松山區敦化北路340-10號 第二航廈2樓",
-      "queueTip": {
-        "level": "low",
-        "label": "候機好坐",
-        "tip": "早上 07:00–08:30 搭機尖峰較多人排隊"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#143d22",
-      "signText": "#f4f7f2",
-      "wallTone": "#f3f1eb"
+      "googleMapsQuery": "麥記叉燒 松山機場 台北市松山區敦化北路340-9號"
     },
     {
       "id": "sa-10",
@@ -2650,7 +2649,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#991b1b",
       "signText": "#fffbeb",
-      "wallTone": "#f6f0e6"
+      "wallTone": "#f6f0e6",
+      "brandKey": "mos"
     },
     {
       "id": "dz-01",
@@ -3099,7 +3099,8 @@
         "全日無休",
         "出餐極快"
       ],
-      "googleMapsQuery": "鬍鬚張魯肉飯 大直北安店 台北市中山區北安路631號"
+      "googleMapsQuery": "鬍鬚張魯肉飯 大直北安店 台北市中山區北安路631號",
+      "brandKey": "formosa"
     },
     {
       "id": "dz-06",
@@ -4075,7 +4076,8 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#741e16",
       "signText": "#fde8c0",
-      "wallTone": "#f4eee2"
+      "wallTone": "#f4eee2",
+      "brandKey": "bafang"
     },
     {
       "id": "dz-16",
@@ -4423,7 +4425,8 @@
         "大直街便當",
         "出餐快速"
       ],
-      "googleMapsQuery": "梁社漢排骨 中山大直店 台北市中山區大直街3號"
+      "googleMapsQuery": "梁社漢排骨 中山大直店 台北市中山區大直街3號",
+      "brandKey": "liangshehan"
     },
     {
       "phase": 2,
@@ -4513,7 +4516,8 @@
         "清爽健康餐",
         "校門1分鐘"
       ],
-      "googleMapsQuery": "SUBWAY 台北大直店 台北市中山區大直街48號"
+      "googleMapsQuery": "SUBWAY 台北大直店 台北市中山區大直街48號",
+      "brandKey": "subway"
     },
     {
       "phase": 2,
@@ -4603,97 +4607,94 @@
         "炙燒鮭魚",
         "一人獨食友善"
       ],
-      "googleMapsQuery": "爭鮮迴轉壽司 大直愛買店 台北市中山區敬業三路123號"
+      "googleMapsQuery": "爭鮮迴轉壽司 大直愛買店 台北市中山區敬業三路123號",
+      "brandKey": "sushiexpress"
     },
     {
       "phase": 2,
       "archetype": "shopfront",
-      "roofStyle": "gable",
-      "widthScale": 1.05,
-      "signBg": "#1e4230",
-      "signText": "#f5efe2",
-      "wallTone": "#ece7dc",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signBg": "#6e2c1c",
+      "signText": "#f7e49e",
+      "wallTone": "#ede3d4",
       "rating": 4.3,
-      "reviewCount": "1,300+",
+      "reviewCount": "1,400+",
       "queueTip": {
-        "level": "fast",
-        "label": "座位寬敞",
-        "tip": "平日上午窗邊座位最愜意"
+        "level": "high",
+        "label": "午餐必排",
+        "tip": "僅營業 11:00–14:00，建議 11:30 前抵達"
       },
       "id": "us-04",
       "zoneId": "usc",
-      "slug": "starbucks-dazhi-lequn",
-      "name": "星巴克（大直樂群門市）",
-      "enName": "Starbucks Dazhi Lequn",
-      "category": "異國",
-      "cuisine": "大直樂群二路寬敞質感咖啡館・現烤可頌三明治與精品咖啡",
-      "priceTier": "$$",
-      "priceRange": "NT$120–250",
-      "accentColor": "#2c5942",
-      "awningColor": "#2c5942",
-      "signShort": "星巴克",
-      "storefrontStyle": "bistro-cafe",
+      "slug": "dumpling-house-dazhi",
+      "name": "水餃之家",
+      "enName": "Dumpling House Dazhi",
+      "category": "麵飯",
+      "cuisine": "大直五十年老字號手工韭菜高麗菜水餃・現切滷味名店",
+      "priceTier": "$",
+      "priceRange": "NT$90–180",
+      "accentColor": "#7c3f26",
+      "awningColor": "#7c3f26",
+      "signShort": "水餃之家",
+      "storefrontStyle": "taiwan-noodle",
       "signatureDishes": [
-        "經典那堤與冷萃咖啡",
-        "松露嫩蛋烤雞堡",
-        "起司牛肉可頌與肉桂捲"
+        "五十年手工飽滿韭菜水餃",
+        "高麗菜鮮肉水餃",
+        "現切入味大盤滷味與酸辣湯"
       ],
-      "selectionReason": "大直樂群二路採光極佳的質感咖啡門市，從早七點營業至晚間，做設計提案與吃早午餐首選。",
-      "description": "寬敞落地窗灑進大直河岸陽光，供應多款熱壓帕尼尼、烤三明治與手沖咖啡，無論課前提神或週末悠閒讀書都舒適自在。",
-      "address": "台北市中山區樂群二路267號",
-      "nearestExit": "實踐大學校門口步行 7 分鐘",
-      "walkMinutes": 7,
-      "phone": "02-8501-2267",
+      "selectionReason": "大直北安路巷弄飄香半世紀的傳奇手工水餃老店，只賣中午三小時卻日日高朋滿座。",
+      "description": "實踐大學師生與大直居民無人不知的老字號餃子館，手工桿皮Q彈帶勁、內餡鮮甜紮實，切盤滷味配大碗酸辣湯就是最迷人的古早味午餐。",
+      "address": "台北市中山區北安路578巷8弄9號",
+      "nearestExit": "實踐大學校門口步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2533-5709",
       "hours": {
-        "mon": [
-          [
-            420,
-            1290
-          ]
-        ],
+        "mon": [],
         "tue": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ],
         "wed": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ],
         "thu": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ],
         "fri": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ],
         "sat": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ],
         "sun": [
           [
-            420,
-            1290
+            660,
+            840
           ]
         ]
       },
       "tags": [
-        "寬敞落地窗",
-        "早午餐輕食",
-        "設計系趕圖據點"
+        "50年老字號",
+        "手工水餃",
+        "現切滷味",
+        "週一公休"
       ],
-      "googleMapsQuery": "星巴克 大直樂群門市 台北市中山區樂群二路267號"
+      "googleMapsQuery": "水餃之家 台北市中山區北安路578巷8弄9號"
     },
     {
       "id": "us-05",
@@ -4875,7 +4876,8 @@
         "原味蛋撻",
         "社團聚餐外帶"
       ],
-      "googleMapsQuery": "肯德基 大直愛買店 台北市中山區敬業三路123號"
+      "googleMapsQuery": "肯德基 大直愛買店 台北市中山區敬業三路123號",
+      "brandKey": "kfc"
     },
     {
       "id": "us-07",
@@ -5746,7 +5748,8 @@
         "早八首選",
         "校門1分鐘"
       ],
-      "googleMapsQuery": "摩斯漢堡 大直實踐大學店 台北市中山區大直街59號"
+      "googleMapsQuery": "摩斯漢堡 大直實踐大學店 台北市中山區大直街59號",
+      "brandKey": "mos"
     },
     {
       "phase": 2,
@@ -5836,97 +5839,118 @@
         "免費酸菜",
         "全日營業"
       ],
-      "googleMapsQuery": "三商巧福 大直店 台北市中山區北安路620號"
+      "googleMapsQuery": "三商巧福 大直店 台北市中山區北安路620號",
+      "brandKey": "sanshang"
     },
     {
       "phase": 2,
       "archetype": "shopfront",
-      "roofStyle": "flat",
+      "roofStyle": "gable",
       "widthScale": 1,
-      "signBg": "#4a2b14",
-      "signText": "#f7e2b4",
-      "wallTone": "#efe7da",
-      "rating": 4.2,
-      "reviewCount": "640+",
+      "signBg": "#233040",
+      "signText": "#f4e9d6",
+      "wallTone": "#e8e2d6",
+      "rating": 4.5,
+      "reviewCount": "680+",
       "queueTip": {
-        "level": "fast",
-        "label": "外帶快速",
-        "tip": "平日上午與下午皆舒適"
+        "level": "medium",
+        "label": "餐期小排",
+        "tip": "內用座位不多，建議開門前抵達"
       },
       "id": "us-17",
       "zoneId": "usc",
-      "slug": "louisa-coffee-dazhi",
-      "name": "路易莎咖啡（大直門市）",
-      "enName": "Louisa Coffee Dazhi",
-      "category": "異國",
-      "cuisine": "北安路實踐生讀書趕報告咖啡館・磚壓吐司・口袋歐姆蛋",
-      "priceTier": "$",
-      "priceRange": "NT$80–170",
-      "accentColor": "#b56a2c",
-      "awningColor": "#b56a2c",
-      "signShort": "路易莎大直",
-      "storefrontStyle": "bistro-cafe",
+      "slug": "sheng-ramen-dazhi",
+      "name": "勝拉麵",
+      "enName": "Sheng Ramen Dazhi",
+      "category": "日料",
+      "cuisine": "實踐商圈巷弄溫潤豚骨拉麵・醬油清湯拉麵・炙燒叉燒飯",
+      "priceTier": "$$",
+      "priceRange": "NT$220–320",
+      "accentColor": "#3b4d61",
+      "awningColor": "#3b4d61",
+      "signShort": "勝拉麵",
+      "storefrontStyle": "taipei-classic",
       "signatureDishes": [
-        "莊園級拿鐵咖啡",
-        "烤腿排義式磚壓吐司",
-        "燻雞瑪芬堡與泰勒紅茶"
+        "濃厚豚骨炙燒叉燒拉麵",
+        "淡麗醬油雞湯拉麵",
+        "焦香炙燒叉燒丼"
       ],
-      "selectionReason": "大直與實踐大學生趕作業、喝平價精品咖啡與吃熱壓輕食的日常據點。",
-      "description": "位於北安路 621 巷的寬敞門市，從清晨七點半營業至晚間，供應平價好喝的莊園咖啡、現烤磚壓吐司與貝果輕食，高 CP 值又自在。",
-      "address": "台北市中山區北安路621巷49號",
+      "selectionReason": "藏身北安路 621 巷的實踐大學人氣拉麵小店，湯頭溫潤順口不死鹹、叉燒軟嫩多汁。",
+      "description": "溫馨木質吧台的小巧日系拉麵屋，師傅每日細火熬煮濃郁卻不膩口的豚骨與清湯，搭配溏心蛋與炙燒叉燒，是實踐學生下課暖胃的口袋愛店。",
+      "address": "台北市中山區北安路621巷46號",
       "nearestExit": "實踐大學校門口步行 4 分鐘",
       "walkMinutes": 4,
-      "phone": "02-2533-6219",
+      "phone": "02-2533-1646",
       "hours": {
         "mon": [
           [
-            450,
-            1260
+            690,
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "tue": [
           [
-            450,
-            1260
+            690,
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "wed": [
           [
-            450,
-            1260
-          ]
-        ],
-        "thu": [
+            690,
+            840
+          ],
           [
-            450,
-            1260
+            1020,
+            1200
           ]
         ],
+        "thu": [],
         "fri": [
           [
-            450,
-            1260
+            690,
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "sat": [
           [
-            450,
-            1260
+            690,
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ],
         "sun": [
           [
-            450,
-            1260
+            690,
+            840
+          ],
+          [
+            1020,
+            1200
           ]
         ]
       },
       "tags": [
-        "平價咖啡輕食",
-        "磚壓吐司",
-        "讀書據點"
+        "實踐人氣拉麵",
+        "炙燒叉燒",
+        "巷弄名店",
+        "週四公休"
       ],
-      "googleMapsQuery": "路易莎咖啡 大直門市 台北市中山區北安路621巷49號"
+      "googleMapsQuery": "勝拉麵 台北市中山區北安路621巷46號"
     },
     {
       "phase": 2,
@@ -9828,7 +9852,8 @@
       "storefrontStyle": "stall-fry",
       "signBg": "#451a03",
       "signText": "#fde68a",
-      "wallTone": "#f5efe6"
+      "wallTone": "#f5efe6",
+      "brandKey": "caramelmaple"
     },
     {
       "id": "gq-04",
@@ -11896,7 +11921,8 @@
       "storefrontStyle": "jp-machiya",
       "signBg": "#0f2942",
       "signText": "#e0f2fe",
-      "wallTone": "#eef2f5"
+      "wallTone": "#eef2f5",
+      "brandKey": "miankuang"
     },
     {
       "id": "wd-07",
@@ -12278,95 +12304,114 @@
       "wallTone": "#f5ede4"
     },
     {
-      "id": "wd-11",
-      "slug": "starbucks-wende",
-      "name": "星巴克（內湖文德門市）",
-      "enName": "Starbucks (Neihu Wende)",
       "phase": 2,
-      "zoneId": "wende",
-      "category": "異國料理",
-      "cuisine": "捷運文德站旁質感咖啡門市・手沖咖啡・星冰樂・輕食早午餐",
-      "priceTier": "$$",
-      "priceRange": "NT$130–260",
+      "archetype": "shopfront",
+      "roofStyle": "cutaway",
+      "widthScale": 1,
+      "signBg": "#7a251a",
+      "signText": "#f7e49e",
+      "wallTone": "#ede3d4",
       "rating": 4.3,
-      "reviewCount": "1,100+",
-      "accentColor": "#00704a",
-      "archetype": "cafe",
-      "awningColor": "#00704a",
-      "roofStyle": "flat",
-      "widthScale": 1.02,
-      "signShort": "星巴克文德",
+      "reviewCount": "520+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "wd-11",
+      "zoneId": "wende",
+      "slug": "lijia-bistro-wende",
+      "name": "李家小館",
+      "enName": "Li Family Noodle & Bento Wende",
+      "category": "麵飯",
+      "cuisine": "文德路巷弄人氣紅燒牛肉麵・雙主菜便當・家常小菜",
+      "priceTier": "$",
+      "priceRange": "NT$110–210",
+      "accentColor": "#8c3224",
+      "awningColor": "#8c3224",
+      "signShort": "李家小館",
+      "storefrontStyle": "taiwan-noodle",
       "signatureDishes": [
-        "燕麥奶那堤咖啡",
-        "經典烤雞生吐司三明治",
-        "焦糖瑪奇朵與季節星冰樂"
+        "紅燒牛腱牛肉麵",
+        "超值雙主菜特製便當",
+        "現炒家常熱菜與滷味"
       ],
-      "selectionReason": "距離文德站步行 2 分鐘的寬敞星巴克門市，逛完碧湖公園喝杯咖啡最愜意。",
-      "description": "緊鄰捷運文德站與碧湖公園生活圈的明亮星巴克門市。採光舒適、座位充足，無論早晨通勤帶杯美式咖啡，或週末午後閱讀辦公、與親友小聚都非常方便。",
-      "address": "台北市內湖區文德路210號1樓",
-      "nearestExit": "文德站 2 號出口步行 2 分鐘",
-      "walkMinutes": 2,
-      "phone": "02-2657-8210",
+      "selectionReason": "文德站 66 巷在地居民與內湖高中師生最愛的樸實麵飯館，份量實在、價格親民。",
+      "description": "隱身文德路 66 巷的人氣家常小館，無論想喝碗溫醇紅燒牛肉麵或點份配菜澎湃的雙主菜便當都超滿足，平日午晚餐總是絡繹不絕。",
+      "address": "台北市內湖區文德路66巷53弄3號",
+      "nearestExit": "捷運文德站步行 4 分鐘",
+      "walkMinutes": 4,
+      "phone": "02-2657-3353",
       "hours": {
-        "sun": [
-          [
-            420,
-            1290
-          ]
-        ],
         "mon": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
         ],
         "tue": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
         ],
         "wed": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
         ],
         "thu": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
         ],
         "fri": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
         ],
         "sat": [
           [
-            420,
-            1290
+            660,
+            900
+          ],
+          [
+            990,
+            1260
           ]
-        ]
+        ],
+        "sun": []
       },
       "tags": [
-        "文德站2分鐘",
-        "碧湖公園周邊",
-        "咖啡辦公",
-        "連鎖品質"
+        "文德66巷美食",
+        "牛肉麵便當",
+        "在地高CP",
+        "週日公休"
       ],
-      "googleMapsQuery": "星巴克 內湖文德門市 台北市內湖區文德路210號",
-      "queueTip": {
-        "level": "fast",
-        "label": "出餐穩定",
-        "tip": "平日上午 08:00–09:00 上班族外帶咖啡較多"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#004d33",
-      "signText": "#e6f7f0",
-      "wallTone": "#eef5f2"
+      "googleMapsQuery": "李家小館 台北市內湖區文德路66巷53弄3號"
     },
     {
       "id": "wd-12",
@@ -12457,7 +12502,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#14532d",
       "signText": "#dcfce7",
-      "wallTone": "#f0f5f1"
+      "wallTone": "#f0f5f1",
+      "brandKey": "mos"
     },
     {
       "id": "wd-13",
@@ -12548,7 +12594,8 @@
       "storefrontStyle": "taiwan-noodle",
       "signBg": "#7f1d1d",
       "signText": "#fee2e2",
-      "wallTone": "#f5eceb"
+      "wallTone": "#f5eceb",
+      "brandKey": "bafang"
     },
     {
       "id": "nh-01",
@@ -14953,7 +15000,8 @@
       "storefrontStyle": "hotpot-large",
       "signBg": "#7f1d1d",
       "signText": "#fef08a",
-      "wallTone": "#f5eceb"
+      "wallTone": "#f5eceb",
+      "brandKey": "chientu"
     },
     {
       "id": "hz-02",
@@ -15728,98 +15776,99 @@
       "storefrontStyle": "taipei-classic",
       "signBg": "#7c2d12",
       "signText": "#ffedd5",
-      "wallTone": "#f4ece3"
+      "wallTone": "#f4ece3",
+      "brandKey": "liangshehan"
     },
     {
-      "id": "hz-10",
-      "slug": "starbucks-huzhou",
-      "name": "星巴克（內湖葫洲門市）",
-      "enName": "Starbucks (Neihu Huzhou)",
       "phase": 2,
+      "archetype": "shopfront",
+      "roofStyle": "cutaway",
+      "widthScale": 0.95,
+      "signBg": "#334230",
+      "signText": "#f4ece0",
+      "wallTone": "#eee9df",
+      "rating": 4.4,
+      "reviewCount": "680+",
+      "queueTip": {
+        "level": "fast",
+        "label": "出餐快",
+        "tip": "平日餐期熱鬧，離峰免久候"
+      },
+      "id": "hz-10",
       "zoneId": "huzhou",
-      "category": "異國料理",
-      "cuisine": "葫洲站旁寬敞街邊門市・手沖咖啡・輕食早午餐・社區會客廳",
-      "priceTier": "$$",
-      "priceRange": "NT$130–260",
-      "rating": 4.3,
-      "reviewCount": "1,200+",
-      "accentColor": "#00704a",
-      "archetype": "cafe",
-      "awningColor": "#00704a",
-      "roofStyle": "flat",
-      "widthScale": 1.04,
-      "signShort": "星巴克葫洲",
+      "slug": "doupuzi-kangning-huzhou",
+      "name": "豆舖子（康寧店）",
+      "enName": "Doupuzi Soy Milk & Steamed Buns Huzhou",
+      "category": "麵飯",
+      "cuisine": "葫洲康寧路手沖滑嫩豆花・老麵手工包子饅頭・濃醇非基改豆漿",
+      "priceTier": "$",
+      "priceRange": "NT$60–140",
+      "accentColor": "#5c6b57",
+      "awningColor": "#5c6b57",
+      "signShort": "豆舖子",
+      "storefrontStyle": "stall-steam",
       "signatureDishes": [
-        "經典那堤與冷萃咖啡",
-        "牛肉可頌早午餐",
-        "抹茶那堤與手工蛋糕"
+        "現蒸老麵鮮肉包與起司捲",
+        "滑嫩手沖花生綜合豆花",
+        "濃郁微糖非基改現磨豆漿"
       ],
-      "selectionReason": "葫洲站 2 號出口步行 2 分鐘的挑高明亮星巴克，清晨 06:30 即開門迎客。",
-      "description": "位於民權東路六段 312 號一樓的寬敞星巴克門市，清晨六點半即亮燈飄散咖啡香。舒適沙發與長桌空間是康寧社區居民晨間讀報、上班族商務討論的日常據點。",
-      "address": "台北市內湖區民權東路六段312號1樓",
-      "nearestExit": "葫洲站 2 號出口步行 2 分鐘",
-      "walkMinutes": 2,
-      "phone": "02-2634-6312",
+      "selectionReason": "葫洲站旁口碑極佳的質感豆製品與手工老麵點心專賣，豆香濃郁天然、全天熱賣。",
+      "description": "坐落康寧路三段的人氣豆品小舖，嚴選非基改黃豆現磨濃豆漿與滑嫩手沖豆花，搭配熱騰騰現蒸老麵包子饅頭，從早餐點心到晚餐輕食皆受歡迎。",
+      "address": "台北市內湖區康寧路三段20之1號",
+      "nearestExit": "捷運葫洲站步行 3 分鐘",
+      "walkMinutes": 3,
+      "phone": "02-2630-8201",
       "hours": {
-        "sun": [
-          [
-            390,
-            1260
-          ]
-        ],
         "mon": [
           [
-            390,
+            630,
             1260
           ]
         ],
         "tue": [
           [
-            390,
+            630,
             1260
           ]
         ],
         "wed": [
           [
-            390,
+            630,
             1260
           ]
         ],
         "thu": [
           [
-            390,
+            630,
             1260
           ]
         ],
         "fri": [
           [
-            390,
+            630,
             1260
           ]
         ],
         "sat": [
           [
-            390,
+            720,
+            1260
+          ]
+        ],
+        "sun": [
+          [
+            720,
             1260
           ]
         ]
       },
       "tags": [
-        "清晨06:30營業",
-        "葫洲站2分鐘",
-        "社區咖啡廳",
-        "舒適座位"
+        "手沖豆花",
+        "老麵手工包子",
+        "濃醇豆漿",
+        "葫洲必買"
       ],
-      "googleMapsQuery": "星巴克 內湖葫洲門市 台北市內湖區民權東路六段312號1樓",
-      "queueTip": {
-        "level": "fast",
-        "label": "早鳥順暢",
-        "tip": "週末上午 10:00 後座位較滿，平日午後舒適"
-      },
-      "storefrontStyle": "bistro-cafe",
-      "signBg": "#004d33",
-      "signText": "#e6f7f0",
-      "wallTone": "#eef5f2"
+      "googleMapsQuery": "豆舖子 康寧店 台北市內湖區康寧路三段20之1號"
     },
     {
       "id": "hz-11",
@@ -16001,7 +16050,8 @@
       "storefrontStyle": "taiwan-noodle",
       "signBg": "#7f1d1d",
       "signText": "#fee2e2",
-      "wallTone": "#f5eceb"
+      "wallTone": "#f5eceb",
+      "brandKey": "bafang"
     },
     {
       "id": "do-01",
@@ -17516,7 +17566,8 @@
       "storefrontStyle": "jp-machiya",
       "signBg": "#115e59",
       "signText": "#ccfbf1",
-      "wallTone": "#eef5f3"
+      "wallTone": "#eef5f3",
+      "brandKey": "sushiexpress"
     },
     {
       "id": "do-17",
@@ -17607,7 +17658,8 @@
       "storefrontStyle": "exotic-casual",
       "signBg": "#14532d",
       "signText": "#dcfce7",
-      "wallTone": "#f0f5f1"
+      "wallTone": "#f0f5f1",
+      "brandKey": "mos"
     },
     {
       "id": "do-18",
@@ -17698,7 +17750,8 @@
       "storefrontStyle": "taiwan-noodle",
       "signBg": "#7f1d1d",
       "signText": "#fee2e2",
-      "wallTone": "#f5eceb"
+      "wallTone": "#f5eceb",
+      "brandKey": "bafang"
     },
     {
       "id": "nsp-01",

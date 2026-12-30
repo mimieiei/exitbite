@@ -1,4 +1,4 @@
-import { getStoreStatus } from '../core/clock.js?v=2026.12.29-2';
+import { getStoreStatus } from '../core/clock.js?v=2026.12.30-1';
 
 export const PREFERRED_RANDOM_CATEGORY_ORDER = [
   '麵飯',
