@@ -2666,6 +2666,306 @@ body.drawer-open .hud-top-right {
   max-width: 440px;
 }
 
+/* Check-in 2.0 Bar inside Store Detail Panel */
+.checkin-bar {
+  background: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: 14px;
+  padding: 10px 12px;
+  box-shadow: var(--shadow-hard-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checkin-bar[hidden] {
+  display: none;
+}
+
+.checkin-bar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkin-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--status-open);
+}
+
+.checkin-date {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+
+.checkin-inc-btn {
+  border: 1.5px solid var(--border-ink);
+  background: var(--accent-brand-soft);
+  color: var(--ink-primary);
+  border-radius: var(--radius-pill);
+  padding: 4px 11px;
+  min-height: 30px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 1.5px 2px 0 var(--border-ink);
+  transition: transform 0.1s ease, background-color 0.12s ease;
+}
+
+.checkin-inc-btn:hover {
+  background: var(--accent-brand);
+  color: #1a1a1a;
+}
+
+.checkin-inc-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 0 0 0 var(--border-ink);
+}
+
+.checkin-verdict-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.checkin-verdict-btn {
+  flex: 1 1 0;
+  min-width: 88px;
+  min-height: 34px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface-card);
+  color: var(--ink-primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease, transform 0.1s ease;
+}
+
+.checkin-verdict-btn:hover {
+  background: var(--surface-subtle);
+}
+
+.checkin-verdict-btn.is-revisit.active {
+  background: #d95d1e;
+  color: #ffffff;
+}
+
+.checkin-verdict-btn.is-good.active {
+  background: var(--status-open);
+  color: #ffffff;
+}
+
+[data-theme="night"] .checkin-verdict-btn.is-good.active {
+  color: #102418;
+}
+
+.checkin-verdict-btn.is-avoid.active {
+  background: #4b5563;
+  color: #ffffff;
+}
+
+/* Smart Randomizer 2.0 Mode Switcher */
+.random-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.random-mode-chip {
+  flex: 1 1 auto;
+  min-height: 32px;
+  border: 1.5px solid var(--border-ink);
+  border-radius: var(--radius-pill);
+  background: var(--surface-elevated);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.random-mode-chip.active {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
+
+/* List Drawer Verdict Chips */
+.list-card-verdict {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-ink);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.list-card-verdict.is-revisit {
+  background: #fae9ce;
+  color: #8f3f06;
+}
+
+[data-theme="night"] .list-card-verdict.is-revisit {
+  background: rgba(217, 93, 30, 0.25);
+  color: #ffb88c;
+}
+
+.list-card-verdict.is-good {
+  background: var(--status-open-bg);
+  color: var(--status-open);
+}
+
+.list-card-verdict.is-avoid {
+  background: var(--status-closed-bg);
+  color: var(--status-closed);
+}
+
+/* Passport 2.0 Station Progress Checklist */
+.passport-stations {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: var(--border-width) solid var(--border-ink);
+  border-radius: 14px;
+  background: var(--surface-elevated);
+  box-shadow: var(--shadow-hard-xs);
+}
+
+.passport-stations[hidden] {
+  display: none;
+}
+
+.passport-stations-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.passport-stations-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.passport-stations-summary {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.passport-station-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 190px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.passport-station-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 9px;
+  background: var(--surface-card);
+  border: 1px solid rgba(26, 26, 26, 0.14);
+}
+
+[data-theme="night"] .passport-station-row {
+  border-color: rgba(244, 239, 230, 0.14);
+}
+
+.passport-station-row.is-cleared {
+  border-color: var(--accent-brand);
+  background: var(--accent-brand-soft);
+}
+
+.passport-station-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1.5px solid var(--border-ink);
+  flex-shrink: 0;
+}
+
+.passport-station-name {
+  font-weight: 700;
+  color: var(--ink-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 0 1 98px;
+}
+
+.passport-station-bar {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-ink);
+  overflow: hidden;
+  min-width: 44px;
+}
+
+.passport-station-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.2s ease;
+}
+
+.passport-station-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+  min-width: 34px;
+  text-align: right;
+}
+
+.passport-cleared-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent-brand);
+  color: #1a1a1a;
+  border: 1.5px solid var(--border-ink);
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .passport-preview-frame {
   margin-top: 10px;
   border: var(--border-width) solid var(--border-ink);
@@ -2994,6 +3294,12 @@ body.drawer-open .hud-top-right {
 
   .random-scope-btn,
   .random-reroll-btn {
+    min-height: 40px;
+  }
+
+  .checkin-inc-btn,
+  .checkin-verdict-btn,
+  .random-mode-chip {
     min-height: 40px;
   }
 

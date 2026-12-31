@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.30-1';
+} from './shared.js?v=2026.12.31-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -66,6 +66,7 @@ export function createListController({
   let statusByStoreId = new Map();
   let bookmarks = new Set();
   let visited = new Set();
+  let checkins = new Map();
   let selectedStoreId = null;
   let pasteRestoreOpen = false;
   let lastFocusedEl = null;
@@ -295,6 +296,8 @@ export function createListController({
     if (filters.status === 'open') labels.push('營業中');
     else if (filters.status === 'fav') labels.push('我的收藏');
     else if (filters.status === 'visited') labels.push('已吃過');
+    else if (filters.status === 'revisit') labels.push('必回訪');
+    else if (filters.status === 'avoid') labels.push('個人避雷');
     for (const c of SITUATION_CHIPS) {
       if (filters.situations.has(c.id)) labels.push(c.label);
     }
@@ -326,15 +329,33 @@ export function createListController({
     renderItems();
   }
 
+  function normalizeCheckinsMap(next) {
+    if (next instanceof Map) return next;
+    if (next && typeof next === 'object') {
+      return new Map(Object.entries(next));
+    }
+    return new Map();
+  }
+
+  function setCheckins(nextCheckins) {
+    checkins = normalizeCheckinsMap(nextCheckins);
+    if (shellBuilt) {
+      renderFilters();
+      renderItems();
+    }
+  }
+
   function updateContext({
     statusByStoreId: nextStatus,
     bookmarks: nextBookmarks,
     visited: nextVisited,
+    checkins: nextCheckins,
     selectedStoreId: nextSelected,
   }) {
     if (nextStatus) statusByStoreId = nextStatus;
     if (nextBookmarks) bookmarks = nextBookmarks;
     if (nextVisited) visited = nextVisited;
+    if (nextCheckins) checkins = normalizeCheckinsMap(nextCheckins);
     if (nextSelected !== undefined) selectedStoreId = nextSelected;
     if (shellBuilt) {
       renderFilters();
@@ -355,6 +376,10 @@ export function createListController({
         if (!bookmarks.has(store.id)) return false;
       } else if (filters.status === 'visited') {
         if (!visited.has(store.id)) return false;
+      } else if (filters.status === 'revisit') {
+        if (checkins.get(store.id)?.verdict !== 'revisit') return false;
+      } else if (filters.status === 'avoid') {
+        if (checkins.get(store.id)?.verdict !== 'avoid') return false;
       }
 
       if (filters.situations.has('lateNight') && !isLateNightStore(store)) {
@@ -414,6 +439,8 @@ export function createListController({
     );
     const favCount = stores.filter((s) => bookmarks.has(s.id)).length;
     const visitedCount = stores.filter((s) => visited.has(s.id)).length;
+    const revisitCount = stores.filter((s) => checkins.get(s.id)?.verdict === 'revisit').length;
+    const avoidCount = stores.filter((s) => checkins.get(s.id)?.verdict === 'avoid').length;
 
     const chipHtml = (key, val, label) => {
       const active = filters[key] === val;
@@ -430,6 +457,8 @@ export function createListController({
         ${chipHtml('status', 'open', '營業中')}
         ${chipHtml('status', 'fav', `我的收藏${favCount > 0 ? ` (${favCount})` : ''}`)}
         ${chipHtml('status', 'visited', `已吃過${visitedCount > 0 ? ` (${visitedCount})` : ''}`)}
+        ${chipHtml('status', 'revisit', `🔥 必回訪${revisitCount > 0 ? ` (${revisitCount})` : ''}`)}
+        ${chipHtml('status', 'avoid', `💣 避雷${avoidCount > 0 ? ` (${avoidCount})` : ''}`)}
         ${hasActiveFilter() ? `<button type="button" class="filter-reset-btn" data-filter-reset>重設</button>` : ''}
       </div>
       <div class="filter-row">
@@ -476,7 +505,7 @@ export function createListController({
     const backupHostEl = el.querySelector('[data-list-backup-host]');
     if (!backupHostEl) return;
 
-    const showBackup = filters.status === 'visited' || filters.status === 'fav';
+    const showBackup = ['visited', 'fav', 'revisit', 'avoid'].includes(filters.status);
     if (!showBackup) {
       backupHostEl.innerHTML = '';
       backupHostEl.hidden = true;
@@ -567,6 +596,19 @@ export function createListController({
         const stNextText = disp.nextText;
         const isFav = bookmarks.has(store.id);
         const isVisited = visited.has(store.id);
+        const checkin = checkins.get(store.id) || null;
+        const visitCount = Math.max(1, Number(checkin?.count) || 1);
+        const countSuffix = visitCount > 1 ? ` · ${visitCount}訪` : '';
+        let visitedChipHtml = '';
+        if (checkin?.verdict === 'revisit') {
+          visitedChipHtml = `<span class="list-card-verdict is-revisit">🔥 必回訪${countSuffix}</span>`;
+        } else if (checkin?.verdict === 'good') {
+          visitedChipHtml = `<span class="list-card-verdict is-good">👍 還不錯${countSuffix}</span>`;
+        } else if (checkin?.verdict === 'avoid') {
+          visitedChipHtml = `<span class="list-card-verdict is-avoid">💣 避雷${countSuffix}</span>`;
+        } else if (isVisited) {
+          visitedChipHtml = `<span class="list-card-visited">✓ 已吃過${countSuffix}</span>`;
+        }
         const isSel = store.id === selectedStoreId;
         const qt = store.queueTip || null;
         const qtBadge = qt
@@ -585,7 +627,7 @@ export function createListController({
             <span class="store-row-accent" style="background:${escapeHtml(accent)}"></span>
             <span class="store-row-content">
               <span class="store-row-top">
-                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)} ${qtBadge} ${isVisited ? '<span class="list-card-visited">✓ 已吃過</span>' : ''}</span>
+                <span class="store-row-name">${isFav ? '<span style="color:var(--bookmark-red)">♥ </span>' : ''}${escapeHtml(name)} ${qtBadge} ${visitedChipHtml}</span>
                 <span class="store-row-rating mono"><span style="color:var(--accent-brand)">★</span> ${escapeHtml(rating)}</span>
               </span>
               <span class="store-row-meta">
@@ -619,7 +661,9 @@ export function createListController({
     ensureShell();
     if (preset) {
       if (preset.status !== undefined) {
-        filters.status = ['all', 'open', 'fav', 'visited'].includes(preset.status)
+        filters.status = ['all', 'open', 'fav', 'visited', 'revisit', 'avoid'].includes(
+          preset.status
+        )
           ? preset.status
           : 'all';
       }
@@ -671,6 +715,7 @@ export function createListController({
 
   return {
     setData,
+    setCheckins,
     updateContext,
     setOpenOnly,
     open,

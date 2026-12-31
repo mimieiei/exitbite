@@ -8,34 +8,35 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.30-1';
+} from './core/clock.js?v=2026.12.31-1';
 import {
   loadUserState,
   saveUserState,
   getActiveIds,
   getActiveNotesMap,
+  getActiveCheckinsMap,
   exportBackupCode,
   importBackupCode,
   exportBackupJson,
   importBackupJson,
-} from './core/storage.js?v=2026.12.30-1';
-import { getWeatherForTime } from './core/weather.js?v=2026.12.30-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.30-1';
-import { createHudController } from './ui/hud.js?v=2026.12.30-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.30-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.30-1';
-import { createListController } from './ui/list.js?v=2026.12.30-1';
-import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.30-1';
+} from './core/storage.js?v=2026.12.31-1';
+import { getWeatherForTime } from './core/weather.js?v=2026.12.31-1';
+import { createStreetWorld } from './street/world.js?v=2026.12.31-1';
+import { createHudController } from './ui/hud.js?v=2026.12.31-1';
+import { createLabelsController } from './ui/labels.js?v=2026.12.31-1';
+import { createPanelController } from './ui/panel.js?v=2026.12.31-1';
+import { createListController } from './ui/list.js?v=2026.12.31-1';
+import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.31-1';
 import {
   parseSlugFromHash,
   parseZoneFromHash,
   setStoreHash,
   clearStoreHash,
   bindHashRouting,
-} from './app/router.js?v=2026.12.30-1';
-import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.30-1';
-import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.30-1';
-import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.30-1';
+} from './app/router.js?v=2026.12.31-1';
+import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.31-1';
+import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.31-1';
+import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.31-1';
 
 let userState = loadUserState();
 
@@ -71,6 +72,19 @@ function getCurrentClock() {
   const minutes = Math.min(1435, Math.floor(rawMinutes / 5) * 5);
   return { dayIndex: day, minutes };
 }
+
+function getTaipeiDateDot() {
+  const { dateStr } = getTaipeiNow();
+  return String(dateStr || '').replace(/-/g, '.');
+}
+
+const ALL_LINES_CONFIG = [
+  { code: 'G', label: '綠線', color: '#008659', total: 468 },
+  { code: 'BR', label: '文湖線', color: '#c48c31', total: 393 },
+  { code: 'BL', label: '板南線', color: '#0070bd', total: 181 },
+];
+const ALL_LINES_TOTAL_STORES = ALL_LINES_CONFIG.reduce((sum, l) => sum + l.total, 0);
+const ALL_LINES_TOTAL_ZONES = 63;
 
 function computeAnchorFingerprint(anchors) {
   if (!anchors) return '';
@@ -149,6 +163,7 @@ async function init() {
     bookmarks: new Set(getActiveIds(userState.bookmarks)),
     visited: new Set(getActiveIds(userState.visited)),
     notes: getActiveNotesMap(userState.notes),
+    checkins: getActiveCheckinsMap(userState),
     statusByStoreId: new Map(),
   };
 
@@ -160,16 +175,49 @@ async function init() {
     return allStores;
   }
 
+  function computeAllLinesStats() {
+    const lineVisited = { G: 0, BR: 0, BL: 0 };
+    for (const id of state.visited) {
+      const seg = segmentManager.findSegmentByStoreHint(id);
+      const code = seg?.lineCode || (storeById.has(id) ? activeSegment?.lineCode : null);
+      if (code && code in lineVisited) {
+        lineVisited[code] += 1;
+      }
+    }
+    const lineStats = ALL_LINES_CONFIG.map((cfg) => ({
+      code: cfg.code,
+      label: cfg.label,
+      color: cfg.color,
+      visited: lineVisited[cfg.code] || 0,
+      total: cfg.total,
+    }));
+    let revisitCount = 0;
+    for (const rec of state.checkins.values()) {
+      if (rec?.verdict === 'revisit') revisitCount += 1;
+    }
+    return {
+      totalStores: ALL_LINES_TOTAL_STORES,
+      totalZones: ALL_LINES_TOTAL_ZONES,
+      visitedCount: state.visited.size,
+      revisitCount,
+      lineStats,
+    };
+  }
+
+  function refreshVisitedPill() {
+    hud.updateVisitedProgress(state.visited.size, ALL_LINES_TOTAL_STORES);
+  }
+
   function syncUiFromUserState(nextUserState) {
     userState = nextUserState;
     state.bookmarks = new Set(getActiveIds(userState.bookmarks));
     state.visited = new Set(getActiveIds(userState.visited));
     state.notes = getActiveNotesMap(userState.notes);
+    state.checkins = getActiveCheckinsMap(userState);
 
-    const activeStores = getActiveStores();
-    const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
-    hud.updateVisitedProgress(visitedInScope, activeStores.length);
+    refreshVisitedPill();
     labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+    listDrawer.setCheckins?.(state.checkins);
     listDrawer.updateContext({
       statusByStoreId: state.statusByStoreId,
       bookmarks: state.bookmarks,
@@ -181,6 +229,7 @@ async function init() {
         isBookmarked: state.bookmarks.has(state.selectedStoreId),
         isVisited: state.visited.has(state.selectedStoreId),
         note: state.notes[state.selectedStoreId] || '',
+        checkin: state.checkins.get(state.selectedStoreId) || null,
       });
     }
     labelsDirty = true;
@@ -224,6 +273,8 @@ async function init() {
       selectedStoreId: state.selectedStoreId,
       dayIndex: state.dayIndex,
       minutes: state.minutes,
+      visited: state.visited,
+      checkins: state.checkins,
       ...options,
     });
     if (!res.ok) {
@@ -385,32 +436,153 @@ async function init() {
     },
     onToggleVisited: (storeId) => {
       let nextVisited = false;
+      const now = Date.now();
       const nextVisitedMap = { ...(userState.visited || {}) };
+      const nextCheckinsMap = { ...(userState.checkins || {}) };
       if (state.visited.has(storeId)) {
         state.visited.delete(storeId);
-        nextVisitedMap[storeId] = { ts: Date.now(), deleted: true };
+        nextVisitedMap[storeId] = { ts: now, deleted: true };
+        nextCheckinsMap[storeId] = { ts: now, deleted: true };
         showToast('已取消吃過打卡');
       } else {
         state.visited.add(storeId);
-        nextVisitedMap[storeId] = { ts: Date.now() };
+        nextVisitedMap[storeId] = { ts: now };
+        const prev = nextCheckinsMap[storeId];
+        nextCheckinsMap[storeId] = {
+          verdict: prev && !prev.deleted ? prev.verdict ?? null : null,
+          count: prev && !prev.deleted && prev.count >= 1 ? prev.count : 1,
+          lastDate: getTaipeiDateDot(),
+          ts: now,
+        };
         nextVisited = true;
       }
-      userState = saveUserState({ ...userState, visited: nextVisitedMap });
-      const activeStores = getActiveStores();
-      const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
-      hud.updateVisitedProgress(visitedInScope, activeStores.length);
+      userState = saveUserState({
+        ...userState,
+        visited: nextVisitedMap,
+        checkins: nextCheckinsMap,
+      });
+      state.checkins = getActiveCheckinsMap(userState);
+      refreshVisitedPill();
       if (nextVisited) {
-        showToast(`✓ 已打卡吃過！目前攻略 ${visitedInScope} / ${activeStores.length} 家`);
+        showToast(`✓ 已打卡吃過！全線累計 ${state.visited.size} / ${ALL_LINES_TOTAL_STORES} 家`);
       }
       labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+      listDrawer.setCheckins?.(state.checkins);
       listDrawer.updateContext({
         statusByStoreId: state.statusByStoreId,
         bookmarks: state.bookmarks,
         visited: state.visited,
         selectedStoreId: state.selectedStoreId,
       });
+      if (panel.isOpen() && state.selectedStoreId === storeId) {
+        panel.syncUserState({
+          isBookmarked: state.bookmarks.has(storeId),
+          isVisited: state.visited.has(storeId),
+          note: state.notes[storeId] || '',
+          checkin: state.checkins.get(storeId) || null,
+        });
+      }
       labelsDirty = true;
       return nextVisited;
+    },
+    onSetVerdict: (storeId, verdict) => {
+      if (!storeId) return;
+      const now = Date.now();
+      const nextVerdict = ['revisit', 'good', 'avoid'].includes(verdict) ? verdict : null;
+      const nextVisitedMap = { ...(userState.visited || {}) };
+      const nextCheckinsMap = { ...(userState.checkins || {}) };
+      state.visited.add(storeId);
+      if (!nextVisitedMap[storeId] || nextVisitedMap[storeId].deleted) {
+        nextVisitedMap[storeId] = { ts: now };
+      }
+      const existing = state.checkins.get(storeId);
+      nextCheckinsMap[storeId] = {
+        verdict: nextVerdict,
+        count: existing?.count >= 1 ? existing.count : 1,
+        lastDate: existing?.lastDate || getTaipeiDateDot(),
+        ts: now,
+      };
+      userState = saveUserState({
+        ...userState,
+        visited: nextVisitedMap,
+        checkins: nextCheckinsMap,
+      });
+      state.checkins = getActiveCheckinsMap(userState);
+      refreshVisitedPill();
+      listDrawer.setCheckins?.(state.checkins);
+      listDrawer.updateContext({
+        statusByStoreId: state.statusByStoreId,
+        bookmarks: state.bookmarks,
+        visited: state.visited,
+        selectedStoreId: state.selectedStoreId,
+      });
+      if (panel.isOpen() && state.selectedStoreId === storeId) {
+        panel.syncUserState({
+          isBookmarked: state.bookmarks.has(storeId),
+          isVisited: state.visited.has(storeId),
+          note: state.notes[storeId] || '',
+          checkin: state.checkins.get(storeId) || null,
+        });
+      }
+      const toastMap = {
+        revisit: '🔥 已標記「必回訪」',
+        good: '👍 已標記「還不錯」',
+        avoid: '💣 已加入「個人避雷」（隨機抽籤將自動排除）',
+      };
+      showToast(nextVerdict ? toastMap[nextVerdict] : '已清除評價標記');
+    },
+    onIncrementVisit: (storeId) => {
+      if (!storeId) return;
+      const now = Date.now();
+      const nextVisitedMap = { ...(userState.visited || {}) };
+      const nextCheckinsMap = { ...(userState.checkins || {}) };
+      state.visited.add(storeId);
+      if (!nextVisitedMap[storeId] || nextVisitedMap[storeId].deleted) {
+        nextVisitedMap[storeId] = { ts: now };
+      }
+      const existing = state.checkins.get(storeId);
+      const nextCount = (existing?.count >= 1 ? existing.count : 1) + 1;
+      nextCheckinsMap[storeId] = {
+        verdict: existing?.verdict ?? null,
+        count: nextCount,
+        lastDate: getTaipeiDateDot(),
+        ts: now,
+      };
+      userState = saveUserState({
+        ...userState,
+        visited: nextVisitedMap,
+        checkins: nextCheckinsMap,
+      });
+      state.checkins = getActiveCheckinsMap(userState);
+      refreshVisitedPill();
+      listDrawer.setCheckins?.(state.checkins);
+      listDrawer.updateContext({
+        statusByStoreId: state.statusByStoreId,
+        bookmarks: state.bookmarks,
+        visited: state.visited,
+        selectedStoreId: state.selectedStoreId,
+      });
+      if (panel.isOpen() && state.selectedStoreId === storeId) {
+        panel.syncUserState({
+          isBookmarked: state.bookmarks.has(storeId),
+          isVisited: state.visited.has(storeId),
+          note: state.notes[storeId] || '',
+          checkin: state.checkins.get(storeId) || null,
+        });
+      }
+      showToast(`🎉 已記錄第 ${nextCount} 訪！`);
+    },
+    onChangeRandomMode: (mode) => {
+      randomizer.resetSkipped();
+      const prefs = randomizer.getPrefs();
+      pickRandomOpenStore({
+        zoneOnly: prefs.zoneOnly,
+        targetZoneId: state.activeZoneId || null,
+        priceTier: prefs.priceTier,
+        category: prefs.category,
+        mode,
+        skipCurrent: false,
+      });
     },
     onSaveNote: (storeId, noteText) => {
       const trimmed = String(noteText || '').trim();
@@ -441,8 +613,8 @@ async function init() {
         showToast('已複製約飯推薦，可直接貼到 LINE ✓');
       }
     },
-    onRerollRandom: ({ zoneOnly, targetZoneId, priceTier, category, skipCurrent } = {}) => {
-      pickRandomOpenStore({ zoneOnly, targetZoneId, priceTier, category, skipCurrent });
+    onRerollRandom: ({ zoneOnly, targetZoneId, priceTier, category, mode, skipCurrent } = {}) => {
+      pickRandomOpenStore({ zoneOnly, targetZoneId, priceTier, category, mode, skipCurrent });
     },
   });
 
@@ -507,7 +679,27 @@ async function init() {
     const activeStores = getActiveStores();
     const visitedStores = activeStores.filter((s) => state.visited.has(s.id));
     const visitedZoneIds = new Set(visitedStores.map((s) => s.zoneId).filter(Boolean));
-    const favCount = activeStores.filter((s) => state.bookmarks.has(s.id)).length;
+    const favCount = state.bookmarks.size;
+
+    const storesByZoneId = new Map();
+    for (const s of activeStores) {
+      if (!storesByZoneId.has(s.zoneId)) storesByZoneId.set(s.zoneId, []);
+      storesByZoneId.get(s.zoneId).push(s);
+    }
+
+    const zoneProgress = activeZones.map((z) => {
+      const zStores = storesByZoneId.get(z.id) || [];
+      const visited = zStores.filter((s) => state.visited.has(s.id)).length;
+      return {
+        id: z.id,
+        code: z.code || z.badge || '',
+        name: z.name,
+        lineColor: z.lineColor || z.accentColor || '#008659',
+        visited,
+        total: zStores.length,
+      };
+    });
+    const clearedZonesCount = zoneProgress.filter((zp) => zp.total > 0 && zp.visited >= zp.total).length;
 
     const catCounts = new Map();
     for (const s of visitedStores) {
@@ -528,6 +720,8 @@ async function init() {
         zoneName: zoneMap.get(s.zoneId)?.name || s.zoneId,
       }));
 
+    const allLines = computeAllLinesStats();
+
     if (panel.isOpen()) closeStorePanel({ keepHash: false });
     hud.openPassportModal(
       {
@@ -535,10 +729,14 @@ async function init() {
         lineColor: activeSegment?.lineColor || '#008659',
         segmentLabel: activeSegment?.label || '綠線南段',
         segmentShort: activeSegment?.shortLabel || '台北捷運・大學城',
-        visitedCount: visitedStores.length,
-        totalStores: activeStores.length,
+        visitedCount: allLines.visitedCount,
+        totalStores: allLines.totalStores,
         visitedZonesCount: visitedZoneIds.size,
-        totalZones: activeZones.length,
+        totalZones: allLines.totalZones,
+        revisitCount: allLines.revisitCount,
+        clearedZonesCount,
+        lineStats: allLines.lineStats,
+        zoneProgress,
         favCount,
         topCategories,
         recentStores,
@@ -620,6 +818,7 @@ async function init() {
       isBookmarked: state.bookmarks.has(store.id),
       isVisited: state.visited.has(store.id),
       note: state.notes[store.id] || '',
+      checkin: state.checkins.get(store.id) || null,
       randomMeta,
     });
 
@@ -656,8 +855,7 @@ async function init() {
     });
 
     labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
-    const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
-    hud.updateVisitedProgress(visitedInScope, activeStores.length);
+    refreshVisitedPill();
 
     const openStoreId = panel.getOpenStoreId();
     if (openStoreId) {
@@ -704,6 +902,7 @@ async function init() {
     hud.setZones(activeSegment, activeZones);
     labels.setData({ zones: activeZones, stores: activeStores });
     listDrawer.setData({ zones: activeZones, stores: activeStores });
+    listDrawer.setCheckins?.(state.checkins);
 
     world.buildStreet({
       zones: activeZones,

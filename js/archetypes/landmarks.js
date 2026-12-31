@@ -6,4 +6,4 @@ export {
   createLandmark,
   registerMrtVariant,
   registerCampusLandmark,
-} from './landmarks/registry.js?v=2026.12.30-1';
+} from './landmarks/registry.js?v=2026.12.31-1';

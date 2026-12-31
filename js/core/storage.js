@@ -6,7 +6,9 @@
  */
 
 export const STORAGE_KEY_V2 = 'exitbite_user_state_v2';
+export const CHECKINS_KEY_V1 = 'exitbite_checkins_v1';
 export const BACKUP_PREFIX = 'EB2:';
+const VALID_VERDICTS = new Set(['revisit', 'good', 'avoid']);
 
 const LEGACY_KEYS = {
   bookmarks: 'roosevelt_food_v1_bookmarks',
@@ -22,8 +24,28 @@ function createEmptyState(now = Date.now()) {
     bookmarks: {},
     visited: {},
     notes: {},
+    checkins: {},
     lastZone: '',
   };
+}
+
+function normalizeCheckinsMap(raw, fallbackTs = Date.now()) {
+  const out = {};
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+  for (const [id, val] of Object.entries(raw)) {
+    if (!id || typeof id !== 'string' || !val || typeof val !== 'object') continue;
+    const ts = Number.isFinite(Number(val.ts)) ? Number(val.ts) : fallbackTs;
+    if (val.deleted === true) {
+      out[id] = { ts, deleted: true };
+      continue;
+    }
+    const verdict = VALID_VERDICTS.has(val.verdict) ? val.verdict : null;
+    const rawCount = Math.floor(Number(val.count));
+    const count = Number.isFinite(rawCount) && rawCount >= 1 ? rawCount : 1;
+    const lastDate = typeof val.lastDate === 'string' ? val.lastDate.trim().slice(0, 16) : '';
+    out[id] = { verdict, count, lastDate, ts };
+  }
+  return out;
 }
 
 function normalizeRecordMap(raw, { withText = false, fallbackTs = Date.now() } = {}) {
@@ -83,6 +105,26 @@ export function getActiveNotesMap(notesMap) {
   return out;
 }
 
+export function getActiveCheckinsMap(state) {
+  const map = new Map();
+  if (!state || typeof state !== 'object') return map;
+  const visitedIds = getActiveIds(state.visited);
+  const rawCheckins = state.checkins && typeof state.checkins === 'object' ? state.checkins : {};
+  for (const id of visitedIds) {
+    const rec = rawCheckins[id];
+    if (isActiveRecord(rec)) {
+      map.set(id, {
+        verdict: VALID_VERDICTS.has(rec.verdict) ? rec.verdict : null,
+        count: Number.isFinite(Number(rec.count)) && Number(rec.count) >= 1 ? Math.floor(Number(rec.count)) : 1,
+        lastDate: typeof rec.lastDate === 'string' ? rec.lastDate : '',
+      });
+    } else {
+      map.set(id, { verdict: null, count: 1, lastDate: '' });
+    }
+  }
+  return map;
+}
+
 export function normalizeUserState(raw) {
   const now = Date.now();
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
@@ -95,6 +137,7 @@ export function normalizeUserState(raw) {
     bookmarks: normalizeRecordMap(raw.bookmarks, { withText: false, fallbackTs: updatedAt }),
     visited: normalizeRecordMap(raw.visited, { withText: false, fallbackTs: updatedAt }),
     notes: normalizeRecordMap(raw.notes, { withText: true, fallbackTs: updatedAt }),
+    checkins: normalizeCheckinsMap(raw.checkins, updatedAt),
     lastZone: typeof raw.lastZone === 'string' ? raw.lastZone : '',
   };
 }
@@ -165,6 +208,11 @@ export function saveUserState(state) {
   });
   try {
     localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(normalized));
+    const mirror = {};
+    for (const [id, rec] of getActiveCheckinsMap(normalized).entries()) {
+      mirror[id] = rec;
+    }
+    localStorage.setItem(CHECKINS_KEY_V1, JSON.stringify(mirror));
   } catch {
     // Ignore storage quota or private-mode errors
   }
@@ -175,7 +223,18 @@ export function loadUserState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY_V2);
     if (raw) {
-      return normalizeUserState(JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      if (!parsed.checkins || Object.keys(parsed.checkins).length === 0) {
+        try {
+          const rawCheckins = localStorage.getItem(CHECKINS_KEY_V1);
+          if (rawCheckins) {
+            parsed.checkins = JSON.parse(rawCheckins);
+          }
+        } catch {
+          // ignore malformed checkins mirror
+        }
+      }
+      return normalizeUserState(parsed);
     }
     const migrated = migrateLegacyV1();
     if (migrated) {
@@ -219,6 +278,25 @@ export function mergeUserStates(localRaw, incomingRaw) {
     return out;
   };
 
+  const mergeCheckins = (a, b) => {
+    const out = { ...a };
+    for (const [id, rec] of Object.entries(b)) {
+      const incomingTs = rec.ts ?? 0;
+      const existingTs = out[id]?.ts ?? -1;
+      if (!out[id] || incomingTs > existingTs || (incomingTs === existingTs && rec.deleted)) {
+        out[id] = rec.deleted
+          ? { ts: rec.ts ?? Date.now(), deleted: true }
+          : {
+              verdict: rec.verdict ?? null,
+              count: rec.count ?? 1,
+              lastDate: rec.lastDate ?? '',
+              ts: rec.ts ?? Date.now(),
+            };
+      }
+    }
+    return out;
+  };
+
   const lastZone =
     incoming.lastZone && (incoming.updatedAt >= local.updatedAt || !local.lastZone)
       ? incoming.lastZone
@@ -230,6 +308,7 @@ export function mergeUserStates(localRaw, incomingRaw) {
     bookmarks: mergeFlags(local.bookmarks, incoming.bookmarks),
     visited: mergeFlags(local.visited, incoming.visited),
     notes: mergeNotes(local.notes, incoming.notes),
+    checkins: mergeCheckins(local.checkins, incoming.checkins),
     lastZone,
   };
 }

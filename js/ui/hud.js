@@ -2,13 +2,14 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.30-1';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.30-1';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.31-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.31-1';
 import {
   renderPassportCanvas,
+  renderPassportStationProgress,
   downloadPassportPng,
   sharePassportCard,
-} from '../app/passport.js?v=2026.12.30-1';
+} from '../app/passport.js?v=2026.12.31-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -690,6 +691,7 @@ export function createHudController({
             alt="出站覓食護照預覽圖卡"
           />
         </div>
+        <div class="passport-stations" data-passport-stations hidden></div>
         <div class="passport-actions">
           <button type="button" class="pill-btn" data-passport-download>
             <span aria-hidden="true">📥</span>
@@ -708,6 +710,10 @@ export function createHudController({
 
     lastFocusedBeforeModal =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const stationsEl = passportModal.querySelector('[data-passport-stations]');
+    if (stationsEl && Array.isArray(summary?.zoneProgress)) {
+      renderPassportStationProgress(stationsEl, summary.zoneProgress);
+    }
     passportModal.hidden = false;
     passportModal.querySelector('[data-passport-close]')?.focus({ preventScroll: true });
 

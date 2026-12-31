@@ -5,13 +5,13 @@
  * - LocalStorage bookmarks & personal tasting memo
  */
 
-import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.30-1';
+import { DAYS, DAY_LABELS, formatTime, formatHoursIntervals } from '../core/clock.js?v=2026.12.31-1';
 import {
   escapeHtml,
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.30-1';
+} from './shared.js?v=2026.12.31-1';
 
 // 店家異動回報目標連結（預設為 GitHub Issue 預填；未來可隨時替換為 Google Form 預填 URL）
 const REPORT_FORM_URL = 'https://github.com/mimieiei/exitbite/issues/new';
@@ -115,11 +115,47 @@ function getDishIllustrationSvg(category, index, accentColor) {
   </svg>`;
 }
 
+const VERDICT_OPTIONS = [
+  { id: 'revisit', icon: '🔥', label: '必回訪' },
+  { id: 'good', icon: '👍', label: '還不錯' },
+  { id: 'avoid', icon: '💣', label: '個人避雷' },
+];
+
+const RANDOM_MODE_OPTIONS = [
+  { id: 'unvisited', icon: '🆕', label: '只抽沒吃過' },
+  { id: 'revisit', icon: '🔥', label: '只抽必回訪' },
+  { id: 'all', icon: '🍜', label: '全部營業中' },
+];
+
+function renderCheckinBarInner(checkin) {
+  const count = Math.max(1, Number(checkin?.count) || 1);
+  const lastDate = String(checkin?.lastDate || '').trim();
+  const verdict = checkin?.verdict || null;
+  return `
+    <div class="checkin-bar-top">
+      <div class="checkin-meta">
+        <span class="checkin-count">✓ 已 <strong class="mono">${count}</strong> 訪</span>
+        ${lastDate ? `<span class="checkin-date mono">· ${escapeHtml(lastDate)}</span>` : ''}
+      </div>
+      <button type="button" class="checkin-inc-btn" data-panel-visit-inc title="紀錄再訪一次">＋1 再訪</button>
+    </div>
+    <div class="checkin-verdict-row" role="group" aria-label="個人打卡評價">
+      ${VERDICT_OPTIONS.map((opt) => {
+        const active = verdict === opt.id;
+        return `<button type="button" class="checkin-verdict-btn is-${opt.id} ${active ? 'active' : ''}" data-panel-verdict="${opt.id}" aria-pressed="${active ? 'true' : 'false'}">${opt.icon} ${opt.label}</button>`;
+      }).join('')}
+    </div>
+  `;
+}
+
 export function createPanelController({
   el,
   onClose,
   onToggleBookmark,
   onToggleVisited,
+  onSetVerdict,
+  onIncrementVisit,
+  onChangeRandomMode,
   onSaveNote,
   onTagClick,
   onCopyLink,
@@ -127,6 +163,7 @@ export function createPanelController({
 }) {
   let currentStore = null;
   let currentZone = null;
+  let currentCheckin = null;
   let isOpen = false;
   let saveTimer = null;
   let pendingSave = null;
@@ -154,6 +191,7 @@ export function createPanelController({
     minutes,
     isBookmarked,
     isVisited = false,
+    checkin = null,
     note,
     randomMeta = null,
   }) {
@@ -165,6 +203,9 @@ export function createPanelController({
     }
     currentStore = store;
     currentZone = zone || null;
+    currentCheckin = isVisited
+      ? checkin || { verdict: null, count: 1, lastDate: '' }
+      : null;
     isOpen = true;
 
     const accent = sanitizeHexColor(
@@ -267,6 +308,9 @@ export function createPanelController({
       </div>
 
       <div class="drawer-body">
+        <section class="checkin-bar" data-panel-checkin-bar aria-label="打卡評價與再訪紀錄" ${isVisited ? '' : 'hidden'}>
+          ${isVisited ? renderCheckinBarInner(currentCheckin) : ''}
+        </section>
         ${
           randomMeta
             ? `
@@ -295,6 +339,12 @@ export function createPanelController({
                 <span aria-hidden="true">🎲</span>
                 <span>再抽一家</span>
               </button>
+            </div>
+            <div class="random-mode-row" role="group" aria-label="隨機抽籤模式">
+              ${RANDOM_MODE_OPTIONS.map((opt) => {
+                const active = (randomMeta.mode || 'all') === opt.id;
+                return `<button type="button" class="random-mode-chip ${active ? 'active' : ''}" data-random-mode="${opt.id}" aria-pressed="${active ? 'true' : 'false'}">${opt.icon} ${opt.label}</button>`;
+              }).join('')}
             </div>
             <div class="random-pick-filters" aria-label="隨機抽籤條件">
               <div class="random-filter-group">
@@ -519,7 +569,46 @@ export function createPanelController({
     el.querySelector('[data-panel-visited]')?.addEventListener('click', () => {
       if (!currentStore) return;
       const nextVisited = onToggleVisited?.(currentStore.id);
-      syncVisitedUI(Boolean(nextVisited));
+      const visBool = Boolean(nextVisited);
+      syncVisitedUI(visBool);
+      syncCheckinUI(
+        visBool,
+        visBool ? currentCheckin || { verdict: null, count: 1, lastDate: '' } : null
+      );
+    });
+
+    el.querySelector('[data-panel-checkin-bar]')?.addEventListener('click', (e) => {
+      if (!currentStore) return;
+      const incBtn = e.target.closest('[data-panel-visit-inc]');
+      if (incBtn) {
+        const prevCheckin = currentCheckin;
+        const res = onIncrementVisit?.(currentStore.id);
+        if (res && typeof res === 'object') {
+          syncCheckinUI(true, res);
+        } else if (currentCheckin === prevCheckin) {
+          const prevCount = Math.max(1, Number(prevCheckin?.count) || 1);
+          syncCheckinUI(true, {
+            ...(prevCheckin || { verdict: null, lastDate: '' }),
+            count: prevCount + 1,
+          });
+        }
+        return;
+      }
+      const vBtn = e.target.closest('[data-panel-verdict]');
+      if (vBtn) {
+        const val = vBtn.dataset.panelVerdict;
+        const prevCheckin = currentCheckin;
+        const nextVerdict = prevCheckin?.verdict === val ? null : val;
+        const res = onSetVerdict?.(currentStore.id, nextVerdict);
+        if (res && typeof res === 'object') {
+          syncCheckinUI(true, res);
+        } else if (currentCheckin === prevCheckin) {
+          syncCheckinUI(true, {
+            ...(prevCheckin || { count: 1, lastDate: '' }),
+            verdict: nextVerdict,
+          });
+        }
+      }
     });
 
     el.querySelector('[data-panel-copy-link]')?.addEventListener('click', async () => {
@@ -546,6 +635,7 @@ export function createPanelController({
         targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
         priceTier: randomMeta?.priceTier || 'all',
         category: randomMeta?.category || 'all',
+        mode: randomMeta?.mode || 'all',
         skipCurrent: true,
       });
     });
@@ -557,9 +647,17 @@ export function createPanelController({
         targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
         priceTier: randomMeta?.priceTier || 'all',
         category: randomMeta?.category || 'all',
+        mode: randomMeta?.mode || 'all',
         skipCurrent: false,
       });
     });
+
+    for (const mBtn of el.querySelectorAll('[data-random-mode]')) {
+      mBtn.addEventListener('click', () => {
+        const nextMode = mBtn.dataset.randomMode || 'all';
+        onChangeRandomMode?.(nextMode);
+      });
+    }
 
     for (const pBtn of el.querySelectorAll('[data-random-price]')) {
       pBtn.addEventListener('click', () => {
@@ -568,6 +666,7 @@ export function createPanelController({
           targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
           priceTier: pBtn.dataset.randomPrice || 'all',
           category: randomMeta?.category || 'all',
+          mode: randomMeta?.mode || 'all',
           skipCurrent: false,
         });
       });
@@ -580,6 +679,7 @@ export function createPanelController({
           targetZoneId: randomMeta?.zoneId || currentStore?.zoneId || null,
           priceTier: randomMeta?.priceTier || 'all',
           category: cBtn.dataset.randomCat || 'all',
+          mode: randomMeta?.mode || 'all',
           skipCurrent: false,
         });
       });
@@ -681,10 +781,29 @@ export function createPanelController({
     }
   }
 
-  function syncUserState({ isBookmarked, isVisited, note } = {}) {
+  function syncCheckinUI(isVis, checkin = null) {
+    const bar = el.querySelector('[data-panel-checkin-bar]');
+    if (!bar) return;
+    if (!isVis) {
+      currentCheckin = null;
+      bar.hidden = true;
+      bar.innerHTML = '';
+      return;
+    }
+    currentCheckin = checkin || { verdict: null, count: 1, lastDate: '' };
+    bar.hidden = false;
+    bar.innerHTML = renderCheckinBarInner(currentCheckin);
+  }
+
+  function syncUserState({ isBookmarked, isVisited, checkin, note } = {}) {
     if (!isOpen || !currentStore) return;
     if (typeof isBookmarked === 'boolean') syncBookmarkUI(isBookmarked);
-    if (typeof isVisited === 'boolean') syncVisitedUI(isVisited);
+    if (typeof isVisited === 'boolean') {
+      syncVisitedUI(isVisited);
+      syncCheckinUI(isVisited, checkin !== undefined ? checkin : currentCheckin);
+    } else if (checkin !== undefined) {
+      syncCheckinUI(Boolean(checkin), checkin);
+    }
     if (typeof note === 'string') {
       const memoInput = el.querySelector('[data-panel-memo]');
       if (memoInput && document.activeElement !== memoInput) {

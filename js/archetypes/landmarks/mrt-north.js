@@ -7,9 +7,9 @@ import {
   createInkCylinder,
   createInkSphere,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.30-1';
-import { createStreetTree } from '../parts.js?v=2026.12.30-1';
-import { MRT_RED, MRT_BLUE, MRT_ORANGE, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.30-1';
+} from '../../core/toon.js?v=2026.12.31-1';
+import { createStreetTree } from '../parts.js?v=2026.12.31-1';
+import { MRT_RED, MRT_BLUE, MRT_ORANGE, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.31-1';
 
 const MRT_BROWN = '#c48c31';
 const MRT_ORANGE_LINE = '#f8b61c';

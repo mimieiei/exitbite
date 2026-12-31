@@ -6,7 +6,7 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../../core/toon.js?v=2026.12.30-1';
+} from '../../core/toon.js?v=2026.12.31-1';
 
 export const MRT_GREEN = '#008659';
 export const MRT_ORANGE = '#f0a61a';
