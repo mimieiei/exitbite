@@ -1,5 +1,5 @@
 /**
- * Hash deep-link routing utilities (#/s/<slug> and #/z/<zoneId>) with cross-segment support.
+ * Hash deep-link routing utilities (#/s/<slug>, #/z/<zoneId>, #/bingo/<zoneId>) with cross-segment support.
  */
 
 export function parseSlugFromHash() {
@@ -24,6 +24,31 @@ export function parseZoneFromHash() {
   }
 }
 
+export function parseBingoFromHash() {
+  const hash = window.location.hash || '';
+  const match = hash.match(/^#\/bingo\/(.+)$/);
+  if (!match) return null;
+  try {
+    return decodeURIComponent(match[1]);
+  } catch {
+    return match[1];
+  }
+}
+
+export function setZoneHash(zoneId) {
+  const target = `#/z/${encodeURIComponent(zoneId)}`;
+  if (window.location.hash !== target) {
+    history.replaceState(null, '', target);
+  }
+}
+
+export function setBingoHash(zoneId) {
+  const target = `#/bingo/${encodeURIComponent(zoneId)}`;
+  if (window.location.hash !== target) {
+    history.replaceState(null, '', target);
+  }
+}
+
 export function setStoreHash(slug) {
   const target = `#/s/${encodeURIComponent(slug)}`;
   if (window.location.hash !== target) {
@@ -42,6 +67,7 @@ export function bindHashRouting({
   getActiveContext,
   onSelectStore,
   onFocusZone,
+  onOpenBingo,
   onSwitchSegment,
   onClearSelection,
 }) {
@@ -64,6 +90,25 @@ export function bindHashRouting({
       const foundBundle = await segmentManager.findBundleContainingStore(slug, ctx.segmentId);
       if (foundBundle) {
         await onSwitchSegment(foundBundle.segment.id, { targetStoreSlug: slug, instant: false, silent: true });
+      }
+      return;
+    }
+
+    const bingoZoneId = parseBingoFromHash();
+    if (bingoZoneId) {
+      const targetZone = ctx.zoneMap.get(bingoZoneId);
+      if (targetZone) {
+        onOpenBingo?.(targetZone);
+        return;
+      }
+      const targetSeg = segmentManager.findSegmentByZoneId(bingoZoneId);
+      if (targetSeg && targetSeg.id !== ctx.segmentId) {
+        await onSwitchSegment(targetSeg.id, {
+          targetZoneId: bingoZoneId,
+          openBingo: true,
+          instant: false,
+          silent: true,
+        });
       }
       return;
     }

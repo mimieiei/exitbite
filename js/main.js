@@ -8,83 +8,50 @@ import {
   getDayPeriod,
   formatTime,
   getTaipeiNow,
-} from './core/clock.js?v=2026.12.31-1';
+} from './core/clock.js?v=2027.01.02-1';
 import {
   loadUserState,
-  saveUserState,
   getActiveIds,
   getActiveNotesMap,
   getActiveCheckinsMap,
-  exportBackupCode,
-  importBackupCode,
-  exportBackupJson,
-  importBackupJson,
-} from './core/storage.js?v=2026.12.31-1';
-import { getWeatherForTime } from './core/weather.js?v=2026.12.31-1';
-import { createStreetWorld } from './street/world.js?v=2026.12.31-1';
-import { createHudController } from './ui/hud.js?v=2026.12.31-1';
-import { createLabelsController } from './ui/labels.js?v=2026.12.31-1';
-import { createPanelController } from './ui/panel.js?v=2026.12.31-1';
-import { createListController } from './ui/list.js?v=2026.12.31-1';
-import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2026.12.31-1';
+} from './core/storage.js?v=2027.01.02-1';
+import { getWeatherForTime } from './core/weather.js?v=2027.01.02-1';
+import { createStreetWorld } from './street/world.js?v=2027.01.02-1';
+import { createHudController } from './ui/hud.js?v=2027.01.02-1';
+import { createLabelsController } from './ui/labels.js?v=2027.01.02-1';
+import { createPanelController } from './ui/panel.js?v=2027.01.02-1';
+import { createListController } from './ui/list.js?v=2027.01.02-1';
+import { createWelcomeModal } from './ui/welcome.js?v=2027.01.02-1';
+import { createSegmentManager, persistLastSegment } from './app/segments.js?v=2027.01.02-1';
 import {
   parseSlugFromHash,
   parseZoneFromHash,
+  parseBingoFromHash,
   setStoreHash,
+  setBingoHash,
   clearStoreHash,
   bindHashRouting,
-} from './app/router.js?v=2026.12.31-1';
-import { createStoreRandomizer } from './app/randomizer.js?v=2026.12.31-1';
-import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2026.12.31-1';
-import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2026.12.31-1';
+} from './app/router.js?v=2027.01.02-1';
+import { createStoreRandomizer } from './app/randomizer.js?v=2027.01.02-1';
+import { createToaster, copyTextWithFallback, downloadJsonFile } from './app/share.js?v=2027.01.02-1';
+import { startLiveFeeds, initOnboardingHint } from './app/feeds.js?v=2027.01.02-1';
+import { createGlobalSearch } from './app/search.js?v=2027.01.02-1';
+import { locateNearestZone } from './app/geo.js?v=2027.01.02-1';
+import { createBingoModal } from './app/bingo.js?v=2027.01.02-1';
+import {
+  ALL_LINES_TOTAL_STORES,
+  computeAllLinesStats,
+  createUserStateActions,
+} from './app/user-actions.js?v=2027.01.02-1';
+import { buildPassportPayload } from './app/passport-data.js?v=2027.01.02-1';
 
 let userState = loadUserState();
-
-const LAST_ZONE_DEBOUNCE_MS = 500;
-let persistLastZoneTimer = null;
-let pendingLastZone = null;
-
-function flushPersistLastZone() {
-  if (persistLastZoneTimer) {
-    clearTimeout(persistLastZoneTimer);
-    persistLastZoneTimer = null;
-  }
-  if (pendingLastZone && pendingLastZone !== userState.lastZone) {
-    const zoneId = pendingLastZone;
-    pendingLastZone = null;
-    userState = saveUserState({ ...userState, lastZone: zoneId });
-  } else {
-    pendingLastZone = null;
-  }
-}
-
-function persistLastZone(zoneId) {
-  if (!zoneId) return;
-  const nextZone = String(zoneId);
-  if (nextZone === userState.lastZone && !pendingLastZone) return;
-  pendingLastZone = nextZone;
-  if (persistLastZoneTimer) clearTimeout(persistLastZoneTimer);
-  persistLastZoneTimer = setTimeout(flushPersistLastZone, LAST_ZONE_DEBOUNCE_MS);
-}
 
 function getCurrentClock() {
   const { day, minutes: rawMinutes } = getTaipeiNow();
   const minutes = Math.min(1435, Math.floor(rawMinutes / 5) * 5);
   return { dayIndex: day, minutes };
 }
-
-function getTaipeiDateDot() {
-  const { dateStr } = getTaipeiNow();
-  return String(dateStr || '').replace(/-/g, '.');
-}
-
-const ALL_LINES_CONFIG = [
-  { code: 'G', label: '綠線', color: '#008659', total: 468 },
-  { code: 'BR', label: '文湖線', color: '#c48c31', total: 393 },
-  { code: 'BL', label: '板南線', color: '#0070bd', total: 181 },
-];
-const ALL_LINES_TOTAL_STORES = ALL_LINES_CONFIG.reduce((sum, l) => sum + l.total, 0);
-const ALL_LINES_TOTAL_ZONES = 63;
 
 function computeAnchorFingerprint(anchors) {
   if (!anchors) return '';
@@ -112,19 +79,20 @@ async function init() {
   const showToast = createToaster(toastEl);
   const segmentManager = await createSegmentManager();
   const randomizer = createStoreRandomizer();
+  const globalSearch = createGlobalSearch({ segmentManager });
 
-  // Determine initial segment from deep-link hash, saved segment, or manifest default
+  // Determine initial segment from deep-link hash (#/s/, #/bingo/, #/z/), saved segment, or manifest default
   const initialSlug = parseSlugFromHash();
-  const initialHashZoneId = !initialSlug ? parseZoneFromHash() : null;
+  const initialBingoZoneId = !initialSlug ? parseBingoFromHash() : null;
+  const initialHashZoneId = !initialSlug && !initialBingoZoneId ? parseZoneFromHash() : null;
   const initialSegmentId = segmentManager.resolveInitialSegmentId({
     initialSlug,
-    initialHashZoneId,
+    initialHashZoneId: initialBingoZoneId || initialHashZoneId,
   });
 
   let activeBundle;
   try {
     activeBundle = await segmentManager.loadSegmentData(initialSegmentId);
-    // If a store slug didn't match a prefix and wasn't in initial segment, search other segments lazily
     if (initialSlug && !activeBundle.storeBySlug.has(initialSlug) && !activeBundle.storeById.has(initialSlug)) {
       const found = await segmentManager.findBundleContainingStore(initialSlug, activeBundle.segment.id);
       if (found) activeBundle = found;
@@ -167,73 +135,8 @@ async function init() {
     statusByStoreId: new Map(),
   };
 
-  function getActiveZones() {
-    return allZones;
-  }
-
-  function getActiveStores() {
-    return allStores;
-  }
-
-  function computeAllLinesStats() {
-    const lineVisited = { G: 0, BR: 0, BL: 0 };
-    for (const id of state.visited) {
-      const seg = segmentManager.findSegmentByStoreHint(id);
-      const code = seg?.lineCode || (storeById.has(id) ? activeSegment?.lineCode : null);
-      if (code && code in lineVisited) {
-        lineVisited[code] += 1;
-      }
-    }
-    const lineStats = ALL_LINES_CONFIG.map((cfg) => ({
-      code: cfg.code,
-      label: cfg.label,
-      color: cfg.color,
-      visited: lineVisited[cfg.code] || 0,
-      total: cfg.total,
-    }));
-    let revisitCount = 0;
-    for (const rec of state.checkins.values()) {
-      if (rec?.verdict === 'revisit') revisitCount += 1;
-    }
-    return {
-      totalStores: ALL_LINES_TOTAL_STORES,
-      totalZones: ALL_LINES_TOTAL_ZONES,
-      visitedCount: state.visited.size,
-      revisitCount,
-      lineStats,
-    };
-  }
-
-  function refreshVisitedPill() {
-    hud.updateVisitedProgress(state.visited.size, ALL_LINES_TOTAL_STORES);
-  }
-
-  function syncUiFromUserState(nextUserState) {
-    userState = nextUserState;
-    state.bookmarks = new Set(getActiveIds(userState.bookmarks));
-    state.visited = new Set(getActiveIds(userState.visited));
-    state.notes = getActiveNotesMap(userState.notes);
-    state.checkins = getActiveCheckinsMap(userState);
-
-    refreshVisitedPill();
-    labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
-    listDrawer.setCheckins?.(state.checkins);
-    listDrawer.updateContext({
-      statusByStoreId: state.statusByStoreId,
-      bookmarks: state.bookmarks,
-      visited: state.visited,
-      selectedStoreId: state.selectedStoreId,
-    });
-    if (panel.isOpen() && state.selectedStoreId) {
-      panel.syncUserState({
-        isBookmarked: state.bookmarks.has(state.selectedStoreId),
-        isVisited: state.visited.has(state.selectedStoreId),
-        note: state.notes[state.selectedStoreId] || '',
-        checkin: state.checkins.get(state.selectedStoreId) || null,
-      });
-    }
-    labelsDirty = true;
-  }
+  const getActiveZones = () => allZones;
+  const getActiveStores = () => allStores;
 
   // Initialize 3D WebGL Street World
   const world = createStreetWorld(canvas, {});
@@ -244,6 +147,43 @@ async function init() {
   let isBooted = false;
   let segmentSwitchToken = 0;
   let liveFeeds = null;
+  let labelsRafId = null;
+
+  function refreshVisitedPill() {
+    hud.updateVisitedProgress(state.visited.size, ALL_LINES_TOTAL_STORES);
+  }
+
+  const userActions = createUserStateActions({
+    state,
+    getUserState: () => userState,
+    setUserState: (next) => {
+      userState = next;
+    },
+    onSyncUi: () => {
+      refreshVisitedPill();
+      labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
+      listDrawer.setCheckins?.(state.checkins);
+      listDrawer.updateContext({
+        statusByStoreId: state.statusByStoreId,
+        bookmarks: state.bookmarks,
+        visited: state.visited,
+        selectedStoreId: state.selectedStoreId,
+      });
+      if (panel.isOpen() && state.selectedStoreId) {
+        panel.syncUserState({
+          isBookmarked: state.bookmarks.has(state.selectedStoreId),
+          isVisited: state.visited.has(state.selectedStoreId),
+          note: state.notes[state.selectedStoreId] || '',
+          checkin: state.checkins.get(state.selectedStoreId) || null,
+        });
+      }
+      if (bingoModal.isOpen()) {
+        bingoModal.refresh(state.visited, state.checkins);
+      }
+      labelsDirty = true;
+    },
+    showToast,
+  });
 
   function syncDrawerState() {
     const anyOpen = panel.isOpen() || listDrawer.isOpen();
@@ -305,6 +245,135 @@ async function init() {
     });
   }
 
+  async function jumpToZoneAcrossSegments({ zoneId, segmentId, openBingo = false } = {}) {
+    if (!zoneId) return;
+    const resolvedSegId = segmentId || segmentManager.findSegmentByZoneId(zoneId)?.id || state.segmentId;
+    if (resolvedSegId && resolvedSegId !== state.segmentId) {
+      await switchSegment(resolvedSegId, {
+        targetZoneId: zoneId,
+        openBingo,
+        instant: true,
+        silent: false,
+      });
+      return;
+    }
+    const z = zoneMap.get(zoneId);
+    if (z) {
+      state.activeZoneId = z.id;
+      userActions.persistLastZone(z.id);
+      hud.setActiveZone(z.id);
+      world.focusZone(z.id, { instant: false });
+      labelsDirty = true;
+      if (openBingo) openBingoForZone(z.id);
+    }
+  }
+
+  async function jumpToSearchResult(item) {
+    if (!item) return;
+    if (item.type === 'store') {
+      const targetSegId = item.segmentId || state.segmentId;
+      if (targetSegId !== state.segmentId) {
+        await switchSegment(targetSegId, {
+          targetStoreSlug: item.storeSlug || item.storeId,
+          instant: true,
+          silent: true,
+        });
+      } else if (item.storeId) {
+        selectAndOpenStore(item.storeId, { focusCamera: true, updateHash: true });
+      }
+      return;
+    }
+    if (item.zoneId) {
+      await jumpToZoneAcrossSegments({ zoneId: item.zoneId, segmentId: item.segmentId });
+    }
+  }
+
+  const bingoModal = createBingoModal({
+    onToast: showToast,
+    onClose: () => {
+      if (parseBingoFromHash()) clearStoreHash();
+    },
+  });
+
+  function openBingoForZone(zoneId) {
+    const targetZone = zoneMap.get(zoneId || state.activeZoneId) || allZones[0];
+    if (!targetZone) return;
+    if (panel.isOpen()) closeStorePanel({ keepHash: true });
+    if (listDrawer.isOpen()) {
+      listDrawer.close();
+      syncDrawerState();
+    }
+    const zoneStores = allStores.filter((s) => s.zoneId === targetZone.id);
+    setBingoHash(targetZone.id);
+    bingoModal.open({
+      zone: targetZone,
+      stores: zoneStores,
+      segment: activeSegment,
+      visited: state.visited,
+      checkins: state.checkins,
+      onToggleStore: (storeId) => userActions.toggleVisited(storeId, { silent: true }),
+      onCopyLink: async (zId) => {
+        const shareUrl = `${window.location.origin}${window.location.pathname}#/bingo/${encodeURIComponent(zId)}`;
+        const count = zoneStores.filter((s) => state.visited.has(s.id)).length;
+        const text = `🎯 出站覓食賓果挑戰｜「${targetZone.name}」我已攻略 ${count}/${zoneStores.length} 家！換你來勾選看看 👉 ${shareUrl}`;
+        const copied = await copyTextWithFallback(text, {
+          useExecCommand: true,
+          promptMessage: '請複製以下賓果挑戰連結：',
+        });
+        if (copied) showToast('🔗 已複製賓果挑戰連結，貼給朋友比比看！');
+      },
+    });
+  }
+
+  const welcomeModal = createWelcomeModal({
+    onLocateNearest: async () => {
+      const zones = await globalSearch.getAllZones();
+      const res = await locateNearestZone(zones);
+      if (!res.ok) {
+        return { ok: false, message: res.error };
+      }
+      welcomeModal.close();
+      await jumpToZoneAcrossSegments({ zoneId: res.zone.id, segmentId: res.segmentId });
+      showToast(
+        `📍 最近的站點：${res.zone.name}（${res.distanceLabel}）${res.isFarFromTaipei ? ' · 目前不在大台北地區' : ''}`
+      );
+      return {
+        ok: true,
+        zone: res.zone,
+        segmentId: res.segmentId,
+        distanceMeters: res.distanceMeters,
+        message: `已定位到「${res.zone.name}」（${res.distanceLabel}）`,
+      };
+    },
+    onSearch: async (query) => {
+      const results = await globalSearch.search(query, { limit: 6 });
+      return results.map((r) => ({
+        ...r,
+        name: r.title || r.zoneName,
+      }));
+    },
+    onSelectResult: (item) => {
+      welcomeModal.close();
+      jumpToSearchResult(item);
+    },
+    onSelectZone: ({ zoneId, segmentId }) => {
+      welcomeModal.close();
+      jumpToZoneAcrossSegments({ zoneId, segmentId });
+    },
+  });
+
+  function openWelcomeModal() {
+    if (panel.isOpen()) closeStorePanel({ keepHash: false });
+    if (listDrawer.isOpen()) {
+      listDrawer.close();
+      syncDrawerState();
+    }
+    welcomeModal.open();
+    globalSearch.getAllZones().then((zs) => {
+      if (zs?.length) welcomeModal.setZones(zs);
+    });
+  }
+
   // Initialize UI Controllers
   const hud = createHudController({
     onSegmentChange: (nextSegmentId) => {
@@ -314,7 +383,7 @@ async function init() {
     onTransfer: handleTransfer,
     onZoneJump: (zoneId) => {
       state.activeZoneId = zoneId;
-      persistLastZone(zoneId);
+      userActions.persistLastZone(zoneId);
       world.focusZone(zoneId, { instant: false });
       labelsDirty = true;
     },
@@ -354,8 +423,7 @@ async function init() {
       showToast(state.openOnly ? '● 只看營業中：休息中店家已半透明淡化' : '已顯示全部店家');
     },
     onVisitedClick: () => {
-      const activeStores = getActiveStores();
-      const visitedInScope = activeStores.filter((s) => state.visited.has(s.id)).length;
+      const visitedInScope = getActiveStores().filter((s) => state.visited.has(s.id)).length;
       if (panel.isOpen()) closeStorePanel({ keepHash: false });
       listDrawer.open({ status: 'visited', zoneId: 'all' });
       syncDrawerState();
@@ -363,9 +431,9 @@ async function init() {
         showToast('點任一家餐廳右上角 ✓ 打卡，或直接貼上備份碼還原！');
       }
     },
-    onPassportClick: () => {
-      openPassportSummary();
-    },
+    onWelcomeClick: openWelcomeModal,
+    onBingoClick: () => openBingoForZone(state.activeZoneId),
+    onPassportClick: () => openPassportSummary(),
     onToggleList: () => {
       if (listDrawer.isOpen()) {
         listDrawer.close();
@@ -411,167 +479,10 @@ async function init() {
     onClose: () => {
       closeStorePanel({ keepHash: false });
     },
-    onToggleBookmark: (storeId) => {
-      const nextFav = !state.bookmarks.has(storeId);
-      const nextBookmarks = { ...(userState.bookmarks || {}) };
-      if (nextFav) {
-        state.bookmarks.add(storeId);
-        nextBookmarks[storeId] = { ts: Date.now() };
-        showToast('已加入我的收藏 ♥');
-      } else {
-        state.bookmarks.delete(storeId);
-        nextBookmarks[storeId] = { ts: Date.now(), deleted: true };
-        showToast('已從收藏名單移除');
-      }
-      userState = saveUserState({ ...userState, bookmarks: nextBookmarks });
-      labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
-      listDrawer.updateContext({
-        statusByStoreId: state.statusByStoreId,
-        bookmarks: state.bookmarks,
-        visited: state.visited,
-        selectedStoreId: state.selectedStoreId,
-      });
-      labelsDirty = true;
-      return nextFav;
-    },
-    onToggleVisited: (storeId) => {
-      let nextVisited = false;
-      const now = Date.now();
-      const nextVisitedMap = { ...(userState.visited || {}) };
-      const nextCheckinsMap = { ...(userState.checkins || {}) };
-      if (state.visited.has(storeId)) {
-        state.visited.delete(storeId);
-        nextVisitedMap[storeId] = { ts: now, deleted: true };
-        nextCheckinsMap[storeId] = { ts: now, deleted: true };
-        showToast('已取消吃過打卡');
-      } else {
-        state.visited.add(storeId);
-        nextVisitedMap[storeId] = { ts: now };
-        const prev = nextCheckinsMap[storeId];
-        nextCheckinsMap[storeId] = {
-          verdict: prev && !prev.deleted ? prev.verdict ?? null : null,
-          count: prev && !prev.deleted && prev.count >= 1 ? prev.count : 1,
-          lastDate: getTaipeiDateDot(),
-          ts: now,
-        };
-        nextVisited = true;
-      }
-      userState = saveUserState({
-        ...userState,
-        visited: nextVisitedMap,
-        checkins: nextCheckinsMap,
-      });
-      state.checkins = getActiveCheckinsMap(userState);
-      refreshVisitedPill();
-      if (nextVisited) {
-        showToast(`✓ 已打卡吃過！全線累計 ${state.visited.size} / ${ALL_LINES_TOTAL_STORES} 家`);
-      }
-      labels.updateStatuses(state.statusByStoreId, state.bookmarks, state.visited);
-      listDrawer.setCheckins?.(state.checkins);
-      listDrawer.updateContext({
-        statusByStoreId: state.statusByStoreId,
-        bookmarks: state.bookmarks,
-        visited: state.visited,
-        selectedStoreId: state.selectedStoreId,
-      });
-      if (panel.isOpen() && state.selectedStoreId === storeId) {
-        panel.syncUserState({
-          isBookmarked: state.bookmarks.has(storeId),
-          isVisited: state.visited.has(storeId),
-          note: state.notes[storeId] || '',
-          checkin: state.checkins.get(storeId) || null,
-        });
-      }
-      labelsDirty = true;
-      return nextVisited;
-    },
-    onSetVerdict: (storeId, verdict) => {
-      if (!storeId) return;
-      const now = Date.now();
-      const nextVerdict = ['revisit', 'good', 'avoid'].includes(verdict) ? verdict : null;
-      const nextVisitedMap = { ...(userState.visited || {}) };
-      const nextCheckinsMap = { ...(userState.checkins || {}) };
-      state.visited.add(storeId);
-      if (!nextVisitedMap[storeId] || nextVisitedMap[storeId].deleted) {
-        nextVisitedMap[storeId] = { ts: now };
-      }
-      const existing = state.checkins.get(storeId);
-      nextCheckinsMap[storeId] = {
-        verdict: nextVerdict,
-        count: existing?.count >= 1 ? existing.count : 1,
-        lastDate: existing?.lastDate || getTaipeiDateDot(),
-        ts: now,
-      };
-      userState = saveUserState({
-        ...userState,
-        visited: nextVisitedMap,
-        checkins: nextCheckinsMap,
-      });
-      state.checkins = getActiveCheckinsMap(userState);
-      refreshVisitedPill();
-      listDrawer.setCheckins?.(state.checkins);
-      listDrawer.updateContext({
-        statusByStoreId: state.statusByStoreId,
-        bookmarks: state.bookmarks,
-        visited: state.visited,
-        selectedStoreId: state.selectedStoreId,
-      });
-      if (panel.isOpen() && state.selectedStoreId === storeId) {
-        panel.syncUserState({
-          isBookmarked: state.bookmarks.has(storeId),
-          isVisited: state.visited.has(storeId),
-          note: state.notes[storeId] || '',
-          checkin: state.checkins.get(storeId) || null,
-        });
-      }
-      const toastMap = {
-        revisit: '🔥 已標記「必回訪」',
-        good: '👍 已標記「還不錯」',
-        avoid: '💣 已加入「個人避雷」（隨機抽籤將自動排除）',
-      };
-      showToast(nextVerdict ? toastMap[nextVerdict] : '已清除評價標記');
-    },
-    onIncrementVisit: (storeId) => {
-      if (!storeId) return;
-      const now = Date.now();
-      const nextVisitedMap = { ...(userState.visited || {}) };
-      const nextCheckinsMap = { ...(userState.checkins || {}) };
-      state.visited.add(storeId);
-      if (!nextVisitedMap[storeId] || nextVisitedMap[storeId].deleted) {
-        nextVisitedMap[storeId] = { ts: now };
-      }
-      const existing = state.checkins.get(storeId);
-      const nextCount = (existing?.count >= 1 ? existing.count : 1) + 1;
-      nextCheckinsMap[storeId] = {
-        verdict: existing?.verdict ?? null,
-        count: nextCount,
-        lastDate: getTaipeiDateDot(),
-        ts: now,
-      };
-      userState = saveUserState({
-        ...userState,
-        visited: nextVisitedMap,
-        checkins: nextCheckinsMap,
-      });
-      state.checkins = getActiveCheckinsMap(userState);
-      refreshVisitedPill();
-      listDrawer.setCheckins?.(state.checkins);
-      listDrawer.updateContext({
-        statusByStoreId: state.statusByStoreId,
-        bookmarks: state.bookmarks,
-        visited: state.visited,
-        selectedStoreId: state.selectedStoreId,
-      });
-      if (panel.isOpen() && state.selectedStoreId === storeId) {
-        panel.syncUserState({
-          isBookmarked: state.bookmarks.has(storeId),
-          isVisited: state.visited.has(storeId),
-          note: state.notes[storeId] || '',
-          checkin: state.checkins.get(storeId) || null,
-        });
-      }
-      showToast(`🎉 已記錄第 ${nextCount} 訪！`);
-    },
+    onToggleBookmark: userActions.toggleBookmark,
+    onToggleVisited: userActions.toggleVisited,
+    onSetVerdict: userActions.setVerdict,
+    onIncrementVisit: userActions.incrementVisit,
     onChangeRandomMode: (mode) => {
       randomizer.resetSkipped();
       const prefs = randomizer.getPrefs();
@@ -584,18 +495,7 @@ async function init() {
         skipCurrent: false,
       });
     },
-    onSaveNote: (storeId, noteText) => {
-      const trimmed = String(noteText || '').trim();
-      const nextNotes = { ...(userState.notes || {}) };
-      if (trimmed) {
-        state.notes[storeId] = trimmed;
-        nextNotes[storeId] = { text: trimmed, ts: Date.now() };
-      } else {
-        delete state.notes[storeId];
-        nextNotes[storeId] = { ts: Date.now(), deleted: true };
-      }
-      userState = saveUserState({ ...userState, notes: nextNotes });
-    },
+    onSaveNote: userActions.saveNote,
     onTagClick: (tag) => {
       closeStorePanel({ keepHash: false });
       listDrawer.open({ query: tag });
@@ -628,23 +528,28 @@ async function init() {
       listDrawer.close();
       selectAndOpenStore(storeId, { focusCamera: true, updateHash: true });
     },
+    onGlobalSearch: async (query) => {
+      const results = await globalSearch.search(query, { limit: 14 });
+      return results.filter((r) => r.segmentId !== state.segmentId).slice(0, 8);
+    },
+    onSelectGlobalResult: (item) => {
+      listDrawer.close();
+      syncDrawerState();
+      jumpToSearchResult(item);
+    },
     onCopyBackupCode: async () => {
-      const code = exportBackupCode(userState);
-      const copied = await copyTextWithFallback(code, {
+      const copied = await copyTextWithFallback(userActions.exportCode(), {
         useExecCommand: false,
         promptMessage: '請複製以下本機備份碼：',
       });
-      if (copied) {
-        showToast('📋 已複製本機備份碼（EB2:…）');
-      }
+      if (copied) showToast('📋 已複製本機備份碼（EB2:…）');
     },
     onImportBackupCode: (code) => {
-      const res = importBackupCode(code, userState);
+      const res = userActions.importCode(code);
       if (!res.ok) {
         showToast(`⚠️ ${res.error || '備份碼還原失敗'}`);
         return false;
       }
-      syncUiFromUserState(res.state);
       showToast(
         `✓ 已合併還原：已吃過 ${res.stats.visitedCount} 家・收藏 ${res.stats.bookmarkCount} 家・筆記 ${res.stats.noteCount} 筆`
       );
@@ -652,16 +557,15 @@ async function init() {
     },
     onExportBackupJson: () => {
       const stamp = new Date().toISOString().slice(0, 10);
-      downloadJsonFile(`exitbite-backup-${stamp}.json`, exportBackupJson(userState));
+      downloadJsonFile(`exitbite-backup-${stamp}.json`, userActions.exportJson());
       showToast('💾 已下載 JSON 備份檔');
     },
     onImportBackupJson: (jsonStr) => {
-      const res = importBackupJson(jsonStr, userState);
+      const res = userActions.importJson(jsonStr);
       if (!res.ok) {
         showToast(`⚠️ ${res.error || 'JSON 匯入失敗'}`);
         return false;
       }
-      syncUiFromUserState(res.state);
       showToast(
         `✓ 已匯入 JSON：已吃過 ${res.stats.visitedCount} 家・收藏 ${res.stats.bookmarkCount} 家・筆記 ${res.stats.noteCount} 筆`
       );
@@ -675,94 +579,33 @@ async function init() {
   });
 
   function openPassportSummary() {
-    const activeZones = getActiveZones();
-    const activeStores = getActiveStores();
-    const visitedStores = activeStores.filter((s) => state.visited.has(s.id));
-    const visitedZoneIds = new Set(visitedStores.map((s) => s.zoneId).filter(Boolean));
-    const favCount = state.bookmarks.size;
-
-    const storesByZoneId = new Map();
-    for (const s of activeStores) {
-      if (!storesByZoneId.has(s.zoneId)) storesByZoneId.set(s.zoneId, []);
-      storesByZoneId.get(s.zoneId).push(s);
-    }
-
-    const zoneProgress = activeZones.map((z) => {
-      const zStores = storesByZoneId.get(z.id) || [];
-      const visited = zStores.filter((s) => state.visited.has(s.id)).length;
-      return {
-        id: z.id,
-        code: z.code || z.badge || '',
-        name: z.name,
-        lineColor: z.lineColor || z.accentColor || '#008659',
-        visited,
-        total: zStores.length,
-      };
-    });
-    const clearedZonesCount = zoneProgress.filter((zp) => zp.total > 0 && zp.visited >= zp.total).length;
-
-    const catCounts = new Map();
-    for (const s of visitedStores) {
-      if (s.category) {
-        catCounts.set(s.category, (catCounts.get(s.category) || 0) + 1);
-      }
-    }
-    const topCategories = Array.from(catCounts.entries()).sort((a, b) => b[1] - a[1]);
-
-    const visitedMap =
-      userState?.visited && typeof userState.visited === 'object' ? userState.visited : {};
-    const recentStores = [...visitedStores]
-      .sort((a, b) => (Number(visitedMap[b.id]?.ts) || 0) - (Number(visitedMap[a.id]?.ts) || 0))
-      .slice(0, 6)
-      .map((s) => ({
-        name: s.name,
-        category: s.category,
-        zoneName: zoneMap.get(s.zoneId)?.name || s.zoneId,
-      }));
-
-    const allLines = computeAllLinesStats();
-
     if (panel.isOpen()) closeStorePanel({ keepHash: false });
-    hud.openPassportModal(
-      {
-        lineCode: activeSegment?.lineCode || 'G',
-        lineColor: activeSegment?.lineColor || '#008659',
-        segmentLabel: activeSegment?.label || '綠線南段',
-        segmentShort: activeSegment?.shortLabel || '台北捷運・大學城',
-        visitedCount: allLines.visitedCount,
-        totalStores: allLines.totalStores,
-        visitedZonesCount: visitedZoneIds.size,
-        totalZones: allLines.totalZones,
-        revisitCount: allLines.revisitCount,
-        clearedZonesCount,
-        lineStats: allLines.lineStats,
-        zoneProgress,
-        favCount,
-        topCategories,
-        recentStores,
-      },
-      { onToast: showToast }
-    );
+    const allLines = computeAllLinesStats({
+      visited: state.visited,
+      checkins: state.checkins,
+      segmentManager,
+      storeById,
+      activeSegment,
+    });
+    const payload = buildPassportPayload({
+      activeSegment,
+      activeZones: getActiveZones(),
+      activeStores: getActiveStores(),
+      zoneMap,
+      state,
+      userState,
+      allLines,
+    });
+    hud.openPassportModal(payload, { onToast: showToast });
   }
 
   window.__EXITBITE_STORAGE__ = {
     loadUserState,
-    exportBackupCode: () => exportBackupCode(userState),
-    importBackupCode: (code) => {
-      const res = importBackupCode(code, userState);
-      if (res.ok) syncUiFromUserState(res.state);
-      return res;
-    },
-    exportBackupJson: () => exportBackupJson(userState),
-    importBackupJson: (jsonStr) => {
-      const res = importBackupJson(jsonStr, userState);
-      if (res.ok) syncUiFromUserState(res.state);
-      return res;
-    },
-    reloadFromStorage: () => {
-      syncUiFromUserState(loadUserState());
-      return userState;
-    },
+    exportBackupCode: userActions.exportCode,
+    importBackupCode: userActions.importCode,
+    exportBackupJson: userActions.exportJson,
+    importBackupJson: userActions.importJson,
+    reloadFromStorage: userActions.reloadFromStorage,
   };
 
   if (backdropEl) {
@@ -796,7 +639,7 @@ async function init() {
 
     state.selectedStoreId = store.id;
     state.activeZoneId = store.zoneId;
-    if (isBooted) persistLastZone(store.zoneId);
+    if (isBooted) userActions.persistLastZone(store.zoneId);
     hud.setActiveZone(store.zoneId);
     world.setSelectedStore(store.id);
     labels.setSelected(store.id);
@@ -930,7 +773,7 @@ async function init() {
 
   async function switchSegment(
     nextSegmentId,
-    { targetZoneId = null, targetStoreSlug = null, instant = true, silent = false } = {}
+    { targetZoneId = null, targetStoreSlug = null, openBingo = false, instant = true, silent = false } = {}
   ) {
     if (!segmentManager.hasSegment(nextSegmentId)) return;
     const token = ++segmentSwitchToken;
@@ -952,7 +795,7 @@ async function init() {
 
     if (token !== segmentSwitchToken) return;
 
-    const keepHash = Boolean(targetZoneId || targetStoreSlug);
+    const keepHash = Boolean(targetZoneId || targetStoreSlug || openBingo);
     if (panel.isOpen()) closeStorePanel({ keepHash });
     if (listDrawer.isOpen()) {
       listDrawer.close();
@@ -986,7 +829,8 @@ async function init() {
     if (targetStore) {
       selectAndOpenStore(targetStore.id, { focusCamera: true, updateHash: false, instant });
     } else if (state.activeZoneId) {
-      persistLastZone(state.activeZoneId);
+      userActions.persistLastZone(state.activeZoneId);
+      if (openBingo) openBingoForZone(state.activeZoneId);
     }
 
     liveFeeds?.refreshYouBike({ force: true });
@@ -1008,7 +852,7 @@ async function init() {
   world.onZoneClick((zoneId) => {
     if (zoneId) {
       state.activeZoneId = zoneId;
-      persistLastZone(zoneId);
+      userActions.persistLastZone(zoneId);
       hud.setActiveZone(zoneId);
       world.focusZone(zoneId, { instant: false });
     }
@@ -1020,7 +864,7 @@ async function init() {
       worldActiveZoneId = payload.activeZoneId;
       if (isBooted && worldActiveZoneId !== state.activeZoneId) {
         state.activeZoneId = worldActiveZoneId;
-        persistLastZone(worldActiveZoneId);
+        userActions.persistLastZone(worldActiveZoneId);
         hud.setActiveZone(worldActiveZoneId);
       }
     }
@@ -1032,7 +876,11 @@ async function init() {
     const isTyping = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
 
     if (e.key === 'Escape') {
-      if (hud.isPassportModalOpen()) {
+      if (bingoModal.isOpen()) {
+        bingoModal.close();
+      } else if (welcomeModal.isOpen()) {
+        welcomeModal.close();
+      } else if (hud.isPassportModalOpen()) {
         hud.closePassportModal();
       } else if (hud.isCctvModalOpen()) {
         hud.closeCctvModal();
@@ -1060,13 +908,13 @@ async function init() {
     if (!zone) return;
     if (panel.isOpen()) closeStorePanel({ keepHash: true });
     state.activeZoneId = zone.id;
-    if (isBooted) persistLastZone(zone.id);
+    if (isBooted) userActions.persistLastZone(zone.id);
     hud.setActiveZone(zone.id);
     world.focusZone(zone.id, { instant });
     labelsDirty = true;
   }
 
-  // Hash routing (#/s/<slug> and #/z/<zoneId>, with cross-segment auto-switch)
+  // Hash routing (#/s/<slug>, #/z/<zoneId>, #/bingo/<zoneId>) with cross-segment auto-switch
   const unbindHashRouting = bindHashRouting({
     segmentManager,
     getActiveContext: () => ({
@@ -1082,9 +930,14 @@ async function init() {
     onFocusZone: (zone) => {
       focusDeepLinkedZone(zone, { instant: false });
     },
+    onOpenBingo: (zone) => {
+      focusDeepLinkedZone(zone, { instant: false });
+      openBingoForZone(zone.id);
+    },
     onSwitchSegment: switchSegment,
     onClearSelection: () => {
       if (panel.isOpen()) closeStorePanel({ keepHash: true });
+      if (bingoModal.isOpen()) bingoModal.close();
     },
   });
 
@@ -1099,16 +952,19 @@ async function init() {
   const deepLinkedStore = initialSlug
     ? storeBySlug.get(initialSlug) || storeById.get(initialSlug)
     : null;
+  const deepLinkedBingoZone = initialBingoZoneId ? zoneMap.get(initialBingoZoneId) || null : null;
   const deepLinkedZone = initialHashZoneId ? zoneMap.get(initialHashZoneId) || null : null;
 
-  if (deepLinkedZone) {
+  if (deepLinkedBingoZone) {
+    state.activeZoneId = deepLinkedBingoZone.id;
+  } else if (deepLinkedZone) {
     state.activeZoneId = deepLinkedZone.id;
   }
 
   rebuildActiveSegment({
     preserveZone: true,
-    targetZoneId: deepLinkedZone?.id || null,
-    skipFocus: Boolean(deepLinkedStore || deepLinkedZone),
+    targetZoneId: deepLinkedBingoZone?.id || deepLinkedZone?.id || null,
+    skipFocus: Boolean(deepLinkedStore || deepLinkedZone || deepLinkedBingoZone),
     instant: true,
     resetCamera: true,
   });
@@ -1127,8 +983,13 @@ async function init() {
 
   if (deepLinkedStore) {
     selectAndOpenStore(deepLinkedStore.id, { focusCamera: true, updateHash: false, instant: true });
+  } else if (deepLinkedBingoZone) {
+    focusDeepLinkedZone(deepLinkedBingoZone, { instant: true });
+    openBingoForZone(deepLinkedBingoZone.id);
   } else if (deepLinkedZone) {
     focusDeepLinkedZone(deepLinkedZone, { instant: true });
+  } else if (welcomeModal.shouldAutoOpen()) {
+    openWelcomeModal();
   }
 
   initOnboardingHint(onboardingHintEl);
@@ -1141,8 +1002,12 @@ async function init() {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   }
 
-  // Smooth 60fps label & SVG leader line synchronization loop
+  // Smooth 60fps label & SVG leader line synchronization loop (pauses cleanly in background tabs!)
   function syncLabelsFrame() {
+    if (document.hidden) {
+      labelsRafId = null;
+      return;
+    }
     const anchors = world.getProjectedAnchors();
     const fp = computeAnchorFingerprint(anchors);
     if (labelsDirty || fp !== lastAnchorHash) {
@@ -1156,9 +1021,16 @@ async function init() {
         hud.setActiveZone(resolvedZone);
       }
     }
-    requestAnimationFrame(syncLabelsFrame);
+    labelsRafId = requestAnimationFrame(syncLabelsFrame);
   }
-  requestAnimationFrame(syncLabelsFrame);
+  function handleVisibilityChange() {
+    if (!document.hidden && labelsRafId === null) {
+      labelsDirty = true;
+      labelsRafId = requestAnimationFrame(syncLabelsFrame);
+    }
+  }
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  labelsRafId = requestAnimationFrame(syncLabelsFrame);
 
   // Reveal scene once first render pass settles
   window.__ROOSEVELT_WORLD__ = world;
@@ -1170,7 +1042,12 @@ async function init() {
 
   // Cleanup on unload
   window.addEventListener('beforeunload', () => {
-    flushPersistLastZone();
+    if (labelsRafId !== null) {
+      cancelAnimationFrame(labelsRafId);
+      labelsRafId = null;
+    }
+    document.removeEventListener('visibilitychange', handleVisibilityChange);
+    userActions.flushPersistLastZone();
     unbindHashRouting();
     liveFeeds?.dispose();
     world.dispose();

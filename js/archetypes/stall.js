@@ -8,8 +8,8 @@ import {
   createInkSphere,
   addInkEdges,
   createSignTexture,
-} from '../core/toon.js?v=2026.12.31-1';
-import { createPottedPlant, hashString } from './parts.js?v=2026.12.31-1';
+} from '../core/toon.js?v=2027.01.02-1';
+import { createPottedPlant, hashString } from './parts.js?v=2027.01.02-1';
 
 const VALID_STALL_VARIANTS = new Set([
   'stall-fry',

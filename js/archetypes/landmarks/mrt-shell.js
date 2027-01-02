@@ -6,9 +6,9 @@ import {
   createInkBox,
   createInkSphere,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.31-1';
-import { createStreetTree, createYouBikeRack } from '../parts.js?v=2026.12.31-1';
-import { MRT_GREEN, tagLandmarkMeshes, createSignPlaque } from './shared.js?v=2026.12.31-1';
+} from '../../core/toon.js?v=2027.01.02-1';
+import { createStreetTree, createYouBikeRack } from '../parts.js?v=2027.01.02-1';
+import { MRT_GREEN, tagLandmarkMeshes, createSignPlaque } from './shared.js?v=2027.01.02-1';
 
 /**
  * Shared Taipei MRT elevated station architectural shell.

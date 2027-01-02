@@ -6,9 +6,9 @@ import {
   createInkBox,
   createInkCylinder,
   addInkEdges,
-} from '../../core/toon.js?v=2026.12.31-1';
-import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2026.12.31-1';
-import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2026.12.31-1';
+} from '../../core/toon.js?v=2027.01.02-1';
+import { createStreetTree, createRoyalPalm, createYouBikeRack, createBench } from '../parts.js?v=2027.01.02-1';
+import { tagLandmarkMeshes, createSignPlaque, createPlanterBox } from './shared.js?v=2027.01.02-1';
 
 /**
  * Campus Landmark: 國立臺灣師範大學 (NTNU) — Historic Red-Brick Arched Campus Gate & Heritage Hall!

@@ -10,7 +10,7 @@ import {
   sanitizeHexColor,
   getStatusDisplay,
   attachMobileSwipeToClose,
-} from './shared.js?v=2026.12.31-1';
+} from './shared.js?v=2027.01.02-1';
 
 const PREFERRED_CATEGORY_ORDER = [
   '早午餐',
@@ -53,6 +53,8 @@ export function createListController({
   el,
   onClose,
   onSelectStore,
+  onGlobalSearch,
+  onSelectGlobalResult,
   onCopyBackupCode,
   onImportBackupCode,
   onExportBackupJson,
@@ -87,6 +89,10 @@ export function createListController({
   let searchClearEl = null;
   let filtersHostEl = null;
   let itemsHostEl = null;
+  let crosslineHostEl = null;
+  let crosslineResults = [];
+  let crosslineTimer = null;
+  let crosslineReqId = 0;
 
   function ensureShell() {
     if (shellBuilt) return;
@@ -115,7 +121,7 @@ export function createListController({
             type="search"
             class="search-input"
             data-list-search
-            placeholder="搜尋店名、料理、招牌菜或標籤…"
+            placeholder="搜尋全台北 3 線 1,042 家店名、站名、料理或標籤…"
             autocomplete="off"
           />
           <button type="button" class="search-clear" data-list-search-clear hidden aria-label="清除搜尋">×</button>
@@ -127,6 +133,7 @@ export function createListController({
       <div class="drawer-body">
         <div data-list-backup-host></div>
         <div class="store-list-items" data-list-items></div>
+        <div class="list-crossline-host" data-list-crossline-host hidden></div>
       </div>
     `;
 
@@ -135,7 +142,18 @@ export function createListController({
     searchClearEl = el.querySelector('[data-list-search-clear]');
     filtersHostEl = el.querySelector('[data-list-filters]');
     itemsHostEl = el.querySelector('[data-list-items]');
+    crosslineHostEl = el.querySelector('[data-list-crossline-host]');
     const backupHostEl = el.querySelector('[data-list-backup-host]');
+
+    crosslineHostEl?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-crossline-idx]');
+      if (!btn) return;
+      const idx = Number(btn.dataset.crosslineIdx);
+      const item = crosslineResults[idx];
+      if (item) {
+        onSelectGlobalResult?.(item);
+      }
+    });
 
     backupHostEl?.addEventListener('click', (e) => {
       if (e.target.closest('[data-backup-copy]')) {
@@ -197,6 +215,7 @@ export function createListController({
       searchClearEl.hidden = !filters.query;
       renderFilters();
       renderItems();
+      scheduleCrosslineSearch();
     });
 
     searchClearEl.addEventListener('click', () => {
@@ -206,6 +225,7 @@ export function createListController({
       searchInputEl.focus();
       renderFilters();
       renderItems();
+      scheduleCrosslineSearch();
     });
 
     filtersHostEl.addEventListener('click', (e) => {
@@ -657,6 +677,77 @@ export function createListController({
       .join('');
   }
 
+  function renderCrosslineResults() {
+    if (!crosslineHostEl) return;
+    if (!filters.query || crosslineResults.length === 0) {
+      crosslineHostEl.innerHTML = '';
+      crosslineHostEl.hidden = true;
+      return;
+    }
+    crosslineHostEl.hidden = false;
+    crosslineHostEl.innerHTML = `
+      <div class="list-crossline-section" style="margin-top:14px;padding-top:12px;border-top:1.5px dashed var(--border-ink);">
+        <div class="panel-section-title" style="margin-bottom:8px;">
+          <span>🚇 其他捷運線符合結果（${crosslineResults.length}）</span>
+          <span style="font-size:11px;font-weight:500;color:var(--ink-muted)">點擊切換區段</span>
+        </div>
+        <div class="store-list-items">
+          ${crosslineResults
+            .map((item, idx) => {
+              const color = sanitizeHexColor(item.lineColor, '#008659');
+              const badge = escapeHtml(item.badge || item.lineCode || 'G');
+              const title = escapeHtml(item.title || item.name || item.zoneName || '');
+              const sub = escapeHtml(item.subtitle || item.zoneName || '');
+              const typeTag = item.type === 'zone' ? '站點' : '店家';
+              return `
+                <button type="button" class="store-row-card" data-crossline-idx="${idx}">
+                  <span class="store-row-accent" style="background:${escapeHtml(color)}"></span>
+                  <span class="store-row-content">
+                    <span class="store-row-top">
+                      <span class="store-row-name">
+                        <span class="zone-pill-badge mono" style="background:${escapeHtml(color)};display:inline-flex;vertical-align:middle;margin-right:4px;">${badge}</span>
+                        ${title}
+                      </span>
+                      <span class="mini-badge" style="font-size:10px;padding:1px 6px;">${typeTag} ↗</span>
+                    </span>
+                    <span class="store-row-meta">${sub}</span>
+                  </span>
+                </button>
+              `;
+            })
+            .join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  function scheduleCrosslineSearch() {
+    if (crosslineTimer) {
+      clearTimeout(crosslineTimer);
+      crosslineTimer = null;
+    }
+    const q = filters.query;
+    if (!q || !onGlobalSearch) {
+      crosslineReqId++;
+      crosslineResults = [];
+      renderCrosslineResults();
+      return;
+    }
+    const reqId = ++crosslineReqId;
+    crosslineTimer = setTimeout(async () => {
+      try {
+        const res = await onGlobalSearch(q);
+        if (reqId !== crosslineReqId) return;
+        crosslineResults = Array.isArray(res) ? res : [];
+        renderCrosslineResults();
+      } catch {
+        if (reqId !== crosslineReqId) return;
+        crosslineResults = [];
+        renderCrosslineResults();
+      }
+    }, 120);
+  }
+
   function open(preset = null) {
     ensureShell();
     if (preset) {
@@ -682,6 +773,7 @@ export function createListController({
     isOpen = true;
     renderFilters();
     renderItems();
+    scheduleCrosslineSearch();
     el.classList.add('open');
     el.setAttribute('aria-hidden', 'false');
     el.querySelector('[data-list-close]')?.focus({ preventScroll: true });

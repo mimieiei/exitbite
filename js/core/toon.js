@@ -183,6 +183,13 @@ export function createSignTexture({
 } = {}) {
   if (typeof document === 'undefined') return null;
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
+  if (isMobile) {
+    const scale = Math.min(0.75, 112 / Math.max(1, height));
+    width = Math.max(128, Math.round(width * scale));
+    height = Math.max(48, Math.round(height * scale));
+  }
+
   const canvas = document.createElement('canvas');
   canvas.width = width;
   canvas.height = height;
@@ -279,7 +286,7 @@ export function createSignTexture({
   tex.generateMipmaps = true;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 4;
+  tex.anisotropy = isMobile ? 1 : 4;
   tex.needsUpdate = true;
   return tex;
 }
@@ -340,13 +347,18 @@ export const BRAND_CONFIGS = {
   sanshang: { shape: 'circle', totem: false, bg: '#c0392b', fg: '#faf3e0', accent: '#e8b948' },
 };
 
+const cachedBrandEmblemTextures = new Map();
+
 /**
- * Create a crisp 160x160 procedural CanvasTexture brand emblem for a curated chain store.
- * Returns a fresh texture per call (100% safe with disposeObject3D), or null if unknown / headless.
+ * Create (or reuse cached shared) 160x160 procedural CanvasTexture brand emblem for a curated chain store.
+ * Marked `userData = { shared: true }` so disposeObject3D never disposes shared textures.
  */
 export function createBrandEmblemTexture(brandKey) {
   const cfg = BRAND_CONFIGS[brandKey];
   if (!cfg || typeof document === 'undefined') return null;
+  if (cachedBrandEmblemTextures.has(brandKey)) {
+    return cachedBrandEmblemTextures.get(brandKey);
+  }
 
   const S = 160;
   const cx = S / 2;
@@ -854,17 +866,22 @@ export function createBrandEmblemTexture(brandKey) {
   tex.generateMipmaps = true;
   tex.minFilter = THREE.LinearMipmapLinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 4;
+  tex.anisotropy = typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 4;
+  tex.userData = { shared: true };
   tex.needsUpdate = true;
+  cachedBrandEmblemTextures.set(brandKey, tex);
   return tex;
 }
 
+let cachedTaegeukTexture = null;
+
 /**
- * Create a crisp 160x160 muted Japanese-editorial Korean Taegeuk (太極) emblem texture
+ * Create (or reuse cached shared) 160x160 muted Japanese-editorial Korean Taegeuk (太極) emblem texture
  * for Korean restaurant rooflines (warm white base, crimson/cobalt swirl, subtle trigrams).
  */
 export function createTaegeukTexture() {
   if (typeof document === 'undefined') return null;
+  if (cachedTaegeukTexture) return cachedTaegeukTexture;
   const size = 160;
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -948,8 +965,10 @@ export function createTaegeukTexture() {
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.minFilter = THREE.LinearFilter;
   tex.magFilter = THREE.LinearFilter;
-  tex.anisotropy = 4;
+  tex.anisotropy = typeof window !== 'undefined' && window.innerWidth < 768 ? 1 : 4;
+  tex.userData = { shared: true };
   tex.needsUpdate = true;
+  cachedTaegeukTexture = tex;
   return tex;
 }
 

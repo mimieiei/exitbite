@@ -2,14 +2,14 @@
  * Top & Bottom Editorial HUD + Selection Criteria Modal Controller
  */
 
-import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2026.12.31-1';
-import { escapeHtml, sanitizeHexColor } from './shared.js?v=2026.12.31-1';
+import { DAYS, DAY_LABELS, formatTime } from '../core/clock.js?v=2027.01.02-1';
+import { escapeHtml, sanitizeHexColor } from './shared.js?v=2027.01.02-1';
 import {
   renderPassportCanvas,
   renderPassportStationProgress,
   downloadPassportPng,
   sharePassportCard,
-} from '../app/passport.js?v=2026.12.31-1';
+} from '../app/passport.js?v=2027.01.02-1';
 
 function getWeatherSvg(condition) {
   const stroke = 'currentColor';
@@ -79,6 +79,8 @@ export function createHudController({
   onRandomPick,
   onToggleOpenOnly,
   onVisitedClick,
+  onWelcomeClick,
+  onBingoClick,
   onPassportClick,
   onToggleList,
 }) {
@@ -90,6 +92,8 @@ export function createHudController({
   const segmentMenuEl = document.getElementById('segment-menu');
   const openOnlyBtn = document.getElementById('btn-open-only');
   const visitedProgressEl = document.getElementById('visited-progress');
+  const welcomeBtnEl = document.getElementById('btn-welcome');
+  const bingoBtnEl = document.getElementById('btn-bingo');
   const passportBtnEl = document.getElementById('btn-passport');
   const criteriaBtn = document.getElementById('btn-criteria');
   const criteriaModal = document.getElementById('criteria-modal');
@@ -277,6 +281,14 @@ export function createHudController({
 
   visitedProgressEl?.addEventListener('click', () => {
     onVisitedClick?.();
+  });
+
+  welcomeBtnEl?.addEventListener('click', () => {
+    onWelcomeClick?.();
+  });
+
+  bingoBtnEl?.addEventListener('click', () => {
+    onBingoClick?.();
   });
 
   passportBtnEl?.addEventListener('click', () => {

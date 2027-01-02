@@ -40,7 +40,9 @@
         }
       }
     </script>
-    <link rel="stylesheet" href="./css/street.css?v=2026.12.31-1" />
+    <link rel="modulepreload" href="./vendor/three/three.module.js" />
+    <link rel="modulepreload" href="./js/main.js?v=2027.01.02-1" />
+    <link rel="stylesheet" href="./css/street.css?v=2027.01.02-1" />
   </head>
   <body>
     <!-- Layer 1: 3D Isometric Street WebGL Canvas -->
@@ -106,7 +108,27 @@
             id="visited-progress"
             title="點任一家餐廳右上角 ✓ 即可紀錄吃過的愛店"
           >
-            🍽 已吃過 0/252
+            🍽 已吃過 0/1042
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-btn-sm passport-btn"
+            id="btn-welcome"
+            aria-haspopup="dialog"
+            title="跨線搜尋 1,042 家店、選母校或 GPS 找最近捷運站"
+          >
+            <span aria-hidden="true">🔍</span>
+            <span>找站</span>
+          </button>
+          <button
+            type="button"
+            class="pill-btn pill-btn-sm passport-btn"
+            id="btn-bingo"
+            aria-haspopup="dialog"
+            title="單站／母校「你吃過幾家？」快速勾選與 IG 限動戰績卡"
+          >
+            <span aria-hidden="true">🎯</span>
+            <span>賓果</span>
           </button>
           <button
             type="button"
@@ -264,6 +286,6 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/main.js?v=2026.12.31-1"></script>
+    <script type="module" src="./js/main.js?v=2027.01.02-1"></script>
   </body>
 </html>
